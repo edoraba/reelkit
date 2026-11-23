@@ -27,8 +27,7 @@ export const MUSIC_TRIALS: Array<Wanted & { mood: string }> = [
   { tag: 'music', mood: 'marimba', query: 'marimba', duration: [12, 150], count: 3 },
   { tag: 'music', mood: 'upbeat', query: 'happy upbeat', duration: [12, 150], count: 3 },
   { tag: 'music', mood: 'acoustic', query: 'acoustic guitar happy', duration: [12, 150], count: 3 },
-  { tag: 'music', mood: 'piano', query: 'piano playful', duration: [12, 150], count: 3 },
-  { tag: 'music', mood: 'lofi', query: 'lofi', duration: [12, 150], count: 3 },
+  // No piano and no lofi: too slow and sad under a reel (Edoardo, 2026-11-23).
   { tag: 'music', mood: 'funk', query: 'funk groove', duration: [12, 150], count: 3 },
   { tag: 'music', mood: 'kalimba', query: 'kalimba', duration: [12, 150], count: 3 },
   {
