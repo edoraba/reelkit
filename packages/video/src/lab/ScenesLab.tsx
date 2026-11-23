@@ -9,7 +9,7 @@ import type { ReelTimeline, Scene, TimelineBeat } from '@reelkit/schema';
 const BEAT_MS = 1900;
 const WORD_MS = 220;
 
-const LAB: Array<{ say: string; palette: string; scene: Scene }> = [
+const LAB: Array<{ say: string; palette: string; scene: Scene; ms?: number }> = [
   {
     say: 'Ti arriva la fattura di Meta Ads senza IVA?',
     palette: 'blu',
@@ -57,27 +57,59 @@ const LAB: Array<{ say: string; palette: string; scene: Scene }> = [
     palette: 'blu',
     scene: { kind: 'strike', wrong: 'TD01 fattura', right: 'TD17 autofattura' },
   },
+  // The product scene: one window across five beats, one state each (block 3).
+  {
+    say: 'Carichi i PDF delle fatture estere.',
+    palette: 'azzurro',
+    scene: { kind: 'app', state: 'upload', focus: 'dropzone' },
+    ms: 2800,
+  },
+  {
+    say: 'Refattura legge ogni fattura.',
+    palette: 'azzurro',
+    scene: { kind: 'app', state: 'processing' },
+    ms: 2400,
+  },
+  {
+    say: 'Controlli il tipo, TD17 o TD18.',
+    palette: 'azzurro',
+    scene: { kind: 'app', state: 'review', focus: 'button' },
+    ms: 2400,
+  },
+  {
+    say: 'La crea su Fatture in Cloud, che la invia allo SdI.',
+    palette: 'azzurro',
+    scene: { kind: 'app', state: 'list', focus: 'badge' },
+    ms: 2800,
+  },
+  {
+    say: "E l'XML resta sempre a portata.",
+    palette: 'azzurro',
+    scene: { kind: 'app', state: 'xml' },
+    ms: 2200,
+  },
 ];
 
+let cursor = 300;
 const beats: TimelineBeat[] = LAB.map((b, i) => {
-  const startMs = 300 + i * BEAT_MS;
+  const startMs = cursor;
+  const length = b.ms ?? BEAT_MS;
+  cursor += length;
   const words = b.say.split(' ');
   const units = words.map((text, w) => ({
     text,
     startMs: startMs + w * WORD_MS,
     endMs: startMs + (w + 1) * WORD_MS - 20,
   }));
+  // The app window enters on the first word: it stays across its beats.
+  const at = b.scene.kind === 'app' ? units[0]! : units[Math.min(2, units.length - 1)]!;
   return {
     id: `b${String(i + 1).padStart(2, '0')}`,
     palette: b.palette,
     startMs,
-    endMs: startMs + BEAT_MS,
+    endMs: startMs + length,
     units,
-    scene: {
-      ...b.scene,
-      atMs: units[Math.min(2, units.length - 1)]!.startMs,
-      untilMs: startMs + BEAT_MS,
-    },
+    scene: { ...b.scene, atMs: at.startMs, untilMs: startMs + length },
   };
 });
 
@@ -85,13 +117,13 @@ export const scenesLabProps: ReelTimeline = {
   postId: '2026-11-23-scenes-lab',
   kicker: 'Lab scene',
   audio: '',
-  durationMs: 300 + LAB.length * BEAT_MS,
+  durationMs: cursor,
   beats,
   speech: [],
 };
 
-/** Frame where each card is settled, for the stills: 40 frames after it entered. */
+/** Frames for the stills: inline cards settled, app states once the camera has landed. */
 export const scenesLabStills = beats.map((b) => ({
-  kind: b.scene!.kind,
-  frame: Math.round((b.scene!.atMs / 1000) * 30) + 40,
+  kind: b.scene!.kind === 'app' ? `app-${(b.scene as { state: string }).state}` : b.scene!.kind,
+  frame: Math.round((b.scene!.atMs / 1000) * 30) + (b.scene!.kind === 'app' ? 40 : 22),
 }));

@@ -17,22 +17,25 @@ export type AppPage = 'Dashboard' | 'Elabora' | 'Revisione' | 'Fatture';
 /** Width and height of the rebuilt app (CSS px), as the real app at 1440x900. */
 export const APP_SIZE = { w: 1440, h: 900 } as const;
 
-const NAV: Array<{ group?: string; items: Array<{ label: string; icon: React.ReactNode }> }> = [
-  { items: [{ label: 'Dashboard', icon: <LayoutDashboard size={16} /> }] },
+const NAV: Array<{
+  group?: string;
+  items: Array<{ label: string; Icon: React.FC<{ size?: number }> }>;
+}> = [
+  { items: [{ label: 'Dashboard', Icon: LayoutDashboard }] },
   {
     group: 'Operazioni',
     items: [
-      { label: 'Elabora', icon: <Zap size={16} /> },
-      { label: 'Revisione', icon: <GitCompareArrows size={16} /> },
-      { label: 'Fatture', icon: <FileText size={16} /> },
+      { label: 'Elabora', Icon: Zap },
+      { label: 'Revisione', Icon: GitCompareArrows },
+      { label: 'Fatture', Icon: FileText },
     ],
   },
   {
     group: 'Account',
     items: [
-      { label: 'Fornitori', icon: <Truck size={16} /> },
-      { label: 'Impostazioni', icon: <Settings size={16} /> },
-      { label: 'Organizzazione', icon: <Building2 size={16} /> },
+      { label: 'Fornitori', Icon: Truck },
+      { label: 'Impostazioni', Icon: Settings },
+      { label: 'Organizzazione', Icon: Building2 },
     ],
   },
 ];
@@ -110,7 +113,7 @@ export const AppShell: React.FC<{
                     ...text(14, 500, active ? c.primaryForeground : c.foreground),
                   }}
                 >
-                  {it.icon}
+                  <it.Icon size={16} />
                   <span style={{ flex: 1 }}>{it.label}</span>
                   {count !== undefined && (
                     <span

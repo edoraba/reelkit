@@ -15,6 +15,7 @@ import { Invoice } from './Invoice';
 import { Notification } from './Notification';
 import { Stamp } from './Stamp';
 import { Strike } from './Strike';
+import { AppScene, type AppSegment } from '../../app-ui/AppScene';
 
 type Timed = NonNullable<TimelineBeat['scene']>;
 
@@ -35,6 +36,35 @@ export function sceneCoverage(
     const bottom = Math.max(...beats.slice(owner, last + 1).map(compactBottomOf));
     return { owner, last, box: sceneBox(beats[owner]!.scene!.kind, bottom) };
   });
+}
+
+/**
+ * Consecutive product-scene beats share one app window (D-038): each group runs from the
+ * first scene's entry to the last one's end, with one segment per state.
+ */
+export function appGroups(beats: TimelineBeat[]): Array<{
+  owner: number;
+  fromMs: number;
+  untilMs: number;
+  segments: Array<{ state: AppSegment['state']; focus?: string; atMs: number }>;
+}> {
+  const groups: ReturnType<typeof appGroups> = [];
+  let lastIndex = -2;
+  for (const { owner, last } of sceneSpans(beats)) {
+    const s = beats[owner]!.scene!;
+    if (s.kind !== 'app') {
+      lastIndex = -2;
+      continue;
+    }
+    const seg = { state: s.state, ...(s.focus ? { focus: s.focus } : {}), atMs: s.atMs };
+    const g = groups.at(-1);
+    if (g && owner === lastIndex + 1) {
+      g.segments.push(seg);
+      g.untilMs = s.untilMs;
+    } else groups.push({ owner, fromMs: s.atMs, untilMs: s.untilMs, segments: [seg] });
+    lastIndex = last;
+  }
+  return groups;
 }
 const One: React.FC<{
   scene: Timed;
@@ -101,6 +131,20 @@ export const SceneLayer: React.FC<{
             rollFrames={rollFrames}
             year={year}
           />
+        </Sequence>
+      );
+    })}
+    {appGroups(beats).map((g) => {
+      const from = toFrame(g.fromMs);
+      const duration = Math.max(1, toFrame(g.untilMs) - from);
+      const segments: AppSegment[] = g.segments.map((s) => ({
+        state: s.state,
+        ...(s.focus ? { focus: s.focus } : {}),
+        from: toFrame(s.atMs) - from,
+      }));
+      return (
+        <Sequence key={`app${g.owner}`} from={from} durationInFrames={duration}>
+          <AppScene segments={segments} duration={duration} p={palette(beats[g.owner]!.palette)} />
         </Sequence>
       );
     })}

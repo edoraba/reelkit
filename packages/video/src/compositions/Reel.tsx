@@ -25,6 +25,7 @@ import { PaperIn, type TransitionKind } from '../lab/cutouts/transitions';
 import { InvoiceRoll, type TalkSpan } from '../mascot/InvoiceRoll';
 import { poses, type PoseName } from '../mascot/poses';
 import { mascotAt } from '../mascot/choreo';
+import { KaraokeLine } from '../app-ui/Karaoke';
 import { sceneCoverage, SceneLayer } from '../scenes/kit/SceneLayer';
 import { MascotLayer } from './reel/MascotLayer';
 import { Outro } from './reel/Outro';
@@ -115,7 +116,17 @@ const Headline: React.FC<{
   pulseAt?: number;
   /** A scene covers the beat: smaller headline, the card under it (D-038). */
   compact?: boolean;
-}> = ({ beat, p, from, pulseAt, compact = false }) => {
+  /** The app window covers the beat: a karaoke line of the spoken words above it. */
+  karaoke?: boolean;
+}> = ({ beat, p, from, pulseAt, compact = false, karaoke = false }) => {
+  if (karaoke) {
+    return (
+      <KaraokeLine
+        words={beat.units.map((u) => ({ text: u.text, at: toFrame(u.startMs) - from }))}
+        p={p}
+      />
+    );
+  }
   const words: RevealWord[] = beat.units.map((u) => ({
     text: u.text,
     at: toFrame(u.startMs) - from,
@@ -185,12 +196,16 @@ export const Reel: React.FC<ReelProps> = (props) => {
       ? { scene: plan.alternate.scene, from: toFrame(altBeat.startMs), to: toFrame(altBeat.endMs) }
       : undefined;
 
-  // Beats covered by an explainer scene get the compact headline (D-038).
-  const compactBeats = new Set(
-    sceneCoverage(beats).flatMap(({ owner, last }) =>
-      beats.slice(owner, last + 1).map((b) => b.id),
-    ),
-  );
+  // Beats covered by an explainer scene get the compact headline, those covered by the app
+  // window a karaoke line (D-038).
+  const covered = (app: boolean) =>
+    new Set(
+      sceneCoverage(beats)
+        .filter(({ owner }) => (beats[owner]!.scene!.kind === 'app') === app)
+        .flatMap(({ owner, last }) => beats.slice(owner, last + 1).map((b) => b.id)),
+    );
+  const compactBeats = covered(false);
+  const karaokeBeats = covered(true);
   // Every headline lasts until the next beat starts, or until the next scene's transition.
   const headlines = beats.map((b, i) => {
     const next = beats[i + 1];
@@ -308,7 +323,9 @@ export const Reel: React.FC<ReelProps> = (props) => {
       )}
       {headlines.map(({ b, p, from, duration, pulseAt }) => (
         <Sequence key={b.id} from={from} durationInFrames={duration}>
-          <Headline beat={b} p={p} from={from} pulseAt={pulseAt} compact={compactBeats.has(b.id)} />
+          <Headline beat={b} p={p} from={from} pulseAt={pulseAt} compact={compactBeats.has(b.id)}
+            karaoke={karaokeBeats.has(b.id)}
+          />
         </Sequence>
       ))}
       {!plan && closing}
