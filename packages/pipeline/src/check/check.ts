@@ -1,0 +1,262 @@
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import {
+  MascotPlan,
+  MouthTrack,
+  SUPPLIER_GUIDES,
+  UNCOVERED_SUPPLIERS,
+  wordsOf,
+  type ReelTimeline,
+} from '@reelkit/schema';
+import type { AlignReport } from '../align/align';
+import {
+  inputsOf,
+  loadPost,
+  mouthInputsOf,
+  postPaths,
+  soundInputsOf,
+  timelineOf,
+  wordsInputsOf,
+} from '../post/post';
+import { STYLE_ERRORS, styleHits, type StyleBlock } from './style';
+
+/**
+ * Self-review of a post (D-038): every rule a machine can measure, as errors (the post cannot
+ * become ready-for-review) and warnings (Edoardo reads them). Taste stays with Edoardo.
+ */
+export interface Finding {
+  level: 'error' | 'warning';
+  code: string;
+  message: string;
+  beat?: string;
+}
+
+/** Values of the retention design (spec, Global Constraints of the plan). */
+export const RULES = {
+  minVoiceMs: 25_000,
+  maxVoiceMs: 45_000,
+  minWordsPerSecond: 3.4,
+  maxFirstWordMs: 300,
+  maxHookWords: 12,
+  maxPauseMs: 300,
+  maxStaticMs: 3000,
+  maxSceneWords: 9,
+  maxSourceAgeDays: 120,
+  maxCaptionFirstLine: 125,
+} as const;
+
+const EM_DASH = String.fromCharCode(0x2014);
+
+/** Times (final, ms) when something new happens on screen besides the headline. */
+export function visualEvents(plan: MascotPlan | undefined, timeline: ReelTimeline): number[] {
+  const events: number[] = [];
+  timeline.beats.forEach((b, i) => {
+    if (i > 0 && b.palette !== timeline.beats[i - 1]!.palette) events.push(b.startMs);
+  });
+  for (const g of plan?.gags ?? []) if (g.source === 'script') events.push(g.fromMs);
+  return events.sort((a, b) => a - b);
+}
+
+const readJson = <T>(file: string): T | undefined =>
+  existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : undefined;
+
+const days = (from: string, to: string) =>
+  (new Date(to).getTime() - new Date(from).getTime()) / 86_400_000;
+
+export async function checkPost(id: string): Promise<Finding[]> {
+  const out: Finding[] = [];
+  const error = (code: string, message: string, beat?: string) =>
+    out.push({ level: 'error', code, message, ...(beat ? { beat } : {}) });
+  const warn = (code: string, message: string, beat?: string) =>
+    out.push({ level: 'warning', code, message, ...(beat ? { beat } : {}) });
+
+  const p = postPaths(id);
+  const { post, script } = loadPost(id);
+  const beats = script.beats;
+  const last = beats.at(-1)!;
+
+  // ------------------------------------------------------------------------- text
+  for (const file of [p.post, p.script]) {
+    if (readFileSync(file, 'utf8').includes(EM_DASH)) {
+      error('em-dash', `${file.split(/[\\/]/).pop()} contains the em dash`);
+    }
+  }
+  const blocks: StyleBlock[] = [
+    ...beats.map((b, i) => ({
+      where: `beat ${b.id}`,
+      text: b.say,
+      // The A or B question near the end and the CTA are reel shapes, not tics.
+      allow: [
+        ...(i >= beats.length - 3 ? (['question'] as const) : []),
+        ...(b === last ? (['punch'] as const) : []),
+      ],
+    })),
+    ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
+    { where: 'title', text: post.title },
+  ];
+  for (const h of styleHits(blocks)) {
+    const msg = `${h.where}: "${h.text}"`;
+    const beat = h.where.startsWith('beat ') ? h.where.slice(5) : undefined;
+    if (STYLE_ERRORS.includes(h.rule)) error(`style-${h.rule}`, msg, beat);
+    else warn(`style-${h.rule}`, msg, beat);
+  }
+  const hookWords = wordsOf(beats[0]!.say).length;
+  if (hookWords > RULES.maxHookWords) {
+    error(
+      'hook-words',
+      `the hook has ${hookWords} words, at most ${RULES.maxHookWords}`,
+      beats[0]!.id,
+    );
+  }
+  if (!last.say.toLowerCase().includes('refattura.it')) {
+    error('cta', 'the last beat must send to "refattura.it"', last.id);
+  }
+  const scenes = beats.filter((b) => (b as { scene?: { kind: string } }).scene);
+  if (
+    post.goal === 'signup' &&
+    !scenes.some((b) => (b as { scene?: { kind: string } }).scene?.kind === 'app')
+  ) {
+    error('signup-no-app', 'a signup reel needs the product scene (`scene.kind: "app"`)');
+  }
+  for (const b of scenes) {
+    const n = wordsOf(b.say).length;
+    if (n > RULES.maxSceneWords) {
+      warn(
+        'scene-words',
+        `${n} words in a beat with a scene, keep 4 to ${RULES.maxSceneWords}`,
+        b.id,
+      );
+    }
+  }
+  const firstLine = post.caption.split('\n')[0] ?? '';
+  if (firstLine.length > RULES.maxCaptionFirstLine) {
+    warn(
+      'caption-first-line',
+      `the caption's first line has ${firstLine.length} characters, at most ${RULES.maxCaptionFirstLine}`,
+    );
+  }
+  if (!post.caption.trim().endsWith('?'))
+    warn('caption-question', 'the caption does not end with a question');
+
+  // Suppliers: only those Refattura's guides say need an autofattura.
+  const copy = [...beats.map((b) => b.say), post.caption, post.title].join('\n');
+  const named = (name: string) =>
+    new RegExp(
+      `(?<![\\p{L}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`,
+      'iu',
+    ).test(copy);
+  for (const s of SUPPLIER_GUIDES.suppliers) {
+    const said = [s.name, ...s.aliases].find(named);
+    if (!said || s.treatment === 'reverse-charge') continue;
+    warn(
+      'supplier',
+      s.treatment === 'dipende'
+        ? `"${said}": Refattura's guide says it depends on the invoicing entity`
+        : `"${said}": invoices with Italian VAT, no autofattura (Refattura's guide)`,
+    );
+  }
+  for (const name of UNCOVERED_SUPPLIERS.filter(named)) {
+    warn(
+      'supplier',
+      `"${name}": not covered by Refattura's supplier guides, check who invoices it`,
+    );
+  }
+
+  // Sources behind the regulatory statements.
+  if (post.sources.length === 0) error('sources', 'no official source in post.json');
+  for (const s of post.sources) {
+    const age = days(s.checked, post.date);
+    if (age > RULES.maxSourceAgeDays) {
+      error(
+        'sources',
+        `"${s.title}" checked ${Math.round(age)} days before publication, at most ${RULES.maxSourceAgeDays}`,
+      );
+    }
+  }
+
+  // --------------------------------------------------------------- files and timing
+  const words = readJson<AlignReport>(p.words);
+  if (!words) {
+    error('stale-words', 'no words.json: run `pipeline align`');
+    return out;
+  }
+  if (!existsSync(p.rawVoice) || words.inputs !== wordsInputsOf(id)) {
+    error(
+      'stale-words',
+      'words.json was made from another voice.raw.wav or script.json: run `pipeline align`',
+    );
+  }
+  const plan = existsSync(p.mascot) ? MascotPlan.parse(readJson(p.mascot)) : undefined;
+  if (!plan) error('stale-mascot', 'no mascot.json: run `pipeline mascot`');
+  else if (plan.inputs !== inputsOf(id))
+    error('stale-mascot', 'mascot.json is older than script or words: run `pipeline mascot`');
+  const mouth = existsSync(p.mouth) ? MouthTrack.parse(readJson(p.mouth)) : undefined;
+  if (!mouth) error('stale-mouth', 'no mouth.json: run `pipeline lipsync`');
+  else if (mouth.inputs !== mouthInputsOf(id))
+    error('stale-mouth', 'mouth.json is older than the voice: run `pipeline lipsync`');
+  const sound = readJson<{ inputs: string }>(p.sound);
+  if (!sound) error('stale-sound', 'no sound.json: run `pipeline sound`');
+  else if (plan && sound.inputs !== soundInputsOf(id))
+    error(
+      'stale-sound',
+      'sound.json is older than script, words or mascot plan: run `pipeline sound`',
+    );
+
+  const w = words.words;
+  if (w.length === 0) return out;
+  const stretched = (plan?.stretch ?? []).reduce((s, x) => s + x.addMs, 0);
+  const voiceMs = w.at(-1)!.endMs + stretched;
+  if (voiceMs < RULES.minVoiceMs || voiceMs > RULES.maxVoiceMs) {
+    error(
+      'voice-length',
+      `voice ${(voiceMs / 1000).toFixed(1)} s, keep ${RULES.minVoiceMs / 1000} to ${RULES.maxVoiceMs / 1000} s`,
+    );
+  }
+  const rate = w.length / ((w.at(-1)!.endMs - w[0]!.startMs) / 1000);
+  if (rate < RULES.minWordsPerSecond) {
+    error('pace', `${rate.toFixed(2)} words per second, at least ${RULES.minWordsPerSecond}`);
+  }
+  if (w[0]!.startMs > RULES.maxFirstWordMs) {
+    error('first-word', `first word at ${w[0]!.startMs} ms, at most ${RULES.maxFirstWordMs}`);
+  }
+  for (const q of words.pauses) {
+    if (q.startMs <= w[0]!.startMs || q.endMs >= w.at(-1)!.endMs) continue;
+    const len = q.endMs - q.startMs;
+    if (len > RULES.maxPauseMs) {
+      error(
+        'long-pause',
+        `pause of ${len} ms at ${(q.startMs / 1000).toFixed(2)} s, at most ${RULES.maxPauseMs}`,
+      );
+    }
+  }
+  // Something new on screen at least every 3 s of voice (the planned stretches count as voice).
+  if (plan) {
+    const timeline = timelineOf(id, '', plan);
+    const from = timeline.beats[0]!.startMs;
+    const to = timeline.outro ? timeline.outro.startMs : timeline.durationMs;
+    const marks = [from, ...visualEvents(plan, timeline).filter((t) => t > from && t < to), to];
+    for (let i = 1; i < marks.length; i++) {
+      const gap = marks[i]! - marks[i - 1]!;
+      if (gap > RULES.maxStaticMs) {
+        const beat = [...timeline.beats].reverse().find((b) => b.startMs <= marks[i - 1]!)?.id;
+        error(
+          'static-stretch',
+          `${(gap / 1000).toFixed(1)} s without a visual event from ${(marks[i - 1]! / 1000).toFixed(1)} s`,
+          beat,
+        );
+      }
+    }
+  }
+  return out;
+}
+
+/** The first input newer than the render (or "reel.mp4" when there is no render), else null. */
+export function staleRender(id: string): string | null {
+  const p = postPaths(id);
+  if (!existsSync(p.reel)) return 'reel.mp4';
+  const rendered = statSync(p.reel).mtimeMs;
+  // post.json is not a render input: caption and hashtags are not in the video, and the render
+  // itself writes the status there right after the file.
+  const inputs = [p.voice, p.words, p.mouth, p.mascot, p.sound, p.script];
+  const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > rendered);
+  return newer ? newer.split(/[\\/]/).pop()! : null;
+}

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "bootstrap": "tsx packages/pipeline/src/cli.ts bootstrap",
-    "tools:check": "tsx packages/pipeline/src/cli.ts check",
+    "tools:check": "tsx packages/pipeline/src/cli.ts tools-check",
     "tts:test": "tsx packages/pipeline/src/cli.ts tts-test",
     "pipeline": "tsx packages/pipeline/src/cli.ts",
     "studio": "pnpm --filter @reelkit/video studio",

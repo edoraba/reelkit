@@ -118,11 +118,7 @@ export async function alignPost(
   const report: AlignReport = {
     ...shiftByCuts(raw, cuts, tempo),
     durationMs,
-    inputs: createHash('sha256')
-      .update(readFileSync(p.rawVoice))
-      .update(readFileSync(p.script))
-      .digest('hex')
-      .slice(0, 16),
+    inputs: wordsInputsOf(id),
     tightened: {
       cuts: cuts.length,
       removedMs: cuts.reduce((s, c) => s + c.removeMs, 0),
@@ -253,8 +249,12 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
   const props = path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `${id}.json`);
   mkdirSync(path.dirname(props), { recursive: true });
   writeFileSync(props, JSON.stringify(timeline));
-  mkdirSync(path.dirname(p.reel), { recursive: true });
-  const args = ['exec', 'remotion', 'render', 'Reel', p.reel, `--props=${props}`];
+  // A scaled render is a check: it goes to the gitignored pipeline output, never over the reel.
+  const file = opts.scale
+    ? path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `-x${opts.scale}.mp4`)
+    : p.reel;
+  mkdirSync(path.dirname(file), { recursive: true });
+  const args = ['exec', 'remotion', 'render', 'Reel', file, `--props=${props}`];
   if (opts.scale) args.push(`--scale=${opts.scale}`);
   const res = spawnSync('pnpm', args, {
     cwd: path.join(repoRoot, 'packages', 'video'),
@@ -263,7 +263,7 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
   });
   if (res.status !== 0) throw new Error('Remotion render failed');
   if (!opts.scale) setStatus(id, 'rendered');
-  console.log(`-> ${rel(p.reel)}`);
+  console.log(`-> ${rel(file)}`);
 }
 
 /**
@@ -325,7 +325,17 @@ export function lipsyncPost(id: string): MouthTrack {
   return track;
 }
 
-function mouthInputsOf(id: string): string {
+/** Fingerprint of what words.json depends on: the raw voice and the script (D-038). */
+export function wordsInputsOf(id: string): string {
+  const paths = postPaths(id);
+  return createHash('sha256')
+    .update(readFileSync(paths.rawVoice))
+    .update(readFileSync(paths.script))
+    .digest('hex')
+    .slice(0, 16);
+}
+
+export function mouthInputsOf(id: string): string {
   const paths = postPaths(id);
   return createHash('sha256')
     .update(readFileSync(paths.voice))
@@ -334,7 +344,7 @@ function mouthInputsOf(id: string): string {
     .slice(0, 16);
 }
 
-function soundInputsOf(id: string): string {
+export function soundInputsOf(id: string): string {
   const paths = postPaths(id);
   return createHash('sha256')
     .update(readFileSync(paths.script))
@@ -345,7 +355,7 @@ function soundInputsOf(id: string): string {
 }
 
 /** Fingerprint of what a mascot plan depends on: the script and the word timings. */
-function inputsOf(id: string): string {
+export function inputsOf(id: string): string {
   const paths = postPaths(id);
   return createHash('sha256')
     .update(readFileSync(paths.script))

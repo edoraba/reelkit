@@ -13,24 +13,29 @@
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
  *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered)
+ *   pnpm pipeline check <id>                self-review: errors and warnings, out/check.json (D-038)
+ *   pnpm pipeline ready <id>                check, fresh render, then status ready-for-review
  *   pnpm pipeline audio-fetch [--force]     CC0 sound effects and music from Freesound (D-034)
  *   pnpm pipeline music-test <id> [--force] listening page of CC0 loops under the voice of a post
  *   pnpm pipeline music-pick --keep 1,2,3   kept loops become the music library, the rest rejected
  */
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { alignAudio, type AlignReport } from './align/align';
 import { fetchLibrary } from './audio/library';
 import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
+import { checkPost, staleRender } from './check/check';
 import { rel, repoRoot } from './paths';
 import {
   alignPost,
   lipsyncPost,
+  loadPost,
   mascotPost,
   postPaths,
   renderPost,
+  setStatus,
   soundPost,
   ttsPost,
 } from './post/post';
@@ -114,7 +119,7 @@ async function main(): Promise<void> {
         force: values.force ?? false,
       });
       return;
-    case 'check':
+    case 'tools-check':
       if (!check(parseModel(values.model))) process.exitCode = 1;
       return;
     case 'tts-test':
@@ -214,13 +219,45 @@ async function main(): Promise<void> {
     case 'tts':
       await ttsPost(postIdArg());
       return;
+    case 'check':
+    case 'ready': {
+      const id = postIdArg();
+      const findings = await checkPost(id);
+      const out = path.join(postPaths(id).dir, 'out', 'check.json');
+      mkdirSync(path.dirname(out), { recursive: true });
+      writeFileSync(out, JSON.stringify(findings, null, 2) + '\n');
+      for (const level of ['error', 'warning'] as const) {
+        const list = findings.filter((f) => f.level === level);
+        console.log(`${list.length} ${level}${list.length === 1 ? '' : 's'}`);
+        for (const f of list)
+          console.log(`  ${f.code}${f.beat ? ` (${f.beat})` : ''}: ${f.message}`);
+      }
+      const errors = findings.filter((f) => f.level === 'error').length;
+      if (command === 'check') {
+        if (errors > 0) process.exitCode = 1;
+        return;
+      }
+      const stale = staleRender(id);
+      if (errors > 0 || stale) {
+        if (stale)
+          console.log(
+            `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} is newer than out/reel.mp4`}, run \`pipeline render ${id}\``,
+          );
+        console.log(`not ready: status stays ${loadPost(id).post.status}`);
+        process.exitCode = 1;
+        return;
+      }
+      setStatus(id, 'ready-for-review');
+      console.log(`${id} -> ready-for-review (approved or rejected is Edoardo's call)`);
+      return;
+    }
     case 'render':
       renderPost(postIdArg(), { scale: values.scale ? Number(values.scale) : undefined });
       return;
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, check, tts-test, say, tts, align, lipsync, mascot, sound, render, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, check, ready, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }
