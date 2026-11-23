@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import path from 'node:path';
 import { outroPalette, outroTiming } from '@reelkit/brand';
 import {
+  holdsHighlight,
   MascotPlan,
   MouthTrack,
   Post,
@@ -147,6 +148,24 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
     };
   });
   beats.forEach((b, i) => (b.endMs = beats[i + 1]?.startMs ?? report.durationMs));
+  // Explainer scenes (D-038): enter on their word, leave at the end of their beat (or of the
+  // `until` beat), cut by the next scene or the next palette change.
+  const withScenes = beats.map((b, i) => {
+    const scene = script.beats[i]!.scene;
+    if (!scene) return b;
+    const at = scene.at
+      ? b.units.find((u) => holdsHighlight(u.text, scene.at!))?.startMs
+      : undefined;
+    const last = scene.until ? beats.findIndex((x) => x.id === scene.until) : i;
+    let untilMs = beats[last]!.endMs;
+    for (let j = i + 1; j < beats.length; j++) {
+      if (script.beats[j]!.scene || beats[j]!.palette !== b.palette) {
+        untilMs = Math.min(untilMs, beats[j]!.startMs);
+        break;
+      }
+    }
+    return { ...b, scene: { ...scene, atMs: at ?? b.startMs, untilMs } };
+  });
   // The voice speaks between pauses: those stretches move the mouth.
   const speech: Array<{ startMs: number; endMs: number }> = [];
   for (const w of report.words) {
@@ -161,7 +180,7 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
     kicker: script.kicker,
     audio,
     durationMs: report.durationMs,
-    beats,
+    beats: withScenes,
     speech,
     // Closing with the logo after the last word (D-033).
     outro: {

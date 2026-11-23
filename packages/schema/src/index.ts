@@ -5,3 +5,4 @@ export * from './timeline';
 export * from './mascot';
 export * from './mouth';
 export * from './suppliers';
+export * from './scene';
