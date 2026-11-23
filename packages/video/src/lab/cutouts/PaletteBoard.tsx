@@ -109,12 +109,16 @@ export const PaletteBackdrop: React.FC<{
   const Obj = OBJECTS[layout.object];
   const back = layer !== 'front';
   const front = layer !== 'back';
+  // The reaction a motif shows now: the latest one already started, so a second lean or tickle
+  // on the same motif in the same scene is drawn too.
+  const reactionOf = (id: string) =>
+    reactions
+      .filter((r) => r.motifId === id && r.frame <= f)
+      .reduce<MotifReaction | undefined>((a, r) => (!a || r.frame > a.frame ? r : a), undefined);
   const motifs = (depth: 'back' | 'front') =>
     layout.motifs
       .filter((m) => m.depth === depth)
-      .map((m) => (
-        <Motif key={m.id} m={m} f={f} p={p} reaction={reactions.find((r) => r.motifId === m.id)} />
-      ));
+      .map((m) => <Motif key={m.id} m={m} f={f} p={p} reaction={reactionOf(m.id)} />);
   return (
     <AbsoluteFill style={{ backgroundColor: back ? p.bg : 'transparent', overflow: 'hidden' }}>
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>

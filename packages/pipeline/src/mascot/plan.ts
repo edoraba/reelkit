@@ -28,6 +28,10 @@ import { shiftMs, type Stretch } from '../audio/stretch';
 
 const FRAME_MS = 1000 / 30;
 const f2ms = (frames: number) => frames * FRAME_MS;
+/** Same curve as the walk in packages/video/src/mascot/choreo.ts. */
+const walkEase = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+/** Half the mascot body beyond a motif's lane range: inside it the two overlap on screen. */
+const OVERLAP_PX = 110;
 
 /** Limits from the design (Global Constraints of the plan). */
 export const LIMITS = {
@@ -153,7 +157,15 @@ function scenesOf(times: BeatTime[], problems: string[]): Scene[] {
       trigger: t.beat.transition?.trigger,
     });
   }
-  // Default alternation bloom, cut; a trigger sets the kind and the alternation goes on from it.
+  alternate(scenes);
+  return scenes;
+}
+
+/**
+ * Default alternation bloom, cut; a trigger sets the kind and the alternation goes on from it.
+ * Run again after the planner drops a trigger, so a fallback never gives two blooms in a row.
+ */
+function alternate(scenes: Scene[]): void {
   let next: 'bloom' | 'cut' = 'bloom';
   for (const s of scenes.slice(1)) {
     if (s.trigger === 'pull') s.kind = 'pull';
@@ -162,7 +174,6 @@ function scenesOf(times: BeatTime[], problems: string[]): Scene[] {
     else s.kind = next;
     next = s.kind === 'bloom' ? 'cut' : 'bloom';
   }
-  return scenes;
 }
 
 /** Headline lines estimated from the text width at 112 px (Sour Gummy 800). */
@@ -236,13 +247,15 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
           : 'the scene is too short to walk back in';
       const msg = `beat ${first.beat.id}: no room for the ${s.trigger} gesture (${why}), plain transition`;
       if (first.beat.transition) warnings.push(msg);
-      if (s.trigger === 'pull') s.kind = scenes[i - 1]?.kind === 'bloom' ? 'cut' : 'bloom';
       s.trigger = undefined;
       continue;
     }
     if (add > 0)
       stretch.push({ atMs: Math.round((prev.lastWordMs + first.startMs) / 2), addMs: add });
   }
+  // Scenes without a trigger take the kind the alternation gives them after the fallbacks;
+  // a triggered scene keeps the kind of its trigger, so the stretches above stay valid.
+  alternate(scenes);
   const sh = (ms: number) => Math.round(shiftMs(ms, stretch));
 
   // ------------------------------------------------------------------ transition windows
@@ -305,10 +318,34 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
   let x = 540;
   /** Moves never overlap: a new one starts when the previous one is over. */
   let busyUntil = 0;
+  /** Front motifs on the lane of the scene being planned (for the depth changes). */
+  let laneMotifs: MotifSpot[] = [];
 
   const walkMs = (target: number, speed: number = LIMITS.walkPxPerSecond) => {
     const dist = Math.abs(target - x);
     return dist < 20 ? 0 : Math.min(1800, Math.round((dist / speed) * 1000));
+  };
+  /**
+   * A walk that changes depth swaps at the first moment the mascot overlaps no front motif
+   * (out from behind the frond once it is clear of it); undefined means at the start.
+   */
+  const depthSwap = (
+    start: number,
+    durationMs: number,
+    target: number,
+    depth: 'front' | 'behind',
+  ): number | undefined => {
+    if (depth === moves.at(-1)!.depth || durationMs <= 0) return undefined;
+    const overlaps = (px: number) =>
+      laneMotifs.some(
+        (m) => m.lane && px > m.lane.from - OVERLAP_PX && px < m.lane.to + OVERLAP_PX,
+      );
+    // Sampled on twos, as the video reads the plan.
+    for (let t = 0; t <= durationMs; t += 2 * FRAME_MS) {
+      const px = x + (target - x) * walkEase(t / durationMs);
+      if (!overlaps(px)) return t === 0 ? undefined : Math.round(start + t);
+    }
+    return undefined;
   };
   /** Walks from `atMs` (or when free); undefined when it cannot arrive before `deadline`. */
   const walkTo = (
@@ -321,19 +358,35 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
     const durationMs = walkMs(target, opts.speed);
     if (durationMs === 0) return start;
     if (opts.deadline !== undefined && start + durationMs > opts.deadline) return undefined;
-    moves.push({ atMs: start, durationMs, x: target, gait: 'walk', depth });
+    const depthAtMs = depthSwap(start, durationMs, target, depth);
+    moves.push({
+      atMs: start,
+      durationMs,
+      x: target,
+      gait: 'walk',
+      depth,
+      ...(depthAtMs !== undefined ? { depthAtMs } : {}),
+    });
     x = target;
     busyUntil = start + durationMs;
     return busyUntil;
   };
   /** Depth of an automatic walk: sometimes behind the front motifs it crosses. */
-  const crossDepth = (layoutMotifs: MotifSpot[], target: number): 'front' | 'behind' => {
+  const crossDepth = (
+    layoutMotifs: MotifSpot[],
+    target: number,
+    r: () => number,
+  ): 'front' | 'behind' => {
     const lo = Math.min(x, target);
     const hi = Math.max(x, target);
     const crosses = layoutMotifs.some(
-      (m) => m.depth === 'front' && m.lane && m.lane.to > lo - 110 && m.lane.from < hi + 110,
+      (m) =>
+        m.depth === 'front' &&
+        m.lane &&
+        m.lane.to > lo - OVERLAP_PX &&
+        m.lane.from < hi + OVERLAP_PX,
     );
-    return crosses && rnd() < 0.5 ? 'behind' : 'front';
+    return crosses && r() < 0.5 ? 'behind' : 'front';
   };
   // The reaction on a highlighted word is tied to the text and always wins: other automatic
   // actions keep the rate limit from it (and from each other); reactions only from each other
@@ -391,12 +444,14 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         const exit = x < 540 ? 1380 : -300;
         cues.push({ atMs: poseAt, pose: 'pull', eyes: 'wide', lean: exit > 0 ? 8 : -8 });
         const start = Math.max(w.tStart, busyUntil);
+        const depthAtMs = depthSwap(start, w.tEnd - start, exit, 'front');
         moves.push({
           atMs: start,
           durationMs: w.tEnd - start,
           x: exit,
           gait: 'walk',
           depth: 'front',
+          ...(depthAtMs !== undefined ? { depthAtMs } : {}),
         });
         x = exit;
         busyUntil = w.tEnd;
@@ -415,6 +470,10 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         });
       }
     }
+
+    // From here on the mascot moves among this scene's motifs (a pull above still ran among
+    // the previous scene's ones, which stay on screen until the new sheet covers them).
+    laneMotifs = layout.motifs.filter((m) => m.depth === 'front' && m.lane);
 
     // Beats: base pose, then the script gag, which may override it.
     const scriptGag = s.beats.some((b) => b.beat.mascot?.action);
@@ -533,15 +592,14 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         !!m.lane && m.lane.interactions.some((i) => i === 'lean' || i === 'tickle' || i === 'hide'),
     );
     const sceneFree = !scriptGag && w?.trigger !== 'pull' && !inAlt(sceneReady, sceneEnd);
-    if (sceneFree && reachable.length > 0 && sceneEnd - sceneReady > 2500 && rnd() < 0.6) {
-      const m = reachable[Math.floor(rnd() * reachable.length)]!;
+    // Each scene draws from its own stream, so editing one beat does not reshuffle the
+    // automatic choices of the scenes after it.
+    const sr = seededRandom(seed, 'mascot', 'scene', s.beats[0]!.beat.id);
+    if (sceneFree && reachable.length > 0 && sceneEnd - sceneReady > 2500 && sr() < 0.6) {
+      const m = reachable[Math.floor(sr() * reachable.length)]!;
       const canHide = m.depth === 'front' && m.lane.interactions.includes('hide');
       const kind: Interaction =
-        canHide && rnd() < 0.4
-          ? 'hide'
-          : m.lane.interactions.includes('tickle')
-            ? 'tickle'
-            : 'lean';
+        canHide && sr() < 0.4 ? 'hide' : m.lane.interactions.includes('tickle') ? 'tickle' : 'lean';
       const left = m.x < 540;
       const spot =
         kind === 'hide'
@@ -578,13 +636,13 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
           cues.push({ atMs: arrive + 1200, pose: 'neutral', eyes: 'open', lean: 0 });
         }
       }
-    } else if (si > 0 && sceneFree && rnd() < 0.5) {
+    } else if (si > 0 && sceneFree && sr() < 0.5) {
       // Otherwise sometimes walk to a new spot at the scene change.
-      const target = Math.round(LIMITS.laneMin + rnd() * (LIMITS.laneMax - LIMITS.laneMin));
+      const target = Math.round(LIMITS.laneMin + sr() * (LIMITS.laneMax - LIMITS.laneMin));
       const startAt = Math.max(sceneReady, busyUntil);
       if (Math.abs(target - x) > 160 && autoFree(startAt)) {
         if (
-          walkTo(startAt, target, crossDepth(layout.motifs, target), {
+          walkTo(startAt, target, crossDepth(layout.motifs, target, sr), {
             deadline: nextGesture(startAt),
           })
         ) {
@@ -602,10 +660,11 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
       gaze.push({ atMs: from, target: 'headline' });
       if (!looking) gaze.push({ atMs: from + LIMITS.gazeReturnMs, target: 'camera' });
       const free = !action && !inGesture(from, from + 600) && busyUntil <= from;
-      if (free && autoFree(from) && rnd() < 0.5) {
+      const br = seededRandom(seed, 'mascot', 'beat', t.beat.id);
+      if (free && autoFree(from) && br() < 0.5) {
         // A hop only when the headline leaves room above the mascot.
         const hopFits = headlineBottom(t) <= GEOMETRY.rollTop - GEOMETRY.hopRise;
-        if (hopFits && rnd() < 0.5) {
+        if (hopFits && br() < 0.5) {
           moves.push({ atMs: from, durationMs: 500, x, gait: 'hop', depth: moves.at(-1)!.depth });
           busyUntil = from + 500;
           gags.push({
@@ -617,7 +676,7 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
           });
         } else {
           const pose = t.beat.mascot?.pose ?? 'neutral';
-          cues.push({ atMs: from, pose, eyes: 'open', lean: rnd() < 0.5 ? -4 : 4 });
+          cues.push({ atMs: from, pose, eyes: 'open', lean: br() < 0.5 ? -4 : 4 });
           cues.push({ atMs: from + 600, pose, eyes: 'open', lean: 0 });
           gags.push({
             fromMs: from,
@@ -633,7 +692,7 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         const h = sh(t.highlightMs);
         if (!inGesture(h, h + 600) && reactFree(h)) {
           const pose = t.beat.mascot?.pose ?? 'neutral';
-          const eyes: Eyes = rnd() < 0.5 ? 'happy' : 'wide';
+          const eyes: Eyes = br() < 0.5 ? 'happy' : 'wide';
           cues.push({ atMs: h, pose, eyes, lean: 0 });
           cues.push({ atMs: h + 600, pose, eyes: 'open', lean: 0 });
           gaze.push(

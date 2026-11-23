@@ -55,6 +55,11 @@ export const MascotPlan = z.object({
       x: z.number(),
       gait: z.enum(['stand', 'walk', 'hop']),
       depth: z.enum(['front', 'behind']),
+      /**
+       * Walks that change depth: when the new depth starts, chosen where the mascot overlaps no
+       * front motif. Without it the depth changes on the first frame of the move.
+       */
+      depthAtMs: z.number().optional(),
     }),
   ),
   cues: z.array(
