@@ -3,10 +3,18 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { outroPalette, outroTiming } from '@reelkit/brand';
-import { MascotPlan, Post, ReelTimeline, Script, type PostStatus } from '@reelkit/schema';
+import {
+  MascotPlan,
+  MouthTrack,
+  Post,
+  ReelTimeline,
+  Script,
+  type PostStatus,
+} from '@reelkit/schema';
 import { alignAudio, type AlignReport } from '../align/align';
 import { mixSound, planSound, type SoundPlan } from '../audio/sound';
 import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
+import { closeInPauses, rhubarb } from '../lipsync/lipsync';
 import { planMascot } from '../mascot/plan';
 import { contentDir, rel, repoRoot } from '../paths';
 import type { WhisperModelName } from '../tools/registry';
@@ -27,6 +35,7 @@ export function postPaths(id: string) {
     voice: path.join(dir, 'voice.wav'),
     words: path.join(dir, 'words.json'),
     mascot: path.join(dir, 'mascot.json'),
+    mouth: path.join(dir, 'mouth.json'),
     sound: path.join(dir, 'sound.json'),
     reel: path.join(dir, 'out', 'reel.mp4'),
   };
@@ -178,10 +187,29 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
     }
     const mix = `.scratch/${id}/mix.wav`;
     const { lufs } = mixSound(publicCopy, sound, path.join(repoRoot, 'assets', mix));
-    console.log(`mix: ${sound.events.length} sounds, music ${sound.music?.file ?? 'none'}, ${lufs} LUFS`);
+    console.log(
+      `mix: ${sound.events.length} sounds, music ${sound.music?.file ?? 'none'}, ${lufs} LUFS`,
+    );
     timeline = { ...timeline, audio: mix };
   } else {
     console.log(`no sound.json: voice only (run "pnpm pipeline sound ${id}")`);
+  }
+  // Lip sync, moved by the same stretches as the voice; without it the mouth flaps in speech.
+  if (existsSync(p.mouth)) {
+    const track = MouthTrack.parse(readJson(p.mouth));
+    if (track.inputs !== mouthInputsOf(id)) {
+      throw new Error(
+        `mouth.json of ${id} was made from an older voice.wav or words.json: run "pnpm pipeline lipsync ${id}" again`,
+      );
+    }
+    const stretch = mascot?.stretch ?? [];
+    const sh = (ms: number) => Math.round(shiftMs(ms, stretch));
+    timeline = {
+      ...timeline,
+      mouth: track.cues.map((c) => ({ ...c, startMs: sh(c.startMs), endMs: sh(c.endMs) })),
+    };
+  } else {
+    console.log(`no mouth.json: generic mouth (run "pnpm pipeline lipsync ${id}")`);
   }
   const props = path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `${id}.json`);
   mkdirSync(path.dirname(props), { recursive: true });
@@ -219,7 +247,10 @@ export function mascotPost(id: string): MascotPlan {
 /** Length of the rendered reel, as the Reel composition counts it (30 fps). */
 export function reelMs(t: ReelTimeline): number {
   const f = (ms: number) => Math.round((ms / 1000) * 30);
-  const frames = Math.max(f(t.durationMs) + 12, t.outro ? f(t.outro.startMs + t.outro.durationMs) : 0);
+  const frames = Math.max(
+    f(t.durationMs) + 12,
+    t.outro ? f(t.outro.startMs + t.outro.durationMs) : 0,
+  );
   return Math.round((frames * 1000) / 30);
 }
 
@@ -229,12 +260,39 @@ export function reelMs(t: ReelTimeline): number {
  */
 export function soundPost(id: string): SoundPlan {
   const p = postPaths(id);
-  if (!existsSync(p.mascot)) throw new Error(`No mascot plan yet: run \`pnpm pipeline mascot ${id}\``);
+  if (!existsSync(p.mascot))
+    throw new Error(`No mascot plan yet: run \`pnpm pipeline mascot ${id}\``);
   const mascot = MascotPlan.parse(readJson(p.mascot));
   const timeline = timelineOf(id, '', mascot);
   const plan = { inputs: soundInputsOf(id), ...planSound(timeline, reelMs(timeline)) };
   writeFileSync(p.sound, JSON.stringify(plan, null, 2) + '\n');
   return plan;
+}
+
+/**
+ * Lip sync of a post (Rhubarb Lip Sync, phonetic recognizer) on voice.wav, closed in the
+ * pauses of words.json. Writes mouth.json in voice time; render applies the stretches.
+ */
+export function lipsyncPost(id: string): MouthTrack {
+  const p = postPaths(id);
+  if (!existsSync(p.voice)) throw new Error(`No voice yet: run \`pnpm pipeline tts ${id}\``);
+  const report = readJson(p.words) as AlignReport;
+  const track = MouthTrack.parse({
+    postId: id,
+    inputs: mouthInputsOf(id),
+    cues: closeInPauses(rhubarb(p.voice), report.pauses),
+  });
+  writeFileSync(p.mouth, JSON.stringify(track, null, 2) + '\n');
+  return track;
+}
+
+function mouthInputsOf(id: string): string {
+  const paths = postPaths(id);
+  return createHash('sha256')
+    .update(readFileSync(paths.voice))
+    .update(readFileSync(paths.words))
+    .digest('hex')
+    .slice(0, 16);
 }
 
 function soundInputsOf(id: string): string {

@@ -26,7 +26,8 @@
       "durationMs": 1067,
       "x": 1380,
       "gait": "walk",
-      "depth": "front"
+      "depth": "front",
+      "depthAtMs": 5953
     },
     {
       "atMs": 6687,
@@ -53,7 +54,7 @@
     {
       "atMs": 1513,
       "pose": "wave",
-      "eyes": "happy",
+      "eyes": "wide",
       "lean": 0
     },
     {
@@ -89,7 +90,7 @@
     {
       "atMs": 8283,
       "pose": "arms-up",
-      "eyes": "happy",
+      "eyes": "wide",
       "lean": 0
     },
     {
@@ -161,7 +162,7 @@
     {
       "atMs": 20205,
       "pose": "arms-up",
-      "eyes": "happy",
+      "eyes": "wide",
       "lean": 0
     },
     {

@@ -91,7 +91,16 @@ export const MascotLayer: React.FC<{
           />
         </div>
       )}
-      {send && <FlyingLetter p={p} t={(ms - send.fromMs) / 700} x={s.x} frame={frame} />}
+      {send && (
+        <FlyingLetter
+          p={p}
+          t={(ms - send.fromMs) / 700}
+          // The path starts where the hand was at the send: a walk right after (a pull) must
+          // not drag the letter along.
+          x={mascotAt(plan, Math.round((send.fromMs / 1000) * fps), fps).x}
+          frame={frame}
+        />
+      )}
     </>
   );
 };

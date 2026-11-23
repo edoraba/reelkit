@@ -9,6 +9,7 @@
  * Per post (content/posts/<id>/):
  *   pnpm pipeline tts <id>                  voice.wav from script.json (one Gemini request)
  *   pnpm pipeline align <id>                words.json from voice.wav
+ *   pnpm pipeline lipsync <id>              mouth.json, the lip sync of voice.wav (Rhubarb)
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
  *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered)
@@ -24,7 +25,15 @@ import { fetchLibrary } from './audio/library';
 import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { rel, repoRoot } from './paths';
-import { alignPost, mascotPost, postPaths, renderPost, soundPost, ttsPost } from './post/post';
+import {
+  alignPost,
+  lipsyncPost,
+  mascotPost,
+  postPaths,
+  renderPost,
+  soundPost,
+  ttsPost,
+} from './post/post';
 import { WHISPER_MODELS, type WhisperModelName } from './tools/registry';
 import { listeningTest } from './tts/listening-test';
 import { speechMap, spokenText } from './tts/pronounce';
@@ -145,6 +154,16 @@ async function main(): Promise<void> {
       );
       return;
     }
+    case 'lipsync': {
+      const id = postIdArg();
+      const track = lipsyncPost(id);
+      const counts = new Map<string, number>();
+      for (const c of track.cues) counts.set(c.shape, (counts.get(c.shape) ?? 0) + 1);
+      console.log(
+        `${track.cues.length} mouth cues (${[...counts].map(([s, n]) => `${s} ${n}`).join(', ')}) -> ${rel(postPaths(id).mouth)}`,
+      );
+      return;
+    }
     case 'mascot': {
       const id = postIdArg();
       const plan = mascotPost(id);
@@ -193,7 +212,7 @@ async function main(): Promise<void> {
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, check, tts-test, say, tts, align, mascot, sound, render, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, check, tts-test, say, tts, align, lipsync, mascot, sound, render, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }

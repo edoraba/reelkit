@@ -24,6 +24,7 @@ export const FACE_Y = 1300;
 const LANE_START_X = 540;
 const STEP_MS = 560;
 
+/** Walk easing; the planner times depth changes on the same curve (`walkEase` in plan.ts). */
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 /** Pose cues for InvoiceRoll (frames); unknown pose names fall back to idle. */
@@ -60,7 +61,8 @@ export function mascotAt(plan: MascotPlan, frame: number, fps: number): MascotSt
     const t = m.durationMs > 0 ? Math.min(1, (ms - m.atMs) / m.durationMs) : 1;
     if (m.gait === 'walk') {
       x = from + (m.x - from) * ease(t);
-      depth = m.depth;
+      // The depth changes when the mascot clears the motifs, not on the first frame.
+      if (m.depthAtMs === undefined || ms >= m.depthAtMs) depth = m.depth;
       if (t < 1) {
         legs = walkCycle(((ms - m.atMs) % STEP_MS) / STEP_MS);
         walking = Math.sign(m.x - from);

@@ -1,5 +1,5 @@
 import { illustration, refattura, social, type CutoutPalette } from '@reelkit/brand';
-import { seededRandom, type Eyes, type PropKind } from '@reelkit/schema';
+import { seededRandom, type Eyes, type LipShape, type PropKind } from '@reelkit/schema';
 import { useId } from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { fontsOf } from '../brand/fonts';
@@ -101,6 +101,8 @@ export function invoiceRollShape(variant: InvoiceRollVariant): Readonly<Shape> &
 export interface TalkSpan {
   from: number;
   to: number;
+  /** Lip sync shape (mouth.json); without it the mouth flaps at random while speaking. */
+  shape?: LipShape;
 }
 
 export type InvoiceRollLayer = 'all' | 'fills' | 'lines';
@@ -148,12 +150,13 @@ export interface InvoiceRollProps {
 
 const mono = fontsOf('brand').mono;
 
-type Mouth = 'smile' | 'open' | 'o' | 'mid';
+type Mouth = 'smile' | 'open' | 'o' | 'mid' | LipShape;
 const TALK_SHAPES: Mouth[] = ['open', 'o', 'mid', 'open', 'smile'];
 
 function mouthAt(frame: number, talk: TalkSpan[], fallback: Mouth, seed: string): Mouth {
   for (const t of talk) {
     if (frame >= t.from && frame < t.to) {
+      if (t.shape) return t.shape === 'X' ? fallback : t.shape;
       const k = Math.floor((frame - t.from) / 3);
       const r = seededRandom(seed, 'talk', k)();
       return TALK_SHAPES[Math.floor(r * TALK_SHAPES.length)] ?? 'open';
@@ -221,7 +224,54 @@ const MouthShape: React.FC<{ x: number; y: number; shape: Mouth; ink: string; to
   ink,
   tongue,
 }) => {
+  // Lip sync shapes (Rhubarb letters, see LipShape), drawn small like the rest of the face.
   switch (shape) {
+    case 'A':
+      return (
+        <path
+          d={`M ${x - 12} ${y + 2} Q ${x} ${y + 5} ${x + 12} ${y + 2}`}
+          fill="none"
+          stroke={ink}
+          strokeWidth={7}
+          strokeLinecap="round"
+        />
+      );
+    case 'B':
+      return <ellipse cx={x} cy={y + 3} rx={13} ry={4.5} fill={ink} />;
+    case 'C':
+      return (
+        <g>
+          <ellipse cx={x} cy={y + 5} rx={13} ry={8} fill={ink} />
+          <ellipse cx={x} cy={y + 9} rx={6} ry={3} fill={tongue} />
+        </g>
+      );
+    case 'E':
+      return (
+        <g>
+          <ellipse cx={x} cy={y + 6} rx={10} ry={10} fill={ink} />
+          <ellipse cx={x} cy={y + 11} rx={5} ry={3} fill={tongue} />
+        </g>
+      );
+    case 'F':
+      return <ellipse cx={x} cy={y + 4} rx={6} ry={7.5} fill={ink} />;
+    case 'G':
+      return (
+        <path
+          d={`M ${x - 12} ${y} Q ${x} ${y + 14} ${x + 12} ${y} Z`}
+          fill={ink}
+          stroke={ink}
+          strokeWidth={4}
+          strokeLinejoin="round"
+        />
+      );
+    case 'H':
+      return (
+        <g>
+          <ellipse cx={x} cy={y + 6} rx={13} ry={9} fill={ink} />
+          <ellipse cx={x} cy={y + 1} rx={7} ry={3.5} fill={tongue} />
+        </g>
+      );
+    case 'D':
     case 'open':
       return (
         <g>

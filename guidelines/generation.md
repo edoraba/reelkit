@@ -27,6 +27,32 @@
 - Never the em dash, neither in the speech nor on screen.
 - Use "tu" (informal you), direct tone, irony about bureaucracy and never about the reader.
 
+## Selling without overselling (Edoardo, 2026-11-23)
+
+The reels exist to bring people to Refattura, so the copy sells; it does it with facts from the viewer's week, never with hype. Applies to voice, on-screen text, captions, first comments and covers.
+
+- **Concrete over adjectives.** Say what happens ("carichi il PDF e l'autofattura è pronta"), not what the product is ("la piattaforma innovativa per le autofatture"). No "rivoluzionario", "incredibile", "il migliore", "magia", "zero stress", "in un click", "100%".
+- **Numbers only when true.** A time or a saving ("in 30 secondi", "risparmi 2 ore") only if measured on Refattura and noted in `post.json`; tax amounts only as marked examples (see Tax accuracy).
+- **The viewer's situation first.** The Canva invoice that arrives every month, the accountant asking for the data, the supplier who does not reply: things a freelancer recognizes. Details that only the Refattura team knows (real cases, what clients ask) are worth more than any phrasing.
+- **One promise per reel**, checkable in the product, after the problem is clear. Refattura is named once.
+- **Fear only with facts.** A penalty is cited with its rule and source, never "rischi grosso".
+- **One plain CTA**: one action, one verb, "refattura.it". No invented urgency ("solo oggi", "affrettati", "non perdere").
+
+## Writing like a person
+
+Models repeat a few phrasings far more often than people do, and readers notice them. These rules come from the style check of Redo Content (`redergo-hub`, `apps/api/src/modules/content/checks/ai-style.ts`, calibrated on Italian articles written by hand against published generated texts; recalibrated every six months: keep this list in step).
+
+- **No formula contrasts**: "non è X: è Y", "non X, ma Y", "non solo... ma anche", "più che X, è Y".
+- **No stock framing**: "vale la pena", "il punto è", "la verità è", "ecco perché", "ecco come", "in sintesi", "in poche parole", "fa la differenza", "la buona notizia", "il segreto", "la chiave", "il bello è", "il problema è", "due cose", "tre cose", "passo dopo passo", "senza dubbio".
+- **No intensifiers**: "davvero", "veramente", "assolutamente", "decisamente", "incredibilmente".
+- **Avoid the model lexicon**: "inoltre", "tuttavia", "fondamentale", "cruciale", "significativo", "garantire", "valorizzare", "panorama", "sfida", "approccio", "innovazione", "in continua evoluzione", "a 360 gradi", "ruolo chiave", "in un mondo in cui".
+- **No question answered at once** ("Il risultato? ...", "Il TD17? Lo fai tu."). The A or B question to the audience is fine: nobody answers it in the reel.
+- **No verdict closers**: a sentence of four words or fewer that judges what was just said ("Semplice.", "Tutto qui.", "Fatto."). Short sentences that carry information ("Esempio: 120 euro.") and the CTA are fine.
+- **No colon one-liners** with a punchline after the colon; labels ("Esempio:") are fine.
+- **No triads as rhythm** ("veloce, semplice e sicuro"); a real list of three things is fine once.
+- **Vary the sentence length.** All sentences of the same length read as generated.
+- Rewriting with a model "from scratch" brings the same habits back: fix the flagged sentences one by one, keeping facts, numbers and sources identical.
+
 ## Tax accuracy
 
 - Every regulatory statement must be correct and up to date at the publication date.
@@ -63,7 +89,7 @@ The mascot is planned by `pnpm pipeline mascot <id>` (D-032): an automatic layer
 - `mascot.action` (and optionally `mascot.at`, a word of the beat): `stamp` on an outcome, `type` on an amount, `send` when something goes to the SDI or to someone, `inspect` on a check, `point` at a key line, `water` and `hide` with a side motif of the scene (the planner refuses them when the scene has none). At most one action per beat, a few per reel.
 - `transition.trigger` on the first beat of a scene: `scissors` (cut), `blow` (bloom), `pull` (the mascot runs across pulling the new sheet). At most 2 per reel, at most one `pull`, never on the first beat; without room the planner falls back to the plain transition and says so.
 - `mascot.scene`: a rare alternative scene for one beat (`reading`); at most one per reel.
-- Mouth closed when the voice is silent; the mascot, its props and its marks never touch the headline.
+- The mouth follows the voice through the lip sync (`pnpm pipeline lipsync <id>`, `mouth.json`) and is closed when the voice is silent; the mascot, its props and its marks never touch the headline.
 
 ## SFX
 
@@ -110,6 +136,7 @@ Before moving a post to `ready-for-review`:
 - mouth closed in silences (10 consecutive frames in speech, 1 in silence);
 - loudness around -14 LUFS measured with ffmpeg;
 - return transcription of the mix compared with the script;
-- cover readable as a thumbnail.
+- cover readable as a thumbnail;
+- voice, screen text and caption pass "Selling without overselling" and "Writing like a person".
 
 At most 3 correction iterations, then report the remaining problems.
