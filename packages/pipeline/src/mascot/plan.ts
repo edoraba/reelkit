@@ -1,7 +1,8 @@
 import {
+  cardBoxFor,
   compactHeadline,
-  sceneBox,
   compactHeadlineBottom,
+  compactLines,
   estimateLines,
   outroTiming,
   sceneLayouts,
@@ -412,18 +413,28 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
     const i = times.indexOf(t);
     return spans.find((s) => s.owner <= i && i <= s.last);
   };
-  const compactBottom = (t: BeatTime) =>
-    compactHeadlineBottom(estimateLines(t.beat.say, compactHeadline.charWidth));
   const headlineBottom = (t: BeatTime) =>
     spanOf(t)
-      ? compactBottom(t)
+      ? compactHeadlineBottom(compactLines(t.beat.say))
       : GEOMETRY.headlineTop + headlineLines(t.beat.say) * GEOMETRY.headlineLine;
   const cardOf = (t: BeatTime) => {
     const s = spanOf(t);
     if (!s) return undefined;
-    const bottom = Math.max(...times.slice(s.owner, s.last + 1).map(compactBottom));
-    return sceneBox(times[s.owner]!.beat.scene!.kind, bottom);
+    return cardBoxFor(
+      times[s.owner]!.beat.scene!.kind,
+      times.slice(s.owner, s.last + 1).map((x) => x.beat.say),
+    );
   };
+  for (const s of spans) {
+    if (times[s.owner]!.beat.scene!.kind === 'app') continue;
+    for (const t of times.slice(s.owner, s.last + 1)) {
+      if (compactLines(t.beat.say) > compactHeadline.maxLines) {
+        problems.push(
+          `beat ${t.beat.id}: ${compactLines(t.beat.say)} lines of compact headline over a card, at most ${compactHeadline.maxLines}`,
+        );
+      }
+    }
+  }
   const cardCentre = (t: BeatTime) => {
     const c = cardOf(t);
     return c ? { x: Math.round(c.x + c.w / 2), y: Math.round(c.y + c.h / 2) } : undefined;

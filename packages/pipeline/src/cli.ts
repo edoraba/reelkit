@@ -237,6 +237,13 @@ async function main(): Promise<void> {
         if (errors > 0) process.exitCode = 1;
         return;
       }
+      // Approved, published and rejected are Edoardo's decisions: never moved back from here.
+      const current = loadPost(id).post.status;
+      if (current === 'approved' || current === 'published' || current === 'rejected') {
+        console.log(`not ready: ${id} is ${current}, a decision ready never overrides`);
+        process.exitCode = 1;
+        return;
+      }
       const stale = staleRender(id);
       if (errors > 0 || stale) {
         if (stale)

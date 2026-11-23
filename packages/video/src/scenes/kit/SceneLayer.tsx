@@ -1,11 +1,4 @@
-import {
-  compactHeadline,
-  compactHeadlineBottom,
-  estimateLines,
-  sceneBox,
-  type Box,
-  type CutoutPalette,
-} from '@reelkit/brand';
+import { cardBoxFor, type Box, type CutoutPalette } from '@reelkit/brand';
 import { sceneSpans, type TimelineBeat } from '@reelkit/schema';
 import { Sequence, useCurrentFrame } from 'remotion';
 import { Calendar } from './Calendar';
@@ -19,25 +12,22 @@ import { AppScene, TOSS_MS, type AppSegment } from '../../app-ui/AppScene';
 
 type Timed = NonNullable<TimelineBeat['scene']>;
 
-/** Bottom of the compact headline of a beat (the card goes under it). */
-export function compactBottomOf(beat: TimelineBeat): number {
-  const text = beat.units.map((u) => u.text).join(' ');
-  return compactHeadlineBottom(estimateLines(text, compactHeadline.charWidth));
-}
+/** The words of a beat as its headline shows them. */
+const textOf = (beat: TimelineBeat): string => beat.units.map((u) => u.text).join(' ');
 
 /**
  * Every scene with the beats it covers (`sceneSpans`) and its box, under the lowest compact
- * headline of those beats (D-038).
+ * headline of those beats (`cardBoxFor`, shared with the planner and the check, D-038).
  */
 export function sceneCoverage(
   beats: TimelineBeat[],
 ): Array<{ owner: number; last: number; box: Box }> {
-  return sceneSpans(beats).map(({ owner, last }) => {
-    const bottom = Math.max(...beats.slice(owner, last + 1).map(compactBottomOf));
-    return { owner, last, box: sceneBox(beats[owner]!.scene!.kind, bottom) };
-  });
+  return sceneSpans(beats).map(({ owner, last }) => ({
+    owner,
+    last,
+    box: cardBoxFor(beats[owner]!.scene!.kind, beats.slice(owner, last + 1).map(textOf)),
+  }));
 }
-
 /**
  * Consecutive product-scene beats share one app window (D-038): each group runs from the
  * first scene's entry to the last one's end, with one segment per state.
@@ -114,49 +104,58 @@ export const SceneLayer: React.FC<{
   year: number;
   /** When the mascot tosses a PDF into the app (upload gags, ms). */
   uploads?: number[];
-}> = ({ beats, palette, toFrame, year, uploads = [] }) => (
-  <>
-    {sceneCoverage(beats).map(({ owner, box }) => {
-      const b = beats[owner]!;
-      const s = b.scene!;
-      if (s.kind === 'app') return null;
-      const from = toFrame(s.atMs);
-      const duration = Math.max(1, toFrame(s.untilMs) - from);
-      const rollFrames = Math.max(12, Math.min(45, toFrame(b.endMs) - from - 4));
-      return (
-        <Sequence key={b.id} from={from} durationInFrames={duration}>
-          <One
-            scene={s}
-            box={box}
-            p={palette(b.palette)}
-            duration={duration}
-            rollFrames={rollFrames}
-            year={year}
-          />
-        </Sequence>
-      );
-    })}
-    {appGroups(beats).map((g) => {
-      const from = toFrame(g.fromMs);
-      const duration = Math.max(1, toFrame(g.untilMs) - from);
-      const segments: AppSegment[] = g.segments.map((s, i) => {
-        // The PDFs land when the mascot's toss reaches the dropzone (D-038).
-        const next = g.segments[i + 1]?.atMs ?? Infinity;
-        const toss = uploads.find((u) => u >= s.atMs - 1000 && u < next);
-        return {
-          state: s.state,
-          ...(s.focus ? { focus: s.focus } : {}),
-          from: toFrame(s.atMs) - from,
-          ...(s.state === 'upload' && toss !== undefined
-            ? { dropAt: Math.max(0, toFrame(toss + TOSS_MS) - toFrame(s.atMs)) }
-            : {}),
-        };
-      });
-      return (
-        <Sequence key={`app${g.owner}`} from={from} durationInFrames={duration}>
-          <AppScene segments={segments} duration={duration} p={palette(beats[g.owner]!.palette)} />
-        </Sequence>
-      );
-    })}
-  </>
-);
+  /** Frames where a paper transition (or the closing) starts: a card leaves before it. */
+  cuts?: number[];
+}> = ({ beats, palette, toFrame, year, uploads = [], cuts = [] }) => {
+  const leaveBy = (from: number, until: number) => Math.min(until, ...cuts.filter((c) => c > from));
+  return (
+    <>
+      {sceneCoverage(beats).map(({ owner, box }) => {
+        const b = beats[owner]!;
+        const s = b.scene!;
+        if (s.kind === 'app') return null;
+        const from = toFrame(s.atMs);
+        const duration = Math.max(1, leaveBy(from, toFrame(s.untilMs)) - from);
+        const rollFrames = Math.max(12, Math.min(45, toFrame(b.endMs) - from - 4));
+        return (
+          <Sequence key={b.id} from={from} durationInFrames={duration}>
+            <One
+              scene={s}
+              box={box}
+              p={palette(b.palette)}
+              duration={duration}
+              rollFrames={rollFrames}
+              year={year}
+            />
+          </Sequence>
+        );
+      })}
+      {appGroups(beats).map((g) => {
+        const from = toFrame(g.fromMs);
+        const duration = Math.max(1, leaveBy(from, toFrame(g.untilMs)) - from);
+        const segments: AppSegment[] = g.segments.map((s, i) => {
+          // The PDFs land when the mascot's toss reaches the dropzone (D-038).
+          const next = g.segments[i + 1]?.atMs ?? Infinity;
+          const toss = uploads.find((u) => u >= s.atMs - 1000 && u < next);
+          return {
+            state: s.state,
+            ...(s.focus ? { focus: s.focus } : {}),
+            from: toFrame(s.atMs) - from,
+            ...(s.state === 'upload' && toss !== undefined
+              ? { dropAt: Math.max(0, toFrame(toss + TOSS_MS) - toFrame(s.atMs)) }
+              : {}),
+          };
+        });
+        return (
+          <Sequence key={`app${g.owner}`} from={from} durationInFrames={duration}>
+            <AppScene
+              segments={segments}
+              duration={duration}
+              p={palette(beats[g.owner]!.palette)}
+            />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};

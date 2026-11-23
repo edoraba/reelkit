@@ -187,6 +187,11 @@ export const Reel: React.FC<ReelProps> = (props) => {
   const current =
     [...scenes].reverse().find((s) => frame >= toFrame(s.beats[0]!.startMs) - 2) ?? scenes[0];
   const outroFrom = props.outro ? toFrame(props.outro.startMs) : undefined;
+  // Scene cards leave before every paper transition and before the closing (D-038).
+  const cuts = [
+    ...scenes.slice(1).map((s) => s.from),
+    ...(outroFrom !== undefined ? [outroFrom] : []),
+  ];
   const op = props.outro ? palette(props.outro.palette) : undefined;
   const inOutro = outroFrom !== undefined && frame >= outroFrom + 4;
   const cp = inOutro && op ? op : (current?.p ?? palette('blu'));
@@ -312,6 +317,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
             palette={palette}
             toFrame={toFrame}
             year={Number(postId.slice(0, 4))}
+            cuts={cuts}
             uploads={plan?.gags.filter((g) => g.kind === 'upload').map((g) => g.fromMs)}
           />
           {closing}
@@ -325,6 +331,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
             palette={palette}
             toFrame={toFrame}
             year={Number(postId.slice(0, 4))}
+            cuts={cuts}
           />
         </>
       )}

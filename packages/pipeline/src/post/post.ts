@@ -42,6 +42,8 @@ export function postPaths(id: string) {
     mouth: path.join(dir, 'mouth.json'),
     sound: path.join(dir, 'sound.json'),
     reel: path.join(dir, 'out', 'reel.mp4'),
+    /** Fingerprints of the inputs of the last full render (D-038). */
+    renderRecord: path.join(dir, 'out', 'render.json'),
   };
 }
 
@@ -286,7 +288,10 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
     shell: process.platform === 'win32',
   });
   if (res.status !== 0) throw new Error('Remotion render failed');
-  if (!opts.scale) setStatus(id, 'rendered');
+  if (!opts.scale) {
+    writeFileSync(p.renderRecord, JSON.stringify({ inputs: renderInputsOf(id) }, null, 2) + '\n');
+    setStatus(id, 'rendered');
+  }
   console.log(`-> ${rel(file)}`);
 }
 
@@ -386,4 +391,28 @@ export function inputsOf(id: string): string {
     .update(readFileSync(paths.words))
     .digest('hex')
     .slice(0, 16);
+}
+
+/**
+ * Fingerprint of every file the reel is made from (post.json is not one: the caption is not in
+ * the video). `render` records it, `pipeline ready` compares it (D-038).
+ */
+export function renderInputsOf(id: string): Record<string, string> {
+  const p = postPaths(id);
+  const files = {
+    'voice.wav': p.voice,
+    'words.json': p.words,
+    'mouth.json': p.mouth,
+    'mascot.json': p.mascot,
+    'sound.json': p.sound,
+    'script.json': p.script,
+  };
+  return Object.fromEntries(
+    Object.entries(files).map(([name, file]) => [
+      name,
+      existsSync(file)
+        ? createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16)
+        : 'missing',
+    ]),
+  );
 }

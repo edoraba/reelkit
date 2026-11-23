@@ -1,15 +1,10 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import {
-  compactHeadline,
-  compactHeadlineBottom,
-  estimateLines,
-  safeZone,
-  sceneBox,
-} from '@reelkit/brand';
+import { existsSync, readFileSync } from 'node:fs';
+import { cardBoxFor, compactHeadline, compactLines, safeZone } from '@reelkit/brand';
 import {
   MascotPlan,
   MouthTrack,
   sceneSpans,
+  type Scene,
   SUPPLIER_GUIDES,
   UNCOVERED_SUPPLIERS,
   wordsOf,
@@ -21,6 +16,7 @@ import {
   loadPost,
   mouthInputsOf,
   postPaths,
+  renderInputsOf,
   soundInputsOf,
   timelineOf,
   wordsInputsOf,
@@ -74,6 +70,26 @@ export function visualEvents(plan: MascotPlan | undefined, timeline: ReelTimelin
   return events.sort((a, b) => a - b);
 }
 
+/** The published text of a scene card (Italian copy on screen, D-038). */
+function cardTexts(scene: Scene | undefined): string[] {
+  if (!scene) return [];
+  switch (scene.kind) {
+    case 'notification':
+      return [scene.sender, ...scene.lines];
+    case 'choice':
+      return [scene.a, scene.b];
+    case 'strike':
+      return [scene.wrong, scene.right];
+    case 'counter':
+      return scene.label ? [scene.label] : [];
+    case 'calendar':
+      return [scene.label];
+    case 'invoice':
+      return [scene.supplier];
+    default:
+      return [];
+  }
+}
 const readJson = <T>(file: string): T | undefined =>
   existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : undefined;
 
@@ -110,6 +126,8 @@ export async function checkPost(id: string): Promise<Finding[]> {
     })),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
     { where: 'title', text: post.title },
+    // Card text is published too (D-038).
+    ...beats.flatMap((b) => cardTexts(b.scene).map((text) => ({ where: `card ${b.id}`, text }))),
   ];
   for (const h of styleHits(blocks)) {
     const msg = `${h.where}: "${h.text}"`;
@@ -154,7 +172,12 @@ export async function checkPost(id: string): Promise<Finding[]> {
     warn('caption-question', 'the caption does not end with a question');
 
   // Suppliers: only those Refattura's guides say need an autofattura.
-  const copy = [...beats.map((b) => b.say), post.caption, post.title].join('\n');
+  const copy = [
+    ...beats.map((b) => b.say),
+    ...beats.flatMap((b) => cardTexts(b.scene)),
+    post.caption,
+    post.title,
+  ].join('\n');
   const named = (name: string) =>
     new RegExp(
       `(?<![\\p{L}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`,
@@ -178,13 +201,27 @@ export async function checkPost(id: string): Promise<Finding[]> {
   }
 
   // Scene cards: inside the safe zone, above the mascot, with room under the headline.
-  const compactBottom = (say: string) =>
-    compactHeadlineBottom(estimateLines(say, compactHeadline.charWidth));
   for (const { owner, last: end } of sceneSpans(beats)) {
     const scene = beats[owner]!.scene!;
-    const bottom = Math.max(...beats.slice(owner, end + 1).map((b) => compactBottom(b.say)));
-    const box = sceneBox(scene.kind, bottom);
+    const covered = beats.slice(owner, end + 1);
+    const box = cardBoxFor(
+      scene.kind,
+      covered.map((b) => b.say),
+    );
     const id = beats[owner]!.id;
+    // The compact headline has room for 3 lines; a fourth would run into the card.
+    if (scene.kind !== 'app') {
+      for (const b of covered) {
+        const lines = compactLines(b.say);
+        if (lines > compactHeadline.maxLines) {
+          error(
+            'headline-lines',
+            `${lines} lines of compact headline over the ${scene.kind} card, at most ${compactHeadline.maxLines}: shorten the text`,
+            b.id,
+          );
+        }
+      }
+    }
     const minH = scene.kind === 'counter' || scene.kind === 'stamp' ? 200 : 260;
     if (box.h < minH) {
       error(
@@ -318,14 +355,17 @@ export async function checkPost(id: string): Promise<Finding[]> {
   return out;
 }
 
-/** The first input newer than the render (or "reel.mp4" when there is no render), else null. */
+/**
+ * The first render input that changed since the render (or "reel.mp4" when there is no render
+ * or no record of it), else null. Compared by content fingerprints written by `render` in
+ * out/render.json, not by file times: a clone, a checkout or Git LFS set arbitrary times.
+ */
 export function staleRender(id: string): string | null {
   const p = postPaths(id);
   if (!existsSync(p.reel)) return 'reel.mp4';
-  const rendered = statSync(p.reel).mtimeMs;
-  // post.json is not a render input: caption and hashtags are not in the video, and the render
-  // itself writes the status there right after the file.
-  const inputs = [p.voice, p.words, p.mouth, p.mascot, p.sound, p.script];
-  const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > rendered);
-  return newer ? newer.split(/[\\/]/).pop()! : null;
+  const recorded = readJson<{ inputs: Record<string, string> }>(p.renderRecord);
+  if (!recorded) return 'reel.mp4';
+  const now = renderInputsOf(id);
+  const changed = Object.keys(now).find((file) => now[file] !== recorded.inputs[file]);
+  return changed ?? null;
 }

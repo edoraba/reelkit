@@ -67,7 +67,23 @@ export function estimateLines(text: string, charWidth: number, width = HEADLINE_
   return lines;
 }
 
-/** Bottom of a compact headline of `lines` lines starting at the headline top (y 480). */
+/**
+ * Bottom of a compact headline of `lines` lines starting at the headline top (y 480). Not
+ * capped: a fourth line pushes the card down (and the checks refuse it, see `maxLines`).
+ */
 export function compactHeadlineBottom(lines: number): number {
-  return 480 + Math.min(lines, compactHeadline.maxLines) * compactHeadline.line;
+  return 480 + lines * compactHeadline.line;
+}
+
+/** Lines of a beat's text as a compact headline. */
+export const compactLines = (text: string): number =>
+  estimateLines(text, compactHeadline.charWidth);
+
+/**
+ * The box of a scene card under the compact headlines of the beats it covers: the one rule the
+ * video, the planner and the post check share (D-038).
+ */
+export function cardBoxFor(kind: string, texts: readonly string[]): Box {
+  const bottom = Math.max(...texts.map((t) => compactHeadlineBottom(compactLines(t))));
+  return sceneBox(kind, bottom);
 }
