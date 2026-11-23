@@ -25,6 +25,8 @@ import {
   timelineOf,
   wordsInputsOf,
 } from '../post/post';
+import type { WhisperModelName } from '../tools/registry';
+import { heardShare, measureLoudness } from './render';
 import { STYLE_ERRORS, styleHits, type StyleBlock } from './style';
 
 /**
@@ -50,6 +52,10 @@ export const RULES = {
   maxSceneWords: 9,
   maxSourceAgeDays: 120,
   maxCaptionFirstLine: 125,
+  targetLufs: -14,
+  lufsTolerance: 1,
+  maxTruePeak: -1,
+  minHeardShare: 0.9,
 } as const;
 
 const EM_DASH = String.fromCharCode(0x2014);
@@ -283,6 +289,29 @@ export async function checkPost(id: string): Promise<Finding[]> {
           beat,
         );
       }
+    }
+  }
+
+  // What the viewer hears, on a render newer than its inputs (D-038).
+  if (staleRender(id) === null) {
+    const { lufs, truePeak } = measureLoudness(p.reel);
+    if (Math.abs(lufs - RULES.targetLufs) > RULES.lufsTolerance || truePeak > RULES.maxTruePeak) {
+      error(
+        'loudness',
+        `reel at ${lufs} LUFS, true peak ${truePeak} dBTP: keep ${RULES.targetLufs} ±${RULES.lufsTolerance} LUFS and at most ${RULES.maxTruePeak} dBTP`,
+      );
+    }
+    const model = (process.env.WHISPER_MODEL ?? 'medium') as WhisperModelName;
+    const share = await heardShare(
+      p.reel,
+      w.map((x) => x.word),
+      model,
+    );
+    if (share < RULES.minHeardShare) {
+      error(
+        'transcription',
+        `whisper hears ${(share * 100).toFixed(0)}% of the spoken words in the mix, at least ${RULES.minHeardShare * 100}%`,
+      );
     }
   }
   return out;
