@@ -44,6 +44,8 @@ export const SFX_CATALOG: Wanted[] = [
   { tag: 'hop', query: 'cartoon jump boing', duration: [0.1, 0.9], count: 2 },
   { tag: 'tap', query: 'shoe tap', duration: [0.05, 0.6], count: 2 },
   { tag: 'sting', query: 'success chime', duration: [0.8, 3], count: 3 },
+  // Explainer scenes (D-038): the counter rolling.
+  { tag: 'tick', query: 'clock tick', duration: [0.05, 0.4], count: 2 },
 ];
 
 /** Words in a name that betray the wrong kind of file for the reels. */

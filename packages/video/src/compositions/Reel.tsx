@@ -25,7 +25,7 @@ import { PaperIn, type TransitionKind } from '../lab/cutouts/transitions';
 import { InvoiceRoll, type TalkSpan } from '../mascot/InvoiceRoll';
 import { poses, type PoseName } from '../mascot/poses';
 import { mascotAt } from '../mascot/choreo';
-import { SceneLayer } from '../scenes/kit/SceneLayer';
+import { sceneCoverage, SceneLayer } from '../scenes/kit/SceneLayer';
 import { MascotLayer } from './reel/MascotLayer';
 import { Outro } from './reel/Outro';
 
@@ -113,7 +113,9 @@ const Headline: React.FC<{
   p: CutoutPalette;
   from: number;
   pulseAt?: number;
-}> = ({ beat, p, from, pulseAt }) => {
+  /** A scene covers the beat: smaller headline, the card under it (D-038). */
+  compact?: boolean;
+}> = ({ beat, p, from, pulseAt, compact = false }) => {
   const words: RevealWord[] = beat.units.map((u) => ({
     text: u.text,
     at: toFrame(u.startMs) - from,
@@ -127,8 +129,6 @@ const Headline: React.FC<{
           }
         : undefined,
   }));
-  // With a scene the headline is compact, so the card fits under it (D-038).
-  const compact = !!beat.scene;
   return (
     <RevealText
       words={words}
@@ -185,6 +185,12 @@ export const Reel: React.FC<ReelProps> = (props) => {
       ? { scene: plan.alternate.scene, from: toFrame(altBeat.startMs), to: toFrame(altBeat.endMs) }
       : undefined;
 
+  // Beats covered by an explainer scene get the compact headline (D-038).
+  const compactBeats = new Set(
+    sceneCoverage(beats).flatMap(({ owner, last }) =>
+      beats.slice(owner, last + 1).map((b) => b.id),
+    ),
+  );
   // Every headline lasts until the next beat starts, or until the next scene's transition.
   const headlines = beats.map((b, i) => {
     const next = beats[i + 1];
@@ -294,7 +300,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
       )}
       {headlines.map(({ b, p, from, duration, pulseAt }) => (
         <Sequence key={b.id} from={from} durationInFrames={duration}>
-          <Headline beat={b} p={p} from={from} pulseAt={pulseAt} />
+          <Headline beat={b} p={p} from={from} pulseAt={pulseAt} compact={compactBeats.has(b.id)} />
         </Sequence>
       ))}
       {!plan && closing}

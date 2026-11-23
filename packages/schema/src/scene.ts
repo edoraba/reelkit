@@ -95,3 +95,27 @@ export const Scene = z.discriminatedUnion('kind', [
 ]);
 export type Scene = z.infer<typeof Scene>;
 export type SceneKind = Scene['kind'];
+
+/**
+ * The beats each scene covers: from the beat that carries it to the beat named in `until`
+ * (or itself), cut before the next scene or the next palette change. Every covered beat has
+ * the compact headline, and the card sits under the lowest of those headlines (D-038).
+ */
+export function sceneSpans(
+  beats: ReadonlyArray<{ id: string; palette: string; scene?: { until?: string } }>,
+): Array<{ owner: number; last: number }> {
+  const spans: Array<{ owner: number; last: number }> = [];
+  beats.forEach((b, i) => {
+    if (!b.scene) return;
+    const until = b.scene.until ? beats.findIndex((x) => x.id === b.scene!.until) : i;
+    let last = Math.max(i, until);
+    for (let k = i + 1; k <= last; k++) {
+      if (beats[k]!.scene || beats[k]!.palette !== b.palette) {
+        last = k - 1;
+        break;
+      }
+    }
+    spans.push({ owner: i, last });
+  });
+  return spans;
+}

@@ -576,6 +576,38 @@
         "url": "https://freesound.org/s/541985/"
       },
       "license": "CC0-1.0"
+    },
+    {
+      "tag": "tick",
+      "file": "sfx/tick/fs-810938.mp3",
+      "durationMs": 227,
+      "impactMs": 10,
+      "lufs": -70,
+      "peakDb": -23.9,
+      "source": {
+        "site": "freesound",
+        "id": 810938,
+        "name": "clock_tickC2",
+        "author": "Mohagged",
+        "url": "https://freesound.org/s/810938/"
+      },
+      "license": "CC0-1.0"
+    },
+    {
+      "tag": "tick",
+      "file": "sfx/tick/fs-509714.mp3",
+      "durationMs": 186,
+      "impactMs": 70,
+      "lufs": -70,
+      "peakDb": -7.8,
+      "source": {
+        "site": "freesound",
+        "id": 509714,
+        "name": "Clock Bonmark Tick.wav",
+        "author": "zmastafa102",
+        "url": "https://freesound.org/s/509714/"
+      },
+      "license": "CC0-1.0"
     }
   ]
 }

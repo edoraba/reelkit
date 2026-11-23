@@ -1,5 +1,6 @@
 import {
   compactHeadline,
+  sceneBox,
   compactHeadlineBottom,
   estimateLines,
   outroTiming,
@@ -13,6 +14,7 @@ import {
 import {
   holdsHighlight,
   MascotPlan,
+  sceneSpans,
   seededRandom,
   type Beat,
   type Eyes,
@@ -393,11 +395,34 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         t.highlightMs === undefined || Math.abs(sh(t.highlightMs) - ms) >= LIMITS.highlightGuardMs,
     );
   const reactFree = (ms: number) => autoAt.every((a) => Math.abs(a - ms) >= LIMITS.autoGapMs);
-  // A beat with a scene has the compact headline (D-038).
+  // Explainer scenes (D-038): the beats each one covers have the compact headline, and its card
+  // (under the lowest of those headlines) is an obstacle like the headline.
+  const spans = sceneSpans(script.beats);
+  const spanOf = (t: BeatTime) => {
+    const i = times.indexOf(t);
+    return spans.find((s) => s.owner <= i && i <= s.last);
+  };
+  const compactBottom = (t: BeatTime) =>
+    compactHeadlineBottom(estimateLines(t.beat.say, compactHeadline.charWidth));
   const headlineBottom = (t: BeatTime) =>
-    t.beat.scene
-      ? compactHeadlineBottom(estimateLines(t.beat.say, compactHeadline.charWidth))
+    spanOf(t)
+      ? compactBottom(t)
       : GEOMETRY.headlineTop + headlineLines(t.beat.say) * GEOMETRY.headlineLine;
+  const cardOf = (t: BeatTime) => {
+    const s = spanOf(t);
+    if (!s) return undefined;
+    const bottom = Math.max(...times.slice(s.owner, s.last + 1).map(compactBottom));
+    return sceneBox(times[s.owner]!.beat.scene!.kind, bottom);
+  };
+  const cardCentre = (t: BeatTime) => {
+    const c = cardOf(t);
+    return c ? { x: Math.round(c.x + c.w / 2), y: Math.round(c.y + c.h / 2) } : undefined;
+  };
+  /** What the mascot must stay under: the headline, or the card when one is on screen. */
+  const obstacleBottom = (t: BeatTime) => {
+    const c = cardOf(t);
+    return Math.max(headlineBottom(t), c ? c.y + c.h : 0);
+  };
 
   // ------------------------------------------------------------------------- scenes
   scenes.forEach((s, si) => {
@@ -547,7 +572,7 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         gaze.push({ atMs: from, target: 'headline' });
       } else if (action === 'point') {
         cues.push({ atMs: at, pose: 'point', eyes: 'open', lean: 3 });
-        gaze.push({ atMs: at, target: 'headline' });
+        gaze.push({ atMs: at, target: cardCentre(t) ?? 'headline' });
       }
       if (prop) {
         const until = action === 'send' ? at : Math.min(to, nextGesture(from));
@@ -653,11 +678,27 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
       const looking = action === 'inspect' || action === 'point';
       gaze.push({ atMs: from, target: 'headline' });
       if (!looking) gaze.push({ atMs: from + LIMITS.gazeReturnMs, target: 'camera' });
+      // A card entering in this beat: the mascot looks at it for a moment.
+      const centre = t.beat.scene ? cardCentre(t) : undefined;
+      if (centre) {
+        const at = t.beat.scene!.at;
+        const raw = at
+          ? report.screen.find((u) => u.beat === t.beat.id && holdsHighlight(u.text, at))?.startMs
+          : undefined;
+        const enter = Math.max(from + LIMITS.gazeReturnMs, sh(raw ?? t.startMs));
+        if (reactFree(enter)) {
+          gaze.push(
+            { atMs: enter, target: centre },
+            { atMs: enter + LIMITS.gazeReturnMs, target: 'camera' },
+          );
+          autoAt.push(enter);
+        }
+      }
       const free = !action && !inGesture(from, from + 600) && busyUntil <= from;
       const br = seededRandom(seed, 'mascot', 'beat', t.beat.id);
       if (free && autoFree(from) && br() < 0.5) {
         // A hop only when the headline leaves room above the mascot.
-        const hopFits = headlineBottom(t) <= GEOMETRY.rollTop - GEOMETRY.hopRise;
+        const hopFits = obstacleBottom(t) <= GEOMETRY.rollTop - GEOMETRY.hopRise;
         if (hopFits && br() < 0.5) {
           moves.push({ atMs: from, durationMs: 500, x, gait: 'hop', depth: moves.at(-1)!.depth });
           busyUntil = from + 500;
@@ -835,10 +876,10 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
     const top =
       Math.min(GEOMETRY.rollTop, holds ? GEOMETRY.propTop : Infinity) -
       (hops ? GEOMETRY.hopRise : 0);
-    const bottom = headlineBottom(t);
+    const bottom = obstacleBottom(t);
     if (bottom > top)
       problems.push(
-        `beat ${t.beat.id}: headline (${headlineLines(t.beat.say)} lines, bottom ${bottom}) reaches the mascot (top ${top})`,
+        `beat ${t.beat.id}: ${cardOf(t) ? `the ${times[spanOf(t)!.owner]!.beat.scene!.kind} card` : `headline (${headlineLines(t.beat.say)} lines)`} (bottom ${bottom}) reaches the mascot (top ${top})`,
       );
   }
   return { plan, problems, warnings };

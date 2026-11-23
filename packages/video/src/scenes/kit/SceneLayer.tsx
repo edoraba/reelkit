@@ -3,9 +3,10 @@ import {
   compactHeadlineBottom,
   estimateLines,
   sceneBox,
+  type Box,
   type CutoutPalette,
 } from '@reelkit/brand';
-import type { TimelineBeat } from '@reelkit/schema';
+import { sceneSpans, type TimelineBeat } from '@reelkit/schema';
 import { Sequence, useCurrentFrame } from 'remotion';
 import { Calendar } from './Calendar';
 import { Choice } from './Choice';
@@ -23,17 +24,29 @@ export function compactBottomOf(beat: TimelineBeat): number {
   return compactHeadlineBottom(estimateLines(text, compactHeadline.charWidth));
 }
 
+/**
+ * Every scene with the beats it covers (`sceneSpans`) and its box, under the lowest compact
+ * headline of those beats (D-038).
+ */
+export function sceneCoverage(
+  beats: TimelineBeat[],
+): Array<{ owner: number; last: number; box: Box }> {
+  return sceneSpans(beats).map(({ owner, last }) => {
+    const bottom = Math.max(...beats.slice(owner, last + 1).map(compactBottomOf));
+    return { owner, last, box: sceneBox(beats[owner]!.scene!.kind, bottom) };
+  });
+}
 const One: React.FC<{
   scene: Timed;
-  beat: TimelineBeat;
+  box: Box;
   p: CutoutPalette;
   duration: number;
   rollFrames: number;
   year: number;
-}> = ({ scene, beat, p, duration, rollFrames, year }) => {
+}> = ({ scene, box, p, duration, rollFrames, year }) => {
   const local = useCurrentFrame();
   const props = {
-    box: sceneBox(scene.kind, compactBottomOf(beat)),
+    box,
     p,
     local,
     exitIn: duration - local,
@@ -71,9 +84,10 @@ export const SceneLayer: React.FC<{
   year: number;
 }> = ({ beats, palette, toFrame, year }) => (
   <>
-    {beats.map((b) => {
-      const s = b.scene;
-      if (!s || s.kind === 'app') return null;
+    {sceneCoverage(beats).map(({ owner, box }) => {
+      const b = beats[owner]!;
+      const s = b.scene!;
+      if (s.kind === 'app') return null;
       const from = toFrame(s.atMs);
       const duration = Math.max(1, toFrame(s.untilMs) - from);
       const rollFrames = Math.max(12, Math.min(45, toFrame(b.endMs) - from - 4));
@@ -81,7 +95,7 @@ export const SceneLayer: React.FC<{
         <Sequence key={b.id} from={from} durationInFrames={duration}>
           <One
             scene={s}
-            beat={b}
+            box={box}
             p={palette(b.palette)}
             duration={duration}
             rollFrames={rollFrames}
