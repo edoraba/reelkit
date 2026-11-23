@@ -107,6 +107,12 @@ export const fontFiles = {
     file: 'fonts/caveatbrush/CaveatBrush-Regular.ttf',
     weight: '400',
   },
+  /** Text of the Refattura app in the product scene (D-038). */
+  inter: {
+    family: 'Inter',
+    file: 'fonts/inter/Inter-Variable.ttf',
+    weight: '100 900',
+  },
   dmMono: {
     family: 'DM Mono',
     file: 'fonts/dmmono/DMMono-Regular.ttf',
