@@ -1,6 +1,7 @@
 import {
   contrast,
   cutoutPalettes,
+  headlineFamily,
   pickerFor,
   sceneLayouts,
   toHex,
@@ -237,7 +238,7 @@ export const PaletteBoard: React.FC = () => (
         <div key={p.key} style={{ width: COL }}>
           <div
             style={{
-              fontFamily: "'Sour Gummy', sans-serif",
+              fontFamily: headlineFamily,
               fontWeight: 800,
               fontSize: 40,
               color: 'oklch(21% 0 0)',

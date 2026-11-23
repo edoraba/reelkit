@@ -107,6 +107,7 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 - two SFX do not start less than 250 ms apart; on conflict the script gesture wins, then the transition, then the automatic layer;
 - no SFX over the attack of a highlighted word, except the gesture the script anchors there;
 - the same tag does not use the same file twice in a row; variants are seeded by the post id;
+- the music is cheerful and lively: it keeps the viewer watching. No piano and no lofi, too slow and sad under a reel (Edoardo, 2026-11-23); the library keeps marimba, upbeat and funk loops;
 - a single music loop per reel (seeded on its own, so it stays the same when the events change), about 7 LU under the voice in the pauses and about 13 LU under it while the voice speaks (ducking of about 6 dB), with fade in and fade out;
 - integrated loudness of the mix -14 LUFS (±1), true peak -1.5 dBTP, with one linear gain for the whole reel (two-pass loudnorm), so the balance above is kept.
 

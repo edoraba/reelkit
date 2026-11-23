@@ -105,57 +105,6 @@
     },
     {
       "tag": "music",
-      "mood": "piano",
-      "file": "music/piano/fs-238748.mp3",
-      "durationMs": 21200,
-      "impactMs": 540,
-      "lufs": -13.9,
-      "peakDb": -6,
-      "source": {
-        "site": "freesound",
-        "id": 238748,
-        "name": "[20] s-piano.flac",
-        "author": "arseniiv",
-        "url": "https://freesound.org/s/238748/"
-      },
-      "license": "CC0-1.0"
-    },
-    {
-      "tag": "music",
-      "mood": "lofi",
-      "file": "music/lofi/fs-670039.mp3",
-      "durationMs": 150000,
-      "impactMs": 14620,
-      "lufs": -17.9,
-      "peakDb": -1,
-      "source": {
-        "site": "freesound",
-        "id": 670039,
-        "name": "Chill Background Music",
-        "author": "Seth_Makes_Sounds",
-        "url": "https://freesound.org/s/670039/"
-      },
-      "license": "CC0-1.0"
-    },
-    {
-      "tag": "music",
-      "mood": "lofi",
-      "file": "music/lofi/fs-587897.mp3",
-      "durationMs": 24000,
-      "impactMs": 2630,
-      "lufs": -17.6,
-      "peakDb": -0.2,
-      "source": {
-        "site": "freesound",
-        "id": 587897,
-        "name": "lofi.wav",
-        "author": "Seth_Makes_Sounds",
-        "url": "https://freesound.org/s/587897/"
-      },
-      "license": "CC0-1.0"
-    },
-    {
-      "tag": "music",
       "mood": "funk",
       "file": "music/funk/fs-50719.mp3",
       "durationMs": 12975,

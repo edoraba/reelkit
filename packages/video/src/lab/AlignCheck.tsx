@@ -1,4 +1,4 @@
-import { cutoutPalette } from '@reelkit/brand';
+import { cutoutPalette, headlineFamily } from '@reelkit/brand';
 import { Audio } from '@remotion/media';
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { fontsOf } from '../brand/fonts';
@@ -47,7 +47,7 @@ export const AlignCheck: React.FC<AlignCheckProps> = ({ audio, screen, words, pa
       </div>
       <div
         style={{
-          fontFamily: "'Sour Gummy', sans-serif",
+          fontFamily: headlineFamily,
           fontWeight: 800,
           fontSize: 150,
           color: p.text,
@@ -64,7 +64,7 @@ export const AlignCheck: React.FC<AlignCheckProps> = ({ audio, screen, words, pa
           display: 'flex',
           flexWrap: 'wrap',
           gap: '10px 16px',
-          fontFamily: "'Sour Gummy', sans-serif",
+          fontFamily: headlineFamily,
           fontWeight: 700,
           fontSize: 48,
           lineHeight: 1.15,

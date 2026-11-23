@@ -1,3 +1,4 @@
+import { headlineFamily } from '@reelkit/brand';
 import { onTwos, pop, ramp, smoothOpen, type Pt } from './geometry';
 
 /**
@@ -30,7 +31,7 @@ export interface ObjectProps {
 const g = (x: number, y: number, scale = 1, rotate = 0) =>
   `translate(${x} ${y}) rotate(${rotate}) scale(${scale})`;
 const MONO = "'DM Mono', monospace";
-const HEAD = "'Sour Gummy', sans-serif";
+const HEAD = headlineFamily;
 
 /** Pulse 0..1..0 every `period` frames: quick down in `down` frames, back up in `up`. */
 function pulse(t: number, period: number, offset = 0, down = 4, up = 7): number {
