@@ -191,7 +191,8 @@ export const AppScene: React.FC<{
               color: c.mutedForeground,
             }}
           >
-            app.refattura.it
+            {/* The app lives on refattura.it itself (Edoardo, 2026-11-23). */}
+            refattura.it
           </span>
         </div>
         <div
