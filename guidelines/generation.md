@@ -76,20 +76,25 @@ Models repeat a few phrasings far more often than people do, and readers notice 
 - Only one highlighted word per beat (`highlight`), in the rotated lime box.
 - The highlighted word never wraps onto a line apart from the punctuation that follows it.
 
-## Scenes and stickers
+## Scenes (D-038)
 
-| Scene                             | When                                                       |
-| --------------------------------- | ---------------------------------------------------------- |
-| Chat or notification mockup       | A person writes, a message arrives, a supplier replies     |
-| Counter on a dot grid             | An amount, a number of invoices, a penalty                 |
-| A/B cards                         | Comparison between two choices, question to the audience   |
-| Calendar                          | Deadlines, dates, "by day X"                               |
-| Stamp                             | A clear outcome: SANZIONE (penalty), OK, SCADUTA (expired) |
-| Struck-through and corrected text | A common mistake followed by the right version             |
+A beat may carry one `scene` in `script.json`, entering on a word of the beat (`at`, default its first word) and staying until the beat ends, or until the end of the beat named in `until`, cut by the next scene or the next palette change. Covered beats get the compact headline and the card sits under it.
 
-- At most 2 simultaneous stickers.
-- No sticker over the mascot or over the subtitles.
-- Mockups above the mascot, never behind.
+| `kind`         | Data                                                      | When                                                      |
+| -------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| `invoice`      | `supplier`, `country`, `number`, `amount`, `vat`          | The foreign invoice as the viewer receives it             |
+| `counter`      | `to`, `from?`, `unit` (`€`, `%`), `label?`                | An amount, a share, a count (examples marked as examples) |
+| `notification` | `sender`, `lines` (1 to 3), `app` (mail, chat)            | A person writes, the accountant asks, a supplier replies  |
+| `choice`       | `a`, `b`, `pick?`                                         | A comparison, the A or B question to the audience         |
+| `calendar`     | `month`, `day`, `label`                                   | Deadlines and dates (with their source)                   |
+| `stamp`        | `word`: SANZIONE, OK, SCADUTA, INVIATA                    | A clear outcome                                           |
+| `strike`       | `wrong`, `right`                                          | A common mistake and the right version                    |
+| `app`          | `state` (upload, processing, review, list, xml), `focus?` | The real Refattura interface, for signup reels            |
+
+- One scene at a time; beats with a scene keep 4 to 9 words (the app beats show a karaoke line instead and have no limit).
+- The product scene: consecutive `app` beats share one window; states in the order of the real flow (upload, processing, review, list); `focus` frames a region (`dropzone`, `files`, `button`, `row`, `badge`). The mascot steps aside and can `upload` the PDF on its word (state upload, focus dropzone).
+- The first beat's card is already moving on frame 0, and the hook's words lead the voice so the whole hook is on screen by 1.5 s.
+- Suppliers and data on cards follow "Tax accuracy": only suppliers that need an autofattura, invented numbers in real formats, examples marked.
 
 ## Mascot in the beat
 
