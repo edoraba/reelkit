@@ -1,0 +1,66 @@
+[
+  {
+    "level": "warning",
+    "code": "style-colon",
+    "message": "caption 2: \"Quando un fornitore estero ti fattura un servizio senza IVA, l'IVA la integri tu: con il TD17 integri la fattura (fornitore UE) o emetti un'autofattura (fornitore extra UE), e la invii allo SDI.\""
+  },
+  {
+    "level": "warning",
+    "code": "style-colon",
+    "message": "caption 4: \"E tu come le gestisci oggi: a mano o col commercialista?\""
+  },
+  {
+    "level": "warning",
+    "code": "style-uniform",
+    "message": "all text: \"16 sentences, length deviation 6.7 words (people: about 12)\""
+  },
+  {
+    "level": "error",
+    "code": "signup-no-app",
+    "message": "a signup reel needs the product scene (`scene.kind: \"app\"`)"
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"Google Ads\": Refattura's guide says it depends on the invoicing entity"
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"Canva\": not covered by Refattura's supplier guides, check who invoices it"
+  },
+  {
+    "level": "error",
+    "code": "voice-length",
+    "message": "voice 23.5 s, keep 25 to 45 s"
+  },
+  {
+    "level": "error",
+    "code": "pace",
+    "message": "3.29 words per second, at least 3.4"
+  },
+  {
+    "level": "error",
+    "code": "static-stretch",
+    "message": "4.2 s without a visual event from 0.1 s",
+    "beat": "b01"
+  },
+  {
+    "level": "error",
+    "code": "static-stretch",
+    "message": "4.4 s without a visual event from 5.4 s",
+    "beat": "b03"
+  },
+  {
+    "level": "error",
+    "code": "static-stretch",
+    "message": "3.8 s without a visual event from 11.8 s",
+    "beat": "b05"
+  },
+  {
+    "level": "error",
+    "code": "static-stretch",
+    "message": "4.4 s without a visual event from 16.3 s",
+    "beat": "b07"
+  }
+]
