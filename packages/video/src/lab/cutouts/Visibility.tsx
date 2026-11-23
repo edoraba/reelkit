@@ -1,6 +1,7 @@
 import {
   contrast,
   cutoutPalettes,
+  headlineFamily,
   paper,
   pickerFor,
   visibleOn,
@@ -21,7 +22,7 @@ import { BoilFilter } from './paper';
  */
 
 const mono = fontsOf('brand').mono;
-const HEAD = "'Sour Gummy', sans-serif";
+const HEAD = headlineFamily;
 const COLORS: PaperName[] = ['blue', 'navy', 'sky', 'ice', 'violet', 'lavender', 'white', 'ink'];
 const CELL = 150;
 const LABEL_W = 250;

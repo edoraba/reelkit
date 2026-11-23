@@ -1,3 +1,4 @@
+import { headlineFamily } from '@reelkit/brand';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { fontsOf, type ResolvedFont } from '../../brand/fonts';
 import { RevealText, type RevealWord } from '../../components/RevealText';
@@ -317,9 +318,9 @@ export interface SceneType {
   cut?: boolean;
 }
 
-/** Headline type of the cut-paper direction: Sour Gummy, chosen by Edoardo (D-024). */
+/** Headline type of the cut-paper direction: Sour Gummy (D-024) with Shantell Sans digits (D-037). */
 export const DEFAULT_TYPE: SceneType = {
-  font: { fontFamily: "'Sour Gummy', sans-serif", fontWeight: 800 },
+  font: { fontFamily: headlineFamily, fontWeight: 800 },
   size: 112,
   tracking: -0.01,
 };

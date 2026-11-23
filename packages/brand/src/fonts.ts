@@ -91,6 +91,17 @@ export const fontFiles = {
     file: 'fonts/sourgummy/SourGummy-Variable.ttf',
     weight: '100 900',
   },
+  /**
+   * Digits of the headlines (D-037): Sour Gummy's 7 reads as a 1 and it has no alternate
+   * figures, so 0-9 come from Shantell Sans, scaled to Sour Gummy's figure height.
+   */
+  headlineDigits: {
+    family: 'Headline Digits',
+    file: 'fonts/shantellsans/ShantellSans-Variable.ttf',
+    weight: '300 800',
+    unicodeRange: 'U+0030-0039',
+    sizeAdjust: '90%',
+  },
   caveatBrush: {
     family: 'Caveat Brush',
     file: 'fonts/caveatbrush/CaveatBrush-Regular.ttf',
@@ -109,6 +120,12 @@ export const fontFiles = {
 } as const;
 
 export type FontKey = keyof typeof fontFiles;
+
+/**
+ * CSS family of the cut-paper headlines (D-024): Sour Gummy letters with the digits of
+ * `headlineDigits` (D-037). Weight 800.
+ */
+export const headlineFamily = "'Headline Digits', 'Sour Gummy', sans-serif";
 
 export interface FontChoice {
   font: FontKey;

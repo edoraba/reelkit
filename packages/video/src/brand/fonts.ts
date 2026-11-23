@@ -1,15 +1,45 @@
 import { fontFiles, fontSets, type FontChoice, type FontSetName } from '@reelkit/brand';
 import { loadFont } from '@remotion/fonts';
-import { staticFile } from 'remotion';
+import { cancelRender, continueRender, delayRender, staticFile } from 'remotion';
 
 // Load every font once at module level; loadFont delays the render until the font is ready.
 for (const f of Object.values(fontFiles)) {
-  void loadFont({
-    family: f.family,
-    url: staticFile(f.file),
-    weight: f.weight,
-    style: 'style' in f ? f.style : 'normal',
-  });
+  if ('sizeAdjust' in f) loadAdjusted(f);
+  else {
+    void loadFont({
+      family: f.family,
+      url: staticFile(f.file),
+      weight: f.weight,
+      style: 'style' in f ? f.style : 'normal',
+    });
+  }
+}
+
+/**
+ * A face limited to some characters and scaled (the headline digits, D-037). `loadFont` has
+ * no `size-adjust`, so the FontFace is built here, with the same render delay.
+ */
+function loadAdjusted(f: {
+  family: string;
+  file: string;
+  weight: string;
+  unicodeRange: string;
+  sizeAdjust: string;
+}): void {
+  const handle = delayRender(`Loading font ${f.family}`);
+  const descriptors = { weight: f.weight, unicodeRange: f.unicodeRange, sizeAdjust: f.sizeAdjust };
+  const face = new FontFace(
+    f.family,
+    `url('${staticFile(f.file)}') format('truetype')`,
+    descriptors,
+  );
+  face
+    .load()
+    .then(() => {
+      document.fonts.add(face);
+      continueRender(handle);
+    })
+    .catch((err: unknown) => cancelRender(err));
 }
 
 export interface ResolvedFont {

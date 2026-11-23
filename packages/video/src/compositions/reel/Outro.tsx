@@ -1,4 +1,4 @@
-import { paper, type CutoutPalette } from '@reelkit/brand';
+import { headlineFamily, paper, type CutoutPalette } from '@reelkit/brand';
 import { Img, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { fontsOf } from '../../brand/fonts';
 import { CutoutStickerFilter } from '../../lab/cutouts/paper';
@@ -68,7 +68,7 @@ export const Outro: React.FC<{ p: CutoutPalette }> = ({ p }) => {
             left: 0,
             right: 0,
             textAlign: 'center',
-            fontFamily: "'Sour Gummy', sans-serif",
+            fontFamily: headlineFamily,
             fontWeight: 800,
             fontSize: 76,
             color: p.text,
