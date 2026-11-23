@@ -30,6 +30,8 @@ assets/music/local/
 
 # OS and editors
 .DS_Store
+# LFS hooks written by tools that run git with core.hooksPath=/dev/null (Windows)
+/dev/
 Thumbs.db
 .vscode/
 .idea/

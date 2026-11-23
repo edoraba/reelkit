@@ -120,9 +120,32 @@ function ensureGitLfs(): void {
       'Git LFS is not installed. Install it (https://git-lfs.com, or `sudo apt install git-lfs`) and re-run.',
     );
   }
-  const res = spawnSync('git', ['lfs', 'install', '--local'], { encoding: 'utf8', cwd: repoRoot });
+  const res = spawnSync('git', ['lfs', 'install', '--local'], {
+    encoding: 'utf8',
+    cwd: repoRoot,
+    env: withoutInheritedGitConfig(),
+  });
   if (res.status !== 0) throw new Error(`git lfs install failed: ${res.stderr}`);
   console.log(`  git-lfs  hooks installed (${version.stdout.trim().split(' ')[0]})`);
+}
+
+/**
+ * Editors and agents often run git with `-c core.hooksPath=/dev/null`, which reaches child
+ * processes through GIT_CONFIG_PARAMETERS. `git lfs install` then writes its hooks there, and on
+ * Windows that path resolves inside the repository as a stray `dev/null/` folder.
+ */
+function withoutInheritedGitConfig(): NodeJS.ProcessEnv {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (
+      key === 'GIT_CONFIG_PARAMETERS' ||
+      key.startsWith('GIT_CONFIG_COUNT') ||
+      /^GIT_CONFIG_(KEY|VALUE)_\d+$/.test(key)
+    ) {
+      delete env[key];
+    }
+  }
+  return env;
 }
 
 function lfsHooksInstalled(): boolean {
