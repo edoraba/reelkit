@@ -1,0 +1,47 @@
+/**
+ * Where explainer scenes live in the 1080x1920 frame (D-038): the stage between the headline
+ * and the mascot, inside the safe zone. Used by the video to place cards and by the planner
+ * and the post check to keep the mascot and the safe zone clear of them.
+ */
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** The stage: from the headline bottom (it depends on the lines) down to above the mascot. */
+export const stage = { left: 64, right: 930, bottom: 1150 } as const;
+
+/** Headline while a beat has a scene: smaller, so the card fits under it. */
+export const compactHeadline = { size: 76, line: 82, maxLines: 3, charWidth: 37 } as const;
+
+/** The product scene window and the karaoke line above it. */
+export const appWindow: Box = { x: 64, y: 560, w: 866, h: 600 };
+export const karaokeLine = { y: 470, size: 72 } as const;
+
+/** Space between the headline and a card. */
+const GAP = 24;
+/** Height caps of the inline cards: counter and stamp are short, the others can be taller. */
+const SHORT_KINDS = new Set(['counter', 'stamp']);
+
+/**
+ * The box of a scene card. `kind` is a `SceneKind` of `@reelkit/schema` (the brand package
+ * does not depend on the schema); `headlineBottom` is the y where the (compact) headline ends.
+ */
+export function sceneBox(kind: string, headlineBottom: number): Box {
+  if (kind === 'app') return appWindow;
+  const top = headlineBottom + GAP;
+  const cap = SHORT_KINDS.has(kind) ? 260 : 390;
+  return {
+    x: stage.left,
+    y: top,
+    w: stage.right - stage.left,
+    h: Math.max(0, Math.min(cap, stage.bottom - top)),
+  };
+}
+
+/** Bottom of a compact headline of `lines` lines starting at the headline top (y 480). */
+export function compactHeadlineBottom(lines: number): number {
+  return 480 + Math.min(lines, compactHeadline.maxLines) * compactHeadline.line;
+}
