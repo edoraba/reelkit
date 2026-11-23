@@ -2,13 +2,21 @@
 
 > **DRAFT of 2026-11-17, to be approved.** Re-read this file before every script. Every recurring feedback from Edoardo becomes a rule here, with the date.
 
-## Reel length and structure
+## Goal, length and arc (Edoardo, 2026-11-23; D-038)
 
-- Length from 30 to 90 seconds.
-- Hook within the first 2 seconds: always a question or a number.
-- Arc: hook, problem, explanation, concrete example, question to the audience (A or B in the comments), CTA, closing with tagline and logo.
+Every reel must keep the viewer on screen until the end. `post.json` says what it is for:
+
+- `goal: "signup"`: bring people to try Refattura and sign up on refattura.it. It must show the product scene (the real interface) and end on the CTA.
+- `goal: "inform"`: explain a topic Refattura deals with (TD17, TD18, TD19, reverse charge, deadlines). The product scene is optional; the closing card still carries refattura.it.
+
+Arc: hook, stake or problem, explanation with scenes, concrete example, product moment (signup) or practical takeaway (inform), payoff of the hook, CTA, closing with tagline and logo.
+
+- **Hook (beat 1)**: at most 12 words, the first word spoken by 0.3 s, the first frame already in motion (a scene card entering or the mascot mid-action). No greeting, no wave, no logo intro. It puts something at stake the viewer recognizes: money, a penalty (with its rule and source), a mistake, a situation from their week ("Ti arriva la fattura di Meta Ads senza IVA?"). Always true, never an invented number.
+- **Open loop** (optional): a promise in the first two beats that the reel pays off before the CTA; `script.json` names the paying beat in `payoff`.
+- **Length and pace**: 25 to 45 s of voice, at least 3.4 spoken words per second. The house voice speaks rapidly; `pipeline align` cuts pauses to 180 ms after a full stop, 120 ms after a comma, 100 ms elsewhere. A speed-up (`align --tempo`, at most 1.10) only with Edoardo's ear.
+- **Visual rhythm**: never more than 3 s of voice without a visual event: a scene card entering or changing state, a palette change, an authored mascot action. A new headline alone does not count.
 - The CTA points to the site: "refattura.it" on screen, spoken "refattura punto it" (the pronunciation pass does it). Never "link in bio" (Edoardo, 2026-11-18).
-- 3 to 5 chapters, each with a short uppercase label (`01 / 04 · IL PROBLEMA`) in the top bar. Alternatively a fixed header with the reel title, for reels under 40 seconds.
+- Fixed header with the rubric name (the kicker) above the headline.
 
 ## Beats
 
@@ -59,6 +67,8 @@ Models repeat a few phrasings far more often than people do, and readers notice 
 - If you are not sure, check official sources (Agenzia delle Entrate: regulations, circulars, technical specifications of the electronic invoice) and note source and verification date in `post.json`.
 - If you cannot verify, do not use the statement.
 - Never promise savings or tax outcomes; numeric examples are clearly marked as examples.
+- **Delivery** (Edoardo, 2026-11-23): Refattura creates the autofattura on Fatture in Cloud, which sends it to the SdI. Say it as it is ("la crea su Fatture in Cloud, che la invia allo SdI"), never "Refattura la manda allo SdI".
+- **Suppliers**: name only suppliers that Refattura's guides list as needing an autofattura (SUPPLIER_GUIDES in @reelkit/schema): Meta Ads, OpenAI, Stripe, Adobe, Figma, Notion, LinkedIn, SumUp. Google Ads depends on the invoicing entity; AWS, Google Workspace and Microsoft invoice with Italian VAT.
 
 ## On-screen text
 
@@ -66,20 +76,25 @@ Models repeat a few phrasings far more often than people do, and readers notice 
 - Only one highlighted word per beat (`highlight`), in the rotated lime box.
 - The highlighted word never wraps onto a line apart from the punctuation that follows it.
 
-## Scenes and stickers
+## Scenes (D-038)
 
-| Scene                             | When                                                       |
-| --------------------------------- | ---------------------------------------------------------- |
-| Chat or notification mockup       | A person writes, a message arrives, a supplier replies     |
-| Counter on a dot grid             | An amount, a number of invoices, a penalty                 |
-| A/B cards                         | Comparison between two choices, question to the audience   |
-| Calendar                          | Deadlines, dates, "by day X"                               |
-| Stamp                             | A clear outcome: SANZIONE (penalty), OK, SCADUTA (expired) |
-| Struck-through and corrected text | A common mistake followed by the right version             |
+A beat may carry one `scene` in `script.json`, entering on a word of the beat (`at`, default its first word) and staying until the beat ends, or until the end of the beat named in `until`, cut by the next scene or the next palette change. Covered beats get the compact headline and the card sits under it.
 
-- At most 2 simultaneous stickers.
-- No sticker over the mascot or over the subtitles.
-- Mockups above the mascot, never behind.
+| `kind`         | Data                                                      | When                                                      |
+| -------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| `invoice`      | `supplier`, `country`, `number`, `amount`, `vat`          | The foreign invoice as the viewer receives it             |
+| `counter`      | `to`, `from?`, `unit` (`€`, `%`), `label?`                | An amount, a share, a count (examples marked as examples) |
+| `notification` | `sender`, `lines` (1 to 3), `app` (mail, chat)            | A person writes, the accountant asks, a supplier replies  |
+| `choice`       | `a`, `b`, `pick?`                                         | A comparison, the A or B question to the audience         |
+| `calendar`     | `month`, `day`, `label`                                   | Deadlines and dates (with their source)                   |
+| `stamp`        | `word`: SANZIONE, OK, SCADUTA, INVIATA                    | A clear outcome                                           |
+| `strike`       | `wrong`, `right`                                          | A common mistake and the right version                    |
+| `app`          | `state` (upload, processing, review, list, xml), `focus?` | The real Refattura interface, for signup reels            |
+
+- One scene at a time; beats with a scene keep 4 to 9 words (the app beats show a karaoke line instead and have no limit).
+- The product scene: consecutive `app` beats share one window; states in the order of the real flow (upload, processing, review, list); `focus` frames a region (`dropzone`, `files`, `button`, `row`, `badge`). The mascot steps aside and can `upload` the PDF on its word (state upload, focus dropzone).
+- The first beat's card is already moving on frame 0, and the hook's words lead the voice so the whole hook is on screen by 1.5 s.
+- Suppliers and data on cards follow "Tax accuracy": only suppliers that need an autofattura, invented numbers in real formats, examples marked.
 
 ## Mascot in the beat
 
@@ -128,16 +143,11 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 
 ## Self-review
 
-Before moving a post to `ready-for-review`:
+`pnpm pipeline check <id>` measures everything a machine can (D-038) and writes `out/check.json`:
 
-- no text outside the safe zones or cut off;
-- no sticker overlapping the mascot or subtitles;
-- no beat under 0.8 s or over 5 s without a visual change;
-- readable contrast on every frame;
-- mouth closed in silences (10 consecutive frames in speech, 1 in silence);
-- loudness around -14 LUFS measured with ffmpeg;
-- return transcription of the mix compared with the script;
-- cover readable as a thumbnail;
-- voice, screen text and caption pass "Selling without overselling" and "Writing like a person".
+- **errors**: the em dash; formula contrasts, stock framing, intensifiers and hype words; voice length, pace, first word, hook length; pauses over 300 ms; more than 3 s without a visual event; a signup reel without the product scene; a last beat without "refattura.it"; stale `words.json`, `mascot.json`, `mouth.json` or `sound.json`; sources missing or checked more than 120 days before publication;
+- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words.
 
-At most 3 correction iterations, then report the remaining problems.
+`pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with a full-size render newer than its inputs. `approved` and `rejected` stay Edoardo's.
+
+What the check cannot measure is still reviewed on extracted frames: text cut or outside the safe zone, readable contrast, the cover as a thumbnail, the fit of a joke. At most 3 correction iterations, then report the remaining problems.

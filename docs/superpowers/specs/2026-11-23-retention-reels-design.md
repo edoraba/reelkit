@@ -1,6 +1,6 @@
 # Reels that keep people watching: design
 
-Date: 2026-11-23. Status: approved by Edoardo on 2026-11-23. Brings forward parts of Phase 1 (scripts, self-review) and Phase 3 (scenes).
+Date: 2026-11-23. Status: approved by Edoardo on 2026-11-23; built the same day (see the execution log `docs/superpowers/plans/2026-11-23-retention-reels-log.md`). Section 4 framing changed after the first build (Edoardo). Brings forward parts of Phase 1 (scripts, self-review) and Phase 3 (scenes).
 
 ## Intent
 
@@ -87,16 +87,18 @@ Pace:
 
 A beat may carry one `scene` (new optional field in the script schema, with its own data), entering on a word of the beat (`at`, default its first word) and staying until the next scene, the next palette change or the end of the beat sequence it declares (`until`, a later beat id). Kinds, all in the cut-paper finish (sticker border, boiling edge, motion on twos), colors from the current palette:
 
-| Kind           | Data                                             | What it does                                                                                                                 |
-| -------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `counter`      | `from?`, `to`, `unit` (`€`, `%`, none), `label?` | Digits roll to the value (headline digits, D-037); a stamp-like thump at the end                                             |
-| `notification` | `sender`, `lines[]`, `app?` (mail, chat)         | A phone notification or chat bubbles; each line pops on the word that names it                                               |
-| `choice`       | `a`, `b`, `pick?`                                | Two cards side by side; the voice's choice lifts, the other dims                                                             |
-| `calendar`     | `month`, `day`, `label`                          | A month page; the day gets circled by hand                                                                                   |
-| `stamp`        | `word` (`SANZIONE`, `OK`, `SCADUTA`, `INVIATA`)  | A rubber stamp slams on the scene; can pair with the mascot `stamp` action                                                   |
-| `strike`       | `wrong`, `right`                                 | The wrong text is struck through, the right one written above                                                                |
-| `invoice`      | `supplier`, `country`, `number`, `amount`, `vat` | The foreign supplier invoice as the viewer receives it (no Italian VAT), built like Refattura's `showcase/invoice-sheet.tsx` |
-| `app`          | see section 4                                    | The Refattura interface                                                                                                      |
+| Kind                    | Data                                                                                                                         | What it does                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `counter`               | `from?`, `to`, `unit` (`€`, `%`, none), `label?`                                                                             | Digits roll to the value (headline digits, D-037); a stamp-like thump at the end |
+|                         |
+| otification`            | `sender`, `lines[]`, `app?` (mail, chat)                                                                                     | A phone notification or chat bubbles; each line pops on the word that names it   |
+| `choice`                | `a`, `b`, `pick?`                                                                                                            | Two cards side by side; the voice's choice lifts, the other dims                 |
+| `calendar`              | `month`, `day`, `label`                                                                                                      | A month page; the day gets circled by hand                                       |
+| `stamp`                 | `word` (`SANZIONE`, `OK`, `SCADUTA`, `INVIATA`)                                                                              | A rubber stamp slams on the scene; can pair with the mascot `stamp` action       |
+| `strike`                | `wrong`, `right`                                                                                                             | The wrong text is struck through, the right one written above                    |
+| `invoice`               | `supplier`, `country`,                                                                                                       |
+| umber`, `amount`, `vat` | The foreign supplier invoice as the viewer receives it (no Italian VAT), built like Refattura's `showcase/invoice-sheet.tsx` |
+| `app`                   | see section 4                                                                                                                | The Refattura interface                                                          |
 
 Placement: inline scenes live in the stage between the headline bottom and the mascot top, inside the safe zone; at most one scene card plus the headline plus the mascot at any time. The planner knows each card's box (section 5).
 
@@ -120,8 +122,15 @@ Delivery in the copy: Refattura never transmits to the SdI itself. Voice and scr
 
 A beat sets the state (`scene: { kind: "app", state: "upload", focus?: "dropzone" }`); consecutive `app` beats keep the window and move between states with the app's own motion (no paper transition inside the window).
 
-Framing: the app sits in a window card on the paper (sticker border, browser bar or laptop lid in cut paper), crisp inside. The phone cannot read a full 1440 px app, so the window shows the app at about 2x and a virtual camera pans and zooms to the `focus` region the voice is talking about (dropzone, a row, the button, the badge). Body text on screen at least 28 px. The `app` scene is tall (about y 560 to 1160): above it the spoken text runs as a karaoke line of 2 to 4 words with the current word highlighted (the "karaoke lines" of `generation.md`, still the words of `say`, so nothing in the script changes), and the mascot steps to a side spot and points at the window.
+Framing (**changed on 2026-11-23 after the first build, Edoardo**): the first build showed the desktop app (1440 px, with its sidebar) in a window with a camera zooming at 2x on the region the voice talked about; on the vertical frame it cut away most of every screen (rows, the amount column, the button alone in a corner). The scene is now **cards drawn for the vertical frame with the app's own look**: the same tokens, components, icons and labels, no sidebar and no camera. Each state is one composition laid out at the app's CSS sizes on a canvas of 433 x 300 px and drawn at 2x in the window area (about y 560 to 1160), so body text is 28 px on the frame:
 
+- `upload`: the page title "Elabora le fatture", the dropzone "Trascina i PDF qui", three PDF rows that land one after the other (when the mascot's tossed PDF arrives) with their bar and green check;
+- `processing`: the progress card "Elaborazione in corso", "3 di 5 fatture", rows whose badges move from "Caricata" and "Analisi AI in corso" to "Match trovato";
+- `review`: "Revisione di …" with one invoice as its review card (chip "Pronta", supplier, amount, number and date, the TD buttons with TD17 chosen) and the primary button "Crea 5 autofatture", pressed;
+- `list`: "Fatture" with three autofatture (supplier, amount, number, TD) whose badge moves from "In creazione" to the SdI result, the link icon to Fatture in Cloud and "Fatture in Cloud" under the card;
+- `xml`: "Anteprima XML" with the invoice pills and the colored code.
+
+Consecutive `app` beats share one sheet (sticker border); every state slides its card in over the previous one. `focus` is kept in the schema but only `upload` uses it (the PDF lands on the dropzone). Above the sheet the spoken text runs as a karaoke line of 2 to 4 words; the mascot steps to the right end of the lane. Not identical screenshots, but every element a user meets after signing up is there with its name, so the anti-goal "a different product" holds.
 Placeholder data (`packages/video/src/app-ui/data.ts`): a month of a fictitious buyer (a small studio or agency with a made-up name and a made-up P.IVA that fails the checksum, never a real person or company), 8 to 15 invoices from suppliers that Refattura's supplier guides list as needing an autofattura: Meta Platforms Ireland, OpenAI, Adobe, Stripe, SumUp, LinkedIn Ireland, Figma, Notion, plus one fictitious EU goods supplier for a TD18 (as in Refattura's `showcase/review-rows.ts`). Suppliers keep their real names, and their VAT numbers only where Refattura's guides list them (otherwise the country alone); invoice numbers, dates and amounts are invented in their real formats ("42/AF", dd/mm/yyyy, "1.240,00 €", `IT{piva}_{base36}.xml`). Never AWS, Google Workspace or Microsoft (they bill with Italian VAT, no autofattura).
 
 Upkeep: the scene mirrors today's app; `docs/decisions.md` records the Refattura commit it was rebuilt from, and the scene is rechecked when the app's flow or look changes.
@@ -194,6 +203,7 @@ Calls made in this document, open to Edoardo's correction:
 - Real supplier names and their public VAT numbers in the placeholder data; buyer, invoice numbers and amounts invented; suppliers limited to those Refattura's guides say need an autofattura.
 - The checks that are errors and those that are warnings, as listed.
 - The mascot's new `upload` gag and the side step during the app scene.
+- (After the first build, Edoardo) the product scene as vertical app cards instead of the cropped desktop app.
 - The headline stays the spoken text: compact size (about 76 px) while a beat has a scene, a karaoke line of 2 to 4 words above the app scene.
 - Pauses cut to 180, 120 or 100 ms by punctuation; a speed-up of at most 1.10 only as a last resort, judged by ear.
 - Fatture in Cloud named in the voice when the sentence needs it, not only on screen.

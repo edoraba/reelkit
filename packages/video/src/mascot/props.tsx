@@ -1,4 +1,4 @@
-import { paper, type CutoutPalette } from '@reelkit/brand';
+import { paper, refattura, type CutoutPalette } from '@reelkit/brand';
 import type { PropKind } from '@reelkit/schema';
 
 /**
@@ -85,6 +85,18 @@ export const HandProp: React.FC<{ kind: PropKind; p: CutoutPalette; frame: numbe
           <rect x={-26} y={0} width={52} height={68} rx={3} fill={paper.white} />
           {[14, 26, 38, 50].map((y) => (
             <line key={y} x1={-16} x2={16} y1={y} y2={y} stroke={c} strokeWidth={4} />
+          ))}
+        </g>
+      );
+    case 'pdf':
+      // The supplier's invoice as a PDF: a sheet with a folded corner and a red PDF band.
+      return (
+        <g stroke={INK} strokeWidth={W} strokeLinejoin="round">
+          <path d="M -26 0 L 14 0 L 26 12 L 26 68 L -26 68 Z" fill={paper.white} />
+          <path d="M 14 0 L 14 12 L 26 12" fill="none" />
+          <rect x={-30} y={38} width={40} height={18} rx={3} fill={refattura.stampRed} />
+          {[14, 24].map((y) => (
+            <line key={y} x1={-16} x2={10} y1={y} y2={y} stroke={c} strokeWidth={4} />
           ))}
         </g>
       );

@@ -1,9 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { outroPalette, outroTiming } from '@reelkit/brand';
 import {
+  holdsHighlight,
   MascotPlan,
   MouthTrack,
   Post,
@@ -14,6 +15,7 @@ import {
 import { alignAudio, type AlignReport } from '../align/align';
 import { mixSound, planSound, type SoundPlan } from '../audio/sound';
 import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
+import { cutVoice, shiftByCuts, tightenCuts } from '../audio/tighten';
 import { closeInPauses, rhubarb } from '../lipsync/lipsync';
 import { planMascot } from '../mascot/plan';
 import { contentDir, rel, repoRoot } from '../paths';
@@ -32,12 +34,16 @@ export function postPaths(id: string) {
     dir,
     post: path.join(dir, 'post.json'),
     script: path.join(dir, 'script.json'),
+    /** The voice as the TTS returned it; `voice.wav` is the tightened one (D-038). */
+    rawVoice: path.join(dir, 'voice.raw.wav'),
     voice: path.join(dir, 'voice.wav'),
     words: path.join(dir, 'words.json'),
     mascot: path.join(dir, 'mascot.json'),
     mouth: path.join(dir, 'mouth.json'),
     sound: path.join(dir, 'sound.json'),
     reel: path.join(dir, 'out', 'reel.mp4'),
+    /** Fingerprints of the inputs of the last full render (D-038). */
+    renderRecord: path.join(dir, 'out', 'render.json'),
   };
 }
 
@@ -80,19 +86,54 @@ export async function ttsPost(id: string): Promise<void> {
   const text = spokenText(beatUnits(script));
   const r = await providerOf(voice).synthesize({
     text,
-    out: postPaths(id).voice,
+    out: postPaths(id).rawVoice,
     voice: voice.voice,
     style: voice.style,
   });
   console.log(`${voice.voice}: ${(r.durationMs / 1000).toFixed(1)} s -> ${rel(r.file)}`);
 }
 
-export async function alignPost(id: string, model: WhisperModelName): Promise<AlignReport> {
+/**
+ * Aligns the raw voice, then tightens it (D-038): writes the tight voice.wav and words.json in
+ * tight time. A post from before D-038 has only voice.wav: it becomes the raw voice once.
+ */
+export async function alignPost(
+  id: string,
+  model: WhisperModelName,
+  opts: { tempo?: number } = {},
+): Promise<AlignReport> {
   const { script } = loadPost(id);
   const p = postPaths(id);
-  if (!existsSync(p.voice)) throw new Error(`No voice yet: run \`pnpm pipeline tts ${id}\``);
-  return alignAudio({ audio: p.voice, units: beatUnits(script), out: p.words, model });
+  if (!existsSync(p.rawVoice)) {
+    if (!existsSync(p.voice)) throw new Error(`No voice yet: run \`pnpm pipeline tts ${id}\``);
+    renameSync(p.voice, p.rawVoice);
+  }
+  const scratch = path.join(repoRoot, 'packages', 'pipeline', 'out', 'align', `${id}.raw.json`);
+  const raw = await alignAudio({
+    audio: p.rawVoice,
+    units: beatUnits(script),
+    out: scratch,
+    model,
+  });
+  const tempo = opts.tempo ?? 1;
+  const cuts = tightenCuts(raw);
+  const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
+  const report: AlignReport = {
+    ...shiftByCuts(raw, cuts, tempo),
+    durationMs,
+    inputs: wordsInputsOf(id),
+    tightened: {
+      cuts: cuts.length,
+      removedMs: cuts.reduce((s, c) => s + c.removeMs, 0),
+      tempo,
+    },
+  };
+  writeFileSync(p.words, JSON.stringify(report, null, 2) + '\n');
+  return report;
 }
+
+/** How long before the first frame the hook's card starts entering, so frame 0 moves. */
+const HOOK_LEAD_MS = 67;
 
 /** Builds the timeline the Reel composition renders. */
 export function timelineOf(id: string, audio: string, mascot?: MascotPlan): ReelTimeline {
@@ -112,6 +153,26 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
     };
   });
   beats.forEach((b, i) => (b.endMs = beats[i + 1]?.startMs ?? report.durationMs));
+  // Explainer scenes (D-038): enter on their word, leave at the end of their beat (or of the
+  // `until` beat), cut by the next scene or the next palette change.
+  const withScenes = beats.map((b, i) => {
+    const scene = script.beats[i]!.scene;
+    if (!scene) return b;
+    const at = scene.at
+      ? b.units.find((u) => holdsHighlight(u.text, scene.at!))?.startMs
+      : undefined;
+    const last = scene.until ? beats.findIndex((x) => x.id === scene.until) : i;
+    let untilMs = beats[last]!.endMs;
+    for (let j = i + 1; j < beats.length; j++) {
+      if (script.beats[j]!.scene || beats[j]!.palette !== b.palette) {
+        untilMs = Math.min(untilMs, beats[j]!.startMs);
+        break;
+      }
+    }
+    // The hook's card is already moving on the first frame (D-038: no static opening).
+    const enter = at ?? (i === 0 ? -HOOK_LEAD_MS : b.startMs);
+    return { ...b, scene: { ...scene, atMs: enter, untilMs } };
+  });
   // The voice speaks between pauses: those stretches move the mouth.
   const speech: Array<{ startMs: number; endMs: number }> = [];
   for (const w of report.words) {
@@ -126,7 +187,7 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
     kicker: script.kicker,
     audio,
     durationMs: report.durationMs,
-    beats,
+    beats: withScenes,
     speech,
     // Closing with the logo after the last word (D-033).
     outro: {
@@ -214,8 +275,12 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
   const props = path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `${id}.json`);
   mkdirSync(path.dirname(props), { recursive: true });
   writeFileSync(props, JSON.stringify(timeline));
-  mkdirSync(path.dirname(p.reel), { recursive: true });
-  const args = ['exec', 'remotion', 'render', 'Reel', p.reel, `--props=${props}`];
+  // A scaled render is a check: it goes to the gitignored pipeline output, never over the reel.
+  const file = opts.scale
+    ? path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `${id}-x${opts.scale}.mp4`)
+    : p.reel;
+  mkdirSync(path.dirname(file), { recursive: true });
+  const args = ['exec', 'remotion', 'render', 'Reel', file, `--props=${props}`];
   if (opts.scale) args.push(`--scale=${opts.scale}`);
   const res = spawnSync('pnpm', args, {
     cwd: path.join(repoRoot, 'packages', 'video'),
@@ -223,8 +288,11 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
     shell: process.platform === 'win32',
   });
   if (res.status !== 0) throw new Error('Remotion render failed');
-  if (!opts.scale) setStatus(id, 'rendered');
-  console.log(`-> ${rel(p.reel)}`);
+  if (!opts.scale) {
+    writeFileSync(p.renderRecord, JSON.stringify({ inputs: renderInputsOf(id) }, null, 2) + '\n');
+    setStatus(id, 'rendered');
+  }
+  console.log(`-> ${rel(file)}`);
 }
 
 /**
@@ -286,7 +354,17 @@ export function lipsyncPost(id: string): MouthTrack {
   return track;
 }
 
-function mouthInputsOf(id: string): string {
+/** Fingerprint of what words.json depends on: the raw voice and the script (D-038). */
+export function wordsInputsOf(id: string): string {
+  const paths = postPaths(id);
+  return createHash('sha256')
+    .update(readFileSync(paths.rawVoice))
+    .update(readFileSync(paths.script))
+    .digest('hex')
+    .slice(0, 16);
+}
+
+export function mouthInputsOf(id: string): string {
   const paths = postPaths(id);
   return createHash('sha256')
     .update(readFileSync(paths.voice))
@@ -295,7 +373,7 @@ function mouthInputsOf(id: string): string {
     .slice(0, 16);
 }
 
-function soundInputsOf(id: string): string {
+export function soundInputsOf(id: string): string {
   const paths = postPaths(id);
   return createHash('sha256')
     .update(readFileSync(paths.script))
@@ -306,11 +384,35 @@ function soundInputsOf(id: string): string {
 }
 
 /** Fingerprint of what a mascot plan depends on: the script and the word timings. */
-function inputsOf(id: string): string {
+export function inputsOf(id: string): string {
   const paths = postPaths(id);
   return createHash('sha256')
     .update(readFileSync(paths.script))
     .update(readFileSync(paths.words))
     .digest('hex')
     .slice(0, 16);
+}
+
+/**
+ * Fingerprint of every file the reel is made from (post.json is not one: the caption is not in
+ * the video). `render` records it, `pipeline ready` compares it (D-038).
+ */
+export function renderInputsOf(id: string): Record<string, string> {
+  const p = postPaths(id);
+  const files = {
+    'voice.wav': p.voice,
+    'words.json': p.words,
+    'mouth.json': p.mouth,
+    'mascot.json': p.mascot,
+    'sound.json': p.sound,
+    'script.json': p.script,
+  };
+  return Object.fromEntries(
+    Object.entries(files).map(([name, file]) => [
+      name,
+      existsSync(file)
+        ? createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16)
+        : 'missing',
+    ]),
+  );
 }

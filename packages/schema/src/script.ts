@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { AltScene, MascotAction, Trigger } from './mascot';
 import { PostFormat, PostId, PostStatus } from './post';
+import { Scene } from './scene';
 
 /**
  * script.json: the reel as a list of beats (guidelines/generation.md). Only screen text is
@@ -44,6 +45,8 @@ export const Beat = z
       .optional(),
     /** The scene change into this beat, started by a mascot gesture (at most 2 per reel). */
     transition: z.object({ trigger: Trigger }).optional(),
+    /** An explainer scene entering in this beat (D-038). */
+    scene: Scene.optional(),
   })
   .superRefine((beat, ctx) => {
     const words = wordsOf(beat.say);
@@ -72,6 +75,13 @@ export const Beat = z
         message: `beat ${beat.id}: mascot.at "${at}" is not a word of "${beat.say}"`,
       });
     }
+    const sceneAt = beat.scene?.at;
+    if (sceneAt && !holdsHighlight(beat.say, sceneAt)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `beat ${beat.id}: scene at "${sceneAt}" is not a word of "${beat.say}"`,
+      });
+    }
   });
 export type Beat = z.infer<typeof Beat>;
 
@@ -81,11 +91,31 @@ export const Script = z
     /** Fixed header of reels under 40 s: the rubric kicker (published, Italian). */
     kicker: z.string(),
     beats: z.array(Beat).min(2),
+    /** Open loop: the beat that pays off the hook's promise, before the CTA (D-038). */
+    payoff: z.string().optional(),
   })
   .superRefine((script, ctx) => {
     const ids = script.beats.map((b) => b.id);
     if (new Set(ids).size !== ids.length) {
       ctx.addIssue({ code: 'custom', message: 'beat ids must be unique' });
+    }
+    script.beats.forEach((b, i) => {
+      const until = b.scene?.until;
+      if (until !== undefined && ids.indexOf(until) <= i) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `beat ${b.id}: scene until "${until}" is not a later beat`,
+        });
+      }
+    });
+    if (script.payoff !== undefined) {
+      const at = ids.indexOf(script.payoff);
+      if (at <= 0 || at === ids.length - 1) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `payoff "${script.payoff}" must be a beat between the hook and the CTA`,
+        });
+      }
     }
     const scenes = script.beats.filter((b) => b.mascot?.scene);
     if (scenes.length > 1) {
@@ -111,6 +141,8 @@ export const Post = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   status: PostStatus,
   format: PostFormat,
+  /** What the post is for (D-038): sign-ups on refattura.it, or informing on Refattura's topics. */
+  goal: z.enum(['signup', 'inform']),
   /** Rubric name as published (guidelines/strategy.md). */
   rubric: z.string(),
   title: z.string(),

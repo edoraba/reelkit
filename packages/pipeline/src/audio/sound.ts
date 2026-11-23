@@ -144,7 +144,30 @@ function wants(t: ReelTimeline): Want[] {
       });
     }
   }
-  // Closing: the card lands, the logo chimes.
+  // Explainer scenes (D-038), timed like the cards of scenes/kit (frames on twos).
+  for (const b of t.beats) {
+    const s = b.scene;
+    if (!s) continue;
+    const add = (tag: string, atMs: number, reason: string) =>
+      out.push({ tag, atMs, level: 'transition', reason: `${reason} in ${b.id}`, onWord: true });
+    if (s.kind === 'counter') {
+      const roll = Math.max(ms(12), Math.min(ms(45), b.endMs - s.atMs - ms(4)));
+      add('tick', s.atMs + ms(4), 'counter rolls');
+      add('stamp', s.atMs + ms(4) + roll, 'counter lands');
+    } else if (s.kind === 'stamp') {
+      add('stamp', s.atMs + ms(4), `stamp ${s.word}`);
+    } else if (s.kind === 'notification') {
+      s.lines.forEach((_, i) => add('pop', s.atMs + ms(8 + i * 8), `notification line ${i + 1}`));
+    } else if (s.kind === 'choice') {
+      add('swish', s.atMs, 'choice cards');
+      if (s.pick) add('pop', s.atMs + ms(20), `choice ${s.pick.toUpperCase()}`);
+    } else {
+      add('swish', s.atMs, `${s.kind} card`);
+      // The product scene: the click on the create button, the autofatture sent (D-038).
+      if (s.kind === 'app' && s.state === 'review') add('pop', s.atMs + ms(30), 'create button');
+      if (s.kind === 'app' && s.state === 'list') add('sting', s.atMs + ms(8), 'autofatture sent');
+    }
+  } // Closing: the card lands, the logo chimes.
   if (t.outro) {
     // Frames of reel/Outro.tsx: the card lands at 8, the tagline at 24.
     out.push({

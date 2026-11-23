@@ -108,6 +108,8 @@ const RULES: Rule[] = [
   [/\b([Ll]|[Aa]ll|[Dd]ell|[Nn]ell|[Ss]ull|[Dd]all)o (?:SDI|SdI)\b/g, (_, a) => `${a}'esse di i`],
   [/\bSdI\b|\bSDI\b/g, () => 'esse di i'],
   [/\bPEC\b/g, () => 'pec'],
+  // "il PDF" in Italian: the letters, as an accountant says them (D-038).
+  [/\bPDF\b/g, () => 'pi di effe'],
   // Amounts: "49,99 €", "49,99 euro", "€ 1.220".
   [
     new RegExp(String.raw`${NUMBER}(?:,(\d{1,2}))?\s*(?:€|euro\b)`, 'g'),

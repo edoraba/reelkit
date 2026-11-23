@@ -1,4 +1,5 @@
 import {
+  compactHeadline,
   cutoutPalette,
   formats,
   sceneLayouts,
@@ -24,6 +25,8 @@ import { PaperIn, type TransitionKind } from '../lab/cutouts/transitions';
 import { InvoiceRoll, type TalkSpan } from '../mascot/InvoiceRoll';
 import { poses, type PoseName } from '../mascot/poses';
 import { mascotAt } from '../mascot/choreo';
+import { KaraokeLine } from '../app-ui/Karaoke';
+import { sceneCoverage, SceneLayer } from '../scenes/kit/SceneLayer';
 import { MascotLayer } from './reel/MascotLayer';
 import { Outro } from './reel/Outro';
 
@@ -105,16 +108,34 @@ function scenesOf(beats: TimelineBeat[], plan?: MascotPlan): Scene[] {
 }
 
 const mono = fontsOf('brand').mono;
+/** Hook reveal (frames from the headline start): first word, then one word every few frames. */
+const HOOK_FIRST = 3;
+const HOOK_EVERY = 3;
 
 const Headline: React.FC<{
   beat: TimelineBeat;
   p: CutoutPalette;
   from: number;
   pulseAt?: number;
-}> = ({ beat, p, from, pulseAt }) => {
-  const words: RevealWord[] = beat.units.map((u) => ({
+  /** A scene covers the beat: smaller headline, the card under it (D-038). */
+  compact?: boolean;
+  /** The app window covers the beat: a karaoke line of the spoken words above it. */
+  karaoke?: boolean;
+  /** The first beat: all its words on screen by 1.5 s. */
+  hook?: boolean;
+}> = ({ beat, p, from, pulseAt, compact = false, karaoke = false, hook = false }) => {
+  if (karaoke) {
+    return (
+      <KaraokeLine
+        words={beat.units.map((u) => ({ text: u.text, at: toFrame(u.startMs) - from }))}
+        p={p}
+      />
+    );
+  }
+  const words: RevealWord[] = beat.units.map((u, i) => ({
     text: u.text,
-    at: toFrame(u.startMs) - from,
+    // The hook is all on screen by 1.5 s: its words may lead the voice (D-038).
+    at: Math.min(toFrame(u.startMs) - from, hook ? HOOK_FIRST + i * HOOK_EVERY : Infinity),
     highlight:
       beat.highlight && holdsHighlight(u.text, beat.highlight)
         ? {
@@ -129,7 +150,8 @@ const Headline: React.FC<{
     <RevealText
       words={words}
       font={DEFAULT_TYPE.font}
-      fontSize={DEFAULT_TYPE.size}
+      fontSize={compact ? compactHeadline.size : DEFAULT_TYPE.size}
+      lineHeight={compact ? compactHeadline.line / compactHeadline.size : undefined}
       tracking={DEFAULT_TYPE.tracking}
       color={p.text}
       style={{ top: 480, left: 96, right: 150 }}
@@ -165,6 +187,11 @@ export const Reel: React.FC<ReelProps> = (props) => {
   const current =
     [...scenes].reverse().find((s) => frame >= toFrame(s.beats[0]!.startMs) - 2) ?? scenes[0];
   const outroFrom = props.outro ? toFrame(props.outro.startMs) : undefined;
+  // Scene cards leave before every paper transition and before the closing (D-038).
+  const cuts = [
+    ...scenes.slice(1).map((s) => s.from),
+    ...(outroFrom !== undefined ? [outroFrom] : []),
+  ];
   const op = props.outro ? palette(props.outro.palette) : undefined;
   const inOutro = outroFrom !== undefined && frame >= outroFrom + 4;
   const cp = inOutro && op ? op : (current?.p ?? palette('blu'));
@@ -180,6 +207,16 @@ export const Reel: React.FC<ReelProps> = (props) => {
       ? { scene: plan.alternate.scene, from: toFrame(altBeat.startMs), to: toFrame(altBeat.endMs) }
       : undefined;
 
+  // Beats covered by an explainer scene get the compact headline, those covered by the app
+  // window a karaoke line (D-038).
+  const covered = (app: boolean) =>
+    new Set(
+      sceneCoverage(beats)
+        .filter(({ owner }) => (beats[owner]!.scene!.kind === 'app') === app)
+        .flatMap(({ owner, last }) => beats.slice(owner, last + 1).map((b) => b.id)),
+    );
+  const compactBeats = covered(false);
+  const karaokeBeats = covered(true);
   // Every headline lasts until the next beat starts, or until the next scene's transition.
   const headlines = beats.map((b, i) => {
     const next = beats[i + 1];
@@ -275,15 +312,40 @@ export const Reel: React.FC<ReelProps> = (props) => {
           {pass('back')}
           <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="behind" alt={alt} />
           {pass('front')}
+          <SceneLayer
+            beats={beats}
+            palette={palette}
+            toFrame={toFrame}
+            year={Number(postId.slice(0, 4))}
+            cuts={cuts}
+            uploads={plan?.gags.filter((g) => g.kind === 'upload').map((g) => g.fromMs)}
+          />
           {closing}
           <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="front" alt={alt} />
         </>
       ) : (
-        pass('all')
+        <>
+          {pass('all')}
+          <SceneLayer
+            beats={beats}
+            palette={palette}
+            toFrame={toFrame}
+            year={Number(postId.slice(0, 4))}
+            cuts={cuts}
+          />
+        </>
       )}
       {headlines.map(({ b, p, from, duration, pulseAt }) => (
         <Sequence key={b.id} from={from} durationInFrames={duration}>
-          <Headline beat={b} p={p} from={from} pulseAt={pulseAt} />
+          <Headline
+            beat={b}
+            p={p}
+            from={from}
+            pulseAt={pulseAt}
+            compact={compactBeats.has(b.id)}
+            karaoke={karaokeBeats.has(b.id)}
+            hook={b === beats[0]}
+          />
         </Sequence>
       ))}
       {!plan && closing}

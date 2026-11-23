@@ -14,6 +14,12 @@
         "packages/pipeline/out/music-test"
       ],
       "port": 5178
+    },
+    {
+      "name": "refattura-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "../refattura", "dev"],
+      "port": 3000
     }
   ]
 }

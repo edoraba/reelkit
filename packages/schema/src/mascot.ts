@@ -21,11 +21,23 @@ export const PropKind = z.enum([
   'letter',
   'wateringCan',
   'sheet',
+  /** The supplier's PDF the mascot tosses into the app (D-038). */
+  'pdf',
 ]);
 export type PropKind = z.infer<typeof PropKind>;
 
 /** Actions a beat can ask the mascot for. */
-export const MascotAction = z.enum(['stamp', 'type', 'send', 'inspect', 'point', 'water', 'hide']);
+export const MascotAction = z.enum([
+  'stamp',
+  'type',
+  'send',
+  'inspect',
+  'point',
+  'water',
+  'hide',
+  /** Toss a PDF into the dropzone of the app scene in state upload (D-038). */
+  'upload',
+]);
 export type MascotAction = z.infer<typeof MascotAction>;
 
 /** Rare alternative scenes replacing the standard mascot for one beat. */

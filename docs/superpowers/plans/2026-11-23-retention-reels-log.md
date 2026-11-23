@@ -1,0 +1,78 @@
+# Retention reels: execution log
+
+The record of how `docs/superpowers/plans/2026-11-23-retention-reels.md` was executed on 2026-11-23 (inline, one session), copied from the working ledger, which is not versioned. Every **Ruling** is a decision taken on Edoardo's behalf where the plan or the spec left a gap, with what it costs if wrong; **Final** lines are the whole-branch review (a fresh reviewer) and what was fixed or deferred (deferred items are in `docs/known-issues.md`). The design and its later changes are in the spec and in `docs/decisions.md` D-038.
+
+- Branch: feat/retention-reels, cut from main 3c3316a (after merging feat/cheerful-music). No worktree (user preference from the Refattura memories: no worktrees).
+- Spec: docs/superpowers/specs/2026-11-23-retention-reels-design.md (approved 2026-11-23).
+- Setup: Ruling: testing follows CLAUDE.md (no test framework, no TDD scaffolding; verify with typecheck, CLI runs on TD17, renders and frames), so the TDD sub-skill is not loaded and task-done runs `pnpm typecheck` - the repo has no test suite - cost if wrong: regressions caught only by renders and the final review.
+- Pre-flight:
+- T2 -> T3: AlignReport gains `inputs` (T2) consumed by the stale-words check (T3). Consistent.
+- T3 -> T8: visualEvents(plan, timeline) defined in T3, extended in T8. Consistent.
+- T3 -> T13: checkPost returns Promise<Finding[]> so T13 can add the async whisper check. Consistent.
+- T4 -> T6/T7/T8: sceneBox(kind: string, headlineBottom) in brand (no schema dependency). Consistent.
+- T5 -> T6/T7: TimelineBeat.scene with atMs/untilMs in final time. Consistent.
+- T10 -> T11 -> T12: components, AppScene, then the upload gag needs the app scene in state upload. Consistent.
+- Task 1: complete (commits 3c3316a..c160641, tests: pnpm typecheck → Time: 38ms >>> FULL TURBO)
+- Task 2: note: on the tight TD17 voice the b03 pull has no room any more (needs 487 ms over the 400 ms stretch limit) and falls back to a plain transition; expected with tight pauses, the new script of Task 14 decides where triggers go. Pace after tightening 3.29 words/s, as the builder check predicted.
+- Task 2: complete (commits c160641..c447b15, tests: pnpm typecheck → Time: 2.288s )
+- Task 3: Ruling: plan Expected for the style sample listed contrast, stock, intensifier; the port also flags colon and punch on that sample, as Redo does - kept Redo's behavior - cost if wrong: one more warning on such sentences.
+- Task 3: Ruling: question rule accepts digits (not in Redo) so the guideline's own example 'Il TD17? Lo fai tu.' is caught - cost if wrong: a rare false warning on a real question with a number.
+- Task 3: Ruling: post.json is not a render input for ready (caption is not in the video and render writes the status after the file) - cost if wrong: a caption change does not ask for a re-render, which it never needs.
+- Task 3: Ruling: renderPost --scale wrote over out/reel.mp4 and Task 2 committed a half-size TD17 reel; scaled renders now go to packages/pipeline/out/render/, full reel re-rendered and committed - cost if wrong: none, quick checks no longer touch the deliverable.
+- Task 3: Ruling: 'check' was already the tools check command of cli.ts; tools:check now calls tools-check so pipeline check <id> is the post check - cost if wrong: anyone calling cli.ts check directly for tools gets the post usage error.
+- Task 3: complete (commits c447b15..65ec706, tests: pnpm typecheck → Time: 39ms >>> FULL TURBO)
+- Task 4: complete (commits 65ec706..559b7b1, tests: pnpm typecheck → Time: 39ms >>> FULL TURBO)
+- Task 5: complete (commits 559b7b1..f78d606, tests: pnpm typecheck → Time: 38ms >>> FULL TURBO)
+- Task 6: Ruling: notification lines pop one after the other every 8 frames from the scene entry, not on the word that names each line (no per-line word mapping in the schema) - cost if wrong: lines may lead or trail the voice by a beat; a per-line 'at' can be added later.
+- Task 6: Ruling: line estimate moved to brand (estimateLines, HEADLINE_WIDTH) so planner, video and check share it; the planner's own headlineLines now delegates to it - cost if wrong: none, same algorithm.
+- Task 6: complete (commits f78d606..88af73c, tests: pnpm typecheck → Time: 41ms >>> FULL TURBO)
+- Task 7: Ruling: plan defect - a scene kept with 'until' covers later beats whose full-size headline would overlap the card; every covered beat (sceneSpans in schema) now gets the compact headline and the card sits under the lowest of them, in video, planner and later the check - cost if wrong: none found, the spec wants the card under the headline.
+- Task 7: Ruling: gaze at the card uses the existing point target {x, y} (card centre) instead of a new 'card' enum value - no schema change - cost if wrong: none, the video already resolves point targets.
+- Task 7: Ruling: the counter gets one tick at the roll start and a stamp when it lands, not a run of ticks: the 250 ms spacing rule would drop a run - cost if wrong: a less busy counter sound.
+- Task 7: complete (commits 88af73c..dd1200f, tests: pnpm typecheck → Time: 56ms >>> FULL TURBO)
+- Task 8: Ruling: the lab stills are taken 22 frames after the card enters (not at a fixed late frame): with 1.9 s lab beats a later frame falls in the next transition - cost if wrong: none, lab only.
+- Task 8: Ruling: card gap under the headline raised from 24 to 44 px after the lab stills showed the sticker border and tilt touching the last headline line; calendar label moved into its header (it covered the last week) - cost if wrong: about 20 px less card.
+- Task 8: Ruling: scene-box also errors when a card gets less than 200 px (counter, stamp) or 260 px (others) under the headline - cost if wrong: a long headline forces a shorter text, which the scene beats want anyway (4 to 9 words).
+- Task 8: complete (commits dd1200f..3cc0f39, tests: pnpm typecheck → Time: 38ms >>> FULL TURBO)
+- Task 9: Ruling: Refattura has no run instructions in its README; used its package scripts (docker db, prisma migrate deploy which writes no file, seed-admin, seed-review-fixtures, pnpm dev through Envergo) - cost if wrong: none, repo stayed clean.
+- Task 9: Ruling: upload dropzone (disabled without Fatture in Cloud configured) and XML code block (needs company data) are taken from the components, not from screenshots - cost if wrong: small visual differences in those two states, checked by Edoardo on the lab stills.
+- Task 9: Ruling: the reference shows the admin menu (local account is ADMIN); the rebuilt shell leaves out the Amministrazione group a customer never sees - cost if wrong: none.
+- Task 9: complete (commits 3cc0f39..dccee94, tests: pnpm typecheck → Time: 36ms >>> FULL TURBO)
+- Task 10: Ruling: the components are compared with the reference screens on the Task 11 stills, where they are composed into screens, not one by one - cost if wrong: a component mismatch is caught one task later.
+- Task 10: complete (commits dccee94..81ea064, tests: pnpm typecheck → Time: 46ms >>> FULL TURBO)
+- Task 11: Ruling: the app window enters on the first word of its first beat (inline cards on the third): it stays across consecutive app beats, one segment per state - cost if wrong: none found.
+- Task 11: Ruling: at 2x the view is 433 app px wide, so each state frames one region: upload the dropzone (or the files with focus 'files'), processing the counter and badges, review the button, list the date, number and SdI result (the amount column stays out), xml the code - cost if wrong: Edoardo may prefer other regions, a FOCUS map change.
+- Task 11: Ruling: badges show at 24 px (12 px in the app at 2x), under the 28 px minimum of body text; zooming further would cut the rows - cost if wrong: badge text a little small on a phone.
+- Task 11: Ruling: karaoke type shrinks to keep one line when a group of words is long - cost if wrong: smaller words on long groups.
+- Task 11: complete (commits 81ea064..ac5c889, tests: pnpm typecheck → Time: 41ms >>> FULL TURBO)
+- Task 12: Ruling: verified on a temporary copy of TD17 with app beats run through the real planner and a half-size render (frames: hold, toss on 'PDF', landing, files filling), not by adding the gag to the hand-written choreo lab - cost if wrong: render:choreo does not show the upload gag.
+- Task 12: Ruling: the PDF lands at the centre of the app view (APP_DROP_POINT), which is the dropzone only when the upload beat uses focus 'dropzone' - cost if wrong: with another focus the PDF lands on the files list; the TD17 script uses focus dropzone.
+- Task 12: Ruling: the planner's mascot check ignores the pdf prop, tossed into the window on purpose - cost if wrong: none.
+- Task 12: fixed in passing: Task 3's scaled-render file name had lost the post id (PowerShell ate the template literal).
+- Task 12: complete (commits ac5c889..7db8670, tests: pnpm typecheck → Time: 2.422s )
+- Edoardo (mid-plan): the app URL is refattura.it, not app.refattura.it - fixed in the window bar (commit after Task 12).
+- Task 13: Ruling: the true-peak limit is -1 dBTP as the spec says, though the mix targets -1.5: AAC encoding lifts the peak (TD17 measures -1.1) - cost if wrong: none, it passes with margin.
+- Task 13: complete (commits 707cd5f..e9e6e94, tests: pnpm typecheck → Time: 40ms >>> FULL TURBO)
+- Task 14: Ruling: the Meta help page cited by Refattura's guide now serves another article; the Meta statement is sourced from Refattura's published guide (refattura.it/autofattura/meta-ads), checked 2026-11-23 - cost if wrong: Edoardo may want the primary Meta source before publishing.
+- Task 14: Ruling: hook rules enforced by construction in the video (card moving on frame 0, hook words lead the voice) rather than as check errors - cost if wrong: a future change to the Reel could break them silently; the check still bounds hook words.
+- Task 14: Ruling: words.json fingerprints script.json too, so any script edit (even a mascot field) needs a re-align (about 30 s, no new TTS) - cost if wrong: slower iterations.
+- Task 14: warning left: style-uniform (21 short spoken sentences of similar length) - reels are made of short beats; kept as a warning.
+- Task 14: complete (commits e9e6e94..8533084, tests: pnpm typecheck → Time: 40ms >>> FULL TURBO)
+- Final review: fresh reviewer (opus), package review-3c3316a..8533084. No Critical. Review Focus 1-5 pass.
+- Final: Important 1: compact headline over 3 lines overlaps its card (cap in compactHeadlineBottom) - to fix.
+- Final: Important 2: cards and the app window stay over the next scene's paper transition (end at the next beat, not at the transition start) - to fix.
+- Final: Important 3: card text (notification, choice, strike, labels, invoice supplier) not in the style and supplier checks - to fix.
+- Final: Ruling: re-graded Important - `ready` sets ready-for-review even on approved or published posts, against CLAUDE.md (the human decides approved and rejected) - to fix.
+- Final: Ruling: re-graded Important - render freshness by file times breaks on another PC (clone and LFS set arbitrary times; Edoardo continues from another PC) - to fix with a render fingerprint.
+- Final: Ruling: app scene sound (swish on every state, no sting on Inviata), app data tied to one reel (hard-coded dates, invoice number mismatch with the hook) and the camera jump are folded into the product-scene redraw Edoardo asked for (vertical UI cards, no camera), not fixed as minors - cost if wrong: none, the code is replaced.
+- Final: fixed Important 1 (headline over 3 lines) - temp post with a 4-line compact headline: headline-lines error; cardBoxFor shared by video, planner and check. typecheck green.
+- Final: fixed Important 2 (cards over the next transition) - SceneLayer ends cards and the app window at the next transition start or the closing; verified on the TD17 frames after the redraw.
+- Final: fixed Important 3 (card text unchecked) - temp post: 'davvero' in a notification line gives style-intensifier on card b06, AWS on the invoice gives the supplier warning.
+- Final: fixed re-graded Important (ready over approved) - temp post with status approved: ready refuses.
+- Final: fixed re-graded Important (freshness by file times) - render writes out/render.json with input fingerprints, ready compares them; verified on the TD17 render.
+- Final: minor (deferred): check skips render checks silently on a stale render (add a render-stale warning).
+- Final: minor (deferred): pauses split by a click are cut only in their first piece; merge gaps under 80 ms in tightenCuts and the long-pause check.
+- Final: minor (deferred): --tempo is not kept in words.json inputs and NaN passes the range check.
+- Final: minor (deferred): checkPost throws instead of reporting stale-words when a beat was added before re-aligning.
+- Final: minor (deferred): the question rule's \p{Lu} with the i flag also matches lowercase (inherited from Redo, fix there too).
+- Edoardo (after the review): product scene redrawn as vertical app cards instead of the cropped desktop app with a camera - done in 2 commits after the fix pass; spec section 4 updated.

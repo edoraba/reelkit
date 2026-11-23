@@ -52,6 +52,10 @@ export interface AlignReport {
   heardRatio: number;
   /** Script words not heard, or heard as something else: candidates for a pronunciation fix. */
   issues: Array<{ index: number; word: string; heard?: string }>;
+  /** Posts: fingerprint of voice.raw.wav and script.json, for the stale check (D-038). */
+  inputs?: string;
+  /** Posts: what the tightening did, raw time (D-038). */
+  tightened?: { cuts: number; removedMs: number; tempo: number };
 }
 
 interface Heard {

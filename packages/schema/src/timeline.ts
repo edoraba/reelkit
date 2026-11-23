@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { MascotPlan } from './mascot';
 import { MouthCue } from './mouth';
 import { PostId } from './post';
+import { Scene } from './scene';
 
 /**
  * Resolved timeline of a reel: the script with every timing filled in by the alignment.
@@ -16,6 +17,8 @@ export const TimelineBeat = Span.extend({
   pose: z.string().optional(),
   /** Screen units of the beat ("TD17,"), timed on the words the voice says for them. */
   units: z.array(Span.extend({ text: z.string() })),
+  /** The explainer scene entering in this beat, with when it enters and leaves (D-038). */
+  scene: Scene.and(z.object({ atMs: z.number(), untilMs: z.number() })).optional(),
 });
 export type TimelineBeat = z.infer<typeof TimelineBeat>;
 
