@@ -21,18 +21,22 @@ const MONTHS = [
   'dicembre',
 ];
 const DAYS = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+/** Grid geometry: the header, then one row of days every ROW px. */
+const HEADER = 96;
+const ROW = 44;
+const PAD = 24;
 
-/** A month page; the day gets circled by hand, the label under it. */
+/** A month page; the day gets circled by hand and the label shows in the header. */
 export const Calendar: React.FC<
   SceneProps<Extract<Scene, { kind: 'calendar' }>> & { year: number }
 > = ({ scene, box, p, local, exitIn, year }) => {
   const month = Math.max(0, MONTHS.indexOf(scene.month.toLowerCase()));
   const first = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
   const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const w = Math.min(box.w, 640);
-  const cell = (w - 48) / 7;
+  const w = Math.min(box.w, 680);
+  const cell = (w - 2 * PAD) / 7;
   const rows = Math.ceil((first + days) / 7);
-  const h = Math.min(box.h, 96 + rows * (cell * 0.62) + 70);
+  const h = Math.min(box.h, HEADER + 30 + rows * ROW + 16);
   const circle = ramp(onTwos(local), 10, 10);
   const target = first + scene.day - 1;
   return (
@@ -47,28 +51,37 @@ export const Calendar: React.FC<
       <div
         style={{
           position: 'absolute',
-          left: 24,
-          right: 24,
+          left: PAD,
+          right: PAD,
           top: 18,
           display: 'flex',
           justifyContent: 'space-between',
-          ...body,
-          fontWeight: 800,
-          fontSize: 40,
-          color: card.ink,
-          textTransform: 'capitalize',
+          alignItems: 'baseline',
+          gap: 16,
         }}
       >
-        <span>{MONTHS[month]}</span>
-        <span style={{ ...mono, fontSize: 30, color: card.pencil }}>{year}</span>
+        <span
+          style={{
+            ...body,
+            fontWeight: 800,
+            fontSize: 40,
+            color: card.ink,
+            textTransform: 'capitalize',
+          }}
+        >
+          {MONTHS[month]} <span style={{ ...mono, fontSize: 28, color: card.pencil }}>{year}</span>
+        </span>
+        <span style={{ ...body, fontWeight: 700, fontSize: 32, color: p.pill, opacity: circle }}>
+          {scene.label}
+        </span>
       </div>
       {DAYS.map((d, i) => (
         <div
           key={i}
           style={{
             position: 'absolute',
-            top: 76,
-            left: 24 + i * cell,
+            top: HEADER - 20,
+            left: PAD + i * cell,
             width: cell,
             textAlign: 'center',
             ...mono,
@@ -81,36 +94,35 @@ export const Calendar: React.FC<
       ))}
       {Array.from({ length: days }, (_, d) => {
         const i = first + d;
-        const x = 24 + (i % 7) * cell;
-        const y = 110 + Math.floor(i / 7) * cell * 0.62;
         const hit = i === target;
         return (
           <div
             key={d}
             style={{
               position: 'absolute',
-              left: x,
-              top: y,
+              left: PAD + (i % 7) * cell,
+              top: HEADER + 16 + Math.floor(i / 7) * ROW,
               width: cell,
               textAlign: 'center',
               fontFamily: headlineFamily,
               fontWeight: 800,
               fontSize: 30,
+              lineHeight: `${ROW - 8}px`,
               color: hit ? p.pill : card.ink,
             }}
           >
             {d + 1}
             {hit && (
               <svg
-                width={cell + 24}
-                height={cell * 0.62 + 18}
-                style={{ position: 'absolute', left: -12, top: -12, overflow: 'visible' }}
+                width={cell + 16}
+                height={ROW + 8}
+                style={{ position: 'absolute', left: -8, top: -6, overflow: 'visible' }}
               >
                 <ellipse
-                  cx={(cell + 24) / 2}
-                  cy={(cell * 0.62 + 18) / 2}
-                  rx={cell / 2 + 6}
-                  ry={cell * 0.31 + 6}
+                  cx={(cell + 16) / 2}
+                  cy={(ROW + 8) / 2 - 2}
+                  rx={cell / 2 + 4}
+                  ry={ROW / 2 + 2}
                   fill="none"
                   stroke={card.red}
                   strokeWidth={5}
@@ -118,28 +130,13 @@ export const Calendar: React.FC<
                   pathLength={1}
                   strokeDasharray={1}
                   strokeDashoffset={1 - circle}
-                  transform={`rotate(-8 ${(cell + 24) / 2} ${(cell * 0.62 + 18) / 2})`}
+                  transform={`rotate(-8 ${(cell + 16) / 2} ${(ROW + 8) / 2})`}
                 />
               </svg>
             )}
           </div>
         );
       })}
-      <div
-        style={{
-          position: 'absolute',
-          left: 24,
-          right: 24,
-          bottom: 18,
-          ...body,
-          fontWeight: 700,
-          fontSize: 34,
-          color: card.ink,
-          opacity: circle,
-        }}
-      >
-        {scene.label}
-      </div>
     </PaperCard>
   );
 };

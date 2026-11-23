@@ -1,7 +1,15 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import {
+  compactHeadline,
+  compactHeadlineBottom,
+  estimateLines,
+  safeZone,
+  sceneBox,
+} from '@reelkit/brand';
+import {
   MascotPlan,
   MouthTrack,
+  sceneSpans,
   SUPPLIER_GUIDES,
   UNCOVERED_SUPPLIERS,
   wordsOf,
@@ -45,6 +53,8 @@ export const RULES = {
 } as const;
 
 const EM_DASH = String.fromCharCode(0x2014);
+/** Top of the mascot's roll at rest (D-032 geometry). */
+const MASCOT_TOP = 1172;
 
 /** Times (final, ms) when something new happens on screen besides the headline. */
 export function visualEvents(plan: MascotPlan | undefined, timeline: ReelTimeline): number[] {
@@ -53,6 +63,8 @@ export function visualEvents(plan: MascotPlan | undefined, timeline: ReelTimelin
     if (i > 0 && b.palette !== timeline.beats[i - 1]!.palette) events.push(b.startMs);
   });
   for (const g of plan?.gags ?? []) if (g.source === 'script') events.push(g.fromMs);
+  // Explainer scenes entering, and every state of the product scene (D-038).
+  for (const b of timeline.beats) if (b.scene) events.push(b.scene.atMs);
   return events.sort((a, b) => a - b);
 }
 
@@ -110,11 +122,8 @@ export async function checkPost(id: string): Promise<Finding[]> {
   if (!last.say.toLowerCase().includes('refattura.it')) {
     error('cta', 'the last beat must send to "refattura.it"', last.id);
   }
-  const scenes = beats.filter((b) => (b as { scene?: { kind: string } }).scene);
-  if (
-    post.goal === 'signup' &&
-    !scenes.some((b) => (b as { scene?: { kind: string } }).scene?.kind === 'app')
-  ) {
+  const scenes = beats.filter((b) => b.scene);
+  if (post.goal === 'signup' && !scenes.some((b) => b.scene?.kind === 'app')) {
     error('signup-no-app', 'a signup reel needs the product scene (`scene.kind: "app"`)');
   }
   for (const b of scenes) {
@@ -161,6 +170,36 @@ export async function checkPost(id: string): Promise<Finding[]> {
     );
   }
 
+  // Scene cards: inside the safe zone, above the mascot, with room under the headline.
+  const compactBottom = (say: string) =>
+    compactHeadlineBottom(estimateLines(say, compactHeadline.charWidth));
+  for (const { owner, last: end } of sceneSpans(beats)) {
+    const scene = beats[owner]!.scene!;
+    const bottom = Math.max(...beats.slice(owner, end + 1).map((b) => compactBottom(b.say)));
+    const box = sceneBox(scene.kind, bottom);
+    const id = beats[owner]!.id;
+    const minH = scene.kind === 'counter' || scene.kind === 'stamp' ? 200 : 260;
+    if (box.h < minH) {
+      error(
+        'scene-box',
+        `the ${scene.kind} card gets ${box.h} px under the headline, at least ${minH}: shorten the text`,
+        id,
+      );
+    }
+    const out =
+      box.x < safeZone.left ||
+      box.x + box.w > 1080 - safeZone.right ||
+      box.y < safeZone.top ||
+      box.y + box.h > 1920 - safeZone.bottom;
+    if (out) error('scene-box', `the ${scene.kind} card leaves the safe zone`, id);
+    if (box.y + box.h > MASCOT_TOP) {
+      error(
+        'scene-box',
+        `the ${scene.kind} card reaches the mascot (bottom ${box.y + box.h}, mascot top ${MASCOT_TOP})`,
+        id,
+      );
+    }
+  }
   // Sources behind the regulatory statements.
   if (post.sources.length === 0) error('sources', 'no official source in post.json');
   for (const s of post.sources) {

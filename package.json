@@ -29,7 +29,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "postinstall": "simple-git-hooks",
-    "render:choreo": "pnpm --filter @reelkit/video render:choreo"
+    "render:choreo": "pnpm --filter @reelkit/video render:choreo",
+    "render:scenes": "pnpm --filter @reelkit/video render:scenes"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec tsx scripts/guard.ts",

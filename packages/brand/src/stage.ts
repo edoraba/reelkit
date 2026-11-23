@@ -20,8 +20,8 @@ export const compactHeadline = { size: 76, line: 82, maxLines: 3, charWidth: 37 
 export const appWindow: Box = { x: 64, y: 560, w: 866, h: 600 };
 export const karaokeLine = { y: 470, size: 72 } as const;
 
-/** Space between the headline and a card. */
-const GAP = 24;
+/** Space between the headline and a card: the sticker border and the tilt need room. */
+const GAP = 44;
 /** Height caps of the inline cards: counter and stamp are short, the others can be taller. */
 const SHORT_KINDS = new Set(['counter', 'stamp']);
 

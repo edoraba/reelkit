@@ -296,7 +296,15 @@ export const Reel: React.FC<ReelProps> = (props) => {
           <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="front" alt={alt} />
         </>
       ) : (
-        pass('all')
+        <>
+          {pass('all')}
+          <SceneLayer
+            beats={beats}
+            palette={palette}
+            toFrame={toFrame}
+            year={Number(postId.slice(0, 4))}
+          />
+        </>
       )}
       {headlines.map(({ b, p, from, duration, pulseAt }) => (
         <Sequence key={b.id} from={from} durationInFrames={duration}>

@@ -31,8 +31,8 @@ export const Invoice: React.FC<SceneProps<Extract<Scene, { kind: 'invoice' }>>> 
           : 'transparent',
       }}
     >
-      <span style={{ ...mono, fontSize: 26, color: card.pencil }}>{label}</span>
-      <span style={{ ...mono, fontSize: 32, color: card.ink, fontWeight: 500 }}>{value}</span>
+      <span style={{ ...mono, fontSize: 28, color: card.pencil }}>{label}</span>
+      <span style={{ ...mono, fontSize: 34, color: card.ink, fontWeight: 500 }}>{value}</span>
     </div>
   );
   return (

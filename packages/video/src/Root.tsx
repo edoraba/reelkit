@@ -36,6 +36,7 @@ import {
 import { Reel, reelDefaults, reelDuration } from './compositions/Reel';
 import { AlignCheck, alignCheckDefaults } from './lab/AlignCheck';
 import { choreoLabProps, MascotPoseSheet, MASCOT_POSE_SHEET } from './lab/ChoreoLab';
+import { scenesLabProps } from './lab/ScenesLab';
 import { Proposal, PROPOSALS } from './lab/Proposals';
 import { StyleLab, STYLE_SHEETS, styleSheetHeight } from './lab/StyleLab';
 import { StyleMotionLab, STYLE_MOTION_DURATION } from './lab/StyleMotionLab';
@@ -51,6 +52,15 @@ export const RemotionRoot: React.FC = () => (
       height={formats.reel.height}
       defaultProps={reelDefaults}
       calculateMetadata={({ props }) => ({ durationInFrames: reelDuration(props) })}
+    />
+    <Composition
+      id="ScenesLab"
+      component={Reel}
+      durationInFrames={reelDuration(scenesLabProps)}
+      fps={formats.reel.fps}
+      width={formats.reel.width}
+      height={formats.reel.height}
+      defaultProps={scenesLabProps}
     />
     <Composition
       id="ChoreoLab"
