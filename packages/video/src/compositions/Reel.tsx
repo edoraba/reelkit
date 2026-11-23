@@ -21,7 +21,7 @@ import { PaletteBackdrop, type MotifReaction } from '../lab/cutouts/PaletteBoard
 import { CutoutStickerFilter } from '../lab/cutouts/paper';
 import { DEFAULT_TYPE } from '../lab/cutouts/scenes';
 import { PaperIn, type TransitionKind } from '../lab/cutouts/transitions';
-import { InvoiceRoll } from '../mascot/InvoiceRoll';
+import { InvoiceRoll, type TalkSpan } from '../mascot/InvoiceRoll';
 import { poses, type PoseName } from '../mascot/poses';
 import { mascotAt } from '../mascot/choreo';
 import { MascotLayer } from './reel/MascotLayer';
@@ -168,7 +168,12 @@ export const Reel: React.FC<ReelProps> = (props) => {
   const op = props.outro ? palette(props.outro.palette) : undefined;
   const inOutro = outroFrom !== undefined && frame >= outroFrom + 4;
   const cp = inOutro && op ? op : (current?.p ?? palette('blu'));
-  const talk = speech.map((s) => ({ from: toFrame(s.startMs), to: toFrame(s.endMs) }));
+  // Lip sync when the post has mouth.json; otherwise the mouth flaps inside the speech stretches.
+  const talk: TalkSpan[] = props.mouth
+    ? props.mouth
+        .filter((c) => c.shape !== 'X')
+        .map((c) => ({ from: toFrame(c.startMs), to: toFrame(c.endMs), shape: c.shape }))
+    : speech.map((s) => ({ from: toFrame(s.startMs), to: toFrame(s.endMs) }));
   const altBeat = plan?.alternate && beats.find((b) => b.id === plan.alternate!.beat);
   const alt =
     plan?.alternate && altBeat
