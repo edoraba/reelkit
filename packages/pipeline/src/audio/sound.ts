@@ -163,6 +163,9 @@ function wants(t: ReelTimeline): Want[] {
       if (s.pick) add('pop', s.atMs + ms(20), `choice ${s.pick.toUpperCase()}`);
     } else {
       add('swish', s.atMs, `${s.kind} card`);
+      // The product scene: the click on the create button, the autofatture sent (D-038).
+      if (s.kind === 'app' && s.state === 'review') add('pop', s.atMs + ms(30), 'create button');
+      if (s.kind === 'app' && s.state === 'list') add('sting', s.atMs + ms(8), 'autofatture sent');
     }
   } // Closing: the card lands, the logo chimes.
   if (t.outro) {

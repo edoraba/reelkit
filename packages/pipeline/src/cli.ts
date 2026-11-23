@@ -248,7 +248,7 @@ async function main(): Promise<void> {
       if (errors > 0 || stale) {
         if (stale)
           console.log(
-            `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} is newer than out/reel.mp4`}, run \`pipeline render ${id}\``,
+            `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}, run \`pipeline render ${id}\``,
           );
         console.log(`not ready: status stays ${loadPost(id).post.status}`);
         process.exitCode = 1;

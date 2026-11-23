@@ -1,39 +1,33 @@
-import { Copy, Download, X } from 'lucide-react';
 import { demoMonth } from '../data';
-import { Button, c, text } from '../ui';
+import { c, Card, text } from '../ui';
+import { Page, PageTitle } from './Upload';
 
 /** A few lines of the TD17 XML, colored as the app's preview: tags blue, values green. */
-const LINES: Array<[number, string, string?, string?]> = [
-  [0, 'FatturaElettronicaHeader'],
-  [1, 'IdTrasmittente'],
-  [2, 'IdPaese', 'IT'],
-  [2, 'IdCodice', demoMonth.buyer.piva],
-  [1, '/IdTrasmittente'],
-  [0, '/FatturaElettronicaHeader'],
-  [0, 'FatturaElettronicaBody'],
-  [1, 'DatiGeneraliDocumento'],
-  [2, 'TipoDocumento', 'TD17'],
-  [2, 'Divisa', 'EUR'],
-  [2, 'Data', '2026-11-02'],
-  [2, 'Numero', '42/AF'],
-  [1, '/DatiGeneraliDocumento'],
-  [1, 'DatiRiepilogo'],
-  [2, 'AliquotaIVA', '22.00'],
-  [2, 'ImponibileImporto', '1240.00'],
-  [2, 'Imposta', '272.80'],
-  [1, '/DatiRiepilogo'],
+const LINES: Array<[number, string, string?]> = [
+  [0, 'DatiGeneraliDocumento'],
+  [1, 'TipoDocumento', 'TD17'],
+  [1, 'Divisa', 'EUR'],
+  [1, 'Data', '2026-11-02'],
+  [1, 'Numero', '42/AF'],
+  [0, '/DatiGeneraliDocumento'],
+  [0, 'DatiRiepilogo'],
+  [1, 'AliquotaIVA', '22.00'],
+  [1, 'ImponibileImporto', '500.00'],
+  [1, 'Imposta', '110.00'],
+  [0, '/DatiRiepilogo'],
 ];
 
-/** "Anteprima XML": the full-screen dialog with pills and the colored code block. */
+/** "Anteprima XML": the pills of the invoice and the colored code, line by line. */
 export const Xml: React.FC<{ local: number }> = ({ local }) => {
-  const shown = Math.min(LINES.length, Math.floor(local / 2) + 4);
+  const shown = Math.min(LINES.length, Math.floor(local / 2) + 3);
+  const inv = demoMonth.invoices[0]!;
   const pill = (label: string) => (
     <span
       style={{
-        ...text(12, 500, c.mutedForeground),
+        ...text(11, 500, c.mutedForeground),
         background: c.muted,
         borderRadius: 999,
-        padding: '3px 10px',
+        padding: '2px 8px',
       }}
     >
       {label}
@@ -47,40 +41,23 @@ export const Xml: React.FC<{ local: number }> = ({ local }) => {
     </>
   );
   return (
-    <div
-      style={{
-        background: c.card,
-        border: `1px solid ${c.border}`,
-        borderRadius: 8,
-        padding: 20,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 14,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={text(16, 600)}>Anteprima XML</span>
-        {pill('#FBADS-118204')}
-        {pill('Meta Platforms Ireland')}
-        {pill('1.240,00 EUR')}
-        {pill('02/11/2026')}
-        <X size={16} color={c.mutedForeground} style={{ marginLeft: 'auto' }} />
+    <Page>
+      <PageTitle title="Anteprima XML" />
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {pill(`#${inv.number}`)}
+        {pill(inv.supplier)}
       </div>
-      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 13, color: c.mutedForeground }}>
-        File: IT{demoMonth.buyer.piva}_k3x9q2.xml
-      </span>
-      <div
+      <Card
         style={{
+          padding: 12,
           background: c.muted,
-          borderRadius: 8,
-          padding: 16,
           fontFamily: "'DM Mono', monospace",
-          fontSize: 13,
-          lineHeight: 1.7,
+          fontSize: 12,
+          lineHeight: 1.6,
         }}
       >
         {LINES.slice(0, shown).map(([depth, name, value], i) => (
-          <div key={i} style={{ paddingLeft: depth * 20 }}>
+          <div key={i} style={{ paddingLeft: depth * 16, whiteSpace: 'nowrap' }}>
             {tag(name)}
             {value !== undefined && (
               <>
@@ -90,13 +67,7 @@ export const Xml: React.FC<{ local: number }> = ({ local }) => {
             )}
           </div>
         ))}
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <Button icon={<Copy size={16} />}>Copia</Button>
-        <Button variant="primary" icon={<Download size={16} />}>
-          Scarica XML
-        </Button>
-      </div>
-    </div>
+      </Card>
+    </Page>
   );
 };

@@ -40,7 +40,8 @@ export const demoMonth: {
       country: 'Irlanda',
       number: 'FBADS-118204',
       date: '02/11/2026',
-      amount: 1240,
+      // The same invoice as the hook card of TD17 (500 euro of ads, 110 of VAT).
+      amount: 500,
       currency: 'EUR',
       td: 'TD17',
       autofattura: '42/AF',

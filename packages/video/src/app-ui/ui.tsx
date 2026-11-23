@@ -129,10 +129,13 @@ export const Stepper: React.FC<{ step: 1 | 2 }> = ({ step }) => {
 };
 
 /** The PDF dropzone: 160 px, dashed 2 px border, upload icon in a blue tint circle. */
-export const Dropzone: React.FC<{ hover?: number }> = ({ hover = 0 }) => (
+export const Dropzone: React.FC<{ hover?: number; height?: number }> = ({
+  hover = 0,
+  height = 160,
+}) => (
   <div
     style={{
-      height: 160,
+      height,
       borderRadius: 12,
       border: `2px dashed ${hover > 0 ? c.primary : c.input}`,
       background:

@@ -1,18 +1,18 @@
 import { appWindow, type CutoutPalette } from '@reelkit/brand';
+import { SCALE } from './canvas';
 import type { AppState } from '@reelkit/schema';
 import { useCurrentFrame } from 'remotion';
 import { CutoutStickerFilter } from '../lab/cutouts/paper';
+import { onTwos, pop } from '../lab/cutouts/geometry';
 import { cardMotion } from '../scenes/kit/Card';
-import { AppShell, APP_SIZE, type AppPage } from './AppShell';
-import { demoMonth } from './data';
 import { List } from './screens/List';
 import { Processing } from './screens/Processing';
 import { Review } from './screens/Review';
-import { Upload } from './screens/Upload';
+import { DROPZONE_CENTRE, Upload } from './screens/Upload';
 import { Xml } from './screens/Xml';
 import { c } from './ui';
 
-/** One state of the app window, from its frame (relative to the window's start). */
+/** One state of the product scene, from its frame (relative to the scene's start). */
 export interface AppSegment {
   state: AppState;
   focus?: string;
@@ -21,113 +21,57 @@ export interface AppSegment {
   dropAt?: number;
 }
 
-const BAR = 40;
-const VIEW = { w: appWindow.w, h: appWindow.h - BAR };
-/** The app at about 2x: body text 14 px becomes 28 px on the frame (D-038). */
-const ZOOM = 2;
-const OVERVIEW = Math.min(VIEW.w / APP_SIZE.w, VIEW.h / APP_SIZE.h);
-/** Flight of the PDF the mascot tosses, ms: it lands as the files appear (D-038). */
+/**
+ * The product scene (D-038, redrawn on Edoardo's call): not the desktop app cropped by a
+ * camera, but cards drawn for the vertical frame with the app's own look (tokens, components,
+ * labels), one composition per state (canvas.ts for the geometry).
+ */
+export { CANVAS, SCALE } from './canvas';
+/** Flight of the PDF the mascot tosses, ms: it lands as the files appear. */
 export const TOSS_MS = 400;
-/** Where the dropzone sits on the frame once the camera frames it: the view centre. */
+/** Where the dropzone of the upload card sits on the frame: the PDF flies there. */
 export const APP_DROP_POINT = {
-  x: appWindow.x + VIEW.w / 2,
-  y: appWindow.y + BAR + VIEW.h / 2,
+  x: appWindow.x + DROPZONE_CENTRE.x * SCALE,
+  y: appWindow.y + DROPZONE_CENTRE.y * SCALE,
 } as const;
-const MOVE = 14;
-const HOLD = 8;
 
-const PAGE: Record<AppState, AppPage> = {
-  upload: 'Elabora',
-  processing: 'Elabora',
-  review: 'Revisione',
-  list: 'Fatture',
-  xml: 'Fatture',
+/** Frames for a state's card to slide in over the previous one. */
+const SWAP = 8;
+
+const Screen: React.FC<{ seg: AppSegment; local: number }> = ({ seg, local }) => {
+  switch (seg.state) {
+    case 'upload':
+      return <Upload local={local} dropAt={seg.dropAt ?? 10} />;
+    case 'processing':
+      return <Processing local={local} />;
+    case 'review':
+      return <Review local={local} />;
+    case 'xml':
+      return <Xml local={local} />;
+    default:
+      return <List local={local} />;
+  }
 };
-
-/** Where the camera looks, app CSS px, by state and focus. */
-const FOCUS: Record<string, { x: number; y: number }> = {
-  // Upload: the dropzone while the PDFs land, or the file rows with their checks.
-  upload: { x: 560, y: 560 },
-  'upload:dropzone': { x: 840, y: 460 },
-  'upload:files': { x: 560, y: 560 },
-  // Processing: the counter and the badges, on the right of the card.
-  processing: { x: 1224, y: 330 },
-  review: { x: 1224, y: 250 },
-  'review:button': { x: 1224, y: 160 },
-  'review:row': { x: 560, y: 360 },
-  // List: amount, date, autofattura number and the SdI result.
-  list: { x: 1080, y: 380 },
-  'list:badge': { x: 1080, y: 380 },
-  xml: { x: 520, y: 380 },
-};
-
-interface Cam {
-  x: number;
-  y: number;
-  s: number;
-}
-
-const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const overview: Cam = { x: APP_SIZE.w / 2, y: APP_SIZE.h / 2, s: OVERVIEW };
-
-function target(seg: AppSegment): Cam {
-  const f = FOCUS[`${seg.state}:${seg.focus ?? ''}`] ?? FOCUS[seg.state]!;
-  // Keep the view inside the app.
-  const hw = VIEW.w / ZOOM / 2;
-  const hh = VIEW.h / ZOOM / 2;
-  return {
-    x: Math.min(APP_SIZE.w - hw, Math.max(hw, f.x)),
-    y: Math.min(APP_SIZE.h - hh, Math.max(hh, f.y)),
-    s: ZOOM,
-  };
-}
-
-function camera(segments: AppSegment[], local: number): Cam {
-  let from = overview;
-  let cam = overview;
-  segments.forEach((seg, i) => {
-    if (local < seg.from) return;
-    const start = seg.from + (i === 0 ? HOLD : 0);
-    const k = ease(Math.min(1, Math.max(0, (local - start) / MOVE)));
-    const to = target(seg);
-    from = i === 0 ? overview : target(segments[i - 1]!);
-    cam = {
-      x: from.x + (to.x - from.x) * k,
-      y: from.y + (to.y - from.y) * k,
-      s: from.s + (to.s - from.s) * k,
-    };
-  });
-  return cam;
-}
 
 /**
- * The Refattura app in a cut-paper window (D-038): the window enters once and stays across
- * consecutive app beats, the screens change with the app's own motion and a camera eases
- * from the overview to the region the voice talks about.
+ * The product scene: the sheet enters once and stays across consecutive app beats; every
+ * state slides its card in on top of the previous one, as the app moves between pages.
  */
 export const AppScene: React.FC<{
   segments: AppSegment[];
   duration: number;
   p: CutoutPalette;
-}> = ({ segments, duration, p: _p }) => {
+}> = ({ segments, duration }) => {
   const frame = useCurrentFrame();
-  const local = frame;
-  const seg = [...segments].reverse().find((s) => local >= s.from) ?? segments[0]!;
-  const segLocal = local - seg.from;
-  const m = cardMotion(local, duration - local);
-  const cam = camera(segments, local);
-  const screen =
-    seg.state === 'upload' ? (
-      <Upload local={segLocal} dropAt={seg.dropAt ?? 10} />
-    ) : seg.state === 'processing' ? (
-      <Processing local={segLocal} />
-    ) : seg.state === 'review' ? (
-      <Review local={segLocal} />
-    ) : seg.state === 'xml' ? (
-      <Xml local={segLocal} />
-    ) : (
-      <List local={segLocal} />
-    );
+  let index = 0;
+  segments.forEach((s, i) => {
+    if (frame >= s.from) index = i;
+  });
+  const seg = segments[index]!;
+  const prev = index > 0 ? segments[index - 1] : undefined;
+  const local = frame - seg.from;
+  const m = cardMotion(frame, duration - frame);
+  const k = prev ? pop(onTwos(local), 0, SWAP) : 1;
   return (
     <div
       style={{
@@ -142,86 +86,43 @@ export const AppScene: React.FC<{
     >
       <svg width={0} height={0} style={{ position: 'absolute' }}>
         <defs>
-          <CutoutStickerFilter id="appWindow" frame={frame} border={8} />
+          <CutoutStickerFilter id="appSheet" frame={frame} border={8} />
         </defs>
       </svg>
+      {/* The paper sheet the app cards sit on: it gives them the sticker border of the reel. */}
       <div
         style={{
           position: 'absolute',
-          inset: -6,
+          inset: -10,
+          borderRadius: 24,
           background: c.card,
-          borderRadius: 22,
-          filter: 'url(#appWindow)',
+          filter: 'url(#appSheet)',
         }}
       />
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderRadius: 16,
-          overflow: 'hidden',
-          background: c.background,
-        }}
-      >
-        <div
-          style={{
-            height: BAR,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '0 16px',
-            background: c.card,
-            borderBottom: `1px solid ${c.border}`,
-          }}
-        >
-          {[c.danger, c.warning, c.success].map((color) => (
-            <span
-              key={color}
-              style={{ width: 12, height: 12, borderRadius: 6, background: color, opacity: 0.8 }}
-            />
-          ))}
-          <span
-            style={{
-              marginLeft: 12,
-              padding: '4px 14px',
-              borderRadius: 999,
-              background: c.muted,
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 16,
-              color: c.mutedForeground,
-            }}
-          >
-            {/* The app lives on refattura.it itself (Edoardo, 2026-11-23). */}
-            refattura.it
-          </span>
-        </div>
-        <div
-          style={{
-            position: 'absolute',
-            top: BAR,
-            left: 0,
-            width: VIEW.w,
-            height: VIEW.h,
-            overflow: 'hidden',
-          }}
-        >
+      <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 16 }}>
+        {prev && k < 1 && (
           <div
             style={{
               position: 'absolute',
-              left: 0,
-              top: 0,
+              inset: 0,
+              transform: `scale(${SCALE})`,
               transformOrigin: '0 0',
-              transform: `translate(${VIEW.w / 2 - cam.x * cam.s}px, ${VIEW.h / 2 - cam.y * cam.s}px) scale(${cam.s})`,
+              opacity: 1 - k,
             }}
           >
-            <AppShell
-              page={PAGE[seg.state]}
-              org={demoMonth.buyer.name}
-              counters={{ Revisione: seg.state === 'review' ? 5 : 1 }}
-            >
-              {screen}
-            </AppShell>
+            <Screen seg={prev} local={frame - prev.from} />
           </div>
+        )}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            transform: `translateY(${(1 - k) * 60}px) scale(${SCALE})`,
+            transformOrigin: '0 0',
+            opacity: Math.min(1, k * 1.4),
+          }}
+        >
+          <Screen seg={seg} local={local} />
         </div>
       </div>
     </div>
