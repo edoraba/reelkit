@@ -99,6 +99,7 @@ const SFX: Record<string, string> = {
   stamp: 'stamp',
   type: 'typing',
   send: 'swish',
+  upload: 'swish',
   water: 'water',
   hide: 'whoosh-soft',
   scissors: 'snip',
@@ -117,6 +118,7 @@ const PROP_OF: Partial<Record<string, PropKind>> = {
   stamp: 'stamp',
   type: 'calculator',
   send: 'letter',
+  upload: 'pdf',
   inspect: 'magnifier',
   water: 'wateringCan',
 };
@@ -418,6 +420,11 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
     const c = cardOf(t);
     return c ? { x: Math.round(c.x + c.w / 2), y: Math.round(c.y + c.h / 2) } : undefined;
   };
+  /** The beat is under the product scene window (D-038). */
+  const inApp = (u?: BeatTime) => {
+    const sp = u ? spanOf(u) : undefined;
+    return !!sp && times[sp.owner]!.beat.scene!.kind === 'app';
+  };
   /** What the mascot must stay under: the headline, or the card when one is on screen. */
   const obstacleBottom = (t: BeatTime) => {
     const c = cardOf(t);
@@ -502,6 +509,14 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
       const from = Math.max(sh(t.startMs), t === s.beats[0] ? sceneReady : 0);
       const to = sh(t.endMs);
       cues.push({ atMs: from, pose: t.beat.mascot?.pose ?? 'neutral', eyes: 'open', lean: 0 });
+      // The app window takes the frame: the mascot steps to the right end of the lane for the
+      // whole product scene and comes back to the middle after it (D-038).
+      const prevBeat = times[times.indexOf(t) - 1];
+      if (inApp(t) !== inApp(prevBeat)) {
+        walkTo(from, inApp(t) ? LIMITS.laneMax : 540, 'front', {
+          deadline: Math.min(nextGesture(from), to),
+        });
+      }
       const action = t.beat.mascot?.action;
       if (!action) continue;
       const deadline = Math.min(nextGesture(from), to);
@@ -515,6 +530,14 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
           problems.push(
             `beat ${id}: stamp at "${t.beat.mascot?.at}" comes before the highlighted word`,
           );
+          continue;
+        }
+      }
+      if (action === 'upload') {
+        const span = spanOf(t);
+        const sc = span ? times[span.owner]!.beat.scene : undefined;
+        if (sc?.kind !== 'app' || sc.state !== 'upload') {
+          problems.push(`beat ${id}: upload needs the app scene in state upload on screen`);
           continue;
         }
       }
@@ -564,7 +587,7 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         cues.push({ atMs: at, pose: 'hold', eyes: 'closed', lean: 0 });
       } else if (action === 'type') {
         cues.push({ atMs: from, pose: 'type', eyes: 'half', lean: 2 });
-      } else if (action === 'send') {
+      } else if (action === 'send' || action === 'upload') {
         cues.push({ atMs: from, pose: 'hold', eyes: 'open', lean: 0 });
         cues.push({ atMs: at, pose: 'arms-up', eyes: 'happy', lean: 0 });
       } else if (action === 'inspect') {
@@ -575,7 +598,8 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         gaze.push({ atMs: at, target: cardCentre(t) ?? 'headline' });
       }
       if (prop) {
-        const until = action === 'send' ? at : Math.min(to, nextGesture(from));
+        const until =
+          action === 'send' || action === 'upload' ? at : Math.min(to, nextGesture(from));
         props.push({ fromMs: from, toMs: until, hand: 'right', prop });
       }
       gags.push({
@@ -610,7 +634,8 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
       (m): m is MotifSpot & { lane: NonNullable<MotifSpot['lane']> } =>
         !!m.lane && m.lane.interactions.some((i) => i === 'lean' || i === 'tickle' || i === 'hide'),
     );
-    const sceneFree = !scriptGag && w?.trigger !== 'pull' && !inAlt(sceneReady, sceneEnd);
+    const sceneFree =
+      !scriptGag && w?.trigger !== 'pull' && !inAlt(sceneReady, sceneEnd) && !s.beats.some(inApp);
     // Each scene draws from its own stream, so editing one beat does not reshuffle the
     // automatic choices of the scenes after it.
     const sr = seededRandom(seed, 'mascot', 'scene', s.beats[0]!.beat.id);
@@ -872,7 +897,8 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
     const hops = plan.moves.some(
       (m) => m.gait === 'hop' && m.atMs < to && m.atMs + m.durationMs > from,
     );
-    const holds = plan.props.some((p) => p.fromMs < to && p.toMs > from);
+    // The PDF of an upload is tossed into the app window on purpose.
+    const holds = plan.props.some((p) => p.prop !== 'pdf' && p.fromMs < to && p.toMs > from);
     const top =
       Math.min(GEOMETRY.rollTop, holds ? GEOMETRY.propTop : Infinity) -
       (hops ? GEOMETRY.hopRise : 0);

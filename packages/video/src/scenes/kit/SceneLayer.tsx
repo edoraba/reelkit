@@ -15,7 +15,7 @@ import { Invoice } from './Invoice';
 import { Notification } from './Notification';
 import { Stamp } from './Stamp';
 import { Strike } from './Strike';
-import { AppScene, type AppSegment } from '../../app-ui/AppScene';
+import { AppScene, TOSS_MS, type AppSegment } from '../../app-ui/AppScene';
 
 type Timed = NonNullable<TimelineBeat['scene']>;
 
@@ -112,7 +112,9 @@ export const SceneLayer: React.FC<{
   toFrame: (ms: number) => number;
   /** Year of the post, for the calendar. */
   year: number;
-}> = ({ beats, palette, toFrame, year }) => (
+  /** When the mascot tosses a PDF into the app (upload gags, ms). */
+  uploads?: number[];
+}> = ({ beats, palette, toFrame, year, uploads = [] }) => (
   <>
     {sceneCoverage(beats).map(({ owner, box }) => {
       const b = beats[owner]!;
@@ -137,11 +139,19 @@ export const SceneLayer: React.FC<{
     {appGroups(beats).map((g) => {
       const from = toFrame(g.fromMs);
       const duration = Math.max(1, toFrame(g.untilMs) - from);
-      const segments: AppSegment[] = g.segments.map((s) => ({
-        state: s.state,
-        ...(s.focus ? { focus: s.focus } : {}),
-        from: toFrame(s.atMs) - from,
-      }));
+      const segments: AppSegment[] = g.segments.map((s, i) => {
+        // The PDFs land when the mascot's toss reaches the dropzone (D-038).
+        const next = g.segments[i + 1]?.atMs ?? Infinity;
+        const toss = uploads.find((u) => u >= s.atMs - 1000 && u < next);
+        return {
+          state: s.state,
+          ...(s.focus ? { focus: s.focus } : {}),
+          from: toFrame(s.atMs) - from,
+          ...(s.state === 'upload' && toss !== undefined
+            ? { dropAt: Math.max(0, toFrame(toss + TOSS_MS) - toFrame(s.atMs)) }
+            : {}),
+        };
+      });
       return (
         <Sequence key={`app${g.owner}`} from={from} durationInFrames={duration}>
           <AppScene segments={segments} duration={duration} p={palette(beats[g.owner]!.palette)} />

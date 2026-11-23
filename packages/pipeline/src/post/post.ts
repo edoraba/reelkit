@@ -270,7 +270,7 @@ export function renderPost(id: string, opts: { scale?: number } = {}): void {
   writeFileSync(props, JSON.stringify(timeline));
   // A scaled render is a check: it goes to the gitignored pipeline output, never over the reel.
   const file = opts.scale
-    ? path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `-x${opts.scale}.mp4`)
+    ? path.join(repoRoot, 'packages', 'pipeline', 'out', 'render', `${id}-x${opts.scale}.mp4`)
     : p.reel;
   mkdirSync(path.dirname(file), { recursive: true });
   const args = ['exec', 'remotion', 'render', 'Reel', file, `--props=${props}`];

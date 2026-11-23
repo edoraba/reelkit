@@ -5,6 +5,7 @@ import { mascotAt, poseCues } from '../../mascot/choreo';
 import { InvoiceRoll, type TalkSpan } from '../../mascot/InvoiceRoll';
 import { HandProp } from '../../mascot/props';
 import { ALT_SCENES } from '../../mascot/scenes/registry';
+import { APP_DROP_POINT, TOSS_MS } from '../../app-ui/AppScene';
 import { CutoutStickerFilter } from '../../lab/cutouts/paper';
 
 /**
@@ -32,6 +33,9 @@ export const MascotLayer: React.FC<{
   const ms = (frame / fps) * 1000;
   const send = plan.gags.find((g) => g.kind === 'send' && g.fromMs <= ms && ms < g.fromMs + 700);
   const puff = plan.gags.some((g) => g.kind === 'puff' && g.fromMs <= ms && ms < g.toMs);
+  const toss = plan.gags.find(
+    (g) => g.kind === 'upload' && g.fromMs <= ms && ms < g.fromMs + TOSS_MS,
+  );
   const id = `reelMascot${depth}`;
   // Paper flip between the mascot and the alternative scene: a horizontal squash to nothing
   // and back, never a mirror.
@@ -101,10 +105,48 @@ export const MascotLayer: React.FC<{
           frame={frame}
         />
       )}
+      {toss && (
+        <FlyingPdf
+          p={p}
+          t={(ms - toss.fromMs) / TOSS_MS}
+          x={mascotAt(plan, Math.round((toss.fromMs / 1000) * fps), fps).x}
+          frame={frame}
+        />
+      )}
     </>
   );
 };
 
+/** The PDF of an `upload` gag flies from the hand into the app's dropzone, shrinking. */
+const FlyingPdf: React.FC<{ p: CutoutPalette; t: number; x: number; frame: number }> = ({
+  p,
+  t,
+  x,
+  frame,
+}) => {
+  const k = Math.floor(t * 12) / 12;
+  const from = { x: x - 120, y: 1240 };
+  const px = from.x + (APP_DROP_POINT.x - from.x) * k;
+  // An arc over the window edge.
+  const py = from.y + (APP_DROP_POINT.y - from.y) * k - 220 * Math.sin(k * Math.PI);
+  return (
+    <svg
+      width={1080}
+      height={1920}
+      style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}
+    >
+      <defs>
+        <CutoutStickerFilter id="flyingPdf" frame={frame} />
+      </defs>
+      <g
+        filter="url(#flyingPdf)"
+        transform={`translate(${px} ${py}) rotate(${-30 + 300 * k}) scale(${1.5 - 0.7 * k})`}
+      >
+        <HandProp kind="pdf" p={p} frame={frame} />
+      </g>
+    </svg>
+  );
+};
 /** The letter of a `send` gag leaves the hand and flies off to the top right, turning. */
 const FlyingLetter: React.FC<{ p: CutoutPalette; t: number; x: number; frame: number }> = ({
   p,

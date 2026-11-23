@@ -17,6 +17,8 @@ export interface AppSegment {
   state: AppState;
   focus?: string;
   from: number;
+  /** Upload: frame (from the segment start) when the PDFs land, after the mascot's toss. */
+  dropAt?: number;
 }
 
 const BAR = 40;
@@ -24,6 +26,13 @@ const VIEW = { w: appWindow.w, h: appWindow.h - BAR };
 /** The app at about 2x: body text 14 px becomes 28 px on the frame (D-038). */
 const ZOOM = 2;
 const OVERVIEW = Math.min(VIEW.w / APP_SIZE.w, VIEW.h / APP_SIZE.h);
+/** Flight of the PDF the mascot tosses, ms: it lands as the files appear (D-038). */
+export const TOSS_MS = 400;
+/** Where the dropzone sits on the frame once the camera frames it: the view centre. */
+export const APP_DROP_POINT = {
+  x: appWindow.x + VIEW.w / 2,
+  y: appWindow.y + BAR + VIEW.h / 2,
+} as const;
 const MOVE = 14;
 const HOLD = 8;
 
@@ -109,7 +118,7 @@ export const AppScene: React.FC<{
   const cam = camera(segments, local);
   const screen =
     seg.state === 'upload' ? (
-      <Upload local={segLocal} dropAt={10} />
+      <Upload local={segLocal} dropAt={seg.dropAt ?? 10} />
     ) : seg.state === 'processing' ? (
       <Processing local={segLocal} />
     ) : seg.state === 'review' ? (

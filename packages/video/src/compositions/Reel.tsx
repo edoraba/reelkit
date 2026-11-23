@@ -306,6 +306,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
             palette={palette}
             toFrame={toFrame}
             year={Number(postId.slice(0, 4))}
+            uploads={plan?.gags.filter((g) => g.kind === 'upload').map((g) => g.fromMs)}
           />
           {closing}
           <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="front" alt={alt} />
@@ -323,7 +324,12 @@ export const Reel: React.FC<ReelProps> = (props) => {
       )}
       {headlines.map(({ b, p, from, duration, pulseAt }) => (
         <Sequence key={b.id} from={from} durationInFrames={duration}>
-          <Headline beat={b} p={p} from={from} pulseAt={pulseAt} compact={compactBeats.has(b.id)}
+          <Headline
+            beat={b}
+            p={p}
+            from={from}
+            pulseAt={pulseAt}
+            compact={compactBeats.has(b.id)}
             karaoke={karaokeBeats.has(b.id)}
           />
         </Sequence>
