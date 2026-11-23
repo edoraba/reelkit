@@ -1,4 +1,7 @@
 import {
+  compactHeadline,
+  compactHeadlineBottom,
+  estimateLines,
   outroTiming,
   sceneLayouts,
   transitionTiming,
@@ -177,19 +180,7 @@ function alternate(scenes: Scene[]): void {
 }
 
 /** Headline lines estimated from the text width at 112 px (Sour Gummy 800). */
-function headlineLines(text: string): number {
-  const perLine = Math.floor(GEOMETRY.headlineWidth / GEOMETRY.charWidth);
-  let lines = 1;
-  let used = 0;
-  for (const w of text.split(/\s+/)) {
-    const len = w.length + (used > 0 ? 1 : 0);
-    if (used + len > perLine && used > 0) {
-      lines++;
-      used = w.length;
-    } else used += len;
-  }
-  return lines;
-}
+const headlineLines = (text: string): number => estimateLines(text, GEOMETRY.charWidth);
 
 export function planMascot(input: { script: Script; report: AlignReport; seed: string }): {
   plan: Plan;
@@ -402,8 +393,11 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
         t.highlightMs === undefined || Math.abs(sh(t.highlightMs) - ms) >= LIMITS.highlightGuardMs,
     );
   const reactFree = (ms: number) => autoAt.every((a) => Math.abs(a - ms) >= LIMITS.autoGapMs);
+  // A beat with a scene has the compact headline (D-038).
   const headlineBottom = (t: BeatTime) =>
-    GEOMETRY.headlineTop + headlineLines(t.beat.say) * GEOMETRY.headlineLine;
+    t.beat.scene
+      ? compactHeadlineBottom(estimateLines(t.beat.say, compactHeadline.charWidth))
+      : GEOMETRY.headlineTop + headlineLines(t.beat.say) * GEOMETRY.headlineLine;
 
   // ------------------------------------------------------------------------- scenes
   scenes.forEach((s, si) => {

@@ -41,6 +41,24 @@ export function sceneBox(kind: string, headlineBottom: number): Box {
   };
 }
 
+/** Headline text box width (x 96 to 930). */
+export const HEADLINE_WIDTH = 834;
+
+/** Lines a headline takes, estimated from an average character width (no text measuring). */
+export function estimateLines(text: string, charWidth: number, width = HEADLINE_WIDTH): number {
+  const perLine = Math.floor(width / charWidth);
+  let lines = 1;
+  let used = 0;
+  for (const w of text.split(/\s+/)) {
+    const len = w.length + (used > 0 ? 1 : 0);
+    if (used + len > perLine && used > 0) {
+      lines++;
+      used = w.length;
+    } else used += len;
+  }
+  return lines;
+}
+
 /** Bottom of a compact headline of `lines` lines starting at the headline top (y 480). */
 export function compactHeadlineBottom(lines: number): number {
   return 480 + Math.min(lines, compactHeadline.maxLines) * compactHeadline.line;

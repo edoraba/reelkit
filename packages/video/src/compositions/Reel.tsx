@@ -1,4 +1,5 @@
 import {
+  compactHeadline,
   cutoutPalette,
   formats,
   sceneLayouts,
@@ -24,6 +25,7 @@ import { PaperIn, type TransitionKind } from '../lab/cutouts/transitions';
 import { InvoiceRoll, type TalkSpan } from '../mascot/InvoiceRoll';
 import { poses, type PoseName } from '../mascot/poses';
 import { mascotAt } from '../mascot/choreo';
+import { SceneLayer } from '../scenes/kit/SceneLayer';
 import { MascotLayer } from './reel/MascotLayer';
 import { Outro } from './reel/Outro';
 
@@ -125,11 +127,14 @@ const Headline: React.FC<{
           }
         : undefined,
   }));
+  // With a scene the headline is compact, so the card fits under it (D-038).
+  const compact = !!beat.scene;
   return (
     <RevealText
       words={words}
       font={DEFAULT_TYPE.font}
-      fontSize={DEFAULT_TYPE.size}
+      fontSize={compact ? compactHeadline.size : DEFAULT_TYPE.size}
+      lineHeight={compact ? compactHeadline.line / compactHeadline.size : undefined}
       tracking={DEFAULT_TYPE.tracking}
       color={p.text}
       style={{ top: 480, left: 96, right: 150 }}
@@ -275,6 +280,12 @@ export const Reel: React.FC<ReelProps> = (props) => {
           {pass('back')}
           <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="behind" alt={alt} />
           {pass('front')}
+          <SceneLayer
+            beats={beats}
+            palette={palette}
+            toFrame={toFrame}
+            year={Number(postId.slice(0, 4))}
+          />
           {closing}
           <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="front" alt={alt} />
         </>
