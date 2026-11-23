@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { outroPalette, outroTiming } from '@reelkit/brand';
 import {
@@ -14,6 +14,7 @@ import {
 import { alignAudio, type AlignReport } from '../align/align';
 import { mixSound, planSound, type SoundPlan } from '../audio/sound';
 import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
+import { cutVoice, shiftByCuts, tightenCuts } from '../audio/tighten';
 import { closeInPauses, rhubarb } from '../lipsync/lipsync';
 import { planMascot } from '../mascot/plan';
 import { contentDir, rel, repoRoot } from '../paths';
@@ -32,6 +33,8 @@ export function postPaths(id: string) {
     dir,
     post: path.join(dir, 'post.json'),
     script: path.join(dir, 'script.json'),
+    /** The voice as the TTS returned it; `voice.wav` is the tightened one (D-038). */
+    rawVoice: path.join(dir, 'voice.raw.wav'),
     voice: path.join(dir, 'voice.wav'),
     words: path.join(dir, 'words.json'),
     mascot: path.join(dir, 'mascot.json'),
@@ -80,18 +83,54 @@ export async function ttsPost(id: string): Promise<void> {
   const text = spokenText(beatUnits(script));
   const r = await providerOf(voice).synthesize({
     text,
-    out: postPaths(id).voice,
+    out: postPaths(id).rawVoice,
     voice: voice.voice,
     style: voice.style,
   });
   console.log(`${voice.voice}: ${(r.durationMs / 1000).toFixed(1)} s -> ${rel(r.file)}`);
 }
 
-export async function alignPost(id: string, model: WhisperModelName): Promise<AlignReport> {
+/**
+ * Aligns the raw voice, then tightens it (D-038): writes the tight voice.wav and words.json in
+ * tight time. A post from before D-038 has only voice.wav: it becomes the raw voice once.
+ */
+export async function alignPost(
+  id: string,
+  model: WhisperModelName,
+  opts: { tempo?: number } = {},
+): Promise<AlignReport> {
   const { script } = loadPost(id);
   const p = postPaths(id);
-  if (!existsSync(p.voice)) throw new Error(`No voice yet: run \`pnpm pipeline tts ${id}\``);
-  return alignAudio({ audio: p.voice, units: beatUnits(script), out: p.words, model });
+  if (!existsSync(p.rawVoice)) {
+    if (!existsSync(p.voice)) throw new Error(`No voice yet: run \`pnpm pipeline tts ${id}\``);
+    renameSync(p.voice, p.rawVoice);
+  }
+  const scratch = path.join(repoRoot, 'packages', 'pipeline', 'out', 'align', `${id}.raw.json`);
+  const raw = await alignAudio({
+    audio: p.rawVoice,
+    units: beatUnits(script),
+    out: scratch,
+    model,
+  });
+  const tempo = opts.tempo ?? 1;
+  const cuts = tightenCuts(raw);
+  const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
+  const report: AlignReport = {
+    ...shiftByCuts(raw, cuts, tempo),
+    durationMs,
+    inputs: createHash('sha256')
+      .update(readFileSync(p.rawVoice))
+      .update(readFileSync(p.script))
+      .digest('hex')
+      .slice(0, 16),
+    tightened: {
+      cuts: cuts.length,
+      removedMs: cuts.reduce((s, c) => s + c.removeMs, 0),
+      tempo,
+    },
+  };
+  writeFileSync(p.words, JSON.stringify(report, null, 2) + '\n');
+  return report;
 }
 
 /** Builds the timeline the Reel composition renders. */

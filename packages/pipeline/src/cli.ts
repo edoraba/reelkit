@@ -8,7 +8,7 @@
  *   pnpm pipeline align --audio voice.wav --text "screen text" --out words.json [--model medium]
  * Per post (content/posts/<id>/):
  *   pnpm pipeline tts <id>                  voice.wav from script.json (one Gemini request)
- *   pnpm pipeline align <id>                words.json from voice.wav
+ *   pnpm pipeline align <id> [--tempo 1.05] words.json and the tight voice.wav from voice.raw.wav (D-038)
  *   pnpm pipeline lipsync <id>              mouth.json, the lip sync of voice.wav (Rhubarb)
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
@@ -67,6 +67,7 @@ const { positionals, values } = parseArgs({
     out: { type: 'string' },
     scale: { type: 'string' },
     keep: { type: 'string' },
+    tempo: { type: 'string' },
   },
 });
 
@@ -136,7 +137,14 @@ async function main(): Promise<void> {
     case 'align': {
       if (positionals[1]) {
         const id = postIdArg();
-        printReport(await alignPost(id, parseModel(values.model)), postPaths(id).words);
+        const tempo = values.tempo ? Number(values.tempo) : undefined;
+        const report = await alignPost(id, parseModel(values.model), { tempo });
+        const t = report.tightened;
+        console.log(
+          `tight voice ${(report.durationMs / 1000).toFixed(1)} s: ${t?.cuts ?? 0} pauses cut, ` +
+            `${t?.removedMs ?? 0} ms removed, tempo ${t?.tempo ?? 1}`,
+        );
+        printReport(report, postPaths(id).words);
         return;
       }
       if (!values.audio || !values.text || !values.out) {
