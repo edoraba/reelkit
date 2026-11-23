@@ -100,10 +100,10 @@
   ],
   "durationMs": 27867,
   "music": {
-    "file": "music/piano/fs-238748.mp3",
-    "gainDb": -14.1,
+    "file": "music/marimba/fs-614726.mp3",
+    "gainDb": -11.7,
     "fadeInMs": 600,
     "fadeOutMs": 1400,
-    "author": "arseniiv"
+    "author": "code_box"
   }
 }
