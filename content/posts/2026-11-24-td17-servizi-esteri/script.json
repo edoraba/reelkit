@@ -4,89 +4,97 @@
   "beats": [
     {
       "id": "b01",
-      "say": "Paghi Google Ads o Canva con la partita IVA?",
+      "say": "Ti arriva la fattura di Meta Ads senza IVA?",
       "palette": "blu",
-      "highlight": "Canva",
-      "mascot": {
-        "pose": "wave"
-      }
+      "highlight": "IVA",
+      "scene": {
+        "kind": "invoice",
+        "supplier": "Meta Platforms Ireland",
+        "country": "Irlanda",
+        "number": "FBADS-118204",
+        "amount": 500,
+        "vat": "VAT reverse charge"
+      },
+      "mascot": { "action": "point", "at": "Meta" }
     },
     {
       "id": "b02",
-      "say": "Ogni mese ti arriva una fattura estera, senza IVA.",
+      "say": "Hai comunicato la partita IVA, quindi non te la addebita.",
       "palette": "blu",
-      "highlight": "estera",
-      "mascot": {
-        "action": "hide"
-      }
+      "highlight": "addebita",
+      "mascot": { "action": "inspect", "at": "IVA" }
     },
     {
       "id": "b03",
-      "say": "L'IVA la integri tu, con il TD17.",
-      "palette": "ghiaccio",
+      "say": "L'IVA la integri tu, con l'autofattura TD17.",
+      "palette": "notte",
       "highlight": "TD17",
-      "mascot": {
-        "pose": "arms-up"
-      },
-      "transition": {
-        "trigger": "pull"
-      }
+      "mascot": { "action": "stamp", "at": "TD17" }
     },
     {
       "id": "b04",
-      "say": "Cioè l'autofattura per i servizi dall'estero.",
-      "palette": "ghiaccio",
-      "highlight": "autofattura"
+      "say": "Esempio: 500 euro di pubblicità, 110 di IVA.",
+      "palette": "notte",
+      "highlight": "110",
+      "scene": { "kind": "counter", "to": 110, "unit": "€", "label": "IVA da integrare", "at": "500" }
     },
     {
       "id": "b05",
-      "say": "Esempio: una fattura da 120 euro.",
-      "palette": "notte",
-      "highlight": "120",
-      "mascot": {
-        "action": "type",
-        "at": "120"
-      },
-      "transition": {
-        "trigger": "scissors"
-      }
+      "say": "Lo stesso per OpenAI, Figma e LinkedIn.",
+      "palette": "viola",
+      "highlight": "OpenAI"
     },
     {
       "id": "b06",
-      "say": "Integri 26,40 euro di IVA e la mandi allo SDI.",
-      "palette": "notte",
-      "highlight": "26,40",
-      "mascot": {
-        "action": "send",
-        "at": "SDI"
+      "say": "E ogni mese il commercialista te le chiede.",
+      "palette": "ghiaccio",
+      "highlight": "commercialista",
+      "scene": {
+        "kind": "notification",
+        "sender": "Commercialista",
+        "lines": ["Mi mandi le autofatture di novembre?"],
+        "app": "chat",
+        "at": "commercialista"
       }
     },
     {
       "id": "b07",
-      "say": "Con Refattura carichi il PDF e l'autofattura è pronta.",
-      "palette": "lavanda",
-      "highlight": "pronta",
-      "mascot": {
-        "pose": "arms-up"
-      }
+      "say": "Con Refattura carichi il PDF della fattura.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "upload", "focus": "dropzone" },
+      "mascot": { "action": "upload", "at": "PDF" }
     },
     {
       "id": "b08",
-      "say": "E tu come le fai? A mano o col commercialista?",
-      "palette": "lavanda",
-      "highlight": "mano",
-      "mascot": {
-        "action": "point"
-      }
+      "say": "Legge fornitore e importo, e propone il TD17.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "processing" }
     },
     {
       "id": "b09",
+      "say": "Controlli, premi Crea autofatture, e sono pronte.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "review", "focus": "button" }
+    },
+    {
+      "id": "b10",
+      "say": "Le crea su Fatture in Cloud, che le invia allo SdI.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "list", "focus": "badge" }
+    },
+    {
+      "id": "b11",
+      "say": "Tu come fai? A mano o col commercialista?",
+      "palette": "lavanda",
+      "highlight": "mano",
+      "scene": { "kind": "choice", "a": "A mano", "b": "Col commercialista" }
+    },
+    {
+      "id": "b12",
       "say": "Provalo su refattura.it.",
       "palette": "blu",
       "highlight": "refattura.it",
-      "mascot": {
-        "pose": "wave"
-      }
+      "mascot": { "pose": "wave" }
     }
   ]
 }

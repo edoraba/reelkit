@@ -1,875 +1,1045 @@
 {
   "postId": "2026-11-24-td17-servizi-esteri",
-  "inputs": "37d1be51a19ecc56",
+  "inputs": "8452938c9115a1f7",
   "cues": [
     {
       "startMs": 0,
-      "endMs": 130,
+      "endMs": 110,
       "shape": "X"
     },
     {
-      "startMs": 130,
-      "endMs": 190,
+      "startMs": 110,
+      "endMs": 160,
       "shape": "C"
     },
     {
-      "startMs": 190,
-      "endMs": 330,
+      "startMs": 160,
+      "endMs": 300,
       "shape": "B"
     },
     {
-      "startMs": 330,
-      "endMs": 470,
-      "shape": "F"
+      "startMs": 300,
+      "endMs": 370,
+      "shape": "C"
     },
     {
-      "startMs": 470,
-      "endMs": 550,
+      "startMs": 370,
+      "endMs": 440,
+      "shape": "B"
+    },
+    {
+      "startMs": 440,
+      "endMs": 510,
+      "shape": "G"
+    },
+    {
+      "startMs": 510,
+      "endMs": 790,
+      "shape": "B"
+    },
+    {
+      "startMs": 790,
+      "endMs": 870,
       "shape": "A"
     },
     {
-      "startMs": 550,
-      "endMs": 660,
-      "shape": "F"
-    },
-    {
-      "startMs": 660,
-      "endMs": 730,
-      "shape": "H"
-    },
-    {
-      "startMs": 730,
-      "endMs": 800,
+      "startMs": 870,
+      "endMs": 920,
       "shape": "C"
     },
     {
-      "startMs": 800,
-      "endMs": 1080,
+      "startMs": 920,
+      "endMs": 970,
       "shape": "B"
     },
     {
-      "startMs": 1080,
-      "endMs": 1430,
+      "startMs": 970,
+      "endMs": 1040,
       "shape": "C"
     },
     {
-      "startMs": 1430,
-      "endMs": 1500,
-      "shape": "E"
+      "startMs": 1040,
+      "endMs": 1320,
+      "shape": "B"
     },
     {
-      "startMs": 1500,
+      "startMs": 1320,
+      "endMs": 1390,
+      "shape": "C"
+    },
+    {
+      "startMs": 1390,
       "endMs": 1600,
-      "shape": "A"
+      "shape": "B"
     },
     {
       "startMs": 1600,
-      "endMs": 1670,
-      "shape": "G"
+      "endMs": 1680,
+      "shape": "A"
     },
     {
-      "startMs": 1670,
-      "endMs": 1730,
+      "startMs": 1680,
+      "endMs": 1790,
       "shape": "C"
     },
     {
-      "startMs": 1730,
-      "endMs": 1940,
+      "startMs": 1790,
+      "endMs": 1870,
+      "shape": "A"
+    },
+    {
+      "startMs": 1870,
+      "endMs": 1930,
+      "shape": "B"
+    },
+    {
+      "startMs": 1930,
+      "endMs": 2060,
+      "shape": "C"
+    },
+    {
+      "startMs": 2060,
+      "endMs": 2130,
+      "shape": "B"
+    },
+    {
+      "startMs": 2130,
+      "endMs": 2270,
       "shape": "F"
     },
     {
-      "startMs": 1940,
-      "endMs": 2020,
-      "shape": "A"
-    },
-    {
-      "startMs": 2020,
-      "endMs": 2100,
-      "shape": "C"
-    },
-    {
-      "startMs": 2100,
-      "endMs": 2170,
+      "startMs": 2270,
+      "endMs": 2410,
       "shape": "B"
     },
     {
-      "startMs": 2170,
-      "endMs": 2380,
-      "shape": "C"
-    },
-    {
-      "startMs": 2380,
-      "endMs": 2450,
-      "shape": "B"
-    },
-    {
-      "startMs": 2450,
-      "endMs": 2530,
-      "shape": "A"
-    },
-    {
-      "startMs": 2530,
-      "endMs": 2643,
-      "shape": "B"
-    },
-    {
-      "startMs": 2643,
-      "endMs": 2830,
-      "shape": "X"
-    },
-    {
-      "startMs": 2830,
-      "endMs": 2880,
-      "shape": "E"
-    },
-    {
-      "startMs": 2880,
-      "endMs": 3090,
-      "shape": "B"
-    },
-    {
-      "startMs": 3090,
-      "endMs": 3170,
-      "shape": "A"
-    },
-    {
-      "startMs": 3170,
-      "endMs": 3380,
-      "shape": "B"
-    },
-    {
-      "startMs": 3380,
-      "endMs": 3450,
-      "shape": "C"
-    },
-    {
-      "startMs": 3450,
-      "endMs": 3520,
-      "shape": "B"
-    },
-    {
-      "startMs": 3520,
-      "endMs": 3600,
-      "shape": "A"
-    },
-    {
-      "startMs": 3600,
-      "endMs": 3720,
-      "shape": "F"
-    },
-    {
-      "startMs": 3720,
-      "endMs": 3790,
-      "shape": "B"
-    },
-    {
-      "startMs": 3790,
-      "endMs": 3860,
-      "shape": "G"
-    },
-    {
-      "startMs": 3860,
-      "endMs": 3980,
-      "shape": "A"
-    },
-    {
-      "startMs": 3980,
-      "endMs": 4050,
-      "shape": "B"
-    },
-    {
-      "startMs": 4050,
-      "endMs": 4180,
-      "shape": "C"
-    },
-    {
-      "startMs": 4180,
-      "endMs": 4390,
-      "shape": "B"
-    },
-    {
-      "startMs": 4390,
-      "endMs": 4553,
-      "shape": "C"
-    },
-    {
-      "startMs": 4553,
-      "endMs": 4673,
-      "shape": "X"
-    },
-    {
-      "startMs": 4673,
-      "endMs": 4740,
-      "shape": "B"
-    },
-    {
-      "startMs": 4740,
-      "endMs": 4810,
-      "shape": "C"
-    },
-    {
-      "startMs": 4810,
-      "endMs": 5090,
-      "shape": "B"
-    },
-    {
-      "startMs": 5090,
-      "endMs": 5170,
-      "shape": "A"
-    },
-    {
-      "startMs": 5170,
-      "endMs": 5280,
-      "shape": "B"
-    },
-    {
-      "startMs": 5280,
-      "endMs": 5432,
-      "shape": "X"
-    },
-    {
-      "startMs": 5432,
-      "endMs": 5490,
+      "startMs": 2410,
+      "endMs": 2480,
       "shape": "D"
     },
     {
-      "startMs": 5490,
-      "endMs": 5630,
-      "shape": "B"
-    },
-    {
-      "startMs": 5630,
-      "endMs": 5710,
+      "startMs": 2480,
+      "endMs": 2560,
       "shape": "A"
     },
     {
-      "startMs": 5710,
-      "endMs": 5800,
+      "startMs": 2560,
+      "endMs": 2680,
       "shape": "C"
     },
     {
-      "startMs": 5800,
-      "endMs": 5870,
+      "startMs": 2680,
+      "endMs": 3590,
       "shape": "B"
     },
     {
-      "startMs": 5870,
-      "endMs": 5940,
+      "startMs": 3590,
+      "endMs": 3660,
       "shape": "C"
     },
     {
-      "startMs": 5940,
-      "endMs": 6010,
+      "startMs": 3660,
+      "endMs": 3730,
+      "shape": "H"
+    },
+    {
+      "startMs": 3730,
+      "endMs": 3800,
+      "shape": "C"
+    },
+    {
+      "startMs": 3800,
+      "endMs": 3870,
       "shape": "B"
     },
     {
-      "startMs": 6010,
-      "endMs": 6080,
-      "shape": "C"
-    },
-    {
-      "startMs": 6080,
-      "endMs": 6160,
+      "startMs": 3870,
+      "endMs": 3950,
       "shape": "A"
     },
     {
-      "startMs": 6160,
-      "endMs": 6500,
+      "startMs": 3950,
+      "endMs": 4020,
       "shape": "B"
     },
     {
-      "startMs": 6500,
-      "endMs": 6640,
-      "shape": "E"
+      "startMs": 4020,
+      "endMs": 4150,
+      "shape": "D"
     },
     {
-      "startMs": 6640,
-      "endMs": 6684,
-      "shape": "F"
+      "startMs": 4150,
+      "endMs": 4640,
+      "shape": "B"
     },
     {
-      "startMs": 6684,
-      "endMs": 6804,
+      "startMs": 4640,
+      "endMs": 4710,
+      "shape": "C"
+    },
+    {
+      "startMs": 4710,
+      "endMs": 4780,
+      "shape": "H"
+    },
+    {
+      "startMs": 4780,
+      "endMs": 4850,
+      "shape": "C"
+    },
+    {
+      "startMs": 4850,
+      "endMs": 5425,
+      "shape": "B"
+    },
+    {
+      "startMs": 5425,
+      "endMs": 5550,
       "shape": "X"
     },
     {
-      "startMs": 6804,
-      "endMs": 6920,
+      "startMs": 5550,
+      "endMs": 5620,
       "shape": "F"
+    },
+    {
+      "startMs": 5620,
+      "endMs": 5700,
+      "shape": "A"
+    },
+    {
+      "startMs": 5700,
+      "endMs": 5740,
+      "shape": "C"
+    },
+    {
+      "startMs": 5740,
+      "endMs": 5830,
+      "shape": "E"
+    },
+    {
+      "startMs": 5830,
+      "endMs": 5880,
+      "shape": "B"
+    },
+    {
+      "startMs": 5880,
+      "endMs": 5930,
+      "shape": "A"
+    },
+    {
+      "startMs": 5930,
+      "endMs": 6000,
+      "shape": "B"
+    },
+    {
+      "startMs": 6000,
+      "endMs": 6150,
+      "shape": "A"
+    },
+    {
+      "startMs": 6150,
+      "endMs": 6290,
+      "shape": "H"
+    },
+    {
+      "startMs": 6290,
+      "endMs": 6920,
+      "shape": "B"
     },
     {
       "startMs": 6920,
-      "endMs": 7270,
-      "shape": "B"
-    },
-    {
-      "startMs": 7270,
-      "endMs": 7340,
+      "endMs": 6990,
       "shape": "C"
     },
     {
-      "startMs": 7340,
-      "endMs": 7870,
+      "startMs": 6990,
+      "endMs": 7170,
       "shape": "B"
     },
     {
-      "startMs": 7870,
-      "endMs": 7925,
+      "startMs": 7170,
+      "endMs": 7242,
       "shape": "C"
     },
     {
-      "startMs": 7925,
-      "endMs": 8105,
+      "startMs": 7242,
+      "endMs": 7422,
       "shape": "X"
     },
     {
-      "startMs": 8105,
-      "endMs": 8250,
+      "startMs": 7422,
+      "endMs": 7560,
       "shape": "B"
+    },
+    {
+      "startMs": 7560,
+      "endMs": 7630,
+      "shape": "C"
+    },
+    {
+      "startMs": 7630,
+      "endMs": 7840,
+      "shape": "F"
+    },
+    {
+      "startMs": 7840,
+      "endMs": 7920,
+      "shape": "A"
+    },
+    {
+      "startMs": 7920,
+      "endMs": 8110,
+      "shape": "B"
+    },
+    {
+      "startMs": 8110,
+      "endMs": 8250,
+      "shape": "F"
     },
     {
       "startMs": 8250,
-      "endMs": 8390,
-      "shape": "C"
+      "endMs": 8320,
+      "shape": "B"
     },
     {
-      "startMs": 8390,
+      "startMs": 8320,
       "endMs": 8530,
-      "shape": "E"
+      "shape": "C"
     },
     {
       "startMs": 8530,
-      "endMs": 8650,
-      "shape": "A"
+      "endMs": 8600,
+      "shape": "E"
     },
     {
-      "startMs": 8650,
-      "endMs": 8710,
+      "startMs": 8600,
+      "endMs": 8810,
       "shape": "B"
     },
     {
-      "startMs": 8710,
-      "endMs": 8760,
-      "shape": "G"
-    },
-    {
-      "startMs": 8760,
-      "endMs": 8840,
-      "shape": "A"
-    },
-    {
-      "startMs": 8840,
-      "endMs": 9010,
+      "startMs": 8810,
+      "endMs": 8950,
       "shape": "F"
     },
     {
-      "startMs": 9010,
-      "endMs": 9090,
+      "startMs": 8950,
+      "endMs": 9020,
+      "shape": "B"
+    },
+    {
+      "startMs": 9020,
+      "endMs": 9100,
       "shape": "A"
     },
     {
-      "startMs": 9090,
-      "endMs": 9360,
+      "startMs": 9100,
+      "endMs": 9230,
+      "shape": "C"
+    },
+    {
+      "startMs": 9230,
+      "endMs": 9370,
       "shape": "B"
     },
     {
-      "startMs": 9360,
-      "endMs": 9440,
+      "startMs": 9370,
+      "endMs": 9510,
+      "shape": "C"
+    },
+    {
+      "startMs": 9510,
+      "endMs": 10000,
+      "shape": "B"
+    },
+    {
+      "startMs": 10000,
+      "endMs": 10200,
       "shape": "A"
     },
     {
-      "startMs": 9440,
-      "endMs": 9610,
-      "shape": "B"
+      "startMs": 10200,
+      "endMs": 10370,
+      "shape": "C"
     },
     {
-      "startMs": 9610,
-      "endMs": 9690,
+      "startMs": 10370,
+      "endMs": 10450,
       "shape": "A"
     },
     {
-      "startMs": 9690,
-      "endMs": 9750,
+      "startMs": 10450,
+      "endMs": 10500,
       "shape": "C"
     },
     {
-      "startMs": 9750,
-      "endMs": 9870,
-      "shape": "H"
-    },
-    {
-      "startMs": 9870,
-      "endMs": 9940,
-      "shape": "C"
-    },
-    {
-      "startMs": 9940,
-      "endMs": 10080,
+      "startMs": 10500,
+      "endMs": 10620,
       "shape": "B"
     },
     {
-      "startMs": 10080,
-      "endMs": 10150,
-      "shape": "C"
-    },
-    {
-      "startMs": 10150,
-      "endMs": 10226,
-      "shape": "B"
-    },
-    {
-      "startMs": 10226,
-      "endMs": 10406,
-      "shape": "X"
-    },
-    {
-      "startMs": 10406,
-      "endMs": 10590,
-      "shape": "B"
-    },
-    {
-      "startMs": 10590,
+      "startMs": 10620,
       "endMs": 10690,
-      "shape": "A"
+      "shape": "F"
     },
     {
       "startMs": 10690,
-      "endMs": 10804,
-      "shape": "B"
-    },
-    {
-      "startMs": 10804,
-      "endMs": 10924,
-      "shape": "X"
-    },
-    {
-      "startMs": 10924,
-      "endMs": 11000,
-      "shape": "F"
-    },
-    {
-      "startMs": 11000,
-      "endMs": 11070,
-      "shape": "B"
-    },
-    {
-      "startMs": 11070,
-      "endMs": 11140,
-      "shape": "G"
-    },
-    {
-      "startMs": 11140,
-      "endMs": 11210,
-      "shape": "B"
-    },
-    {
-      "startMs": 11210,
-      "endMs": 11280,
-      "shape": "H"
-    },
-    {
-      "startMs": 11280,
-      "endMs": 11360,
+      "endMs": 10770,
       "shape": "A"
     },
     {
-      "startMs": 11360,
-      "endMs": 11540,
+      "startMs": 10770,
+      "endMs": 10910,
+      "shape": "F"
+    },
+    {
+      "startMs": 10910,
+      "endMs": 10980,
+      "shape": "G"
+    },
+    {
+      "startMs": 10980,
+      "endMs": 11050,
+      "shape": "B"
+    },
+    {
+      "startMs": 11050,
+      "endMs": 11120,
       "shape": "C"
+    },
+    {
+      "startMs": 11120,
+      "endMs": 11190,
+      "shape": "B"
+    },
+    {
+      "startMs": 11190,
+      "endMs": 11400,
+      "shape": "C"
+    },
+    {
+      "startMs": 11400,
+      "endMs": 11540,
+      "shape": "B"
     },
     {
       "startMs": 11540,
       "endMs": 11680,
-      "shape": "F"
+      "shape": "G"
     },
     {
       "startMs": 11680,
-      "endMs": 12170,
+      "endMs": 11850,
       "shape": "B"
     },
     {
-      "startMs": 12170,
-      "endMs": 12310,
+      "startMs": 11850,
+      "endMs": 11920,
       "shape": "C"
     },
     {
-      "startMs": 12310,
-      "endMs": 12380,
-      "shape": "F"
-    },
-    {
-      "startMs": 12380,
-      "endMs": 12461,
-      "shape": "E"
-    },
-    {
-      "startMs": 12461,
-      "endMs": 12641,
-      "shape": "X"
-    },
-    {
-      "startMs": 12641,
-      "endMs": 12960,
-      "shape": "B"
-    },
-    {
-      "startMs": 12960,
-      "endMs": 13040,
+      "startMs": 11920,
+      "endMs": 11980,
       "shape": "A"
     },
     {
-      "startMs": 13040,
-      "endMs": 13550,
-      "shape": "B"
-    },
-    {
-      "startMs": 13550,
-      "endMs": 13620,
+      "startMs": 11980,
+      "endMs": 12050,
       "shape": "C"
     },
     {
-      "startMs": 13620,
-      "endMs": 13690,
-      "shape": "E"
-    },
-    {
-      "startMs": 13690,
-      "endMs": 13760,
-      "shape": "C"
-    },
-    {
-      "startMs": 13760,
-      "endMs": 13830,
+      "startMs": 12050,
+      "endMs": 12600,
       "shape": "B"
     },
     {
-      "startMs": 13830,
-      "endMs": 13900,
+      "startMs": 12600,
+      "endMs": 12690,
+      "shape": "A"
+    },
+    {
+      "startMs": 12690,
+      "endMs": 12840,
+      "shape": "C"
+    },
+    {
+      "startMs": 12840,
+      "endMs": 12980,
+      "shape": "B"
+    },
+    {
+      "startMs": 12980,
+      "endMs": 13120,
       "shape": "F"
+    },
+    {
+      "startMs": 13120,
+      "endMs": 13190,
+      "shape": "B"
+    },
+    {
+      "startMs": 13190,
+      "endMs": 13270,
+      "shape": "A"
+    },
+    {
+      "startMs": 13270,
+      "endMs": 13340,
+      "shape": "C"
+    },
+    {
+      "startMs": 13340,
+      "endMs": 13820,
+      "shape": "B"
+    },
+    {
+      "startMs": 13820,
+      "endMs": 13900,
+      "shape": "A"
     },
     {
       "startMs": 13900,
-      "endMs": 13970,
+      "endMs": 14340,
+      "shape": "B"
+    },
+    {
+      "startMs": 14340,
+      "endMs": 14410,
       "shape": "C"
     },
     {
-      "startMs": 13970,
-      "endMs": 14050,
-      "shape": "A"
-    },
-    {
-      "startMs": 14050,
-      "endMs": 14440,
+      "startMs": 14410,
+      "endMs": 14620,
       "shape": "B"
     },
     {
-      "startMs": 14440,
-      "endMs": 14560,
-      "shape": "A"
-    },
-    {
-      "startMs": 14560,
-      "endMs": 14600,
-      "shape": "D"
-    },
-    {
-      "startMs": 14600,
-      "endMs": 14684,
-      "shape": "A"
-    },
-    {
-      "startMs": 14684,
-      "endMs": 14784,
-      "shape": "X"
-    },
-    {
-      "startMs": 14784,
-      "endMs": 14870,
-      "shape": "B"
-    },
-    {
-      "startMs": 14870,
-      "endMs": 14940,
-      "shape": "D"
-    },
-    {
-      "startMs": 14940,
-      "endMs": 15020,
-      "shape": "A"
-    },
-    {
-      "startMs": 15020,
-      "endMs": 15090,
-      "shape": "D"
-    },
-    {
-      "startMs": 15090,
-      "endMs": 15360,
-      "shape": "H"
-    },
-    {
-      "startMs": 15360,
-      "endMs": 15800,
-      "shape": "B"
-    },
-    {
-      "startMs": 15800,
-      "endMs": 15980,
-      "shape": "X"
-    },
-    {
-      "startMs": 15980,
-      "endMs": 16060,
+      "startMs": 14620,
+      "endMs": 14830,
       "shape": "C"
     },
     {
-      "startMs": 16060,
-      "endMs": 16200,
+      "startMs": 14830,
+      "endMs": 14967,
       "shape": "B"
     },
     {
-      "startMs": 16200,
-      "endMs": 16340,
+      "startMs": 14967,
+      "endMs": 15147,
+      "shape": "X"
+    },
+    {
+      "startMs": 15147,
+      "endMs": 15250,
       "shape": "F"
     },
     {
-      "startMs": 16340,
-      "endMs": 16480,
-      "shape": "B"
+      "startMs": 15250,
+      "endMs": 15330,
+      "shape": "A"
     },
     {
-      "startMs": 16480,
-      "endMs": 16550,
+      "startMs": 15330,
+      "endMs": 15380,
+      "shape": "C"
+    },
+    {
+      "startMs": 15380,
+      "endMs": 15500,
       "shape": "G"
     },
     {
-      "startMs": 16550,
-      "endMs": 16630,
-      "shape": "A"
+      "startMs": 15500,
+      "endMs": 15710,
+      "shape": "F"
     },
     {
-      "startMs": 16630,
-      "endMs": 16800,
-      "shape": "H"
-    },
-    {
-      "startMs": 16800,
-      "endMs": 16870,
+      "startMs": 15710,
+      "endMs": 15780,
       "shape": "B"
     },
     {
-      "startMs": 16870,
-      "endMs": 17010,
+      "startMs": 15780,
+      "endMs": 15920,
       "shape": "C"
     },
     {
-      "startMs": 17010,
-      "endMs": 17220,
+      "startMs": 15920,
+      "endMs": 16130,
       "shape": "B"
     },
     {
-      "startMs": 17220,
-      "endMs": 17300,
+      "startMs": 16130,
+      "endMs": 16230,
       "shape": "A"
     },
     {
-      "startMs": 17300,
-      "endMs": 17420,
+      "startMs": 16230,
+      "endMs": 16290,
       "shape": "B"
     },
     {
-      "startMs": 17420,
-      "endMs": 17630,
+      "startMs": 16290,
+      "endMs": 16420,
       "shape": "C"
     },
     {
-      "startMs": 17630,
-      "endMs": 18050,
+      "startMs": 16420,
+      "endMs": 16490,
+      "shape": "G"
+    },
+    {
+      "startMs": 16490,
+      "endMs": 16700,
       "shape": "B"
     },
     {
-      "startMs": 18050,
-      "endMs": 18210,
-      "shape": "C"
+      "startMs": 16700,
+      "endMs": 16770,
+      "shape": "G"
     },
     {
-      "startMs": 18210,
-      "endMs": 18270,
+      "startMs": 16770,
+      "endMs": 16930,
       "shape": "A"
     },
     {
-      "startMs": 18270,
-      "endMs": 18330,
+      "startMs": 16930,
+      "endMs": 16980,
+      "shape": "F"
+    },
+    {
+      "startMs": 16980,
+      "endMs": 17030,
       "shape": "B"
     },
     {
-      "startMs": 18330,
+      "startMs": 17030,
+      "endMs": 17150,
+      "shape": "A"
+    },
+    {
+      "startMs": 17150,
+      "endMs": 17290,
+      "shape": "G"
+    },
+    {
+      "startMs": 17290,
+      "endMs": 17570,
+      "shape": "B"
+    },
+    {
+      "startMs": 17570,
+      "endMs": 17640,
+      "shape": "F"
+    },
+    {
+      "startMs": 17640,
+      "endMs": 17850,
+      "shape": "B"
+    },
+    {
+      "startMs": 17850,
+      "endMs": 17990,
+      "shape": "E"
+    },
+    {
+      "startMs": 17990,
+      "endMs": 18060,
+      "shape": "B"
+    },
+    {
+      "startMs": 18060,
+      "endMs": 18130,
+      "shape": "C"
+    },
+    {
+      "startMs": 18130,
       "endMs": 18410,
-      "shape": "A"
+      "shape": "E"
     },
     {
       "startMs": 18410,
+      "endMs": 18490,
+      "shape": "A"
+    },
+    {
+      "startMs": 18490,
       "endMs": 18580,
-      "shape": "H"
+      "shape": "E"
     },
     {
       "startMs": 18580,
-      "endMs": 18660,
-      "shape": "A"
-    },
-    {
-      "startMs": 18660,
-      "endMs": 18780,
-      "shape": "E"
-    },
-    {
-      "startMs": 18780,
-      "endMs": 18860,
-      "shape": "A"
-    },
-    {
-      "startMs": 18860,
-      "endMs": 19006,
-      "shape": "C"
-    },
-    {
-      "startMs": 19006,
-      "endMs": 19210,
-      "shape": "X"
-    },
-    {
-      "startMs": 19210,
-      "endMs": 19330,
+      "endMs": 18650,
       "shape": "F"
     },
     {
-      "startMs": 19330,
-      "endMs": 19530,
-      "shape": "A"
-    },
-    {
-      "startMs": 19530,
-      "endMs": 19680,
+      "startMs": 18650,
+      "endMs": 18790,
       "shape": "B"
     },
     {
-      "startMs": 19680,
-      "endMs": 19750,
+      "startMs": 18790,
+      "endMs": 18870,
+      "shape": "A"
+    },
+    {
+      "startMs": 18870,
+      "endMs": 19000,
+      "shape": "F"
+    },
+    {
+      "startMs": 19000,
+      "endMs": 19770,
+      "shape": "B"
+    },
+    {
+      "startMs": 19770,
+      "endMs": 19840,
+      "shape": "C"
+    },
+    {
+      "startMs": 19840,
+      "endMs": 19980,
+      "shape": "B"
+    },
+    {
+      "startMs": 19980,
+      "endMs": 20074,
+      "shape": "C"
+    },
+    {
+      "startMs": 20074,
+      "endMs": 20254,
+      "shape": "X"
+    },
+    {
+      "startMs": 20254,
+      "endMs": 20330,
+      "shape": "F"
+    },
+    {
+      "startMs": 20330,
+      "endMs": 20400,
+      "shape": "A"
+    },
+    {
+      "startMs": 20400,
+      "endMs": 20450,
+      "shape": "B"
+    },
+    {
+      "startMs": 20450,
+      "endMs": 20630,
+      "shape": "E"
+    },
+    {
+      "startMs": 20630,
+      "endMs": 20700,
+      "shape": "B"
+    },
+    {
+      "startMs": 20700,
+      "endMs": 20780,
+      "shape": "A"
+    },
+    {
+      "startMs": 20780,
+      "endMs": 21000,
+      "shape": "C"
+    },
+    {
+      "startMs": 21000,
+      "endMs": 21070,
+      "shape": "B"
+    },
+    {
+      "startMs": 21070,
+      "endMs": 21200,
+      "shape": "A"
+    },
+    {
+      "startMs": 21200,
+      "endMs": 21260,
+      "shape": "B"
+    },
+    {
+      "startMs": 21260,
+      "endMs": 21390,
+      "shape": "C"
+    },
+    {
+      "startMs": 21390,
+      "endMs": 21600,
+      "shape": "E"
+    },
+    {
+      "startMs": 21600,
+      "endMs": 21670,
       "shape": "G"
     },
     {
-      "startMs": 19750,
-      "endMs": 19820,
-      "shape": "C"
-    },
-    {
-      "startMs": 19820,
-      "endMs": 19900,
-      "shape": "B"
-    },
-    {
-      "startMs": 19900,
-      "endMs": 20080,
-      "shape": "X"
-    },
-    {
-      "startMs": 20080,
-      "endMs": 20130,
-      "shape": "C"
-    },
-    {
-      "startMs": 20130,
-      "endMs": 20370,
-      "shape": "A"
-    },
-    {
-      "startMs": 20370,
-      "endMs": 20440,
-      "shape": "C"
-    },
-    {
-      "startMs": 20440,
-      "endMs": 20500,
-      "shape": "A"
-    },
-    {
-      "startMs": 20500,
-      "endMs": 20660,
-      "shape": "E"
-    },
-    {
-      "startMs": 20660,
-      "endMs": 20940,
-      "shape": "F"
-    },
-    {
-      "startMs": 20940,
-      "endMs": 21020,
-      "shape": "A"
-    },
-    {
-      "startMs": 21020,
-      "endMs": 21460,
-      "shape": "B"
-    },
-    {
-      "startMs": 21460,
-      "endMs": 21553,
-      "shape": "C"
-    },
-    {
-      "startMs": 21553,
+      "startMs": 21670,
       "endMs": 21750,
-      "shape": "X"
+      "shape": "A"
     },
     {
       "startMs": 21750,
-      "endMs": 21810,
-      "shape": "E"
+      "endMs": 21920,
+      "shape": "H"
     },
     {
-      "startMs": 21810,
-      "endMs": 21890,
-      "shape": "A"
-    },
-    {
-      "startMs": 21890,
-      "endMs": 22070,
+      "startMs": 21920,
+      "endMs": 22028,
       "shape": "C"
     },
     {
-      "startMs": 22070,
-      "endMs": 22280,
+      "startMs": 22028,
+      "endMs": 22148,
+      "shape": "X"
+    },
+    {
+      "startMs": 22148,
+      "endMs": 22410,
       "shape": "B"
     },
     {
-      "startMs": 22280,
-      "endMs": 22420,
+      "startMs": 22410,
+      "endMs": 22480,
       "shape": "G"
     },
     {
-      "startMs": 22420,
-      "endMs": 22560,
-      "shape": "B"
+      "startMs": 22480,
+      "endMs": 22550,
+      "shape": "D"
     },
     {
-      "startMs": 22560,
-      "endMs": 22640,
+      "startMs": 22550,
+      "endMs": 22630,
       "shape": "A"
     },
     {
-      "startMs": 22640,
-      "endMs": 22770,
-      "shape": "F"
+      "startMs": 22630,
+      "endMs": 22760,
+      "shape": "C"
     },
     {
-      "startMs": 22770,
-      "endMs": 23188,
+      "startMs": 22760,
+      "endMs": 22830,
       "shape": "B"
     },
     {
-      "startMs": 23188,
-      "endMs": 23440,
+      "startMs": 22830,
+      "endMs": 23320,
+      "shape": "C"
+    },
+    {
+      "startMs": 23320,
+      "endMs": 23460,
+      "shape": "B"
+    },
+    {
+      "startMs": 23460,
+      "endMs": 23530,
+      "shape": "G"
+    },
+    {
+      "startMs": 23530,
+      "endMs": 23740,
+      "shape": "B"
+    },
+    {
+      "startMs": 23740,
+      "endMs": 23810,
+      "shape": "C"
+    },
+    {
+      "startMs": 23810,
+      "endMs": 23950,
+      "shape": "H"
+    },
+    {
+      "startMs": 23950,
+      "endMs": 24020,
+      "shape": "C"
+    },
+    {
+      "startMs": 24020,
+      "endMs": 24090,
+      "shape": "E"
+    },
+    {
+      "startMs": 24090,
+      "endMs": 24230,
+      "shape": "C"
+    },
+    {
+      "startMs": 24230,
+      "endMs": 24510,
+      "shape": "B"
+    },
+    {
+      "startMs": 24510,
+      "endMs": 24790,
+      "shape": "C"
+    },
+    {
+      "startMs": 24790,
+      "endMs": 24860,
+      "shape": "H"
+    },
+    {
+      "startMs": 24860,
+      "endMs": 24930,
+      "shape": "C"
+    },
+    {
+      "startMs": 24930,
+      "endMs": 25308,
+      "shape": "B"
+    },
+    {
+      "startMs": 25308,
+      "endMs": 25490,
+      "shape": "X"
+    },
+    {
+      "startMs": 25490,
+      "endMs": 25760,
+      "shape": "F"
+    },
+    {
+      "startMs": 25760,
+      "endMs": 25830,
+      "shape": "G"
+    },
+    {
+      "startMs": 25830,
+      "endMs": 25900,
+      "shape": "C"
+    },
+    {
+      "startMs": 25900,
+      "endMs": 25970,
+      "shape": "B"
+    },
+    {
+      "startMs": 25970,
+      "endMs": 26012,
+      "shape": "A"
+    },
+    {
+      "startMs": 26012,
+      "endMs": 26220,
+      "shape": "X"
+    },
+    {
+      "startMs": 26220,
+      "endMs": 26320,
+      "shape": "A"
+    },
+    {
+      "startMs": 26320,
+      "endMs": 26370,
+      "shape": "D"
+    },
+    {
+      "startMs": 26370,
+      "endMs": 26450,
+      "shape": "A"
+    },
+    {
+      "startMs": 26450,
+      "endMs": 26610,
+      "shape": "E"
+    },
+    {
+      "startMs": 26610,
+      "endMs": 26890,
+      "shape": "F"
+    },
+    {
+      "startMs": 26890,
+      "endMs": 26970,
+      "shape": "A"
+    },
+    {
+      "startMs": 26970,
+      "endMs": 27320,
+      "shape": "B"
+    },
+    {
+      "startMs": 27320,
+      "endMs": 27390,
+      "shape": "G"
+    },
+    {
+      "startMs": 27390,
+      "endMs": 27460,
+      "shape": "C"
+    },
+    {
+      "startMs": 27460,
+      "endMs": 27640,
+      "shape": "X"
+    },
+    {
+      "startMs": 27640,
+      "endMs": 27720,
+      "shape": "A"
+    },
+    {
+      "startMs": 27720,
+      "endMs": 27790,
+      "shape": "F"
+    },
+    {
+      "startMs": 27790,
+      "endMs": 27860,
+      "shape": "C"
+    },
+    {
+      "startMs": 27860,
+      "endMs": 28000,
+      "shape": "F"
+    },
+    {
+      "startMs": 28000,
+      "endMs": 28070,
+      "shape": "B"
+    },
+    {
+      "startMs": 28070,
+      "endMs": 28140,
+      "shape": "G"
+    },
+    {
+      "startMs": 28140,
+      "endMs": 28250,
+      "shape": "A"
+    },
+    {
+      "startMs": 28250,
+      "endMs": 28330,
+      "shape": "B"
+    },
+    {
+      "startMs": 28330,
+      "endMs": 28480,
+      "shape": "A"
+    },
+    {
+      "startMs": 28480,
+      "endMs": 28820,
+      "shape": "B"
+    },
+    {
+      "startMs": 28820,
+      "endMs": 28890,
+      "shape": "C"
+    },
+    {
+      "startMs": 28890,
+      "endMs": 29190,
       "shape": "X"
     }
   ]

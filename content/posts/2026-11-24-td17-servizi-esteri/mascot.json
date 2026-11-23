@@ -1,11 +1,6 @@
 {
   "postId": "2026-11-24-td17-servizi-esteri",
-  "stretch": [
-    {
-      "atMs": 10316,
-      "addMs": 287
-    }
-  ],
+  "stretch": [],
   "moves": [
     {
       "atMs": 0,
@@ -15,23 +10,15 @@
       "depth": "front"
     },
     {
-      "atMs": 2823,
-      "durationMs": 1464,
-      "x": 130,
+      "atMs": 15147,
+      "durationMs": 1143,
+      "x": 860,
       "gait": "walk",
-      "depth": "behind"
+      "depth": "front"
     },
     {
-      "atMs": 5432,
-      "durationMs": 893,
-      "x": 380,
-      "gait": "walk",
-      "depth": "front",
-      "depthAtMs": 6099
-    },
-    {
-      "atMs": 23725,
-      "durationMs": 308,
+      "atMs": 25488,
+      "durationMs": 1143,
       "x": 540,
       "gait": "walk",
       "depth": "front"
@@ -40,144 +27,138 @@
   "cues": [
     {
       "atMs": 100,
-      "pose": "wave",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 1389,
-      "pose": "wave",
-      "eyes": "wide",
-      "lean": 0
-    },
-    {
-      "atMs": 1989,
-      "pose": "wave",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 2823,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 4287,
-      "pose": "hide",
-      "eyes": "wide",
-      "lean": -6
-    },
-    {
-      "atMs": 5432,
-      "pose": "arms-up",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 7334,
-      "pose": "arms-up",
-      "eyes": "wide",
-      "lean": 0
-    },
-    {
-      "atMs": 7934,
-      "pose": "arms-up",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 8105,
-      "pose": "neutral",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 9826,
-      "pose": "hold",
-      "eyes": "wide",
-      "lean": 0
-    },
-    {
-      "atMs": 11160,
-      "pose": "neutral",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 11160,
-      "pose": "type",
-      "eyes": "half",
-      "lean": 2
-    },
-    {
-      "atMs": 12928,
-      "pose": "neutral",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 12928,
-      "pose": "hold",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 15599,
-      "pose": "arms-up",
-      "eyes": "happy",
-      "lean": 0
-    },
-    {
-      "atMs": 16267,
-      "pose": "arms-up",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 18898,
-      "pose": "arms-up",
-      "eyes": "wide",
-      "lean": 0
-    },
-    {
-      "atMs": 19473,
-      "pose": "neutral",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 19498,
-      "pose": "arms-up",
-      "eyes": "open",
-      "lean": 0
-    },
-    {
-      "atMs": 20704,
+      "atMs": 1077,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 22020,
+      "atMs": 2015,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 2015,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 4276,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 6040,
+      "pose": "stamp",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 6440,
+      "pose": "hold",
+      "eyes": "closed",
+      "lean": 0
+    },
+    {
+      "atMs": 7422,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 10429,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 10970,
+      "pose": "neutral",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 11570,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 12520,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 15147,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 15147,
+      "pose": "hold",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 16313,
+      "pose": "arms-up",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 17259,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 20254,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 22850,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 25488,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 27624,
       "pose": "wave",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 22634,
+      "atMs": 28173,
       "pose": "wave",
       "eyes": "wide",
       "lean": 0
     },
     {
-      "atMs": 23234,
+      "atMs": 28773,
       "pose": "wave",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 24025,
+      "atMs": 29428,
       "pose": "wave",
       "eyes": "happy",
       "lean": 0
@@ -194,206 +175,274 @@
     },
     {
       "atMs": 700,
+      "target": {
+        "x": 497,
+        "y": 853
+      }
+    },
+    {
+      "atMs": 1077,
+      "target": {
+        "x": 497,
+        "y": 853
+      }
+    },
+    {
+      "atMs": 1300,
       "target": "camera"
     },
     {
-      "atMs": 1389,
+      "atMs": 2015,
+      "target": "headline"
+    },
+    {
+      "atMs": 2015,
+      "target": "headline"
+    },
+    {
+      "atMs": 4276,
+      "target": "headline"
+    },
+    {
+      "atMs": 4876,
+      "target": "camera"
+    },
+    {
+      "atMs": 7422,
+      "target": "headline"
+    },
+    {
+      "atMs": 8022,
+      "target": "camera"
+    },
+    {
+      "atMs": 8188,
+      "target": {
+        "x": 497,
+        "y": 900
+      }
+    },
+    {
+      "atMs": 8788,
+      "target": "camera"
+    },
+    {
+      "atMs": 10429,
+      "target": "headline"
+    },
+    {
+      "atMs": 10970,
       "target": "label"
     },
     {
-      "atMs": 1989,
+      "atMs": 11029,
       "target": "camera"
     },
     {
-      "atMs": 2823,
+      "atMs": 11570,
+      "target": "camera"
+    },
+    {
+      "atMs": 12520,
       "target": "headline"
     },
     {
-      "atMs": 3423,
+      "atMs": 13120,
       "target": "camera"
     },
     {
-      "atMs": 5432,
+      "atMs": 13641,
+      "target": {
+        "x": 497,
+        "y": 920
+      }
+    },
+    {
+      "atMs": 14241,
+      "target": "camera"
+    },
+    {
+      "atMs": 15147,
       "target": "headline"
     },
     {
-      "atMs": 6032,
+      "atMs": 15747,
       "target": "camera"
     },
     {
-      "atMs": 7334,
+      "atMs": 15747,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 16347,
+      "target": "camera"
+    },
+    {
+      "atMs": 17259,
+      "target": "headline"
+    },
+    {
+      "atMs": 17859,
+      "target": "camera"
+    },
+    {
+      "atMs": 17859,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 18459,
+      "target": "camera"
+    },
+    {
+      "atMs": 20254,
+      "target": "headline"
+    },
+    {
+      "atMs": 20854,
+      "target": "camera"
+    },
+    {
+      "atMs": 20854,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 21454,
+      "target": "camera"
+    },
+    {
+      "atMs": 22850,
+      "target": "headline"
+    },
+    {
+      "atMs": 23450,
+      "target": "camera"
+    },
+    {
+      "atMs": 23450,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 24050,
+      "target": "camera"
+    },
+    {
+      "atMs": 25488,
+      "target": "headline"
+    },
+    {
+      "atMs": 26088,
+      "target": "camera"
+    },
+    {
+      "atMs": 26088,
+      "target": {
+        "x": 497,
+        "y": 838
+      }
+    },
+    {
+      "atMs": 26688,
+      "target": "camera"
+    },
+    {
+      "atMs": 27624,
+      "target": "headline"
+    },
+    {
+      "atMs": 28173,
       "target": "label"
     },
     {
-      "atMs": 7934,
+      "atMs": 28224,
       "target": "camera"
     },
     {
-      "atMs": 8105,
-      "target": "headline"
-    },
-    {
-      "atMs": 8705,
+      "atMs": 28773,
       "target": "camera"
     },
     {
-      "atMs": 11160,
-      "target": "headline"
-    },
-    {
-      "atMs": 11760,
-      "target": "camera"
-    },
-    {
-      "atMs": 12928,
-      "target": "headline"
-    },
-    {
-      "atMs": 13528,
-      "target": "camera"
-    },
-    {
-      "atMs": 16267,
-      "target": "headline"
-    },
-    {
-      "atMs": 16867,
-      "target": "camera"
-    },
-    {
-      "atMs": 18898,
-      "target": "label"
-    },
-    {
-      "atMs": 19473,
-      "target": "headline"
-    },
-    {
-      "atMs": 19498,
-      "target": "camera"
-    },
-    {
-      "atMs": 20704,
-      "target": "headline"
-    },
-    {
-      "atMs": 22020,
-      "target": "headline"
-    },
-    {
-      "atMs": 22620,
-      "target": "camera"
-    },
-    {
-      "atMs": 22634,
-      "target": "label"
-    },
-    {
-      "atMs": 23234,
-      "target": "camera"
-    },
-    {
-      "atMs": 23725,
+      "atMs": 29128,
       "target": "camera"
     }
   ],
   "props": [
     {
-      "fromMs": 9826,
-      "toMs": 11160,
+      "fromMs": 2015,
+      "toMs": 4276,
       "hand": "right",
-      "prop": "scissors"
+      "prop": "magnifier"
     },
     {
-      "fromMs": 11160,
-      "toMs": 12928,
+      "fromMs": 4276,
+      "toMs": 7422,
       "hand": "right",
-      "prop": "calculator"
+      "prop": "stamp"
     },
     {
-      "fromMs": 12928,
-      "toMs": 15599,
+      "fromMs": 15147,
+      "toMs": 16313,
       "hand": "right",
-      "prop": "letter"
+      "prop": "pdf"
     }
   ],
   "gags": [
     {
-      "fromMs": 1389,
-      "toMs": 1989,
-      "kind": "react",
-      "source": "auto",
+      "fromMs": 1077,
+      "toMs": 2015,
+      "kind": "point",
+      "source": "script",
       "beat": "b01"
     },
     {
-      "fromMs": 4287,
-      "toMs": 5432,
-      "kind": "hide",
+      "fromMs": 3031,
+      "toMs": 4276,
+      "kind": "inspect",
       "source": "script",
       "beat": "b02",
-      "target": "blu-frond",
-      "sfx": "whoosh-soft"
+      "target": "magnifier"
     },
     {
-      "fromMs": 7334,
-      "toMs": 7934,
+      "fromMs": 6440,
+      "toMs": 7422,
+      "kind": "stamp",
+      "source": "script",
+      "beat": "b03",
+      "target": "stamp",
+      "sfx": "stamp"
+    },
+    {
+      "fromMs": 10970,
+      "toMs": 11570,
       "kind": "react",
       "source": "auto",
-      "beat": "b03"
+      "beat": "b05"
     },
     {
-      "fromMs": 9826,
-      "toMs": 11160,
-      "kind": "scissors",
+      "fromMs": 16313,
+      "toMs": 17259,
+      "kind": "upload",
       "source": "script",
-      "beat": "b05",
-      "sfx": "snip"
-    },
-    {
-      "fromMs": 11815,
-      "toMs": 12928,
-      "kind": "type",
-      "source": "script",
-      "beat": "b05",
-      "target": "calculator",
-      "sfx": "typing"
-    },
-    {
-      "fromMs": 13950,
-      "toMs": 14750,
-      "kind": "tap",
-      "source": "auto",
-      "beat": "b06"
-    },
-    {
-      "fromMs": 15599,
-      "toMs": 16267,
-      "kind": "send",
-      "source": "script",
-      "beat": "b06",
-      "target": "envelope",
+      "beat": "b07",
       "sfx": "swish"
     },
     {
-      "fromMs": 18898,
-      "toMs": 19498,
+      "fromMs": 28173,
+      "toMs": 28773,
       "kind": "react",
       "source": "auto",
-      "beat": "b07"
-    },
-    {
-      "fromMs": 20704,
-      "toMs": 22020,
-      "kind": "point",
-      "source": "script",
-      "beat": "b08"
-    },
-    {
-      "fromMs": 22634,
-      "toMs": 23234,
-      "kind": "react",
-      "source": "auto",
-      "beat": "b09"
+      "beat": "b12"
     }
   ],
   "transitions": [
@@ -403,17 +452,24 @@
     },
     {
       "beat": "b05",
-      "kind": "cut",
-      "trigger": "scissors"
+      "kind": "cut"
     },
     {
-      "beat": "b07",
+      "beat": "b06",
       "kind": "bloom"
     },
     {
-      "beat": "b09",
+      "beat": "b07",
+      "kind": "cut"
+    },
+    {
+      "beat": "b11",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b12",
       "kind": "cut"
     }
   ],
-  "inputs": "fa1c42a27a22885b"
+  "inputs": "1b7076c51746e469"
 }
