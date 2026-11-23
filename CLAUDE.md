@@ -88,7 +88,7 @@ packages/
   video/         Remotion: src/{brand,components,stickers,mascot,scenes,compositions}
 apps/            Next.js planner (Phase 5)
 assets/          fonts (OFL), brand (logo), icons, sfx and music (manifest.json): Remotion public dir
-content/posts/   <yyyy-mm-dd>-<slug>/ with post.json, script.json, voice.wav, words.json, mouth.json, out/
+content/posts/   <yyyy-mm-dd>-<slug>/: post.json, script.json (written by hand), voice.raw.wav (tts), voice.wav + words.json (align, tight), mouth.json (lipsync), mascot.json, sound.json, out/reel.mp4 + out/render.json (render), out/check.json (check)
 scripts/         guard.ts (pre-commit), lfs-usage.ts
 tools/           binaries downloaded by bootstrap (gitignored, root only)
 ```
@@ -114,3 +114,30 @@ tools/           binaries downloaded by bootstrap (gitignored, root only)
 | 4 Covers and carousels    | To do                                                                                                                                                                                                                                                                 |
 | 5 Planner                 | To do                                                                                                                                                                                                                                                                 |
 | 6 Autonomy and publishing | To do                                                                                                                                                                                                                                                                 |
+
+## Where we are (2026-11-23) and next steps
+
+- **TD17 rewritten** for retention (`content/posts/2026-11-24-td17-servizi-esteri`, D-038): hook on the Meta Ads invoice, explainer cards, the product scene as vertical app cards, `pipeline check` clean, status `ready-for-review`. Waiting for Edoardo's review on a phone; his feedback becomes rules in `guidelines/`.
+- **Before publishing TD17**: confirm the Meta statement ("no VAT if you gave your VAT number") on Meta's own help page (today sourced from Refattura's guide `refattura.it/autofattura/meta-ads`, whose Meta link now serves another article) and set the real publication date in `post.json` (the folder date is a placeholder).
+- **Next**: more reels on the new rules, one per rubric ("Errori da evitare", "Storie di fatture", "Lo risolve Refattura", "A o B?"); fixed formats per rubric (approach C of D-038) once the first retention numbers exist; Phase 4 covers and carousels (the scene cards and the app cards are reusable); `docs/known-issues.md`; more alternative mascot scenes.
+- **How a reel is made now**: write `post.json` (with `goal`) and `script.json` (beats, scenes, mascot actions) following `guidelines/`, then `pnpm pipeline tts`, `align`, `lipsync`, `mascot`, `sound`, `render`, `check`, `ready`. Any edit to `script.json`, even a scene field, needs `align` again (fingerprint), not a new `tts`. `pnpm render:scenes` shows every scene kind and app state.
+
+## Setting up another PC
+
+1. Install Node 22+, pnpm 10, Git LFS (`git lfs install`), Docker only if you need the local Refattura app. Clone, then `pnpm install` (sets the pre-commit guard; Git LFS fetches voices and reels).
+2. `pnpm bootstrap` (ffmpeg, Rhubarb, whisper.cpp with the medium model, the Remotion browser, the local TTS venv), then `pnpm tools:check`.
+3. Copy `.env.example` to `.env` and fill `GEMINI_API_KEY` (free tier, never a billing account) and `FREESOUND_API_KEY`. `REFATTURA_DEV_*` only to recapture the reference screens of the product scene.
+4. Sibling folders, read-only, not needed to render: `../refattura` (brand source `DESIGN.md`, supplier guides `src/content/suppliers/index.ts`, the app run locally for reference screens: `pnpm db:up` (its Docker database), `envergo run -- npx prisma migrate deploy`, a local account with `scripts/seed-admin.ts`, sample invoices with `scripts/seed-review-fixtures.ts`, then `pnpm dev`; Envergo needs a valid session, `envergo whoami`) and `../redergo-hub` (Redo's style rules, `apps/api/src/modules/content/checks/ai-style.ts`).
+5. Renders use the GPU through ANGLE (`packages/video/remotion.config.ts`, D-034); without a GPU they are much slower.
+6. A stray `dev/null/` folder may appear (tools running git with `core.hooksPath=/dev/null`): it is ignored, delete it at will.
+
+## Working rules (Edoardo)
+
+These were Claude Code memories on the first PC; they live here so every session finds them.
+
+- **Original visual identity**: from match.creativelab take only mechanisms (rhythm, text following the voice, a reacting mascot, mockups, SFX), never its visual signs (lime rotated box with offset shadow, dot grid, light cone under the mascot, tube limbs with glove hands, "01 / 03 · TITOLO" under a segmented bar). No Remotion templates or third-party starter code (D-013, `guidelines/brand.md`).
+- **Language**: everything in the repo in English, published content in Italian; chat with Edoardo in Italian (D-014).
+- **Brand facts** come from `../refattura/DESIGN.md` (fonts Bricolage Grotesque, Inter, DM Mono, Instrument Serif; not DM Sans as the brief says) and its logos; never edit the Refattura repository from here.
+- **From the Refattura project**: pnpm only, lean tests (no e2e, no TDD scaffolds), about 4 work blocks per phase, no AI attribution in git, no git worktrees.
+- **Bigger work**: a design in `docs/superpowers/specs/` approved by Edoardo, a plan in `docs/superpowers/plans/`, execution with a log of every decision taken on his behalf (`*-log.md`), a fresh review of the branch at the end, then `docs/decisions.md`.
+- **Copy**: sell with facts, never hype; write like a person (`guidelines/generation.md`); every regulatory statement with its source and date in `post.json`.

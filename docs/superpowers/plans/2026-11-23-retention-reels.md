@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-23-retention-reels-design.md` (approved 2026-11-23). Read it before any task.
 
+**Status:** executed on 2026-11-23, all 14 tasks, then a whole-branch review and its fixes. Tasks 10 and 11 were later replaced by the vertical app cards (spec section 4, D-038). Record of every decision: `2026-11-23-retention-reels-log.md`.
+
 ## Global Constraints
 
 - Repo text in English; published text (script, captions, UI copy of the product scene) in Italian. Never the em dash (U+2014): the pre-commit guard blocks it.
