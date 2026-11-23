@@ -22,8 +22,16 @@ export const karaokeLine = { y: 470, size: 72 } as const;
 
 /** Space between the headline and a card: the sticker border and the tilt need room. */
 const GAP = 44;
-/** Height caps of the inline cards: counter and stamp are short, the others can be taller. */
-const SHORT_KINDS = new Set(['counter', 'stamp']);
+/** Height of each inline card at most (its drawing fits in it): the obstacle the mascot avoids. */
+const CARD_HEIGHT: Record<string, number> = {
+  counter: 260,
+  stamp: 260,
+  notification: 300,
+  choice: 300,
+  strike: 300,
+  invoice: 330,
+  calendar: 390,
+};
 
 /**
  * The box of a scene card. `kind` is a `SceneKind` of `@reelkit/schema` (the brand package
@@ -32,7 +40,7 @@ const SHORT_KINDS = new Set(['counter', 'stamp']);
 export function sceneBox(kind: string, headlineBottom: number): Box {
   if (kind === 'app') return appWindow;
   const top = headlineBottom + GAP;
-  const cap = SHORT_KINDS.has(kind) ? 260 : 390;
+  const cap = CARD_HEIGHT[kind] ?? 390;
   return {
     x: stage.left,
     y: top,

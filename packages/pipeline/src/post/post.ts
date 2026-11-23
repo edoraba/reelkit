@@ -130,6 +130,9 @@ export async function alignPost(
   return report;
 }
 
+/** How long before the first frame the hook's card starts entering, so frame 0 moves. */
+const HOOK_LEAD_MS = 67;
+
 /** Builds the timeline the Reel composition renders. */
 export function timelineOf(id: string, audio: string, mascot?: MascotPlan): ReelTimeline {
   const { script } = loadPost(id);
@@ -164,7 +167,9 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
         break;
       }
     }
-    return { ...b, scene: { ...scene, atMs: at ?? b.startMs, untilMs } };
+    // The hook's card is already moving on the first frame (D-038: no static opening).
+    const enter = at ?? (i === 0 ? -HOOK_LEAD_MS : b.startMs);
+    return { ...b, scene: { ...scene, atMs: enter, untilMs } };
   });
   // The voice speaks between pauses: those stretches move the mouth.
   const speech: Array<{ startMs: number; endMs: number }> = [];

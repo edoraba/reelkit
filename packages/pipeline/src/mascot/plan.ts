@@ -209,10 +209,18 @@ export function planMascot(input: { script: Script; report: AlignReport; seed: s
   if (!scenes.some((s) => s.trigger) && scenes.length > 1) {
     // No trigger asked: one automatic trigger on a seeded scene change where the gesture fits
     // (bloom or cut only).
+    // Not next to a scene card or the app window: the raised scissors would reach it (D-038).
+    const carded = new Set(
+      sceneSpans(script.beats).flatMap(({ owner, last }) =>
+        script.beats.slice(owner, last + 1).map((b) => b.id),
+      ),
+    );
     const candidates = scenes
       .map((s, i) => ({ s, i }))
       .filter(({ s, i }) => {
         if (i === 0 || !s.kind || s.kind === 'pull') return false;
+        const before = scenes[i - 1]!.beats.at(-1)!.beat.id;
+        if (carded.has(before) || carded.has(s.beats[0]!.beat.id)) return false;
         return (
           missingRoom(i, s.kind, s.kind === 'cut' ? 'scissors' : 'blow') <= LIMITS.maxStretchMs
         );

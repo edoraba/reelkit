@@ -132,7 +132,8 @@ export async function checkPost(id: string): Promise<Finding[]> {
   if (post.goal === 'signup' && !scenes.some((b) => b.scene?.kind === 'app')) {
     error('signup-no-app', 'a signup reel needs the product scene (`scene.kind: "app"`)');
   }
-  for (const b of scenes) {
+  // App beats show a karaoke line, not the compact headline: no limit there.
+  for (const b of scenes.filter((x) => x.scene?.kind !== 'app')) {
     const n = wordsOf(b.say).length;
     if (n > RULES.maxSceneWords) {
       warn(

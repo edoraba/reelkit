@@ -108,6 +108,9 @@ function scenesOf(beats: TimelineBeat[], plan?: MascotPlan): Scene[] {
 }
 
 const mono = fontsOf('brand').mono;
+/** Hook reveal (frames from the headline start): first word, then one word every few frames. */
+const HOOK_FIRST = 3;
+const HOOK_EVERY = 3;
 
 const Headline: React.FC<{
   beat: TimelineBeat;
@@ -118,7 +121,9 @@ const Headline: React.FC<{
   compact?: boolean;
   /** The app window covers the beat: a karaoke line of the spoken words above it. */
   karaoke?: boolean;
-}> = ({ beat, p, from, pulseAt, compact = false, karaoke = false }) => {
+  /** The first beat: all its words on screen by 1.5 s. */
+  hook?: boolean;
+}> = ({ beat, p, from, pulseAt, compact = false, karaoke = false, hook = false }) => {
   if (karaoke) {
     return (
       <KaraokeLine
@@ -127,9 +132,10 @@ const Headline: React.FC<{
       />
     );
   }
-  const words: RevealWord[] = beat.units.map((u) => ({
+  const words: RevealWord[] = beat.units.map((u, i) => ({
     text: u.text,
-    at: toFrame(u.startMs) - from,
+    // The hook is all on screen by 1.5 s: its words may lead the voice (D-038).
+    at: Math.min(toFrame(u.startMs) - from, hook ? HOOK_FIRST + i * HOOK_EVERY : Infinity),
     highlight:
       beat.highlight && holdsHighlight(u.text, beat.highlight)
         ? {
@@ -331,6 +337,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
             pulseAt={pulseAt}
             compact={compactBeats.has(b.id)}
             karaoke={karaokeBeats.has(b.id)}
+            hook={b === beats[0]}
           />
         </Sequence>
       ))}
