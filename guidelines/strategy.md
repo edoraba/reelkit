@@ -23,14 +23,16 @@ What they have in common: little time, fear of making mistakes and getting penal
 
 The rubric names are published content and stay in Italian (English gloss in parentheses).
 
-| Rubric (kicker)                              | Pillar | Format            | Dominant color | Frequency                                          |
-| -------------------------------------------- | ------ | ----------------- | -------------- | -------------------------------------------------- |
-| "Errori da evitare" (mistakes to avoid)      | 1      | reel              | `red`          | 1 per week                                         |
-| "TD in 30 secondi" (TD in 30 seconds)        | 3      | reel              | `blue`         | 1 per week                                         |
-| "Storie di fatture" (invoice stories)        | 4      | reel              | `ink`          | 1 every 2 weeks                                    |
-| "Lo risolve Refattura" (Refattura solves it) | 5      | reel              | `green`        | 1 every 2 weeks                                    |
-| "Scadenzario" (deadline calendar)            | 2      | carousel          | `sky`          | 1 per week                                         |
-| "A o B?" (A or B?)                           | 1, 3   | short reel (30 s) | `paper`        | wildcard, replaces a rubric when variety is needed |
+| Rubric (kicker)                              | Pillar | Format            | Dominant palette | Frequency                                          |
+| -------------------------------------------- | ------ | ----------------- | ---------------- | -------------------------------------------------- |
+| "Errori da evitare" (mistakes to avoid)      | 1      | reel              | Notte (dark)     | 1 per week                                         |
+| "TD in 30 secondi" (TD in 30 seconds)        | 3      | reel              | Blu (dark)       | 1 per week                                         |
+| "Storie di fatture" (invoice stories)        | 4      | reel              | Viola (dark)     | 1 every 2 weeks                                    |
+| "Lo risolve Refattura" (Refattura solves it) | 5      | reel              | Azzurro (light)  | 1 every 2 weeks                                    |
+| "Scadenzario" (deadline calendar)            | 2      | carousel          | Ghiaccio (light) | 1 per week                                         |
+| "A o B?" (A or B?)                           | 1, 3   | short reel (30 s) | Lavanda (light)  | wildcard, replaces a rubric when variety is needed |
+
+The dominant palette is the palette of the hook scene and of the cover; the rest of the reel follows brand.md (palettes alternated). Proposal of 2026-11-25, to approve: the first draft used the flat backgrounds of Phase 0 (`red`, `green`, `ink`...), retired with the cut-paper direction. Red, green and amber stay on stamps (an error, a right answer), never as a paper.
 
 ## Frequency
 
@@ -45,7 +47,7 @@ Proposed typical week:
 
 ## Profile grid
 
-- Every block of 3 consecutive posts has three different dominant colors.
-- Every grid row has at least one light cover (`paper`, `sky`) and one dark or saturated cover.
-- Two neighboring covers (also vertically in the 3-column grid) do not share the same dominant color.
+- Every block of 3 consecutive posts has three different dominant palettes.
+- Every grid row has at least one light cover (Azzurro, Ghiaccio, Lavanda) and one dark cover (Blu, Notte, Viola).
+- Two neighboring covers (also vertically in the 3-column grid) do not share the same dominant palette.
 - Check with the `GridPreview` preview (Phase 4) before approving.
