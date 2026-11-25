@@ -1,5 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { cardBoxFor, compactHeadline, compactLines, safeZone } from '@reelkit/brand';
+import {
+  cardBoxFor,
+  compactHeadline,
+  compactLines,
+  safeZone,
+  transitionTiming,
+} from '@reelkit/brand';
 import {
   MascotPlan,
   MouthTrack,
@@ -12,6 +18,7 @@ import {
 } from '@reelkit/schema';
 import type { AlignReport } from '../align/align';
 import { mergePauses } from '../audio/pauses';
+import { HEADLINE_HOLD_MS } from '../audio/tighten';
 import {
   inputsOf,
   loadPost,
@@ -49,6 +56,12 @@ export const RULES = {
   maxSceneWords: 9,
   maxSourceAgeDays: 120,
   maxCaptionFirstLine: 125,
+  /** D-041: the headline complete on screen after its last word, and how fast it is to read. */
+  minHeadlineHoldMs: HEADLINE_HOLD_MS,
+  maxHeadlineCps: 20,
+  maxHeadlineChars: 45,
+  /** The breath at the end of a beat may be longer than an inner pause, up to this. */
+  maxBreathMs: 1500,
   targetLufs: -14,
   lufsTolerance: 1,
   maxTruePeak: -1,
@@ -69,6 +82,48 @@ export function visualEvents(plan: MascotPlan | undefined, timeline: ReelTimelin
   // Explainer scenes entering, and every state of the product scene (D-038).
   for (const b of timeline.beats) if (b.scene) events.push(b.scene.atMs);
   return events.sort((a, b) => a - b);
+}
+
+const FPS = 30;
+const toFrame = (ms: number) => Math.round((ms / 1000) * FPS);
+
+/**
+ * When every headline is on screen, as the Reel composition draws it (Reel.tsx: `scenesOf` and
+ * `headlines`): from 3 frames before its first word to 3 frames before the next beat, or to
+ * the start of the next paper transition, or to the closing. `holdMs` is how long it stays
+ * complete after its last word appears (the hook's words lead the voice).
+ */
+export function headlineTimes(
+  t: ReelTimeline,
+  plan: MascotPlan | undefined,
+): Array<{ id: string; shownMs: number; holdMs: number; text: string; app: boolean }> {
+  const sceneFrom = new Map<string, number>();
+  let scenes = 0;
+  t.beats.forEach((b, i) => {
+    if (i > 0 && b.palette === t.beats[i - 1]!.palette) return;
+    if (scenes > 0) {
+      const planned = plan?.transitions.find((x) => x.beat === b.id);
+      const kind = planned ? planned.kind : scenes % 2 === 1 ? 'bloom' : 'cut';
+      sceneFrom.set(b.id, Math.max(0, toFrame(b.startMs) - transitionTiming[kind].lead));
+    }
+    scenes++;
+  });
+  const outro = t.outro ? toFrame(t.outro.startMs) : toFrame(t.durationMs);
+  return t.beats.map((b, i) => {
+    const next = t.beats[i + 1];
+    const from = toFrame(b.startMs) - 3;
+    const to = next ? (sceneFrom.get(next.id) ?? toFrame(next.startMs) - 3) : outro;
+    const n = b.units.length;
+    const lastAt = toFrame(b.units[n - 1]!.startMs);
+    const shownLast = i === 0 ? Math.min(lastAt, from + 3 + 3 * (n - 1)) : lastAt;
+    return {
+      id: b.id,
+      shownMs: ((to - from) * 1000) / FPS,
+      holdMs: ((to - shownLast) * 1000) / FPS,
+      text: b.units.map((u) => u.text).join(' '),
+      app: b.scene?.kind === 'app',
+    };
+  });
 }
 
 /** The published text of a scene card (Italian copy on screen, D-038). */
@@ -304,32 +359,78 @@ export async function checkPost(id: string): Promise<Finding[]> {
       `voice ${(voiceMs / 1000).toFixed(1)} s, keep ${RULES.minVoiceMs / 1000} to ${RULES.maxVoiceMs / 1000} s`,
     );
   }
-  const rate = w.length / ((w.at(-1)!.endMs - w[0]!.startMs) / 1000);
+  // A pause broken by a click is one pause, as the tightening sees it. The pause after the last
+  // word of a beat is its breath (D-041): longer on purpose, and not counted in the pace.
+  const beatEnds = beats
+    .slice(0, -1)
+    .map((b) => words.screen.filter((u) => u.beat === b.id).at(-1)?.endMs)
+    .filter((x): x is number => x !== undefined);
+  const inner = mergePauses(words.pauses).filter(
+    (q) => q.startMs > w[0]!.startMs && q.endMs < w.at(-1)!.endMs,
+  );
+  const isBreath = (q: { startMs: number }) => beatEnds.some((e) => Math.abs(q.startMs - e) <= 80);
+  const breathMs = inner.filter(isBreath).reduce((s, q) => s + q.endMs - q.startMs, 0);
+  const rate = w.length / ((w.at(-1)!.endMs - w[0]!.startMs - breathMs) / 1000);
   if (rate < RULES.minWordsPerSecond) {
-    error('pace', `${rate.toFixed(2)} words per second, at least ${RULES.minWordsPerSecond}`);
+    error(
+      'pace',
+      `${rate.toFixed(2)} words per second inside the beats, at least ${RULES.minWordsPerSecond}`,
+    );
   }
   if (w[0]!.startMs > RULES.maxFirstWordMs) {
     error('first-word', `first word at ${w[0]!.startMs} ms, at most ${RULES.maxFirstWordMs}`);
   }
-  // A pause broken by a click is one pause, as the tightening sees it.
-  for (const q of mergePauses(words.pauses)) {
-    if (q.startMs <= w[0]!.startMs || q.endMs >= w.at(-1)!.endMs) continue;
+  for (const q of inner) {
     const len = q.endMs - q.startMs;
-    if (len > RULES.maxPauseMs) {
+    const max = isBreath(q) ? RULES.maxBreathMs : RULES.maxPauseMs;
+    if (len > max) {
       error(
         'long-pause',
-        `pause of ${len} ms at ${(q.startMs / 1000).toFixed(2)} s, at most ${RULES.maxPauseMs}`,
+        `${isBreath(q) ? 'breath' : 'pause'} of ${len} ms at ${(q.startMs / 1000).toFixed(2)} s, at most ${max}`,
       );
     }
   }
   // Something new on screen at least every 3 s of voice (the planned stretches count as voice).
   if (plan) {
     const timeline = timelineOf(id, '', plan);
+    // Time to read every headline (D-041). The app beats show a karaoke line instead.
+    for (const h of headlineTimes(timeline, plan).filter((x) => !x.app)) {
+      if (h.holdMs < RULES.minHeadlineHoldMs) {
+        error(
+          'headline-hold',
+          `complete for ${Math.round(h.holdMs)} ms before it changes, at least ${RULES.minHeadlineHoldMs}`,
+          h.id,
+        );
+      }
+      const cps = h.text.length / (h.shownMs / 1000);
+      if (cps > RULES.maxHeadlineCps) {
+        warn(
+          'headline-fast',
+          `${cps.toFixed(1)} characters per second to read, at most ${RULES.maxHeadlineCps}`,
+          h.id,
+        );
+      }
+      if (h.text.length > RULES.maxHeadlineChars) {
+        warn(
+          'headline-long',
+          `${h.text.length} characters on screen, keep it within ${RULES.maxHeadlineChars}`,
+          h.id,
+        );
+      }
+    }
     const from = timeline.beats[0]!.startMs;
     const to = timeline.outro ? timeline.outro.startMs : timeline.durationMs;
     const marks = [from, ...visualEvents(plan, timeline).filter((t) => t > from && t < to), to];
+    // Voice time: the breath at the end of a beat (beyond an ordinary 180 ms pause) is spent
+    // reading the complete headline, so it does not count (D-041).
+    const breaths = timeline.beats.slice(0, -1).map((b, k) => ({
+      from: b.units.at(-1)!.endMs + 180,
+      to: timeline.beats[k + 1]!.startMs,
+    }));
+    const voiceBetween = (a: number, z: number) =>
+      z - a - breaths.reduce((s, r) => s + Math.max(0, Math.min(z, r.to) - Math.max(a, r.from)), 0);
     for (let i = 1; i < marks.length; i++) {
-      const gap = marks[i]! - marks[i - 1]!;
+      const gap = voiceBetween(marks[i - 1]!, marks[i]!);
       if (gap > RULES.maxStaticMs) {
         const beat = [...timeline.beats].reverse().find((b) => b.startMs <= marks[i - 1]!)?.id;
         error(

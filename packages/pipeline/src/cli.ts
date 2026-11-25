@@ -147,8 +147,8 @@ async function main(): Promise<void> {
         const report = await alignPost(id, parseModel(values.model), { tempo });
         const t = report.tightened;
         console.log(
-          `tight voice ${(report.durationMs / 1000).toFixed(1)} s: ${t?.cuts ?? 0} pauses cut, ` +
-            `${t?.removedMs ?? 0} ms removed, tempo ${t?.tempo ?? 1}`,
+          `tight voice ${(report.durationMs / 1000).toFixed(1)} s: ${t?.cuts ?? 0} pauses changed, ` +
+            `${t?.removedMs ?? 0} ms removed, ${t?.insertedMs ?? 0} ms of breath added, tempo ${t?.tempo ?? 1}`,
         );
         printReport(report, postPaths(id).words);
         return;

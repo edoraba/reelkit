@@ -13,6 +13,7 @@ import {
   type PostStatus,
 } from '@reelkit/schema';
 import { alignAudio, type AlignReport } from '../align/align';
+import { analyze } from '../audio/library';
 import { mixSound, planSound, type SoundPlan } from '../audio/sound';
 import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
 import { cutVoice, MAX_TEMPO, shiftByCuts, tightenCuts } from '../audio/tighten';
@@ -123,7 +124,15 @@ export async function alignPost(
     out: scratch,
     model,
   });
-  const cuts = tightenCuts(raw);
+  // The last word of every beat but the last: its pause becomes the breath of the headline.
+  const beatEnds = new Map<number, { paletteChange: boolean }>();
+  script.beats.slice(0, -1).forEach((b, k) => {
+    const unit = raw.screen.filter((u) => u.beat === b.id).at(-1);
+    if (unit) {
+      beatEnds.set(unit.words[1], { paletteChange: script.beats[k + 1]!.palette !== b.palette });
+    }
+  });
+  const cuts = tightenCuts(raw, beatEnds, tempo);
   const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
   const report: AlignReport = {
     ...shiftByCuts(raw, cuts, tempo),
@@ -131,7 +140,8 @@ export async function alignPost(
     inputs: wordsInputsOf(id),
     tightened: {
       cuts: cuts.length,
-      removedMs: cuts.reduce((s, c) => s + c.removeMs, 0),
+      removedMs: cuts.reduce((s, c) => s + Math.max(0, c.removeMs), 0),
+      insertedMs: cuts.reduce((s, c) => s - Math.min(0, c.removeMs), 0),
       tempo,
     },
   };
@@ -339,7 +349,13 @@ export function soundPost(id: string): SoundPlan {
     throw new Error(`No mascot plan yet: run \`pnpm pipeline mascot ${id}\``);
   const mascot = MascotPlan.parse(readJson(p.mascot));
   const timeline = timelineOf(id, '', mascot);
-  const plan = { inputs: soundInputsOf(id), ...planSound(timeline, reelMs(timeline)) };
+  // Effects and music are set against this reel's voice: every Gemini take has its own level.
+  const voiceLufs = analyze(p.voice).lufs;
+  const plan = {
+    inputs: soundInputsOf(id),
+    voiceLufs,
+    ...planSound(timeline, reelMs(timeline), voiceLufs),
+  };
   writeFileSync(p.sound, JSON.stringify(plan, null, 2) + '\n');
   return plan;
 }
