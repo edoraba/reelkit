@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-18-lo-risolve-lotto-fine-mese",
+  "date": "2026-12-18",
+  "status": "ready-for-review",
+  "format": "reel",
+  "goal": "signup",
+  "rubric": "Lo risolve Refattura",
+  "title": "Cinque fatture estere a fine mese",
+  "caption": "Fine mese, e hai cinque fatture estere da integrare, tre in dollari.\n\nCon Refattura carichi tutti i PDF insieme. Legge fornitore e importo e propone il codice, con il cambio della Banca d'Italia. Prima di crearle controlli l'XML, poi le crea su Fatture in Cloud, che le invia allo SdI.\n\nTu come le fai, una per una o tutte insieme?",
+  "hashtags": [
+    "#autofattura",
+    "#partitaiva",
+    "#fatturaelettronica",
+    "#fattureincloud",
+    "#TD17"
+  ],
+  "firstComment": "Come funziona, passo per passo, nella documentazione su refattura.it/docs. Le fatture del reel sono un esempio.",
+  "sources": [
+    {
+      "title": "Refattura, docs, Prima autofattura: from the Elabora page you drag one or more foreign invoices as PDF",
+      "url": "https://refattura.it/docs/prima-autofattura",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, Cambi valuta: Banca d'Italia rates on the date of the operation, ECB fallback",
+      "url": "https://refattura.it/docs/cambi-valuta",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, XML e SdI: the XML preview before the document is generated on Fatture in Cloud, which then follows the normal path to the SdI",
+      "url": "https://refattura.it/docs/xml-e-sdi",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), TD17 pp. 11-12",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-25"
+    }
+  ]
+}
