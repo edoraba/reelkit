@@ -197,8 +197,9 @@ const RULES: Rule[] = [
   },
   {
     rule: 'question',
-    // Digits allowed (not in Redo), so "Il TD17? Lo fai tu." is caught.
-    pattern: rx("(?:^|[.!?] )[\\p{Lu}][\\p{L}\\p{N}' ]{0,30}\\? (?:\\p{Lu}|Sì|No)"),
+    // Digits allowed (not in Redo), so "Il TD17? Lo fai tu." is caught. No `i` flag: with it
+    // \p{Lu} also matches lowercase letters, and "...va bene? forse" would count as answered.
+    pattern: rx("(?:^|[.!?] )[\\p{Lu}][\\p{L}\\p{N}' ]{0,30}\\? (?:\\p{Lu}|Sì|No)", 'gu'),
   },
   {
     // Hype of "Selling without overselling" (D-035), not in Redo.

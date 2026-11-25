@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { transcribe } from '@remotion/install-whisper-cpp';
-import { detectPauses, type Pause } from '../audio/pauses';
+import { detectPauses, mergePauses, type Pause } from '../audio/pauses';
 import { bin, pinned, readInstalled, type WhisperModelName } from '../tools/registry';
 import { speechMap, spoken, type SpeechUnit } from '../tts/pronounce';
 
@@ -250,13 +250,7 @@ export function fitToPauses(
 ): TimedWord[] {
   if (words.length === 0) return words;
   const out = words.map((w) => ({ ...w }));
-  // A pause broken by a click (gap under 80 ms) is one pause.
-  const pauses: Pause[] = [];
-  for (const p of measured) {
-    const last = pauses.at(-1);
-    if (last && p.startMs - last.endMs < 80) last.endMs = p.endMs;
-    else pauses.push({ ...p });
-  }
+  const pauses = mergePauses(measured);
   const lead = pauses.find((p) => p.startMs <= 20);
   const trail = pauses.find((p) => p.endMs >= durationMs - 20 && p !== lead);
   const speechStart = lead?.endMs ?? 0;

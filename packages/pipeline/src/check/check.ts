@@ -11,6 +11,7 @@ import {
   type ReelTimeline,
 } from '@reelkit/schema';
 import type { AlignReport } from '../align/align';
+import { mergePauses } from '../audio/pauses';
 import {
   inputsOf,
   loadPost,
@@ -267,6 +268,8 @@ export async function checkPost(id: string): Promise<Finding[]> {
       'stale-words',
       'words.json was made from another voice.raw.wav or script.json: run `pipeline align`',
     );
+    // Timings of another script: the checks below would measure the wrong beats (or find none).
+    return out;
   }
   const plan = existsSync(p.mascot) ? MascotPlan.parse(readJson(p.mascot)) : undefined;
   if (!plan) error('stale-mascot', 'no mascot.json: run `pipeline mascot`');
@@ -301,7 +304,8 @@ export async function checkPost(id: string): Promise<Finding[]> {
   if (w[0]!.startMs > RULES.maxFirstWordMs) {
     error('first-word', `first word at ${w[0]!.startMs} ms, at most ${RULES.maxFirstWordMs}`);
   }
-  for (const q of words.pauses) {
+  // A pause broken by a click is one pause, as the tightening sees it.
+  for (const q of mergePauses(words.pauses)) {
     if (q.startMs <= w[0]!.startMs || q.endMs >= w.at(-1)!.endMs) continue;
     const len = q.endMs - q.startMs;
     if (len > RULES.maxPauseMs) {
@@ -331,7 +335,15 @@ export async function checkPost(id: string): Promise<Finding[]> {
   }
 
   // What the viewer hears, on a render newer than its inputs (D-038).
-  if (staleRender(id) === null) {
+  const stale = staleRender(id);
+  if (stale !== null) {
+    warn(
+      'render-stale',
+      stale === 'reel.mp4'
+        ? 'no full render on record: loudness and the return transcription were not measured, run `pipeline render`'
+        : `${stale} changed since the full render: loudness and the return transcription were not measured, run \`pipeline render\``,
+    );
+  } else {
     const { lufs, truePeak } = measureLoudness(p.reel);
     if (Math.abs(lufs - RULES.targetLufs) > RULES.lufsTolerance || truePeak > RULES.maxTruePeak) {
       error(

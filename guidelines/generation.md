@@ -148,7 +148,9 @@ Written before the cut-paper direction: Phase 4 designs the covers on brand.md a
 `pnpm pipeline check <id>` measures everything a machine can (D-038) and writes `out/check.json`:
 
 - **errors**: the em dash; formula contrasts, stock framing, intensifiers and hype words; voice length, pace, first word, hook length; pauses over 300 ms; more than 3 s without a visual event; a signup reel without the product scene; a last beat without "refattura.it"; stale `words.json`, `mascot.json`, `mouth.json` or `sound.json`; sources missing or checked more than 120 days before publication;
-- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words.
+- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words; a render older than its inputs (loudness and the return transcription were not measured).
+
+With a stale `words.json` (the script changed after `align`) the check stops at that error: the timing checks would measure the beats of another script.
 
 `pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with a full-size render newer than its inputs. `approved` and `rejected` stay Edoardo's.
 
