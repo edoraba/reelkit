@@ -1,5 +1,5 @@
 {
-  "durationMs": 29194,
+  "durationMs": 36352,
   "screen": [
     {
       "text": "Ti",
@@ -93,8 +93,8 @@
     },
     {
       "text": "Hai",
-      "startMs": 2015,
-      "endMs": 2245,
+      "startMs": 2628,
+      "endMs": 2858,
       "words": [
         9,
         9
@@ -103,8 +103,8 @@
     },
     {
       "text": "comunicato",
-      "startMs": 2245,
-      "endMs": 2648,
+      "startMs": 2858,
+      "endMs": 3261,
       "words": [
         10,
         10
@@ -113,8 +113,8 @@
     },
     {
       "text": "la",
-      "startMs": 2648,
-      "endMs": 2782,
+      "startMs": 3261,
+      "endMs": 3395,
       "words": [
         11,
         11
@@ -123,8 +123,8 @@
     },
     {
       "text": "partita",
-      "startMs": 2782,
-      "endMs": 3031,
+      "startMs": 3395,
+      "endMs": 3644,
       "words": [
         12,
         12
@@ -133,8 +133,8 @@
     },
     {
       "text": "IVA,",
-      "startMs": 3031,
-      "endMs": 3299,
+      "startMs": 3644,
+      "endMs": 3912,
       "words": [
         13,
         13
@@ -143,8 +143,8 @@
     },
     {
       "text": "quindi",
-      "startMs": 3299,
-      "endMs": 3548,
+      "startMs": 3912,
+      "endMs": 4161,
       "words": [
         14,
         14
@@ -153,8 +153,8 @@
     },
     {
       "text": "non",
-      "startMs": 3548,
-      "endMs": 3695,
+      "startMs": 4161,
+      "endMs": 4308,
       "words": [
         15,
         15
@@ -163,8 +163,8 @@
     },
     {
       "text": "te",
-      "startMs": 3695,
-      "endMs": 3813,
+      "startMs": 4308,
+      "endMs": 4426,
       "words": [
         16,
         16
@@ -173,8 +173,8 @@
     },
     {
       "text": "la",
-      "startMs": 3813,
-      "endMs": 3931,
+      "startMs": 4426,
+      "endMs": 4544,
       "words": [
         17,
         17
@@ -183,8 +183,8 @@
     },
     {
       "text": "addebita.",
-      "startMs": 3931,
-      "endMs": 4276,
+      "startMs": 4544,
+      "endMs": 4889,
       "words": [
         18,
         18
@@ -193,8 +193,8 @@
     },
     {
       "text": "L'IVA",
-      "startMs": 4276,
-      "endMs": 4793,
+      "startMs": 5811,
+      "endMs": 6328,
       "words": [
         19,
         19
@@ -203,8 +203,8 @@
     },
     {
       "text": "la",
-      "startMs": 4793,
-      "endMs": 4927,
+      "startMs": 6328,
+      "endMs": 6462,
       "words": [
         20,
         20
@@ -213,8 +213,8 @@
     },
     {
       "text": "integri",
-      "startMs": 4927,
-      "endMs": 5291,
+      "startMs": 6462,
+      "endMs": 6826,
       "words": [
         21,
         21
@@ -223,8 +223,8 @@
     },
     {
       "text": "tu,",
-      "startMs": 5291,
-      "endMs": 5425,
+      "startMs": 6826,
+      "endMs": 6960,
       "words": [
         22,
         22
@@ -233,8 +233,8 @@
     },
     {
       "text": "con",
-      "startMs": 5545,
-      "endMs": 5843,
+      "startMs": 7080,
+      "endMs": 7378,
       "words": [
         23,
         23
@@ -243,8 +243,8 @@
     },
     {
       "text": "l'autofattura",
-      "startMs": 5843,
-      "endMs": 6440,
+      "startMs": 7378,
+      "endMs": 7975,
       "words": [
         24,
         24
@@ -253,8 +253,8 @@
     },
     {
       "text": "TD17.",
-      "startMs": 6440,
-      "endMs": 7242,
+      "startMs": 7975,
+      "endMs": 8777,
       "words": [
         25,
         27
@@ -263,8 +263,8 @@
     },
     {
       "text": "Esempio:",
-      "startMs": 7422,
-      "endMs": 8188,
+      "startMs": 9181,
+      "endMs": 9947,
       "words": [
         28,
         28
@@ -273,8 +273,8 @@
     },
     {
       "text": "500 euro",
-      "startMs": 8188,
-      "endMs": 8841,
+      "startMs": 9947,
+      "endMs": 10600,
       "words": [
         29,
         30
@@ -283,8 +283,8 @@
     },
     {
       "text": "di",
-      "startMs": 8841,
-      "endMs": 9084,
+      "startMs": 10600,
+      "endMs": 10843,
       "words": [
         31,
         31
@@ -293,8 +293,8 @@
     },
     {
       "text": "pubblicità,",
-      "startMs": 9084,
-      "endMs": 9420,
+      "startMs": 10843,
+      "endMs": 11179,
       "words": [
         32,
         32
@@ -303,8 +303,8 @@
     },
     {
       "text": "110",
-      "startMs": 9420,
-      "endMs": 9997,
+      "startMs": 11179,
+      "endMs": 11756,
       "words": [
         33,
         33
@@ -313,8 +313,8 @@
     },
     {
       "text": "di",
-      "startMs": 9997,
-      "endMs": 10189,
+      "startMs": 11756,
+      "endMs": 11948,
       "words": [
         34,
         34
@@ -323,8 +323,8 @@
     },
     {
       "text": "IVA.",
-      "startMs": 10189,
-      "endMs": 10429,
+      "startMs": 11948,
+      "endMs": 12188,
       "words": [
         35,
         35
@@ -333,8 +333,8 @@
     },
     {
       "text": "Lo",
-      "startMs": 10429,
-      "endMs": 10616,
+      "startMs": 13215,
+      "endMs": 13402,
       "words": [
         36,
         36
@@ -343,8 +343,8 @@
     },
     {
       "text": "stesso",
-      "startMs": 10616,
-      "endMs": 10802,
+      "startMs": 13402,
+      "endMs": 13588,
       "words": [
         37,
         37
@@ -353,8 +353,8 @@
     },
     {
       "text": "per",
-      "startMs": 10802,
-      "endMs": 10970,
+      "startMs": 13588,
+      "endMs": 13756,
       "words": [
         38,
         38
@@ -363,8 +363,8 @@
     },
     {
       "text": "OpenAI,",
-      "startMs": 10970,
-      "endMs": 11456,
+      "startMs": 13756,
+      "endMs": 14242,
       "words": [
         39,
         39
@@ -373,8 +373,8 @@
     },
     {
       "text": "Figma",
-      "startMs": 11456,
-      "endMs": 11923,
+      "startMs": 14242,
+      "endMs": 14709,
       "words": [
         40,
         40
@@ -383,8 +383,8 @@
     },
     {
       "text": "e",
-      "startMs": 11923,
-      "endMs": 12110,
+      "startMs": 14709,
+      "endMs": 14896,
       "words": [
         41,
         41
@@ -393,8 +393,8 @@
     },
     {
       "text": "LinkedIn.",
-      "startMs": 12110,
-      "endMs": 12520,
+      "startMs": 14896,
+      "endMs": 15306,
       "words": [
         42,
         42
@@ -403,8 +403,8 @@
     },
     {
       "text": "E",
-      "startMs": 12520,
-      "endMs": 12987,
+      "startMs": 16163,
+      "endMs": 16630,
       "words": [
         43,
         43
@@ -413,8 +413,8 @@
     },
     {
       "text": "ogni",
-      "startMs": 12987,
-      "endMs": 13137,
+      "startMs": 16630,
+      "endMs": 16780,
       "words": [
         44,
         44
@@ -423,8 +423,8 @@
     },
     {
       "text": "mese",
-      "startMs": 13137,
-      "endMs": 13417,
+      "startMs": 16780,
+      "endMs": 17060,
       "words": [
         45,
         45
@@ -433,8 +433,8 @@
     },
     {
       "text": "il",
-      "startMs": 13417,
-      "endMs": 13641,
+      "startMs": 17060,
+      "endMs": 17284,
       "words": [
         46,
         46
@@ -443,8 +443,8 @@
     },
     {
       "text": "commercialista",
-      "startMs": 13641,
-      "endMs": 14257,
+      "startMs": 17284,
+      "endMs": 17900,
       "words": [
         47,
         47
@@ -453,8 +453,8 @@
     },
     {
       "text": "te",
-      "startMs": 14257,
-      "endMs": 14407,
+      "startMs": 17900,
+      "endMs": 18050,
       "words": [
         48,
         48
@@ -463,8 +463,8 @@
     },
     {
       "text": "le",
-      "startMs": 14407,
-      "endMs": 14537,
+      "startMs": 18050,
+      "endMs": 18180,
       "words": [
         49,
         49
@@ -473,8 +473,8 @@
     },
     {
       "text": "chiede.",
-      "startMs": 14537,
-      "endMs": 14967,
+      "startMs": 18180,
+      "endMs": 18610,
       "words": [
         50,
         50
@@ -483,8 +483,8 @@
     },
     {
       "text": "Con",
-      "startMs": 15147,
-      "endMs": 15460,
+      "startMs": 19447,
+      "endMs": 19760,
       "words": [
         51,
         51
@@ -493,8 +493,8 @@
     },
     {
       "text": "Refattura",
-      "startMs": 15460,
-      "endMs": 15929,
+      "startMs": 19760,
+      "endMs": 20229,
       "words": [
         52,
         52
@@ -503,8 +503,8 @@
     },
     {
       "text": "carichi",
-      "startMs": 15929,
-      "endMs": 16222,
+      "startMs": 20229,
+      "endMs": 20522,
       "words": [
         53,
         53
@@ -513,8 +513,8 @@
     },
     {
       "text": "il",
-      "startMs": 16222,
-      "endMs": 16313,
+      "startMs": 20522,
+      "endMs": 20613,
       "words": [
         54,
         54
@@ -523,8 +523,8 @@
     },
     {
       "text": "PDF",
-      "startMs": 16313,
-      "endMs": 16594,
+      "startMs": 20613,
+      "endMs": 20894,
       "words": [
         55,
         57
@@ -533,8 +533,8 @@
     },
     {
       "text": "della",
-      "startMs": 16594,
-      "endMs": 16828,
+      "startMs": 20894,
+      "endMs": 21128,
       "words": [
         58,
         58
@@ -543,8 +543,8 @@
     },
     {
       "text": "fattura.",
-      "startMs": 16828,
-      "endMs": 17259,
+      "startMs": 21128,
+      "endMs": 21559,
       "words": [
         59,
         59
@@ -553,8 +553,8 @@
     },
     {
       "text": "Legge",
-      "startMs": 17259,
-      "endMs": 17611,
+      "startMs": 22028,
+      "endMs": 22380,
       "words": [
         60,
         60
@@ -563,8 +563,8 @@
     },
     {
       "text": "fornitore",
-      "startMs": 17611,
-      "endMs": 18177,
+      "startMs": 22380,
+      "endMs": 22946,
       "words": [
         61,
         61
@@ -573,8 +573,8 @@
     },
     {
       "text": "e",
-      "startMs": 18177,
-      "endMs": 18295,
+      "startMs": 22946,
+      "endMs": 23064,
       "words": [
         62,
         62
@@ -583,8 +583,8 @@
     },
     {
       "text": "importo,",
-      "startMs": 18295,
-      "endMs": 18705,
+      "startMs": 23064,
+      "endMs": 23474,
       "words": [
         63,
         63
@@ -593,8 +593,8 @@
     },
     {
       "text": "e",
-      "startMs": 18705,
-      "endMs": 18862,
+      "startMs": 23474,
+      "endMs": 23631,
       "words": [
         64,
         64
@@ -603,8 +603,8 @@
     },
     {
       "text": "propone",
-      "startMs": 18862,
-      "endMs": 19116,
+      "startMs": 23631,
+      "endMs": 23885,
       "words": [
         65,
         65
@@ -613,8 +613,8 @@
     },
     {
       "text": "il",
-      "startMs": 19116,
-      "endMs": 19292,
+      "startMs": 23885,
+      "endMs": 24061,
       "words": [
         66,
         66
@@ -623,8 +623,8 @@
     },
     {
       "text": "TD17.",
-      "startMs": 19292,
-      "endMs": 20074,
+      "startMs": 24061,
+      "endMs": 24843,
       "words": [
         67,
         69
@@ -633,8 +633,8 @@
     },
     {
       "text": "Controlli,",
-      "startMs": 20254,
-      "endMs": 20967,
+      "startMs": 25259,
+      "endMs": 25972,
       "words": [
         70,
         70
@@ -643,8 +643,8 @@
     },
     {
       "text": "premi",
-      "startMs": 20967,
-      "endMs": 21193,
+      "startMs": 25972,
+      "endMs": 26198,
       "words": [
         71,
         71
@@ -653,8 +653,8 @@
     },
     {
       "text": "Crea",
-      "startMs": 21193,
-      "endMs": 21558,
+      "startMs": 26198,
+      "endMs": 26563,
       "words": [
         72,
         72
@@ -663,8 +663,8 @@
     },
     {
       "text": "autofatture,",
-      "startMs": 21558,
-      "endMs": 22028,
+      "startMs": 26563,
+      "endMs": 27033,
       "words": [
         73,
         73
@@ -673,8 +673,8 @@
     },
     {
       "text": "e",
-      "startMs": 22148,
-      "endMs": 22370,
+      "startMs": 27153,
+      "endMs": 27375,
       "words": [
         74,
         74
@@ -683,8 +683,8 @@
     },
     {
       "text": "sono",
-      "startMs": 22370,
-      "endMs": 22573,
+      "startMs": 27375,
+      "endMs": 27578,
       "words": [
         75,
         75
@@ -693,8 +693,8 @@
     },
     {
       "text": "pronte.",
-      "startMs": 22573,
-      "endMs": 22850,
+      "startMs": 27578,
+      "endMs": 27855,
       "words": [
         76,
         76
@@ -703,8 +703,8 @@
     },
     {
       "text": "Le",
-      "startMs": 22850,
-      "endMs": 23257,
+      "startMs": 28478,
+      "endMs": 28885,
       "words": [
         77,
         77
@@ -713,8 +713,8 @@
     },
     {
       "text": "crea",
-      "startMs": 23257,
-      "endMs": 23423,
+      "startMs": 28885,
+      "endMs": 29051,
       "words": [
         78,
         78
@@ -723,8 +723,8 @@
     },
     {
       "text": "su",
-      "startMs": 23423,
-      "endMs": 23534,
+      "startMs": 29051,
+      "endMs": 29162,
       "words": [
         79,
         79
@@ -733,8 +733,8 @@
     },
     {
       "text": "Fatture",
-      "startMs": 23534,
-      "endMs": 23774,
+      "startMs": 29162,
+      "endMs": 29402,
       "words": [
         80,
         80
@@ -743,8 +743,8 @@
     },
     {
       "text": "in",
-      "startMs": 23774,
-      "endMs": 23941,
+      "startMs": 29402,
+      "endMs": 29569,
       "words": [
         81,
         81
@@ -753,8 +753,8 @@
     },
     {
       "text": "Cloud,",
-      "startMs": 23941,
-      "endMs": 24144,
+      "startMs": 29569,
+      "endMs": 29772,
       "words": [
         82,
         82
@@ -763,8 +763,8 @@
     },
     {
       "text": "che",
-      "startMs": 24144,
-      "endMs": 24384,
+      "startMs": 29772,
+      "endMs": 30012,
       "words": [
         83,
         83
@@ -773,8 +773,8 @@
     },
     {
       "text": "le",
-      "startMs": 24384,
-      "endMs": 24513,
+      "startMs": 30012,
+      "endMs": 30141,
       "words": [
         84,
         84
@@ -783,8 +783,8 @@
     },
     {
       "text": "invia",
-      "startMs": 24513,
-      "endMs": 24698,
+      "startMs": 30141,
+      "endMs": 30326,
       "words": [
         85,
         85
@@ -793,8 +793,8 @@
     },
     {
       "text": "allo SdI.",
-      "startMs": 24698,
-      "endMs": 25308,
+      "startMs": 30326,
+      "endMs": 30936,
       "words": [
         86,
         88
@@ -803,8 +803,8 @@
     },
     {
       "text": "Tu",
-      "startMs": 25488,
-      "endMs": 25706,
+      "startMs": 32088,
+      "endMs": 32306,
       "words": [
         89,
         89
@@ -813,8 +813,8 @@
     },
     {
       "text": "come",
-      "startMs": 25706,
-      "endMs": 25823,
+      "startMs": 32306,
+      "endMs": 32423,
       "words": [
         90,
         90
@@ -823,8 +823,8 @@
     },
     {
       "text": "fai?",
-      "startMs": 25823,
-      "endMs": 26012,
+      "startMs": 32423,
+      "endMs": 32612,
       "words": [
         91,
         91
@@ -833,8 +833,8 @@
     },
     {
       "text": "A",
-      "startMs": 26192,
-      "endMs": 26457,
+      "startMs": 32792,
+      "endMs": 33057,
       "words": [
         92,
         92
@@ -843,8 +843,8 @@
     },
     {
       "text": "mano",
-      "startMs": 26457,
-      "endMs": 26615,
+      "startMs": 33057,
+      "endMs": 33215,
       "words": [
         93,
         93
@@ -853,8 +853,8 @@
     },
     {
       "text": "o",
-      "startMs": 26615,
-      "endMs": 26721,
+      "startMs": 33215,
+      "endMs": 33321,
       "words": [
         94,
         94
@@ -863,8 +863,8 @@
     },
     {
       "text": "col",
-      "startMs": 26721,
-      "endMs": 26915,
+      "startMs": 33321,
+      "endMs": 33515,
       "words": [
         95,
         95
@@ -873,8 +873,8 @@
     },
     {
       "text": "commercialista?",
-      "startMs": 26915,
-      "endMs": 27444,
+      "startMs": 33515,
+      "endMs": 34044,
       "words": [
         96,
         96
@@ -883,8 +883,8 @@
     },
     {
       "text": "Provalo",
-      "startMs": 27624,
-      "endMs": 28079,
+      "startMs": 34782,
+      "endMs": 35237,
       "words": [
         97,
         97
@@ -893,8 +893,8 @@
     },
     {
       "text": "su",
-      "startMs": 28079,
-      "endMs": 28173,
+      "startMs": 35237,
+      "endMs": 35331,
       "words": [
         98,
         98
@@ -903,8 +903,8 @@
     },
     {
       "text": "refattura.it.",
-      "startMs": 28173,
-      "endMs": 28878,
+      "startMs": 35331,
+      "endMs": 36036,
       "words": [
         99,
         101
@@ -970,565 +970,565 @@
     },
     {
       "word": "Hai",
-      "startMs": 2015,
-      "endMs": 2245,
+      "startMs": 2628,
+      "endMs": 2858,
       "match": "exact"
     },
     {
       "word": "comunicato",
-      "startMs": 2245,
-      "endMs": 2648,
+      "startMs": 2858,
+      "endMs": 3261,
       "match": "exact"
     },
     {
       "word": "la",
-      "startMs": 2648,
-      "endMs": 2782,
+      "startMs": 3261,
+      "endMs": 3395,
       "match": "exact"
     },
     {
       "word": "partita",
-      "startMs": 2782,
-      "endMs": 3031,
+      "startMs": 3395,
+      "endMs": 3644,
       "match": "exact"
     },
     {
       "word": "Iva,",
-      "startMs": 3031,
-      "endMs": 3299,
+      "startMs": 3644,
+      "endMs": 3912,
       "match": "exact"
     },
     {
       "word": "quindi",
-      "startMs": 3299,
-      "endMs": 3548,
+      "startMs": 3912,
+      "endMs": 4161,
       "match": "exact"
     },
     {
       "word": "non",
-      "startMs": 3548,
-      "endMs": 3695,
+      "startMs": 4161,
+      "endMs": 4308,
       "match": "exact"
     },
     {
       "word": "te",
-      "startMs": 3695,
-      "endMs": 3813,
+      "startMs": 4308,
+      "endMs": 4426,
       "match": "exact"
     },
     {
       "word": "la",
-      "startMs": 3813,
-      "endMs": 3931,
+      "startMs": 4426,
+      "endMs": 4544,
       "match": "exact"
     },
     {
       "word": "addebita.",
-      "startMs": 3931,
-      "endMs": 4276,
+      "startMs": 4544,
+      "endMs": 4889,
       "match": "close",
       "heard": "debita."
     },
     {
       "word": "L'Iva",
-      "startMs": 4276,
-      "endMs": 4793,
+      "startMs": 5811,
+      "endMs": 6328,
       "match": "exact"
     },
     {
       "word": "la",
-      "startMs": 4793,
-      "endMs": 4927,
+      "startMs": 6328,
+      "endMs": 6462,
       "match": "exact"
     },
     {
       "word": "integri",
-      "startMs": 4927,
-      "endMs": 5291,
+      "startMs": 6462,
+      "endMs": 6826,
       "match": "exact"
     },
     {
       "word": "tu,",
-      "startMs": 5291,
-      "endMs": 5425,
+      "startMs": 6826,
+      "endMs": 6960,
       "match": "exact"
     },
     {
       "word": "con",
-      "startMs": 5545,
-      "endMs": 5843,
+      "startMs": 7080,
+      "endMs": 7378,
       "match": "exact"
     },
     {
       "word": "l'autofattura",
-      "startMs": 5843,
-      "endMs": 6440,
+      "startMs": 7378,
+      "endMs": 7975,
       "match": "exact"
     },
     {
       "word": "ti",
-      "startMs": 6440,
-      "endMs": 6593,
+      "startMs": 7975,
+      "endMs": 8128,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 6593,
-      "endMs": 6746,
+      "startMs": 8128,
+      "endMs": 8281,
       "match": "exact"
     },
     {
       "word": "diciassette.",
-      "startMs": 6746,
-      "endMs": 7242,
+      "startMs": 8281,
+      "endMs": 8777,
       "match": "exact"
     },
     {
       "word": "Esempio:",
-      "startMs": 7422,
-      "endMs": 8188,
+      "startMs": 9181,
+      "endMs": 9947,
       "match": "exact"
     },
     {
       "word": "cinquecento",
-      "startMs": 8188,
-      "endMs": 8635,
+      "startMs": 9947,
+      "endMs": 10394,
       "match": "exact"
     },
     {
       "word": "euro",
-      "startMs": 8635,
-      "endMs": 8841,
+      "startMs": 10394,
+      "endMs": 10600,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 8841,
-      "endMs": 9084,
+      "startMs": 10600,
+      "endMs": 10843,
       "match": "exact"
     },
     {
       "word": "pubblicità,",
-      "startMs": 9084,
-      "endMs": 9420,
+      "startMs": 10843,
+      "endMs": 11179,
       "match": "exact"
     },
     {
       "word": "centodieci",
-      "startMs": 9420,
-      "endMs": 9997,
+      "startMs": 11179,
+      "endMs": 11756,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 9997,
-      "endMs": 10189,
+      "startMs": 11756,
+      "endMs": 11948,
       "match": "guessed"
     },
     {
       "word": "Iva.",
-      "startMs": 10189,
-      "endMs": 10429,
+      "startMs": 11948,
+      "endMs": 12188,
       "match": "close",
       "heard": "d'Iva,"
     },
     {
       "word": "Lo",
-      "startMs": 10429,
-      "endMs": 10616,
+      "startMs": 13215,
+      "endMs": 13402,
       "match": "exact"
     },
     {
       "word": "stesso",
-      "startMs": 10616,
-      "endMs": 10802,
+      "startMs": 13402,
+      "endMs": 13588,
       "match": "exact"
     },
     {
       "word": "per",
-      "startMs": 10802,
-      "endMs": 10970,
+      "startMs": 13588,
+      "endMs": 13756,
       "match": "exact"
     },
     {
       "word": "OpenAI,",
-      "startMs": 10970,
-      "endMs": 11456,
+      "startMs": 13756,
+      "endMs": 14242,
       "match": "exact"
     },
     {
       "word": "Figma",
-      "startMs": 11456,
-      "endMs": 11923,
+      "startMs": 14242,
+      "endMs": 14709,
       "match": "exact"
     },
     {
       "word": "e",
-      "startMs": 11923,
-      "endMs": 12110,
+      "startMs": 14709,
+      "endMs": 14896,
       "match": "exact"
     },
     {
       "word": "LinkedIn.",
-      "startMs": 12110,
-      "endMs": 12520,
+      "startMs": 14896,
+      "endMs": 15306,
       "match": "exact"
     },
     {
       "word": "E",
-      "startMs": 12520,
-      "endMs": 12987,
+      "startMs": 16163,
+      "endMs": 16630,
       "match": "exact"
     },
     {
       "word": "ogni",
-      "startMs": 12987,
-      "endMs": 13137,
+      "startMs": 16630,
+      "endMs": 16780,
       "match": "exact"
     },
     {
       "word": "mese",
-      "startMs": 13137,
-      "endMs": 13417,
+      "startMs": 16780,
+      "endMs": 17060,
       "match": "exact"
     },
     {
       "word": "il",
-      "startMs": 13417,
-      "endMs": 13641,
+      "startMs": 17060,
+      "endMs": 17284,
       "match": "exact"
     },
     {
       "word": "commercialista",
-      "startMs": 13641,
-      "endMs": 14257,
+      "startMs": 17284,
+      "endMs": 17900,
       "match": "exact"
     },
     {
       "word": "te",
-      "startMs": 14257,
-      "endMs": 14407,
+      "startMs": 17900,
+      "endMs": 18050,
       "match": "exact"
     },
     {
       "word": "le",
-      "startMs": 14407,
-      "endMs": 14537,
+      "startMs": 18050,
+      "endMs": 18180,
       "match": "exact"
     },
     {
       "word": "chiede.",
-      "startMs": 14537,
-      "endMs": 14967,
+      "startMs": 18180,
+      "endMs": 18610,
       "match": "exact"
     },
     {
       "word": "Con",
-      "startMs": 15147,
-      "endMs": 15460,
+      "startMs": 19447,
+      "endMs": 19760,
       "match": "exact"
     },
     {
       "word": "Refattura",
-      "startMs": 15460,
-      "endMs": 15929,
+      "startMs": 19760,
+      "endMs": 20229,
       "match": "exact"
     },
     {
       "word": "carichi",
-      "startMs": 15929,
-      "endMs": 16222,
+      "startMs": 20229,
+      "endMs": 20522,
       "match": "exact"
     },
     {
       "word": "il",
-      "startMs": 16222,
-      "endMs": 16313,
+      "startMs": 20522,
+      "endMs": 20613,
       "match": "exact"
     },
     {
       "word": "pi",
-      "startMs": 16313,
-      "endMs": 16403,
+      "startMs": 20613,
+      "endMs": 20703,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 16403,
-      "endMs": 16493,
+      "startMs": 20703,
+      "endMs": 20793,
       "match": "exact"
     },
     {
       "word": "effe",
-      "startMs": 16493,
-      "endMs": 16594,
+      "startMs": 20793,
+      "endMs": 20894,
       "match": "exact"
     },
     {
       "word": "della",
-      "startMs": 16594,
-      "endMs": 16828,
+      "startMs": 20894,
+      "endMs": 21128,
       "match": "exact"
     },
     {
       "word": "fattura.",
-      "startMs": 16828,
-      "endMs": 17259,
+      "startMs": 21128,
+      "endMs": 21559,
       "match": "exact"
     },
     {
       "word": "Legge",
-      "startMs": 17259,
-      "endMs": 17611,
+      "startMs": 22028,
+      "endMs": 22380,
       "match": "exact"
     },
     {
       "word": "fornitore",
-      "startMs": 17611,
-      "endMs": 18177,
+      "startMs": 22380,
+      "endMs": 22946,
       "match": "exact"
     },
     {
       "word": "e",
-      "startMs": 18177,
-      "endMs": 18295,
+      "startMs": 22946,
+      "endMs": 23064,
       "match": "exact"
     },
     {
       "word": "importo,",
-      "startMs": 18295,
-      "endMs": 18705,
+      "startMs": 23064,
+      "endMs": 23474,
       "match": "exact"
     },
     {
       "word": "e",
-      "startMs": 18705,
-      "endMs": 18862,
+      "startMs": 23474,
+      "endMs": 23631,
       "match": "exact"
     },
     {
       "word": "propone",
-      "startMs": 18862,
-      "endMs": 19116,
+      "startMs": 23631,
+      "endMs": 23885,
       "match": "exact"
     },
     {
       "word": "il",
-      "startMs": 19116,
-      "endMs": 19292,
+      "startMs": 23885,
+      "endMs": 24061,
       "match": "exact"
     },
     {
       "word": "ti",
-      "startMs": 19292,
-      "endMs": 19441,
+      "startMs": 24061,
+      "endMs": 24210,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 19441,
-      "endMs": 19590,
+      "startMs": 24210,
+      "endMs": 24359,
       "match": "exact"
     },
     {
       "word": "diciassette.",
-      "startMs": 19590,
-      "endMs": 20074,
+      "startMs": 24359,
+      "endMs": 24843,
       "match": "exact"
     },
     {
       "word": "Controlli,",
-      "startMs": 20254,
-      "endMs": 20967,
+      "startMs": 25259,
+      "endMs": 25972,
       "match": "exact"
     },
     {
       "word": "premi",
-      "startMs": 20967,
-      "endMs": 21193,
+      "startMs": 25972,
+      "endMs": 26198,
       "match": "exact"
     },
     {
       "word": "Crea",
-      "startMs": 21193,
-      "endMs": 21558,
+      "startMs": 26198,
+      "endMs": 26563,
       "match": "exact"
     },
     {
       "word": "autofatture,",
-      "startMs": 21558,
-      "endMs": 22028,
+      "startMs": 26563,
+      "endMs": 27033,
       "match": "close",
       "heard": "Fatture"
     },
     {
       "word": "e",
-      "startMs": 22148,
-      "endMs": 22370,
+      "startMs": 27153,
+      "endMs": 27375,
       "match": "exact"
     },
     {
       "word": "sono",
-      "startMs": 22370,
-      "endMs": 22573,
+      "startMs": 27375,
+      "endMs": 27578,
       "match": "exact"
     },
     {
       "word": "pronte.",
-      "startMs": 22573,
-      "endMs": 22850,
+      "startMs": 27578,
+      "endMs": 27855,
       "match": "close",
       "heard": "ronte."
     },
     {
       "word": "Le",
-      "startMs": 22850,
-      "endMs": 23257,
+      "startMs": 28478,
+      "endMs": 28885,
       "match": "exact"
     },
     {
       "word": "crea",
-      "startMs": 23257,
-      "endMs": 23423,
+      "startMs": 28885,
+      "endMs": 29051,
       "match": "exact"
     },
     {
       "word": "su",
-      "startMs": 23423,
-      "endMs": 23534,
+      "startMs": 29051,
+      "endMs": 29162,
       "match": "exact"
     },
     {
       "word": "Fatture",
-      "startMs": 23534,
-      "endMs": 23774,
+      "startMs": 29162,
+      "endMs": 29402,
       "match": "close",
       "heard": "fattura"
     },
     {
       "word": "in",
-      "startMs": 23774,
-      "endMs": 23941,
+      "startMs": 29402,
+      "endMs": 29569,
       "match": "exact"
     },
     {
       "word": "Cloud,",
-      "startMs": 23941,
-      "endMs": 24144,
+      "startMs": 29569,
+      "endMs": 29772,
       "match": "exact"
     },
     {
       "word": "che",
-      "startMs": 24144,
-      "endMs": 24384,
+      "startMs": 29772,
+      "endMs": 30012,
       "match": "exact"
     },
     {
       "word": "le",
-      "startMs": 24384,
-      "endMs": 24513,
+      "startMs": 30012,
+      "endMs": 30141,
       "match": "exact"
     },
     {
       "word": "invia",
-      "startMs": 24513,
-      "endMs": 24698,
+      "startMs": 30141,
+      "endMs": 30326,
       "match": "exact"
     },
     {
       "word": "all'esse",
-      "startMs": 24698,
-      "endMs": 25041,
+      "startMs": 30326,
+      "endMs": 30669,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 25041,
-      "endMs": 25193,
+      "startMs": 30669,
+      "endMs": 30821,
       "match": "exact"
     },
     {
       "word": "i.",
-      "startMs": 25193,
-      "endMs": 25308,
+      "startMs": 30821,
+      "endMs": 30936,
       "match": "exact"
     },
     {
       "word": "Tu",
-      "startMs": 25488,
-      "endMs": 25706,
+      "startMs": 32088,
+      "endMs": 32306,
       "match": "exact"
     },
     {
       "word": "come",
-      "startMs": 25706,
-      "endMs": 25823,
+      "startMs": 32306,
+      "endMs": 32423,
       "match": "exact"
     },
     {
       "word": "fai?",
-      "startMs": 25823,
-      "endMs": 26012,
+      "startMs": 32423,
+      "endMs": 32612,
       "match": "exact"
     },
     {
       "word": "A",
-      "startMs": 26192,
-      "endMs": 26457,
+      "startMs": 32792,
+      "endMs": 33057,
       "match": "exact"
     },
     {
       "word": "mano",
-      "startMs": 26457,
-      "endMs": 26615,
+      "startMs": 33057,
+      "endMs": 33215,
       "match": "exact"
     },
     {
       "word": "o",
-      "startMs": 26615,
-      "endMs": 26721,
+      "startMs": 33215,
+      "endMs": 33321,
       "match": "exact"
     },
     {
       "word": "col",
-      "startMs": 26721,
-      "endMs": 26915,
+      "startMs": 33321,
+      "endMs": 33515,
       "match": "exact"
     },
     {
       "word": "commercialista?",
-      "startMs": 26915,
-      "endMs": 27444,
+      "startMs": 33515,
+      "endMs": 34044,
       "match": "exact"
     },
     {
       "word": "Provalo",
-      "startMs": 27624,
-      "endMs": 28079,
+      "startMs": 34782,
+      "endMs": 35237,
       "match": "exact"
     },
     {
       "word": "su",
-      "startMs": 28079,
-      "endMs": 28173,
+      "startMs": 35237,
+      "endMs": 35331,
       "match": "exact"
     },
     {
       "word": "refattura",
-      "startMs": 28173,
-      "endMs": 28525,
+      "startMs": 35331,
+      "endMs": 35683,
       "match": "exact"
     },
     {
       "word": "punto",
-      "startMs": 28525,
-      "endMs": 28749,
+      "startMs": 35683,
+      "endMs": 35907,
       "match": "exact"
     },
     {
       "word": "it.",
-      "startMs": 28749,
-      "endMs": 28878,
+      "startMs": 35907,
+      "endMs": 36036,
       "match": "exact"
     }
   ],
@@ -1538,40 +1538,64 @@
       "endMs": 100
     },
     {
-      "startMs": 5425,
-      "endMs": 5545
+      "startMs": 2015,
+      "endMs": 2628
     },
     {
-      "startMs": 7242,
-      "endMs": 7422
+      "startMs": 4889,
+      "endMs": 5811
     },
     {
-      "startMs": 14967,
-      "endMs": 15147
+      "startMs": 6960,
+      "endMs": 7080
     },
     {
-      "startMs": 20074,
-      "endMs": 20254
+      "startMs": 8777,
+      "endMs": 9181
     },
     {
-      "startMs": 22028,
-      "endMs": 22148
+      "startMs": 12188,
+      "endMs": 13215
     },
     {
-      "startMs": 25308,
-      "endMs": 25488
+      "startMs": 15306,
+      "endMs": 16163
     },
     {
-      "startMs": 26012,
-      "endMs": 26192
+      "startMs": 18610,
+      "endMs": 19447
     },
     {
-      "startMs": 27444,
-      "endMs": 27624
+      "startMs": 21559,
+      "endMs": 22028
     },
     {
-      "startMs": 28878,
-      "endMs": 29195
+      "startMs": 24843,
+      "endMs": 25259
+    },
+    {
+      "startMs": 27033,
+      "endMs": 27153
+    },
+    {
+      "startMs": 27855,
+      "endMs": 28478
+    },
+    {
+      "startMs": 30936,
+      "endMs": 32088
+    },
+    {
+      "startMs": 32612,
+      "endMs": 32792
+    },
+    {
+      "startMs": 34044,
+      "endMs": 34782
+    },
+    {
+      "startMs": 36036,
+      "endMs": 36353
     }
   ],
   "heardRatio": 0.9803921568627451,
@@ -1617,8 +1641,9 @@
   ],
   "inputs": "f64e974c390f1aee",
   "tightened": {
-    "cuts": 9,
-    "removedMs": 765,
+    "cuts": 15,
+    "removedMs": 241,
+    "insertedMs": 6634,
     "tempo": 1
   }
 }

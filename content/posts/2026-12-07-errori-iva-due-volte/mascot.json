@@ -2,8 +2,8 @@
   "postId": "2026-12-07-errori-iva-due-volte",
   "stretch": [
     {
-      "atMs": 28559,
-      "addMs": 287
+      "atMs": 31281,
+      "addMs": 72
     }
   ],
   "moves": [
@@ -29,139 +29,145 @@
       "lean": 3
     },
     {
-      "atMs": 2383,
+      "atMs": 2872,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 2383,
+      "atMs": 2872,
       "pose": "hold",
       "eyes": "wide",
       "lean": -2
     },
     {
-      "atMs": 4535,
+      "atMs": 5916,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 6643,
+      "atMs": 8024,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 8581,
+      "atMs": 10463,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 11439,
+      "atMs": 14047,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 11439,
+      "atMs": 14047,
       "pose": "hold",
       "eyes": "wide",
       "lean": -2
     },
     {
-      "atMs": 14036,
+      "atMs": 17262,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 16173,
+      "atMs": 20147,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 17962,
+      "atMs": 20147,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 22282,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 19072,
+      "atMs": 23392,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 20844,
+      "atMs": 25960,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 20844,
+      "atMs": 25960,
       "pose": "hold",
       "eyes": "wide",
       "lean": -2
     },
     {
-      "atMs": 23245,
+      "atMs": 28691,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 24015,
+      "atMs": 29461,
       "pose": "stamp",
       "eyes": "wide",
       "lean": 0
     },
     {
-      "atMs": 24415,
+      "atMs": 29861,
       "pose": "hold",
       "eyes": "closed",
       "lean": 0
     },
     {
-      "atMs": 25504,
+      "atMs": 30951,
+      "pose": "neutral",
+      "eyes": "closed",
+      "lean": -3
+    },
+    {
+      "atMs": 32017,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 26714,
+      "atMs": 32894,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 28069,
-      "pose": "hold",
-      "eyes": "wide",
-      "lean": 0
-    },
-    {
-      "atMs": 29403,
+      "atMs": 35491,
       "pose": "wave",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 30206,
+      "atMs": 36761,
       "pose": "wave",
       "eyes": "happy",
       "lean": 0
     },
     {
-      "atMs": 30806,
+      "atMs": 37361,
       "pose": "wave",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 31511,
+      "atMs": 38066,
       "pose": "wave",
       "eyes": "happy",
       "lean": 0
@@ -195,223 +201,231 @@
       }
     },
     {
-      "atMs": 2383,
+      "atMs": 2872,
       "target": "headline"
     },
     {
-      "atMs": 2383,
+      "atMs": 2872,
       "target": "headline"
     },
     {
-      "atMs": 4535,
+      "atMs": 5916,
       "target": "headline"
     },
     {
-      "atMs": 6643,
+      "atMs": 8024,
       "target": "headline"
     },
     {
-      "atMs": 8581,
+      "atMs": 10463,
       "target": "headline"
     },
     {
-      "atMs": 9181,
+      "atMs": 11063,
       "target": "camera"
     },
     {
-      "atMs": 9181,
+      "atMs": 11063,
       "target": {
         "x": 497,
         "y": 900
       }
     },
     {
-      "atMs": 9781,
+      "atMs": 11663,
       "target": "camera"
     },
     {
-      "atMs": 11439,
+      "atMs": 14047,
       "target": "headline"
     },
     {
-      "atMs": 11439,
+      "atMs": 14047,
       "target": "headline"
     },
     {
-      "atMs": 14036,
+      "atMs": 17262,
       "target": "headline"
     },
     {
-      "atMs": 14636,
+      "atMs": 17862,
       "target": "camera"
     },
     {
-      "atMs": 14807,
+      "atMs": 18033,
       "target": {
         "x": 497,
         "y": 838
       }
     },
     {
-      "atMs": 15407,
+      "atMs": 18633,
       "target": "camera"
     },
     {
-      "atMs": 16173,
+      "atMs": 20147,
       "target": "headline"
     },
     {
-      "atMs": 16773,
-      "target": "camera"
+      "atMs": 20147,
+      "target": "headline"
     },
     {
-      "atMs": 16773,
+      "atMs": 20747,
       "target": {
         "x": 497,
         "y": 935
       }
     },
     {
-      "atMs": 17373,
+      "atMs": 21347,
       "target": "camera"
     },
     {
-      "atMs": 17962,
+      "atMs": 22282,
       "target": "headline"
     },
     {
-      "atMs": 19072,
+      "atMs": 23392,
       "target": {
         "x": 497,
         "y": 935
       }
     },
     {
-      "atMs": 20844,
+      "atMs": 25960,
       "target": "headline"
     },
     {
-      "atMs": 20844,
+      "atMs": 25960,
       "target": "headline"
     },
     {
-      "atMs": 23245,
+      "atMs": 28691,
       "target": "headline"
     },
     {
-      "atMs": 23845,
+      "atMs": 29291,
       "target": "camera"
     },
     {
-      "atMs": 25504,
+      "atMs": 32017,
       "target": "headline"
     },
     {
-      "atMs": 26714,
+      "atMs": 32894,
       "target": "headline"
     },
     {
-      "atMs": 29403,
+      "atMs": 35491,
       "target": "headline"
     },
     {
-      "atMs": 30003,
+      "atMs": 36091,
       "target": "camera"
     },
     {
-      "atMs": 30206,
+      "atMs": 36761,
       "target": "label"
     },
     {
-      "atMs": 30806,
+      "atMs": 37361,
       "target": "camera"
     },
     {
-      "atMs": 31211,
+      "atMs": 37766,
       "target": "camera"
     }
   ],
   "props": [
     {
-      "fromMs": 2383,
-      "toMs": 4535,
+      "fromMs": 2872,
+      "toMs": 5916,
       "hand": "right",
       "prop": "magnifier"
     },
     {
-      "fromMs": 11439,
-      "toMs": 14036,
+      "fromMs": 14047,
+      "toMs": 17262,
       "hand": "right",
       "prop": "magnifier"
     },
     {
-      "fromMs": 20844,
-      "toMs": 23245,
+      "fromMs": 20147,
+      "toMs": 22282,
       "hand": "right",
       "prop": "magnifier"
     },
     {
-      "fromMs": 23245,
-      "toMs": 25504,
+      "fromMs": 25960,
+      "toMs": 28691,
+      "hand": "right",
+      "prop": "magnifier"
+    },
+    {
+      "fromMs": 28691,
+      "toMs": 30951,
       "hand": "right",
       "prop": "stamp"
-    },
-    {
-      "fromMs": 28069,
-      "toMs": 29403,
-      "hand": "right",
-      "prop": "scissors"
     }
   ],
   "gags": [
     {
       "fromMs": 1523,
-      "toMs": 2383,
+      "toMs": 2872,
       "kind": "point",
       "source": "script",
       "beat": "b01"
     },
     {
-      "fromMs": 3339,
-      "toMs": 4535,
+      "fromMs": 3828,
+      "toMs": 5916,
       "kind": "inspect",
       "source": "script",
       "beat": "b02",
       "target": "magnifier"
     },
     {
-      "fromMs": 6643,
-      "toMs": 8581,
+      "fromMs": 8024,
+      "toMs": 10463,
       "kind": "point",
       "source": "script",
       "beat": "b03"
     },
     {
-      "fromMs": 12342,
-      "toMs": 14036,
+      "fromMs": 14950,
+      "toMs": 17262,
       "kind": "inspect",
       "source": "script",
       "beat": "b05",
       "target": "magnifier"
     },
     {
-      "fromMs": 19072,
-      "toMs": 20844,
+      "fromMs": 21382,
+      "toMs": 22282,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b07",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 23392,
+      "toMs": 25960,
       "kind": "point",
       "source": "script",
       "beat": "b08"
     },
     {
-      "fromMs": 21878,
-      "toMs": 23245,
+      "fromMs": 26994,
+      "toMs": 28691,
       "kind": "inspect",
       "source": "script",
       "beat": "b09",
       "target": "magnifier"
     },
     {
-      "fromMs": 24415,
-      "toMs": 25504,
+      "fromMs": 29861,
+      "toMs": 31684,
       "kind": "stamp",
       "source": "script",
       "beat": "b10",
@@ -419,30 +433,31 @@
       "sfx": "stamp"
     },
     {
-      "fromMs": 25857,
-      "toMs": 26657,
-      "kind": "tap",
+      "fromMs": 30951,
+      "toMs": 31551,
+      "kind": "puff",
       "source": "auto",
-      "beat": "b11"
+      "beat": "b11",
+      "sfx": "puff"
     },
     {
-      "fromMs": 26714,
-      "toMs": 28936,
+      "fromMs": 30951,
+      "toMs": 32017,
+      "kind": "blow",
+      "source": "auto",
+      "beat": "b11",
+      "sfx": "puff"
+    },
+    {
+      "fromMs": 32894,
+      "toMs": 35491,
       "kind": "point",
       "source": "script",
       "beat": "b11"
     },
     {
-      "fromMs": 28069,
-      "toMs": 29403,
-      "kind": "scissors",
-      "source": "auto",
-      "beat": "b12",
-      "sfx": "snip"
-    },
-    {
-      "fromMs": 30206,
-      "toMs": 30806,
+      "fromMs": 36761,
+      "toMs": 37361,
       "kind": "react",
       "source": "auto",
       "beat": "b12"
@@ -467,13 +482,13 @@
     },
     {
       "beat": "b11",
-      "kind": "bloom"
+      "kind": "bloom",
+      "trigger": "blow"
     },
     {
       "beat": "b12",
-      "kind": "cut",
-      "trigger": "scissors"
+      "kind": "cut"
     }
   ],
-  "inputs": "4f1dfd318d98385a"
+  "inputs": "c572e9f8eaceafe0"
 }

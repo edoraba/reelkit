@@ -71,7 +71,8 @@
         "amount": 46.8,
         "vat": "IVA 22%",
         "until": "b08"
-      }
+      },
+      "mascot": { "action": "inspect", "at": "Workspace" }
     },
     {
       "id": "b08",

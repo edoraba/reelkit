@@ -1,147 +1,148 @@
 {
-  "inputs": "07e07515791a4a18",
+  "inputs": "f6286d09f2c40103",
+  "voiceLufs": -21.4,
   "events": [
     {
       "tag": "swish",
       "file": "sfx/swish/fs-60009.mp3",
       "atMs": -67,
       "startMs": 0,
-      "gainDb": -7.3,
+      "gainDb": -8.6,
       "reason": "invoice card in b01"
     },
     {
+      "tag": "paper-swoosh",
+      "file": "sfx/paper-swoosh/fs-397548.mp3",
+      "atMs": 5649,
+      "startMs": 5434,
+      "gainDb": 0.2,
+      "reason": "bloom into b03"
+    },
+    {
       "tag": "tick",
-      "file": "sfx/tick/fs-810938.mp3",
-      "atMs": 8714,
-      "startMs": 8704,
-      "gainDb": 12,
+      "file": "sfx/tick/fs-509714.mp3",
+      "atMs": 10596,
+      "startMs": 10526,
+      "gainDb": -0.6,
       "reason": "counter rolls in b04"
     },
     {
       "tag": "stamp",
-      "file": "sfx/stamp/fs-362623.mp3",
-      "atMs": 10214,
-      "startMs": 10184,
-      "gainDb": -1.7,
+      "file": "sfx/stamp/fs-362624.mp3",
+      "atMs": 12096,
+      "startMs": 12016,
+      "gainDb": -4.6,
       "reason": "counter lands in b04"
     },
     {
       "tag": "snip",
-      "file": "sfx/snip/fs-175522.mp3",
-      "atMs": 11039,
-      "startMs": 11019,
-      "gainDb": -0.7,
+      "file": "sfx/snip/fs-240474.mp3",
+      "atMs": 13647,
+      "startMs": 13622,
+      "gainDb": 5.3,
       "reason": "cut into b05"
     },
     {
       "tag": "paper-tear",
-      "file": "sfx/paper-tear/fs-342541.mp3",
-      "atMs": 11306,
-      "startMs": 11191,
-      "gainDb": 5.8,
+      "file": "sfx/paper-tear/fs-181773.mp3",
+      "atMs": 13914,
+      "startMs": 13104,
+      "gainDb": -12.2,
       "reason": "pieces fall into b05"
     },
     {
       "tag": "swish",
-      "file": "sfx/swish/fs-60013.mp3",
-      "atMs": 14807,
-      "startMs": 14762,
-      "gainDb": -2.9,
+      "file": "sfx/swish/fs-60007.mp3",
+      "atMs": 18033,
+      "startMs": 17978,
+      "gainDb": -7.6,
       "reason": "strike card in b06"
     },
     {
       "tag": "paper-swoosh",
       "file": "sfx/paper-swoosh/fs-457767.mp3",
-      "atMs": 15906,
-      "startMs": 15826,
-      "gainDb": 3.9,
+      "atMs": 19880,
+      "startMs": 19800,
+      "gainDb": 2.8,
       "reason": "bloom into b07"
     },
     {
       "tag": "swish",
-      "file": "sfx/swish/fs-60009.mp3",
-      "atMs": 16173,
-      "startMs": 16103,
-      "gainDb": -7.3,
+      "file": "sfx/swish/fs-60013.mp3",
+      "atMs": 20147,
+      "startMs": 20102,
+      "gainDb": -7.4,
       "reason": "invoice card in b07"
     },
     {
       "tag": "snip",
-      "file": "sfx/snip/fs-240474.mp3",
-      "atMs": 20444,
-      "startMs": 20419,
-      "gainDb": 5.3,
+      "file": "sfx/snip/fs-240473.mp3",
+      "atMs": 25560,
+      "startMs": 25515,
+      "gainDb": 0.7,
       "reason": "cut into b09"
     },
     {
       "tag": "paper-tear",
       "file": "sfx/paper-tear/fs-272028.mp3",
-      "atMs": 20711,
-      "startMs": 20211,
-      "gainDb": 7.8,
+      "atMs": 25827,
+      "startMs": 25327,
+      "gainDb": 1.4,
       "reason": "pieces fall into b09"
     },
     {
       "tag": "stamp",
-      "file": "sfx/stamp/fs-362622.mp3",
-      "atMs": 24415,
-      "startMs": 24355,
-      "gainDb": 3.3,
+      "file": "sfx/stamp/fs-362623.mp3",
+      "atMs": 29861,
+      "startMs": 29831,
+      "gainDb": -1.3,
       "reason": "stamp in b10"
     },
     {
-      "tag": "paper-swoosh",
-      "file": "sfx/paper-swoosh/fs-346835.mp3",
-      "atMs": 25237,
-      "startMs": 24997,
-      "gainDb": 4,
-      "reason": "bloom into b11"
-    },
-    {
-      "tag": "tap",
-      "file": "sfx/tap/fs-91043.mp3",
-      "atMs": 25957,
-      "startMs": 25872,
-      "gainDb": 2.1,
-      "reason": "foot tap in b11"
+      "tag": "puff",
+      "file": "sfx/puff/fs-683096.mp3",
+      "atMs": 31231,
+      "startMs": 30696,
+      "gainDb": -3.1,
+      "reason": "mascot blows into b11"
     },
     {
       "tag": "snip",
       "file": "sfx/snip/fs-175522.mp3",
-      "atMs": 28536,
-      "startMs": 28516,
+      "atMs": 35091,
+      "startMs": 35071,
       "gainDb": -0.7,
       "reason": "cut into b12"
     },
     {
       "tag": "paper-tear",
       "file": "sfx/paper-tear/fs-181773.mp3",
-      "atMs": 28803,
-      "startMs": 27993,
-      "gainDb": -2.5,
+      "atMs": 35358,
+      "startMs": 34548,
+      "gainDb": -12.2,
       "reason": "pieces fall into b12"
     },
     {
       "tag": "pop",
       "file": "sfx/pop/fs-221091.mp3",
-      "atMs": 31511,
-      "startMs": 31486,
+      "atMs": 38066,
+      "startMs": 38041,
       "gainDb": -0.8,
       "reason": "closing card"
     },
     {
       "tag": "sting",
       "file": "sfx/sting/fs-842513.mp3",
-      "atMs": 31811,
-      "startMs": 31811,
-      "gainDb": -5,
+      "atMs": 38366,
+      "startMs": 38366,
+      "gainDb": -16.6,
       "reason": "logo"
     }
   ],
-  "durationMs": 33600,
+  "durationMs": 40167,
   "music": {
     "file": "music/marimba/fs-575759.mp3",
-    "gainDb": -10.5,
+    "gainDb": -10.9,
     "fadeInMs": 600,
     "fadeOutMs": 1400,
     "author": "code_box"

@@ -3,5 +3,11 @@
     "level": "warning",
     "code": "style-uniform",
     "message": "all text: \"27 sentences, length deviation 3.3 words (people: about 12)\""
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "57 characters on screen, keep it within 45",
+    "beat": "b02"
   }
 ]

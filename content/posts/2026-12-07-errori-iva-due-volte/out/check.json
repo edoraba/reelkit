@@ -13,5 +13,53 @@
     "level": "warning",
     "code": "supplier",
     "message": "\"Google Workspace\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "56 characters on screen, keep it within 45",
+    "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "53 characters on screen, keep it within 45",
+    "beat": "b04"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "49 characters on screen, keep it within 45",
+    "beat": "b05"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "47 characters on screen, keep it within 45",
+    "beat": "b08"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "22.3 characters per second to read, at most 20",
+    "beat": "b09"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "61 characters on screen, keep it within 45",
+    "beat": "b09"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "50 characters on screen, keep it within 45",
+    "beat": "b10"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "54 characters on screen, keep it within 45",
+    "beat": "b11"
   }
 ]

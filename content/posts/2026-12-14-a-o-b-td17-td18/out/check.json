@@ -3,5 +3,47 @@
     "level": "warning",
     "code": "style-uniform",
     "message": "all text: \"23 sentences, length deviation 4.9 words (people: about 12)\""
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "58 characters on screen, keep it within 45",
+    "beat": "b01"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "58 characters on screen, keep it within 45",
+    "beat": "b04"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "58 characters on screen, keep it within 45",
+    "beat": "b05"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "57 characters on screen, keep it within 45",
+    "beat": "b06"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "61 characters on screen, keep it within 45",
+    "beat": "b08"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "50 characters on screen, keep it within 45",
+    "beat": "b09"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "53 characters on screen, keep it within 45",
+    "beat": "b10"
   }
 ]
