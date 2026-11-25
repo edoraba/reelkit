@@ -1,0 +1,417 @@
+{
+  "postId": "2026-12-14-a-o-b-td17-td18",
+  "stretch": [],
+  "moves": [
+    {
+      "atMs": 0,
+      "durationMs": 0,
+      "x": 540,
+      "gait": "stand",
+      "depth": "front"
+    },
+    {
+      "atMs": 26347,
+      "durationMs": 500,
+      "x": 540,
+      "gait": "hop",
+      "depth": "front"
+    }
+  ],
+  "cues": [
+    {
+      "atMs": 0,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 2056,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 4041,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 4041,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 5985,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 6285,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 8405,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 10380,
+      "pose": "stamp",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 10780,
+      "pose": "hold",
+      "eyes": "closed",
+      "lean": 0
+    },
+    {
+      "atMs": 11384,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 13283,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 15065,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 16735,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 18232,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 21271,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 22572,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 24070,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 24070,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 26347,
+      "pose": "wave",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 28153,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 28753,
+      "pose": "wave",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 29551,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    }
+  ],
+  "gaze": [
+    {
+      "atMs": 0,
+      "target": "camera"
+    },
+    {
+      "atMs": 0,
+      "target": "headline"
+    },
+    {
+      "atMs": 600,
+      "target": {
+        "x": 497,
+        "y": 920
+      }
+    },
+    {
+      "atMs": 1200,
+      "target": "camera"
+    },
+    {
+      "atMs": 2056,
+      "target": {
+        "x": 497,
+        "y": 920
+      }
+    },
+    {
+      "atMs": 4041,
+      "target": "headline"
+    },
+    {
+      "atMs": 4041,
+      "target": "headline"
+    },
+    {
+      "atMs": 5985,
+      "target": "headline"
+    },
+    {
+      "atMs": 6285,
+      "target": {
+        "x": 497,
+        "y": 838
+      }
+    },
+    {
+      "atMs": 6585,
+      "target": {
+        "x": 497,
+        "y": 838
+      }
+    },
+    {
+      "atMs": 7185,
+      "target": "camera"
+    },
+    {
+      "atMs": 8405,
+      "target": "headline"
+    },
+    {
+      "atMs": 9005,
+      "target": "camera"
+    },
+    {
+      "atMs": 11384,
+      "target": "headline"
+    },
+    {
+      "atMs": 13283,
+      "target": "headline"
+    },
+    {
+      "atMs": 15065,
+      "target": "headline"
+    },
+    {
+      "atMs": 16735,
+      "target": "headline"
+    },
+    {
+      "atMs": 18232,
+      "target": "headline"
+    },
+    {
+      "atMs": 18832,
+      "target": "camera"
+    },
+    {
+      "atMs": 19038,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 19638,
+      "target": "camera"
+    },
+    {
+      "atMs": 21271,
+      "target": "headline"
+    },
+    {
+      "atMs": 22572,
+      "target": "headline"
+    },
+    {
+      "atMs": 24070,
+      "target": "headline"
+    },
+    {
+      "atMs": 24070,
+      "target": "headline"
+    },
+    {
+      "atMs": 26347,
+      "target": "headline"
+    },
+    {
+      "atMs": 26947,
+      "target": "camera"
+    },
+    {
+      "atMs": 28153,
+      "target": "label"
+    },
+    {
+      "atMs": 28753,
+      "target": "camera"
+    },
+    {
+      "atMs": 29251,
+      "target": "camera"
+    }
+  ],
+  "props": [
+    {
+      "fromMs": 4041,
+      "toMs": 5985,
+      "hand": "right",
+      "prop": "magnifier"
+    },
+    {
+      "fromMs": 8405,
+      "toMs": 11384,
+      "hand": "right",
+      "prop": "stamp"
+    },
+    {
+      "fromMs": 24070,
+      "toMs": 26347,
+      "hand": "right",
+      "prop": "magnifier"
+    }
+  ],
+  "gags": [
+    {
+      "fromMs": 2056,
+      "toMs": 4041,
+      "kind": "point",
+      "source": "script",
+      "beat": "b01"
+    },
+    {
+      "fromMs": 4341,
+      "toMs": 5985,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b02",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 6285,
+      "toMs": 8405,
+      "kind": "point",
+      "source": "script",
+      "beat": "b03"
+    },
+    {
+      "fromMs": 8702,
+      "toMs": 9502,
+      "kind": "tap",
+      "source": "auto",
+      "beat": "b04"
+    },
+    {
+      "fromMs": 10780,
+      "toMs": 11384,
+      "kind": "stamp",
+      "source": "script",
+      "beat": "b04",
+      "target": "stamp",
+      "sfx": "stamp"
+    },
+    {
+      "fromMs": 13283,
+      "toMs": 15065,
+      "kind": "point",
+      "source": "script",
+      "beat": "b05"
+    },
+    {
+      "fromMs": 16735,
+      "toMs": 18232,
+      "kind": "point",
+      "source": "script",
+      "beat": "b06"
+    },
+    {
+      "fromMs": 22572,
+      "toMs": 24070,
+      "kind": "point",
+      "source": "script",
+      "beat": "b08"
+    },
+    {
+      "fromMs": 24631,
+      "toMs": 26347,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b09",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 26347,
+      "toMs": 26847,
+      "kind": "hop",
+      "source": "auto",
+      "beat": "b10"
+    },
+    {
+      "fromMs": 28153,
+      "toMs": 28753,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b10"
+    }
+  ],
+  "transitions": [
+    {
+      "beat": "b03",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b04",
+      "kind": "cut"
+    },
+    {
+      "beat": "b06",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b08",
+      "kind": "cut"
+    },
+    {
+      "beat": "b10",
+      "kind": "bloom"
+    }
+  ],
+  "inputs": "370d1d0fac4f6917"
+}
