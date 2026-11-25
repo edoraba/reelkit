@@ -124,15 +124,8 @@ export async function alignPost(
     out: scratch,
     model,
   });
-  // The last word of every beat but the last: its pause becomes the breath of the headline.
-  const beatEnds = new Map<number, { paletteChange: boolean }>();
-  script.beats.slice(0, -1).forEach((b, k) => {
-    const unit = raw.screen.filter((u) => u.beat === b.id).at(-1);
-    if (unit) {
-      beatEnds.set(unit.words[1], { paletteChange: script.beats[k + 1]!.palette !== b.palette });
-    }
-  });
-  const cuts = tightenCuts(raw, beatEnds, tempo);
+  // Pauses are only ever shortened: silence put into a single-take voice breaks it (D-042).
+  const cuts = tightenCuts(raw);
   const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
   const report: AlignReport = {
     ...shiftByCuts(raw, cuts, tempo),
@@ -140,8 +133,7 @@ export async function alignPost(
     inputs: wordsInputsOf(id),
     tightened: {
       cuts: cuts.length,
-      removedMs: cuts.reduce((s, c) => s + Math.max(0, c.removeMs), 0),
-      insertedMs: cuts.reduce((s, c) => s - Math.min(0, c.removeMs), 0),
+      removedMs: cuts.reduce((s, c) => s + c.removeMs, 0),
       tempo,
     },
   };
