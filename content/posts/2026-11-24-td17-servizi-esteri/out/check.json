@@ -6,8 +6,32 @@
   },
   {
     "level": "warning",
+    "code": "headline-fast",
+    "message": "22.6 characters per second to read, at most 20",
+    "beat": "b01"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "28.0 characters per second to read, at most 20",
+    "beat": "b02"
+  },
+  {
+    "level": "warning",
     "code": "headline-long",
     "message": "57 characters on screen, keep it within 45",
     "beat": "b02"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "20.9 characters per second to read, at most 20",
+    "beat": "b05"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "23.2 characters per second to read, at most 20",
+    "beat": "b11"
   }
 ]

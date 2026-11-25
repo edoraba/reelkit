@@ -18,8 +18,20 @@
   },
   {
     "level": "warning",
+    "code": "headline-fast",
+    "message": "22.4 characters per second to read, at most 20",
+    "beat": "b03"
+  },
+  {
+    "level": "warning",
     "code": "headline-long",
     "message": "56 characters on screen, keep it within 45",
     "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "26.7 characters per second to read, at most 20",
+    "beat": "b09"
   }
 ]

@@ -16,9 +16,21 @@
   },
   {
     "level": "warning",
+    "code": "headline-fast",
+    "message": "20.7 characters per second to read, at most 20",
+    "beat": "b02"
+  },
+  {
+    "level": "warning",
     "code": "headline-long",
     "message": "56 characters on screen, keep it within 45",
     "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "21.2 characters per second to read, at most 20",
+    "beat": "b04"
   },
   {
     "level": "warning",
@@ -34,6 +46,12 @@
   },
   {
     "level": "warning",
+    "code": "headline-fast",
+    "message": "23.2 characters per second to read, at most 20",
+    "beat": "b06"
+  },
+  {
+    "level": "warning",
     "code": "headline-long",
     "message": "47 characters on screen, keep it within 45",
     "beat": "b08"
@@ -41,7 +59,7 @@
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "22.3 characters per second to read, at most 20",
+    "message": "25.4 characters per second to read, at most 20",
     "beat": "b09"
   },
   {
@@ -49,6 +67,12 @@
     "code": "headline-long",
     "message": "61 characters on screen, keep it within 45",
     "beat": "b09"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "24.6 characters per second to read, at most 20",
+    "beat": "b10"
   },
   {
     "level": "warning",
