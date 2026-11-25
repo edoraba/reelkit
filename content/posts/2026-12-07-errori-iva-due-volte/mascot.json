@@ -1,0 +1,479 @@
+{
+  "postId": "2026-12-07-errori-iva-due-volte",
+  "stretch": [
+    {
+      "atMs": 28559,
+      "addMs": 287
+    }
+  ],
+  "moves": [
+    {
+      "atMs": 0,
+      "durationMs": 0,
+      "x": 540,
+      "gait": "stand",
+      "depth": "front"
+    }
+  ],
+  "cues": [
+    {
+      "atMs": 0,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 1523,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 2383,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 2383,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 4535,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 6643,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 8581,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 11439,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 11439,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 14036,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 16173,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 17962,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 19072,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 20844,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 20844,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 23245,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 24015,
+      "pose": "stamp",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 24415,
+      "pose": "hold",
+      "eyes": "closed",
+      "lean": 0
+    },
+    {
+      "atMs": 25504,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 26714,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 28069,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 29403,
+      "pose": "wave",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 30206,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 30806,
+      "pose": "wave",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 31511,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    }
+  ],
+  "gaze": [
+    {
+      "atMs": 0,
+      "target": "camera"
+    },
+    {
+      "atMs": 0,
+      "target": "headline"
+    },
+    {
+      "atMs": 600,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 1200,
+      "target": "camera"
+    },
+    {
+      "atMs": 1523,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 2383,
+      "target": "headline"
+    },
+    {
+      "atMs": 2383,
+      "target": "headline"
+    },
+    {
+      "atMs": 4535,
+      "target": "headline"
+    },
+    {
+      "atMs": 6643,
+      "target": "headline"
+    },
+    {
+      "atMs": 8581,
+      "target": "headline"
+    },
+    {
+      "atMs": 9181,
+      "target": "camera"
+    },
+    {
+      "atMs": 9181,
+      "target": {
+        "x": 497,
+        "y": 900
+      }
+    },
+    {
+      "atMs": 9781,
+      "target": "camera"
+    },
+    {
+      "atMs": 11439,
+      "target": "headline"
+    },
+    {
+      "atMs": 11439,
+      "target": "headline"
+    },
+    {
+      "atMs": 14036,
+      "target": "headline"
+    },
+    {
+      "atMs": 14636,
+      "target": "camera"
+    },
+    {
+      "atMs": 14807,
+      "target": {
+        "x": 497,
+        "y": 838
+      }
+    },
+    {
+      "atMs": 15407,
+      "target": "camera"
+    },
+    {
+      "atMs": 16173,
+      "target": "headline"
+    },
+    {
+      "atMs": 16773,
+      "target": "camera"
+    },
+    {
+      "atMs": 16773,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 17373,
+      "target": "camera"
+    },
+    {
+      "atMs": 17962,
+      "target": "headline"
+    },
+    {
+      "atMs": 19072,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 20844,
+      "target": "headline"
+    },
+    {
+      "atMs": 20844,
+      "target": "headline"
+    },
+    {
+      "atMs": 23245,
+      "target": "headline"
+    },
+    {
+      "atMs": 23845,
+      "target": "camera"
+    },
+    {
+      "atMs": 25504,
+      "target": "headline"
+    },
+    {
+      "atMs": 26714,
+      "target": "headline"
+    },
+    {
+      "atMs": 29403,
+      "target": "headline"
+    },
+    {
+      "atMs": 30003,
+      "target": "camera"
+    },
+    {
+      "atMs": 30206,
+      "target": "label"
+    },
+    {
+      "atMs": 30806,
+      "target": "camera"
+    },
+    {
+      "atMs": 31211,
+      "target": "camera"
+    }
+  ],
+  "props": [
+    {
+      "fromMs": 2383,
+      "toMs": 4535,
+      "hand": "right",
+      "prop": "magnifier"
+    },
+    {
+      "fromMs": 11439,
+      "toMs": 14036,
+      "hand": "right",
+      "prop": "magnifier"
+    },
+    {
+      "fromMs": 20844,
+      "toMs": 23245,
+      "hand": "right",
+      "prop": "magnifier"
+    },
+    {
+      "fromMs": 23245,
+      "toMs": 25504,
+      "hand": "right",
+      "prop": "stamp"
+    },
+    {
+      "fromMs": 28069,
+      "toMs": 29403,
+      "hand": "right",
+      "prop": "scissors"
+    }
+  ],
+  "gags": [
+    {
+      "fromMs": 1523,
+      "toMs": 2383,
+      "kind": "point",
+      "source": "script",
+      "beat": "b01"
+    },
+    {
+      "fromMs": 3339,
+      "toMs": 4535,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b02",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 6643,
+      "toMs": 8581,
+      "kind": "point",
+      "source": "script",
+      "beat": "b03"
+    },
+    {
+      "fromMs": 12342,
+      "toMs": 14036,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b05",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 19072,
+      "toMs": 20844,
+      "kind": "point",
+      "source": "script",
+      "beat": "b08"
+    },
+    {
+      "fromMs": 21878,
+      "toMs": 23245,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b09",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 24415,
+      "toMs": 25504,
+      "kind": "stamp",
+      "source": "script",
+      "beat": "b10",
+      "target": "stamp",
+      "sfx": "stamp"
+    },
+    {
+      "fromMs": 25857,
+      "toMs": 26657,
+      "kind": "tap",
+      "source": "auto",
+      "beat": "b11"
+    },
+    {
+      "fromMs": 26714,
+      "toMs": 28936,
+      "kind": "point",
+      "source": "script",
+      "beat": "b11"
+    },
+    {
+      "fromMs": 28069,
+      "toMs": 29403,
+      "kind": "scissors",
+      "source": "auto",
+      "beat": "b12",
+      "sfx": "snip"
+    },
+    {
+      "fromMs": 30206,
+      "toMs": 30806,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b12"
+    }
+  ],
+  "transitions": [
+    {
+      "beat": "b03",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b05",
+      "kind": "cut"
+    },
+    {
+      "beat": "b07",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b09",
+      "kind": "cut"
+    },
+    {
+      "beat": "b11",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b12",
+      "kind": "cut",
+      "trigger": "scissors"
+    }
+  ],
+  "inputs": "4f1dfd318d98385a"
+}
