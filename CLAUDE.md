@@ -115,11 +115,12 @@ tools/           binaries downloaded by bootstrap (gitignored, root only)
 | 5 Planner                 | To do                                                                                                                                                                                                                                                                 |
 | 6 Autonomy and publishing | To do                                                                                                                                                                                                                                                                 |
 
-## Where we are (2026-11-23) and next steps
+## Where we are (2026-11-25) and next steps
 
 - **TD17 rewritten** for retention (`content/posts/2026-11-24-td17-servizi-esteri`, D-038): hook on the Meta Ads invoice, explainer cards, the product scene as vertical app cards, `pipeline check` clean, status `ready-for-review`. Waiting for Edoardo's review on a phone; his feedback becomes rules in `guidelines/`.
-- **Before publishing TD17**: confirm the Meta statement ("no VAT if you gave your VAT number") on Meta's own help page (today sourced from Refattura's guide `refattura.it/autofattura/meta-ads`, whose Meta link now serves another article) and set the real publication date in `post.json` (the folder date is a placeholder).
-- **Next**: more reels on the new rules, one per rubric ("Errori da evitare", "Storie di fatture", "Lo risolve Refattura", "A o B?"); fixed formats per rubric (approach C of D-038) once the first retention numbers exist; Phase 4 covers and carousels (the scene cards and the app cards are reusable); `docs/known-issues.md`; more alternative mascot scenes.
+- **Before publishing TD17**: the Meta statement is now sourced on Meta's own help page (D-039); still to do: the real publication date in `post.json` (the folder date is a placeholder; never rename the folder, the id seeds the choreography).
+- **Cleanup of 2026-11-25** (D-039): the guidelines match the cut-paper reels (still drafts to approve, with a proposed palette per rubric in `strategy.md`), the deferred findings of the D-038 review are fixed, the tight voice is written bit-exact.
+- **Next**: more reels on the new rules, one per rubric ("Errori da evitare", "Storie di fatture", "Lo risolve Refattura", "A o B?"); fixed formats per rubric (approach C of D-038) once the first retention numbers exist; Phase 4 covers and carousels (the scene cards and the app cards are reusable); the legacy `Demo` composition (remove or rebuild); more alternative mascot scenes.
 - **How a reel is made now**: write `post.json` (with `goal`) and `script.json` (beats, scenes, mascot actions) following `guidelines/`, then `pnpm pipeline tts`, `align`, `lipsync`, `mascot`, `sound`, `render`, `check`, `ready`. Any edit to `script.json`, even a scene field, needs `align` again (fingerprint), not a new `tts`. `pnpm render:scenes` shows every scene kind and app state.
 
 ## Setting up another PC
