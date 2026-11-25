@@ -243,9 +243,10 @@ export function planSound(t: ReelTimeline, totalMs: number): SoundPlan {
 
 /**
  * Mixes voice, events and music into one WAV (48 kHz stereo), music ducked by the voice with a
- * sidechain compressor, then normalized to -14 LUFS integrated, true peak -1.5 dBTP. The
- * loudness pass is linear (measured first, then one gain for the whole reel), so the balance
- * between voice, effects and music stays the one planned here.
+ * sidechain compressor, then normalized to -14 LUFS integrated, true peak -1.5 dBTP, with a
+ * limiter at -2.5 dB for the transients AAC would lift. The loudness pass is linear (measured
+ * first, then one gain for the whole reel), so the balance between voice, effects and music
+ * stays the one planned here.
  */
 export function mixSound(voice: string, plan: SoundPlan, out: string): { lufs: number } {
   const D = (plan.durationMs / 1000).toFixed(3);
@@ -310,7 +311,12 @@ export function mixSound(voice: string, plan: SoundPlan, out: string): { lufs: n
   const json = /\{[^{}]*"input_i"[^{}]*\}/.exec(measure.stderr)?.[0];
   if (!json) throw new Error(`loudnorm measure failed: ${measure.stderr.slice(-800)}`);
   const m = JSON.parse(json) as Record<string, string>;
-  const apply = `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,aresample=48000`;
+  // AAC encoding lifts transients (stamps, snips) by up to about 1 dB, so the reel could pass
+  // -1 dBTP. A lookahead limiter at -2.5 dB catches the few peaks above it; loudnorm works at
+  // 192 kHz, so the limiter sees the peaks between the samples (close to true peak). Latency
+  // compensated: the audio stays on the frames.
+  const ceiling = 10 ** (-2.5 / 20);
+  const apply = `loudnorm=${target}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,alimiter=limit=${ceiling.toFixed(4)}:level=false:latency=true,aresample=48000`;
   const norm = spawnSync(
     bin.ffmpeg,
     [
