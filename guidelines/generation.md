@@ -1,6 +1,6 @@
 # Generation rules
 
-> **DRAFT of 2026-11-17, to be approved.** Re-read this file before every script. Every recurring feedback from Edoardo becomes a rule here, with the date.
+> **DRAFT, to be approved** (written 2026-11-17, brought in line with the reels on 2026-11-25). Re-read this file before every script. Every recurring feedback from Edoardo becomes a rule here, with the date.
 
 ## Goal, length and arc (Edoardo, 2026-11-23; D-038)
 
@@ -21,15 +21,15 @@ Arc: hook, stake or problem, explanation with scenes, concrete example, product 
 ## Beats
 
 - One idea per beat, 4 to 14 spoken words.
-- Every beat has a visual change (scene, mockup, sticker, pose or background).
+- Every beat has a visual change: a scene card entering or changing state, a palette change, a mascot action or pose.
 - No beat shorter than 0.8 s or longer than 5 s without a visual change.
-- Scene change roughly every 2-3 seconds; the background changes only when the concept changes.
+- Something new on screen every 2 to 3 s (see "Visual rhythm"); the palette changes only when the concept changes.
 - Time references (`at`) always point to spoken words, never to seconds.
 
 ## Writing for the voice
 
 - Short sentences, at most one subordinate clause.
-- Numbers written as they are pronounced when needed ("duemilaquattrocento euro" in the speech, "2.400 €" on screen).
+- `say` is the screen text only ("TD17", "500 euro", "refattura.it"): the pronunciation pass (`spoken()` in `packages/pipeline/src/tts/pronounce.ts`, D-030) writes what the voice reads ("ti di diciassette", "cinquecento euro", "refattura punto it"). A new acronym, brand or code goes in its lexicon before the `tts`, and `pipeline align` prints the words to check.
 - No unexplained acronyms. First time: "il TD17, cioè l'autofattura per i servizi dall'estero" (TD17, i.e. the autofattura for services from abroad).
 - Punctuation drives the pauses: full stop for a full pause, comma for a breath.
 - Never the em dash, neither in the speech nor on screen.
@@ -72,8 +72,8 @@ Models repeat a few phrasings far more often than people do, and readers notice 
 
 ## On-screen text
 
-- Single word in the center for hooks and impact sentences; karaoke lines of 2-4 words with the current word highlighted for explanations.
-- Only one highlighted word per beat (`highlight`), in the rotated lime box.
+- The headline of each beat is its `say`, appearing word by word as the voice says it (brand.md, Typography); smaller when a scene card sits under it, at most 3 lines (`pipeline check` refuses a fourth). The product scene shows a karaoke line of 2 to 4 spoken words instead.
+- One highlighted word per beat (`highlight`), on the cut-paper label (D-028). The app beats have none.
 - The highlighted word never wraps onto a line apart from the punctuation that follows it.
 
 ## Scenes (D-038)
@@ -126,13 +126,15 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 - a single music loop per reel (seeded on its own, so it stays the same when the events change), about 7 LU under the voice in the pauses and about 13 LU under it while the voice speaks (ducking of about 6 dB), with fade in and fade out;
 - integrated loudness of the mix -14 LUFS (±1), true peak -1.5 dBTP, with one linear gain for the whole reel (two-pass loudnorm), so the balance above is kept.
 
-## Cover
+## Cover (Phase 4, draft)
 
-- Handwritten kicker at the top = rubric name.
+Written before the cut-paper direction: Phase 4 designs the covers on brand.md and turns this list into rules.
+
+- Kicker at the top = rubric name.
 - Title of at most 6 words, one highlighted word.
-- SVG illustration in the center, mascot in a corner with pose and expression consistent with the topic.
+- A scene card or a cut-paper illustration in the center, mascot in a corner with pose and expression consistent with the topic.
 - Everything inside the central band that survives the grid crop.
-- The cover is the first frame of the reel.
+- Open: the first draft made the cover the reel's first frame, but the hook now moves on frame 0 (D-038), so the cover is probably its own image.
 - It must stay readable when reduced to a grid thumbnail.
 
 ## Post text
@@ -146,7 +148,9 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 `pnpm pipeline check <id>` measures everything a machine can (D-038) and writes `out/check.json`:
 
 - **errors**: the em dash; formula contrasts, stock framing, intensifiers and hype words; voice length, pace, first word, hook length; pauses over 300 ms; more than 3 s without a visual event; a signup reel without the product scene; a last beat without "refattura.it"; stale `words.json`, `mascot.json`, `mouth.json` or `sound.json`; sources missing or checked more than 120 days before publication;
-- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words.
+- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words; a render older than its inputs (loudness and the return transcription were not measured).
+
+With a stale `words.json` (the script changed after `align`) the check stops at that error: the timing checks would measure the beats of another script.
 
 `pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with a full-size render newer than its inputs. `approved` and `rejected` stay Edoardo's.
 

@@ -45,3 +45,21 @@ export function detectPauses(
   }
   return { pauses, durationMs };
 }
+
+/** Pauses closer than this are one pause broken by a click or a breath. */
+export const CLICK_GAP_MS = 80;
+
+/**
+ * A pause broken by a click (two silences less than `CLICK_GAP_MS` apart) is one pause. The
+ * alignment, the tightening and the long-pause check must all see it as one, or only its
+ * first piece is shortened.
+ */
+export function mergePauses(pauses: readonly Pause[], gapMs = CLICK_GAP_MS): Pause[] {
+  const out: Pause[] = [];
+  for (const p of [...pauses].sort((a, b) => a.startMs - b.startMs)) {
+    const last = out.at(-1);
+    if (last && p.startMs - last.endMs < gapMs) last.endMs = Math.max(last.endMs, p.endMs);
+    else out.push({ ...p });
+  }
+  return out;
+}

@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import type { AlignReport } from '../align/align';
 import { bin } from '../tools/registry';
+import { mergePauses } from './pauses';
 import { wavInfo } from '../tts/types';
 
 /**
@@ -40,7 +41,8 @@ export function tightenCuts(report: AlignReport): Cut[] {
     cuts.push({ atMs: removeMs / 2, removeMs });
   }
   const last = report.words.at(-1);
-  for (const p of report.pauses) {
+  // The alignment snapped the words to the merged pauses: a pause split by a click is cut once.
+  for (const p of mergePauses(report.pauses)) {
     if (!first || !last || p.startMs < first.startMs || p.endMs > last.endMs) continue;
     // The word that ends where the pause starts, and the screen unit it closes, if any.
     const i = report.words.findIndex((w) => Math.abs(w.endMs - p.startMs) <= 60);
@@ -88,7 +90,7 @@ export function cutVoice(
   cuts: readonly Cut[],
   tempo = 1,
 ): { durationMs: number } {
-  if (tempo < 1 || tempo > MAX_TEMPO) {
+  if (!Number.isFinite(tempo) || tempo < 1 || tempo > MAX_TEMPO) {
     throw new Error(`tempo ${tempo} outside 1 to ${MAX_TEMPO}: the voice was approved by ear`);
   }
   mkdirSync(path.dirname(output), { recursive: true });
@@ -131,6 +133,12 @@ export function cutVoice(
       String(sampleRate),
       '-c:a',
       'pcm_s16le',
+      // No encoder tag: the same samples give the same file with any ffmpeg build, so the
+      // fingerprints of lip sync, plans and render survive a re-align on another PC.
+      '-fflags',
+      '+bitexact',
+      '-flags:a',
+      '+bitexact',
       output,
     ],
     { encoding: 'utf8' },

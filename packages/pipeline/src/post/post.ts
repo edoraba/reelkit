@@ -15,7 +15,7 @@ import {
 import { alignAudio, type AlignReport } from '../align/align';
 import { mixSound, planSound, type SoundPlan } from '../audio/sound';
 import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
-import { cutVoice, shiftByCuts, tightenCuts } from '../audio/tighten';
+import { cutVoice, MAX_TEMPO, shiftByCuts, tightenCuts } from '../audio/tighten';
 import { closeInPauses, rhubarb } from '../lipsync/lipsync';
 import { planMascot } from '../mascot/plan';
 import { contentDir, rel, repoRoot } from '../paths';
@@ -108,6 +108,14 @@ export async function alignPost(
     if (!existsSync(p.voice)) throw new Error(`No voice yet: run \`pnpm pipeline tts ${id}\``);
     renameSync(p.voice, p.rawVoice);
   }
+  // A speed-up approved by ear stays until another --tempo replaces it (1 removes it).
+  const kept = existsSync(p.words)
+    ? (JSON.parse(readFileSync(p.words, 'utf8')) as AlignReport).tightened?.tempo
+    : undefined;
+  const tempo = opts.tempo ?? kept ?? 1;
+  if (!Number.isFinite(tempo) || tempo < 1 || tempo > MAX_TEMPO) {
+    throw new Error(`tempo ${opts.tempo ?? kept} outside 1 to ${MAX_TEMPO}`);
+  }
   const scratch = path.join(repoRoot, 'packages', 'pipeline', 'out', 'align', `${id}.raw.json`);
   const raw = await alignAudio({
     audio: p.rawVoice,
@@ -115,7 +123,6 @@ export async function alignPost(
     out: scratch,
     model,
   });
-  const tempo = opts.tempo ?? 1;
   const cuts = tightenCuts(raw);
   const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
   const report: AlignReport = {

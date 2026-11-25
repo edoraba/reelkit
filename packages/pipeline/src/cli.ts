@@ -8,7 +8,8 @@
  *   pnpm pipeline align --audio voice.wav --text "screen text" --out words.json [--model medium]
  * Per post (content/posts/<id>/):
  *   pnpm pipeline tts <id>                  voice.wav from script.json (one Gemini request)
- *   pnpm pipeline align <id> [--tempo 1.05] words.json and the tight voice.wav from voice.raw.wav (D-038)
+ *   pnpm pipeline align <id> [--tempo 1.05] words.json and the tight voice.wav from voice.raw.wav (D-038);
+ *                                           the tempo stays for later aligns until another --tempo (1 removes it)
  *   pnpm pipeline lipsync <id>              mouth.json, the lip sync of voice.wav (Rhubarb)
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
