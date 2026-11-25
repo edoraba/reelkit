@@ -127,8 +127,15 @@ export async function checkPost(id: string): Promise<Finding[]> {
     })),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
     { where: 'title', text: post.title },
-    // Card text is published too (D-038).
-    ...beats.flatMap((b) => cardTexts(b.scene).map((text) => ({ where: `card ${b.id}`, text }))),
+    // Card text is published too (D-038). A supplier name on an invoice ("Figma, Inc.") is not a
+    // verdict closer, however short.
+    ...beats.flatMap((b) =>
+      cardTexts(b.scene).map((text) => ({
+        where: `card ${b.id}`,
+        text,
+        ...(b.scene?.kind === 'invoice' ? { allow: ['punch' as const] } : {}),
+      })),
+    ),
   ];
   for (const h of styleHits(blocks)) {
     const msg = `${h.where}: "${h.text}"`;

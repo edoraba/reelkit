@@ -66,6 +66,8 @@ export const InvoiceScene = z.object({
   country: z.string(),
   number: z.string(),
   amount: z.number(),
+  /** Currency of the amount as printed: euro by default, dollars for a US supplier. */
+  currency: z.enum(['EUR', 'USD']).optional(),
   /** The VAT line as printed ("VAT reverse charge"). */
   vat: z.string(),
   ...timing,
