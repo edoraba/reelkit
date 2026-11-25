@@ -14,7 +14,7 @@
     "#metaads",
     "#fatturaelettronica"
   ],
-  "firstComment": "Fonti: Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro, versione 1.10 del 1 aprile 2025, paragrafo TD17. Refattura, guida all'autofattura per Meta Ads. L'importo è un esempio.",
+  "firstComment": "Fonti: Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro, versione 1.10 del 1 aprile 2025, paragrafo TD17. Meta, Centro assistenza per le aziende, Imposte sul posizionamento delle inserzioni di Meta. Refattura, guida all'autofattura per Meta Ads. L'importo è un esempio.",
   "sources": [
     {
       "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), TD17 pp. 11-12",
@@ -25,6 +25,16 @@
       "title": "Refattura, Autofattura per Meta Ads (Facebook e Instagram): Meta Platforms Ireland non addebita IVA a chi ha comunicato la partita IVA, serve il TD17",
       "url": "https://refattura.it/autofattura/meta-ads",
       "checked": "2026-11-23"
+    },
+    {
+      "title": "Meta Business Help Center, Taxes on Meta ads placement (Imposte sul posizionamento delle inserzioni di Meta): with Sold By Meta Platforms Ireland, a Sold To address in the EU outside Ireland and ads bought for business purposes, Meta does not add VAT and the advertiser self-assesses it",
+      "url": "https://www.facebook.com/business/help/133076073434794",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Meta, Country-Specific Ads Terms, section 10 Italy (effective 1 August 2019): Italian advertisers designated and notified by Meta contract with Facebook Italy Srl (VAT 06691680968), not Meta Platforms Ireland; the reel speaks to the usual self-serve advertiser",
+      "url": "https://www.facebook.com/legal/country_specific_ads_terms",
+      "checked": "2026-11-25"
     }
   ]
 }
