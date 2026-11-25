@@ -133,6 +133,12 @@ export function cutVoice(
       String(sampleRate),
       '-c:a',
       'pcm_s16le',
+      // No encoder tag: the same samples give the same file with any ffmpeg build, so the
+      // fingerprints of lip sync, plans and render survive a re-align on another PC.
+      '-fflags',
+      '+bitexact',
+      '-flags:a',
+      '+bitexact',
       output,
     ],
     { encoding: 'utf8' },
