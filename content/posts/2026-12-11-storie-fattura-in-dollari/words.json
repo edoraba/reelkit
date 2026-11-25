@@ -1,0 +1,1646 @@
+{
+  "durationMs": 28562,
+  "screen": [
+    {
+      "text": "Figma",
+      "startMs": 0,
+      "endMs": 404,
+      "words": [
+        0,
+        0
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "ti",
+      "startMs": 404,
+      "endMs": 519,
+      "words": [
+        1,
+        1
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "fattura",
+      "startMs": 519,
+      "endMs": 788,
+      "words": [
+        2,
+        2
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "in",
+      "startMs": 788,
+      "endMs": 923,
+      "words": [
+        3,
+        3
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "dollari.",
+      "startMs": 923,
+      "endMs": 1288,
+      "words": [
+        4,
+        4
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "Che",
+      "startMs": 1468,
+      "endMs": 1651,
+      "words": [
+        5,
+        5
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "cambio",
+      "startMs": 1651,
+      "endMs": 1806,
+      "words": [
+        6,
+        6
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "usi?",
+      "startMs": 1806,
+      "endMs": 2115,
+      "words": [
+        7,
+        7
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "Esempio:",
+      "startMs": 2295,
+      "endMs": 2942,
+      "words": [
+        8,
+        8
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "con",
+      "startMs": 2942,
+      "endMs": 3071,
+      "words": [
+        9,
+        9
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "la",
+      "startMs": 3071,
+      "endMs": 3219,
+      "words": [
+        10,
+        10
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "carta",
+      "startMs": 3219,
+      "endMs": 3330,
+      "words": [
+        11,
+        11
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "hai",
+      "startMs": 3330,
+      "endMs": 3440,
+      "words": [
+        12,
+        12
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "pagato",
+      "startMs": 3440,
+      "endMs": 3754,
+      "words": [
+        13,
+        13
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "187 euro.",
+      "startMs": 3754,
+      "endMs": 4715,
+      "words": [
+        14,
+        15
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "Ma",
+      "startMs": 4895,
+      "endMs": 5013,
+      "words": [
+        16,
+        16
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "quello",
+      "startMs": 5013,
+      "endMs": 5248,
+      "words": [
+        17,
+        17
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "è",
+      "startMs": 5248,
+      "endMs": 5337,
+      "words": [
+        18,
+        18
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "il",
+      "startMs": 5337,
+      "endMs": 5455,
+      "words": [
+        19,
+        19
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "cambio",
+      "startMs": 5455,
+      "endMs": 5690,
+      "words": [
+        20,
+        20
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "della",
+      "startMs": 5690,
+      "endMs": 5898,
+      "words": [
+        21,
+        21
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "tua",
+      "startMs": 5898,
+      "endMs": 6012,
+      "words": [
+        22,
+        22
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "banca.",
+      "startMs": 6012,
+      "endMs": 6391,
+      "words": [
+        23,
+        23
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "Per",
+      "startMs": 6391,
+      "endMs": 6750,
+      "words": [
+        24,
+        24
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "l'IVA",
+      "startMs": 6750,
+      "endMs": 6977,
+      "words": [
+        25,
+        25
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "conta",
+      "startMs": 6977,
+      "endMs": 7261,
+      "words": [
+        26,
+        26
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "il",
+      "startMs": 7261,
+      "endMs": 7413,
+      "words": [
+        27,
+        27
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "cambio",
+      "startMs": 7413,
+      "endMs": 7697,
+      "words": [
+        28,
+        28
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "del",
+      "startMs": 7697,
+      "endMs": 7886,
+      "words": [
+        29,
+        29
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "giorno",
+      "startMs": 7886,
+      "endMs": 8113,
+      "words": [
+        30,
+        30
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "dell'operazione.",
+      "startMs": 8113,
+      "endMs": 8757,
+      "words": [
+        31,
+        31
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "Se",
+      "startMs": 8937,
+      "endMs": 9194,
+      "words": [
+        32,
+        32
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "la",
+      "startMs": 9194,
+      "endMs": 9340,
+      "words": [
+        33,
+        33
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "fattura",
+      "startMs": 9340,
+      "endMs": 9524,
+      "words": [
+        34,
+        34
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "non",
+      "startMs": 9524,
+      "endMs": 9689,
+      "words": [
+        35,
+        35
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "indica",
+      "startMs": 9689,
+      "endMs": 9927,
+      "words": [
+        36,
+        36
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "quel",
+      "startMs": 9927,
+      "endMs": 10074,
+      "words": [
+        37,
+        37
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "giorno,",
+      "startMs": 10074,
+      "endMs": 10367,
+      "words": [
+        38,
+        38
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "vale",
+      "startMs": 10367,
+      "endMs": 10587,
+      "words": [
+        39,
+        39
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "la",
+      "startMs": 10587,
+      "endMs": 10752,
+      "words": [
+        40,
+        40
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "sua",
+      "startMs": 10752,
+      "endMs": 10844,
+      "words": [
+        41,
+        41
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "data.",
+      "startMs": 10844,
+      "endMs": 11082,
+      "words": [
+        42,
+        42
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "Di",
+      "startMs": 11262,
+      "endMs": 11775,
+      "words": [
+        43,
+        43
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "sabato",
+      "startMs": 11775,
+      "endMs": 12041,
+      "words": [
+        44,
+        44
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "non",
+      "startMs": 12041,
+      "endMs": 12199,
+      "words": [
+        45,
+        45
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "c'è",
+      "startMs": 12199,
+      "endMs": 12326,
+      "words": [
+        46,
+        46
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "quotazione,",
+      "startMs": 12326,
+      "endMs": 12706,
+      "words": [
+        47,
+        47
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "e",
+      "startMs": 12706,
+      "endMs": 12877,
+      "words": [
+        48,
+        48
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "usi",
+      "startMs": 12877,
+      "endMs": 13067,
+      "words": [
+        49,
+        49
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "quella",
+      "startMs": 13067,
+      "endMs": 13181,
+      "words": [
+        50,
+        50
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "del",
+      "startMs": 13181,
+      "endMs": 13333,
+      "words": [
+        51,
+        51
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "venerdì.",
+      "startMs": 13333,
+      "endMs": 13845,
+      "words": [
+        52,
+        52
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "Puoi",
+      "startMs": 13845,
+      "endMs": 14054,
+      "words": [
+        53,
+        53
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "usare",
+      "startMs": 14054,
+      "endMs": 14320,
+      "words": [
+        54,
+        54
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "i",
+      "startMs": 14320,
+      "endMs": 14453,
+      "words": [
+        55,
+        55
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "cambi",
+      "startMs": 14453,
+      "endMs": 14605,
+      "words": [
+        56,
+        56
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "della",
+      "startMs": 14605,
+      "endMs": 14776,
+      "words": [
+        57,
+        57
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "BCE,",
+      "startMs": 14776,
+      "endMs": 15207,
+      "words": [
+        58,
+        60
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "per",
+      "startMs": 15207,
+      "endMs": 15441,
+      "words": [
+        61,
+        61
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "tutte",
+      "startMs": 15441,
+      "endMs": 15631,
+      "words": [
+        62,
+        62
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "le",
+      "startMs": 15631,
+      "endMs": 15764,
+      "words": [
+        63,
+        63
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "fatture",
+      "startMs": 15764,
+      "endMs": 15992,
+      "words": [
+        64,
+        64
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "dell'anno.",
+      "startMs": 15992,
+      "endMs": 16372,
+      "words": [
+        65,
+        65
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "Esempio:",
+      "startMs": 16552,
+      "endMs": 17060,
+      "words": [
+        66,
+        66
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "a",
+      "startMs": 17060,
+      "endMs": 17295,
+      "words": [
+        67,
+        67
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "0,92",
+      "startMs": 17295,
+      "endMs": 17822,
+      "words": [
+        68,
+        70
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "i",
+      "startMs": 17822,
+      "endMs": 18037,
+      "words": [
+        71,
+        71
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "200",
+      "startMs": 18037,
+      "endMs": 18428,
+      "words": [
+        72,
+        72
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "dollari",
+      "startMs": 18428,
+      "endMs": 18721,
+      "words": [
+        73,
+        73
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "fanno",
+      "startMs": 18721,
+      "endMs": 18956,
+      "words": [
+        74,
+        74
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "184 euro.",
+      "startMs": 18956,
+      "endMs": 19933,
+      "words": [
+        75,
+        76
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "L'IVA",
+      "startMs": 19933,
+      "endMs": 20480,
+      "words": [
+        77,
+        77
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "al",
+      "startMs": 20480,
+      "endMs": 20577,
+      "words": [
+        78,
+        78
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "22%",
+      "startMs": 20577,
+      "endMs": 21281,
+      "words": [
+        79,
+        81
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "la",
+      "startMs": 21281,
+      "endMs": 21437,
+      "words": [
+        82,
+        82
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "calcoli",
+      "startMs": 21437,
+      "endMs": 21750,
+      "words": [
+        83,
+        83
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "su",
+      "startMs": 21750,
+      "endMs": 22043,
+      "words": [
+        84,
+        84
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "quei",
+      "startMs": 22043,
+      "endMs": 22278,
+      "words": [
+        85,
+        85
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "184 euro.",
+      "startMs": 22278,
+      "endMs": 23196,
+      "words": [
+        86,
+        87
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "La",
+      "startMs": 23365,
+      "endMs": 23739,
+      "words": [
+        88,
+        88
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "differenza",
+      "startMs": 23739,
+      "endMs": 24057,
+      "words": [
+        89,
+        89
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "con",
+      "startMs": 24057,
+      "endMs": 24187,
+      "words": [
+        90,
+        90
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "la",
+      "startMs": 24187,
+      "endMs": 24374,
+      "words": [
+        91,
+        91
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "carta",
+      "startMs": 24374,
+      "endMs": 24542,
+      "words": [
+        92,
+        92
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "resta",
+      "startMs": 24542,
+      "endMs": 24841,
+      "words": [
+        93,
+        93
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "in",
+      "startMs": 24841,
+      "endMs": 24972,
+      "words": [
+        94,
+        94
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "contabilità.",
+      "startMs": 24972,
+      "endMs": 25402,
+      "words": [
+        95,
+        95
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "Il",
+      "startMs": 25402,
+      "endMs": 25776,
+      "words": [
+        96,
+        96
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "cambio",
+      "startMs": 25776,
+      "endMs": 26000,
+      "words": [
+        97,
+        97
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "lo",
+      "startMs": 26000,
+      "endMs": 26131,
+      "words": [
+        98,
+        98
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "calcola",
+      "startMs": 26131,
+      "endMs": 26374,
+      "words": [
+        99,
+        99
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "Refattura.",
+      "startMs": 26374,
+      "endMs": 26860,
+      "words": [
+        100,
+        100
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "Provalo",
+      "startMs": 27020,
+      "endMs": 27482,
+      "words": [
+        101,
+        101
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "su",
+      "startMs": 27482,
+      "endMs": 27606,
+      "words": [
+        102,
+        102
+      ],
+      "beat": "b11"
+    },
+    {
+      "text": "refattura.it.",
+      "startMs": 27606,
+      "endMs": 28370,
+      "words": [
+        103,
+        105
+      ],
+      "beat": "b11"
+    }
+  ],
+  "words": [
+    {
+      "word": "Figma",
+      "startMs": 0,
+      "endMs": 404,
+      "match": "exact"
+    },
+    {
+      "word": "ti",
+      "startMs": 404,
+      "endMs": 519,
+      "match": "exact"
+    },
+    {
+      "word": "fattura",
+      "startMs": 519,
+      "endMs": 788,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 788,
+      "endMs": 923,
+      "match": "exact"
+    },
+    {
+      "word": "dollari.",
+      "startMs": 923,
+      "endMs": 1288,
+      "match": "exact"
+    },
+    {
+      "word": "Che",
+      "startMs": 1468,
+      "endMs": 1651,
+      "match": "exact"
+    },
+    {
+      "word": "cambio",
+      "startMs": 1651,
+      "endMs": 1806,
+      "match": "exact"
+    },
+    {
+      "word": "usi?",
+      "startMs": 1806,
+      "endMs": 2115,
+      "match": "exact"
+    },
+    {
+      "word": "Esempio:",
+      "startMs": 2295,
+      "endMs": 2942,
+      "match": "exact"
+    },
+    {
+      "word": "con",
+      "startMs": 2942,
+      "endMs": 3071,
+      "match": "exact"
+    },
+    {
+      "word": "la",
+      "startMs": 3071,
+      "endMs": 3219,
+      "match": "exact"
+    },
+    {
+      "word": "carta",
+      "startMs": 3219,
+      "endMs": 3330,
+      "match": "exact"
+    },
+    {
+      "word": "hai",
+      "startMs": 3330,
+      "endMs": 3440,
+      "match": "exact"
+    },
+    {
+      "word": "pagato",
+      "startMs": 3440,
+      "endMs": 3754,
+      "match": "exact"
+    },
+    {
+      "word": "centottantasette",
+      "startMs": 3754,
+      "endMs": 4475,
+      "match": "exact"
+    },
+    {
+      "word": "euro.",
+      "startMs": 4475,
+      "endMs": 4715,
+      "match": "exact"
+    },
+    {
+      "word": "Ma",
+      "startMs": 4895,
+      "endMs": 5013,
+      "match": "exact"
+    },
+    {
+      "word": "quello",
+      "startMs": 5013,
+      "endMs": 5248,
+      "match": "exact"
+    },
+    {
+      "word": "è",
+      "startMs": 5248,
+      "endMs": 5337,
+      "match": "exact"
+    },
+    {
+      "word": "il",
+      "startMs": 5337,
+      "endMs": 5455,
+      "match": "exact"
+    },
+    {
+      "word": "cambio",
+      "startMs": 5455,
+      "endMs": 5690,
+      "match": "exact"
+    },
+    {
+      "word": "della",
+      "startMs": 5690,
+      "endMs": 5898,
+      "match": "exact"
+    },
+    {
+      "word": "tua",
+      "startMs": 5898,
+      "endMs": 6012,
+      "match": "exact"
+    },
+    {
+      "word": "banca.",
+      "startMs": 6012,
+      "endMs": 6391,
+      "match": "exact"
+    },
+    {
+      "word": "Per",
+      "startMs": 6391,
+      "endMs": 6750,
+      "match": "exact"
+    },
+    {
+      "word": "l'Iva",
+      "startMs": 6750,
+      "endMs": 6977,
+      "match": "exact"
+    },
+    {
+      "word": "conta",
+      "startMs": 6977,
+      "endMs": 7261,
+      "match": "exact"
+    },
+    {
+      "word": "il",
+      "startMs": 7261,
+      "endMs": 7413,
+      "match": "exact"
+    },
+    {
+      "word": "cambio",
+      "startMs": 7413,
+      "endMs": 7697,
+      "match": "exact"
+    },
+    {
+      "word": "del",
+      "startMs": 7697,
+      "endMs": 7886,
+      "match": "exact"
+    },
+    {
+      "word": "giorno",
+      "startMs": 7886,
+      "endMs": 8113,
+      "match": "exact"
+    },
+    {
+      "word": "dell'operazione.",
+      "startMs": 8113,
+      "endMs": 8757,
+      "match": "exact"
+    },
+    {
+      "word": "Se",
+      "startMs": 8937,
+      "endMs": 9194,
+      "match": "exact"
+    },
+    {
+      "word": "la",
+      "startMs": 9194,
+      "endMs": 9340,
+      "match": "exact"
+    },
+    {
+      "word": "fattura",
+      "startMs": 9340,
+      "endMs": 9524,
+      "match": "exact"
+    },
+    {
+      "word": "non",
+      "startMs": 9524,
+      "endMs": 9689,
+      "match": "exact"
+    },
+    {
+      "word": "indica",
+      "startMs": 9689,
+      "endMs": 9927,
+      "match": "exact"
+    },
+    {
+      "word": "quel",
+      "startMs": 9927,
+      "endMs": 10074,
+      "match": "exact"
+    },
+    {
+      "word": "giorno,",
+      "startMs": 10074,
+      "endMs": 10367,
+      "match": "exact"
+    },
+    {
+      "word": "vale",
+      "startMs": 10367,
+      "endMs": 10587,
+      "match": "exact"
+    },
+    {
+      "word": "la",
+      "startMs": 10587,
+      "endMs": 10752,
+      "match": "exact"
+    },
+    {
+      "word": "sua",
+      "startMs": 10752,
+      "endMs": 10844,
+      "match": "exact"
+    },
+    {
+      "word": "data.",
+      "startMs": 10844,
+      "endMs": 11082,
+      "match": "exact"
+    },
+    {
+      "word": "Di",
+      "startMs": 11262,
+      "endMs": 11775,
+      "match": "exact"
+    },
+    {
+      "word": "sabato",
+      "startMs": 11775,
+      "endMs": 12041,
+      "match": "exact"
+    },
+    {
+      "word": "non",
+      "startMs": 12041,
+      "endMs": 12199,
+      "match": "exact"
+    },
+    {
+      "word": "c'è",
+      "startMs": 12199,
+      "endMs": 12326,
+      "match": "exact"
+    },
+    {
+      "word": "quotazione,",
+      "startMs": 12326,
+      "endMs": 12706,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 12706,
+      "endMs": 12877,
+      "match": "exact"
+    },
+    {
+      "word": "usi",
+      "startMs": 12877,
+      "endMs": 13067,
+      "match": "exact"
+    },
+    {
+      "word": "quella",
+      "startMs": 13067,
+      "endMs": 13181,
+      "match": "exact"
+    },
+    {
+      "word": "del",
+      "startMs": 13181,
+      "endMs": 13333,
+      "match": "exact"
+    },
+    {
+      "word": "venerdì.",
+      "startMs": 13333,
+      "endMs": 13845,
+      "match": "exact"
+    },
+    {
+      "word": "Puoi",
+      "startMs": 13845,
+      "endMs": 14054,
+      "match": "exact"
+    },
+    {
+      "word": "usare",
+      "startMs": 14054,
+      "endMs": 14320,
+      "match": "exact"
+    },
+    {
+      "word": "i",
+      "startMs": 14320,
+      "endMs": 14453,
+      "match": "exact"
+    },
+    {
+      "word": "cambi",
+      "startMs": 14453,
+      "endMs": 14605,
+      "match": "exact"
+    },
+    {
+      "word": "della",
+      "startMs": 14605,
+      "endMs": 14776,
+      "match": "exact"
+    },
+    {
+      "word": "bi",
+      "startMs": 14776,
+      "endMs": 14880,
+      "match": "exact"
+    },
+    {
+      "word": "ci",
+      "startMs": 14880,
+      "endMs": 15067,
+      "match": "exact"
+    },
+    {
+      "word": "e,",
+      "startMs": 15067,
+      "endMs": 15207,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "startMs": 15207,
+      "endMs": 15441,
+      "match": "exact"
+    },
+    {
+      "word": "tutte",
+      "startMs": 15441,
+      "endMs": 15631,
+      "match": "exact"
+    },
+    {
+      "word": "le",
+      "startMs": 15631,
+      "endMs": 15764,
+      "match": "exact"
+    },
+    {
+      "word": "fatture",
+      "startMs": 15764,
+      "endMs": 15992,
+      "match": "exact"
+    },
+    {
+      "word": "dell'anno.",
+      "startMs": 15992,
+      "endMs": 16372,
+      "match": "exact"
+    },
+    {
+      "word": "Esempio:",
+      "startMs": 16552,
+      "endMs": 17060,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "startMs": 17060,
+      "endMs": 17295,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "startMs": 17295,
+      "endMs": 17412,
+      "match": "exact"
+    },
+    {
+      "word": "virgola",
+      "startMs": 17412,
+      "endMs": 17588,
+      "match": "exact"
+    },
+    {
+      "word": "novantadue",
+      "startMs": 17588,
+      "endMs": 17822,
+      "match": "exact"
+    },
+    {
+      "word": "i",
+      "startMs": 17822,
+      "endMs": 18037,
+      "match": "exact"
+    },
+    {
+      "word": "duecento",
+      "startMs": 18037,
+      "endMs": 18428,
+      "match": "exact"
+    },
+    {
+      "word": "dollari",
+      "startMs": 18428,
+      "endMs": 18721,
+      "match": "exact"
+    },
+    {
+      "word": "fanno",
+      "startMs": 18721,
+      "endMs": 18956,
+      "match": "exact"
+    },
+    {
+      "word": "centottantaquattro",
+      "startMs": 18956,
+      "endMs": 19707,
+      "match": "exact"
+    },
+    {
+      "word": "euro.",
+      "startMs": 19707,
+      "endMs": 19933,
+      "match": "exact"
+    },
+    {
+      "word": "L'Iva",
+      "startMs": 19933,
+      "endMs": 20480,
+      "match": "exact"
+    },
+    {
+      "word": "al",
+      "startMs": 20480,
+      "endMs": 20577,
+      "match": "exact"
+    },
+    {
+      "word": "ventidue",
+      "startMs": 20577,
+      "endMs": 20897,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "startMs": 20897,
+      "endMs": 21057,
+      "match": "exact"
+    },
+    {
+      "word": "cento",
+      "startMs": 21057,
+      "endMs": 21281,
+      "match": "exact"
+    },
+    {
+      "word": "la",
+      "startMs": 21281,
+      "endMs": 21437,
+      "match": "exact"
+    },
+    {
+      "word": "calcoli",
+      "startMs": 21437,
+      "endMs": 21750,
+      "match": "exact"
+    },
+    {
+      "word": "su",
+      "startMs": 21750,
+      "endMs": 22043,
+      "match": "exact"
+    },
+    {
+      "word": "quei",
+      "startMs": 22043,
+      "endMs": 22278,
+      "match": "exact"
+    },
+    {
+      "word": "centottantaquattro",
+      "startMs": 22278,
+      "endMs": 22984,
+      "match": "exact"
+    },
+    {
+      "word": "euro.",
+      "startMs": 22984,
+      "endMs": 23196,
+      "match": "exact"
+    },
+    {
+      "word": "La",
+      "startMs": 23365,
+      "endMs": 23739,
+      "match": "exact"
+    },
+    {
+      "word": "differenza",
+      "startMs": 23739,
+      "endMs": 24057,
+      "match": "exact"
+    },
+    {
+      "word": "con",
+      "startMs": 24057,
+      "endMs": 24187,
+      "match": "exact"
+    },
+    {
+      "word": "la",
+      "startMs": 24187,
+      "endMs": 24374,
+      "match": "exact"
+    },
+    {
+      "word": "carta",
+      "startMs": 24374,
+      "endMs": 24542,
+      "match": "exact"
+    },
+    {
+      "word": "resta",
+      "startMs": 24542,
+      "endMs": 24841,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 24841,
+      "endMs": 24972,
+      "match": "exact"
+    },
+    {
+      "word": "contabilità.",
+      "startMs": 24972,
+      "endMs": 25402,
+      "match": "exact"
+    },
+    {
+      "word": "Il",
+      "startMs": 25402,
+      "endMs": 25776,
+      "match": "exact"
+    },
+    {
+      "word": "cambio",
+      "startMs": 25776,
+      "endMs": 26000,
+      "match": "exact"
+    },
+    {
+      "word": "lo",
+      "startMs": 26000,
+      "endMs": 26131,
+      "match": "exact"
+    },
+    {
+      "word": "calcola",
+      "startMs": 26131,
+      "endMs": 26374,
+      "match": "exact"
+    },
+    {
+      "word": "Refattura.",
+      "startMs": 26374,
+      "endMs": 26860,
+      "match": "exact"
+    },
+    {
+      "word": "Provalo",
+      "startMs": 27020,
+      "endMs": 27482,
+      "match": "exact"
+    },
+    {
+      "word": "su",
+      "startMs": 27482,
+      "endMs": 27606,
+      "match": "close",
+      "heard": "sul"
+    },
+    {
+      "word": "refattura",
+      "startMs": 27606,
+      "endMs": 27988,
+      "match": "exact"
+    },
+    {
+      "word": "punto",
+      "startMs": 27988,
+      "endMs": 28231,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "startMs": 28231,
+      "endMs": 28370,
+      "match": "exact"
+    }
+  ],
+  "pauses": [
+    {
+      "startMs": 1288,
+      "endMs": 1468
+    },
+    {
+      "startMs": 2115,
+      "endMs": 2295
+    },
+    {
+      "startMs": 4715,
+      "endMs": 4895
+    },
+    {
+      "startMs": 8757,
+      "endMs": 8937
+    },
+    {
+      "startMs": 11082,
+      "endMs": 11262
+    },
+    {
+      "startMs": 16372,
+      "endMs": 16552
+    },
+    {
+      "startMs": 23196,
+      "endMs": 23365
+    },
+    {
+      "startMs": 26860,
+      "endMs": 27020
+    },
+    {
+      "startMs": 28370,
+      "endMs": 28560
+    }
+  ],
+  "heardRatio": 1,
+  "issues": [
+    {
+      "index": 102,
+      "word": "su",
+      "heard": "sul"
+    }
+  ],
+  "inputs": "c9a994b44a63d2be",
+  "tightened": {
+    "cuts": 6,
+    "removedMs": 320,
+    "tempo": 1
+  }
+}
