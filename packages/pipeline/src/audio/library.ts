@@ -50,7 +50,13 @@ export const SFX_CATALOG: Wanted[] = [
 
 /** Words in a name that betray the wrong kind of file for the reels. */
 const AVOID =
-  /static|vinyl|ambien|noise|voice|vocal|speech|radio|tape|rope|drone|field|balloon|wah|sci-fi|coin/i;
+  /static|vinyl|ambien|noise|voice|vocal|speech|radio|tape|rope|drone|field|balloon|wah|sci-fi|coin|beep|alarm/i;
+
+/**
+ * Freesound ids dropped by ear, never fetched again: 416777 "digital_typing.wav" sounded like an
+ * alarm clock (Edoardo, 2026-11-25); 511418 "Data Reveal Sound" is not a keyboard.
+ */
+const REJECTED = new Set([416777, 511418]);
 
 export interface LibraryFile {
   tag: string;
@@ -64,6 +70,11 @@ export interface LibraryFile {
   lufs: number;
   /** Peak level, dBFS: the level reference for short sounds. */
   peakDb: number;
+  /**
+   * Loudest 400 ms of the file, LUFS (EBU momentary): how loud it is to the ear. A dense sound
+   * (a chime, a beep, a tear) is far louder than a click with the same peak (D-041).
+   */
+  maxMomentary?: number;
   source: { site: 'freesound'; id: number; name: string; author: string; url: string };
   license: 'CC0-1.0';
 }
@@ -111,7 +122,9 @@ export async function search(w: Wanted & { mood?: string }, key: string): Promis
   const json = (await res.json()) as { results: FsSound[] };
   // Popular first, then the best rated among them (a single 5-star vote is not enough).
   return json.results
-    .filter((s) => s.license.includes('publicdomain/zero') && !AVOID.test(s.name))
+    .filter(
+      (s) => s.license.includes('publicdomain/zero') && !AVOID.test(s.name) && !REJECTED.has(s.id),
+    )
     .map((s) => ({
       s,
       score: (s.num_ratings >= 3 ? s.avg_rating : 3) + Math.log10(1 + s.num_downloads),
@@ -126,6 +139,7 @@ export function analyze(file: string): {
   impactMs: number;
   lufs: number;
   peakDb: number;
+  maxMomentary: number;
 } {
   const pcm = spawnSync(
     bin.ffmpeg,
@@ -148,19 +162,30 @@ export function analyze(file: string): {
       break;
     }
   }
+  // Half a second of silence after the file, so a sound shorter than the 400 ms window of the
+  // momentary loudness is measured too (silence is gated out of the integrated value).
   const loud = spawnSync(
     bin.ffmpeg,
-    ['-hide_banner', '-i', file, '-af', 'ebur128', '-f', 'null', '-'],
-    {
-      encoding: 'utf8',
-    },
+    [
+      '-hide_banner',
+      '-i',
+      file,
+      '-af',
+      'apad=pad_dur=0.5,ebur128=framelog=info',
+      '-f',
+      'null',
+      '-',
+    ],
+    { encoding: 'utf8', maxBuffer: 1 << 26 },
   );
   const m = /I:\s+(-?[\d.]+) LUFS/.exec(loud.stderr.split('Summary:').at(-1) ?? '');
+  const momentary = [...loud.stderr.matchAll(/ M:\s*(-?[\d.]+)/g)].map((x) => Number(x[1]));
   return {
     durationMs: Math.round((samples.length / 16000) * 1000),
     impactMs: Math.round((impact / 16000) * 1000),
     lufs: m ? Number(m[1]) : -70,
     peakDb: Math.round(20 * Math.log10(peak / 32768) * 10) / 10,
+    maxMomentary: Math.round(Math.max(-70, ...momentary) * 10) / 10,
   };
 }
 
@@ -172,7 +197,15 @@ export async function fetchLibrary(opts: { force?: boolean } = {}): Promise<void
   for (const kind of ['sfx'] as const) {
     const catalog: Array<Wanted & { mood?: string }> = SFX_CATALOG;
     const manifest = readManifest(kind);
-    const keep = opts.force ? [] : manifest.files;
+    // Files from before D-041 get their momentary loudness once; a file rejected by ear leaves
+    // the library (and its slot is fetched again).
+    const keep = (opts.force ? [] : manifest.files)
+      .filter((f) => !REJECTED.has(f.source.id))
+      .map((f) =>
+        f.maxMomentary === undefined
+          ? { ...f, maxMomentary: analyze(path.join(repoRoot, 'assets', f.file)).maxMomentary }
+          : f,
+      );
     const out: LibraryFile[] = [];
     for (const w of catalog) {
       const have = keep.filter((f) => f.tag === w.tag && f.mood === w.mood);

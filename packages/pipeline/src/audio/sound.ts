@@ -33,6 +33,8 @@ export interface SoundEvent {
 export interface SoundPlan {
   /** Fingerprint of script.json, words.json and mascot.json (render refuses a stale plan). */
   inputs?: string;
+  /** Integrated loudness of the reel's voice, LUFS: the reference of every gain (D-041). */
+  voiceLufs?: number;
   events: SoundEvent[];
   music?: { file: string; gainDb: number; fadeInMs: number; fadeOutMs: number; author: string };
   durationMs: number;
@@ -43,21 +45,37 @@ const MIN_GAP_MS = 250;
 const ATTACK_GUARD_MS = 150;
 /** A quiet file is raised at most this much: more would raise its noise floor too. */
 const MAX_BOOST_DB = 12;
+/** Integrated loudness of a typical raw voice, when the reel's own voice is not measured. */
+export const REFERENCE_VOICE_LUFS = -21;
 /**
- * Loudness of the music loop before ducking, against a raw voice around -21 LUFS: about 7 LU
- * under it in the pauses and about 13 under it while the voice speaks (Edoardo: -33 was too low).
+ * The music loop before ducking sits this far under the voice: about 7 LU under it in the
+ * pauses and about 13 under it while the voice speaks (Edoardo: -33 LUFS was too low). Relative
+ * to the reel's voice (D-041): Gemini voices come out between -17 and -22 LUFS.
  */
-const MUSIC_LUFS = -28;
+const MUSIC_UNDER_VOICE = -7;
 
-export const musicGainDb = (lufs: number): number => Math.round((MUSIC_LUFS - lufs) * 10) / 10;
+export const musicGainDb = (lufs: number, voiceLufs = REFERENCE_VOICE_LUFS): number =>
+  Math.round((voiceLufs + MUSIC_UNDER_VOICE - lufs) * 10) / 10;
 
-/** Target peak (dBFS, before the final loudness pass) and priority of each kind of event. */
-const LEVEL: Record<string, { peak: number; priority: number }> = {
-  script: { peak: -5, priority: 3 },
-  transition: { peak: -8, priority: 2 },
-  closing: { peak: -6, priority: 2 },
-  auto: { peak: -15, priority: 1 },
+/**
+ * Per kind of event: target peak (dBFS, before the final loudness pass), the most its loudest
+ * 400 ms may reach against the voice's integrated loudness (LU, D-041: by peak alone a dense
+ * chime or beep came out up to 11 LU over the voice), and the priority on a clash.
+ */
+const LEVEL: Record<string, { peak: number; loud: number; priority: number }> = {
+  script: { peak: -5, loud: -3, priority: 3 },
+  transition: { peak: -8, loud: -4, priority: 2 },
+  closing: { peak: -6, loud: -2, priority: 2 },
+  auto: { peak: -15, loud: -10, priority: 1 },
 };
+
+/** Gain of an effect: its target peak, never louder to the ear than its margin under the voice. */
+function effectGainDb(f: LibraryFile, level: keyof typeof LEVEL, voiceLufs: number): number {
+  const l = LEVEL[level]!;
+  const byPeak = l.peak - f.peakDb;
+  const byEar = f.maxMomentary === undefined ? Infinity : voiceLufs + l.loud - f.maxMomentary;
+  return Math.round(Math.min(MAX_BOOST_DB, byPeak, byEar) * 10) / 10;
+}
 
 interface Want {
   tag: string;
@@ -181,7 +199,11 @@ function wants(t: ReelTimeline): Want[] {
   return out.sort((a, b) => a.atMs - b.atMs);
 }
 
-export function planSound(t: ReelTimeline, totalMs: number): SoundPlan {
+export function planSound(
+  t: ReelTimeline,
+  totalMs: number,
+  voiceLufs = REFERENCE_VOICE_LUFS,
+): SoundPlan {
   const library = readManifest('sfx').files;
   const rnd = seededRandom(t.postId, 'sound');
   const attacks = t.beats.flatMap((b) =>
@@ -213,7 +235,7 @@ export function planSound(t: ReelTimeline, totalMs: number): SoundPlan {
       file: pick.file,
       atMs: Math.round(w.atMs),
       startMs,
-      gainDb: Math.round(Math.min(MAX_BOOST_DB, LEVEL[w.level]!.peak - pick.peakDb) * 10) / 10,
+      gainDb: effectGainDb(pick, w.level, voiceLufs),
       ...(w.maxMs && w.maxMs + pick.impactMs < pick.durationMs
         ? { maxMs: w.maxMs + pick.impactMs }
         : {}),
@@ -231,7 +253,7 @@ export function planSound(t: ReelTimeline, totalMs: number): SoundPlan {
       ? {
           music: {
             file: track.file,
-            gainDb: musicGainDb(track.lufs),
+            gainDb: musicGainDb(track.lufs, voiceLufs),
             fadeInMs: 600,
             fadeOutMs: 1400,
             author: track.source.author,
