@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Pipeline CLI. Every command is idempotent and reads/writes files only.
+ * Pipeline CLI. Every command is idempotent and reads/writes files only. API keys come from
+ * Envergo when a command needs one (secrets.ts, D-046).
  *   pnpm bootstrap [--only ffmpeg,rhubarb,whisper,browser,tts] [--model medium] [--force]
  *   pnpm tools:check [--model medium]
  *   pnpm tts:test [--only kokoro,piper,gemini] [--force]
@@ -20,7 +21,7 @@
  *   pnpm pipeline music-test <id> [--force] listening page of CC0 loops under the voice of a post
  *   pnpm pipeline music-pick --keep 1,2,3   kept loops become the music library, the rest rejected
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { alignAudio, type AlignReport } from './align/align';
@@ -28,7 +29,7 @@ import { fetchLibrary } from './audio/library';
 import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
-import { rel, repoRoot } from './paths';
+import { rel } from './paths';
 import {
   alignPost,
   lipsyncPost,
@@ -58,9 +59,6 @@ function parseProviders(raw: string | undefined): TtsProviderName[] {
   }
   return names as TtsProviderName[];
 }
-
-const envFile = path.join(repoRoot, '.env');
-if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,

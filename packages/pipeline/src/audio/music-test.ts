@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import path from 'node:path';
 import { postPaths } from '../post/post';
 import { rel, repoRoot } from '../paths';
+import { secret } from '../secrets';
 import { bin } from '../tools/registry';
 import {
   analyze,
@@ -72,8 +73,7 @@ const outDir = path.join(repoRoot, 'packages', 'pipeline', 'out', 'music-test');
 const candidatesPath = path.join(outDir, 'candidates.json');
 
 export async function musicTest(postId: string, opts: { force?: boolean } = {}): Promise<string> {
-  const key = process.env.FREESOUND_API_KEY;
-  if (!key) throw new Error('FREESOUND_API_KEY missing in .env');
+  const key = secret('FREESOUND_API_KEY');
   mkdirSync(outDir, { recursive: true });
   const library = readManifest('music').files;
   const rejected = new Set(readRejected());
