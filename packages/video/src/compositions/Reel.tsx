@@ -2,6 +2,7 @@ import {
   compactHeadline,
   cutoutPalette,
   formats,
+  headlineReadAheadMs,
   sceneLayouts,
   transitionTiming,
   type CutoutPalette,
@@ -50,8 +51,8 @@ function triggerGeometry(s: Scene, plan?: MascotPlan) {
  * A reel from its resolved timeline (`pnpm pipeline render <post>`), cut-paper direction
  * (D-020 to D-028): consecutive beats on the same palette share one paper scene; a palette
  * change is a paper transition started a few frames before the first word of the new scene.
- * The headline of each beat appears word by word as the voice says it, the key word on a
- * paper label. With a mascot plan (D-032) the scenes are drawn in two passes, back and front
+ * The headline of each beat appears word by word just ahead of the voice (D-045), the key word
+ * on a paper label. With a mascot plan (D-032) the scenes are drawn in two passes, back and front
  * motifs, and the mascot walks the lane between or above them, following the plan; without
  * one it stands in the middle and speaks only while the voice does.
  */
@@ -134,8 +135,15 @@ const Headline: React.FC<{
   }
   const words: RevealWord[] = beat.units.map((u, i) => ({
     text: u.text,
-    // The hook is all on screen by 1.5 s: its words may lead the voice (D-038).
-    at: Math.min(toFrame(u.startMs) - from, hook ? HOOK_FIRST + i * HOOK_EVERY : Infinity),
+    // Every word comes a little before the voice says it, never before the headline's first
+    // frame of text (3 frames in, D-045); the hook is all on screen by 1.5 s (D-038).
+    at: Math.max(
+      3,
+      Math.min(
+        toFrame(u.startMs - headlineReadAheadMs) - from,
+        hook ? HOOK_FIRST + i * HOOK_EVERY : Infinity,
+      ),
+    ),
     highlight:
       beat.highlight && holdsHighlight(u.text, beat.highlight)
         ? {

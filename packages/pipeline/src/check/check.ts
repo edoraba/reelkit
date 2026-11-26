@@ -3,6 +3,7 @@ import {
   cardBoxFor,
   compactHeadline,
   compactLines,
+  headlineReadAheadMs,
   safeZone,
   transitionTiming,
 } from '@reelkit/brand';
@@ -58,6 +59,8 @@ export const RULES = {
   /** How fast a headline is to read, and how long it may be (D-041). */
   maxHeadlineCps: 20,
   maxHeadlineChars: 45,
+  /** How long a whole headline stays on screen before it changes (D-045). */
+  minHeadlineHoldMs: 500,
   targetLufs: -14,
   lufsTolerance: 1,
   maxTruePeak: -1,
@@ -87,7 +90,8 @@ const toFrame = (ms: number) => Math.round((ms / 1000) * FPS);
  * When every headline is on screen, as the Reel composition draws it (Reel.tsx: `scenesOf` and
  * `headlines`): from 3 frames before its first word to 3 frames before the next beat, or to
  * the start of the next paper transition, or to the closing. `holdMs` is how long it stays
- * complete after its last word appears (the hook's words lead the voice).
+ * complete after its last word appears: words lead the voice by `headlineReadAheadMs`, never
+ * before 3 frames into the headline (D-045), and the hook's words come every 3 frames.
  */
 export function headlineTimes(
   t: ReelTimeline,
@@ -110,8 +114,8 @@ export function headlineTimes(
     const from = toFrame(b.startMs) - 3;
     const to = next ? (sceneFrom.get(next.id) ?? toFrame(next.startMs) - 3) : outro;
     const n = b.units.length;
-    const lastAt = toFrame(b.units[n - 1]!.startMs);
-    const shownLast = i === 0 ? Math.min(lastAt, from + 3 + 3 * (n - 1)) : lastAt;
+    const ahead = toFrame(b.units[n - 1]!.startMs - headlineReadAheadMs) - from;
+    const shownLast = from + Math.max(3, i === 0 ? Math.min(ahead, 3 + 3 * (n - 1)) : ahead);
     return {
       id: b.id,
       shownMs: ((to - from) * 1000) / FPS,
@@ -383,6 +387,13 @@ export async function checkPost(id: string): Promise<Finding[]> {
         warn(
           'headline-fast',
           `${cps.toFixed(1)} characters per second to read, at most ${RULES.maxHeadlineCps}`,
+          h.id,
+        );
+      }
+      if (h.holdMs < RULES.minHeadlineHoldMs) {
+        warn(
+          'headline-short',
+          `whole headline on screen for ${Math.round(h.holdMs)} ms, at least ${RULES.minHeadlineHoldMs}`,
           h.id,
         );
       }

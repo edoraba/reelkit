@@ -14,6 +14,13 @@ export const transitionTiming: Record<TransitionName, { lead: number; frames: nu
 };
 
 /**
+ * Headline words appear this long before the voice says them, never before their headline
+ * starts (D-045): the whole headline is on screen a little longer before it changes. Shared by
+ * the video and the self-review.
+ */
+export const headlineReadAheadMs = 600;
+
+/**
  * Closing of every reel (brief, generation.md; D-033): after the last word, a bloom into a
  * dark palette and a white paper card with the Refattura logotype, the tagline and the site.
  */
