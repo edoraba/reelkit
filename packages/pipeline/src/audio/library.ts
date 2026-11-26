@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { repoRoot, rel } from '../paths';
+import { secret } from '../secrets';
 import { bin } from '../tools/registry';
 
 /**
@@ -9,7 +10,7 @@ import { bin } from '../tools/registry';
  * (assets/sfx, assets/music) with a manifest that records source, author and license of every
  * file. Only Creative Commons 0 is fetched, so the files can live in the public repository.
  * Previews in high quality mp3 (about 128 kbps) are enough under the voice and need only an
- * API key (FREESOUND_API_KEY in .env, free account).
+ * API key (FREESOUND_API_KEY in Envergo, free account).
  *   pnpm pipeline audio-fetch [--force]     sound effects
  * Music is chosen by ear instead: `pnpm pipeline music-test` and `music-pick` (music-test.ts).
  */
@@ -166,9 +167,6 @@ export function analyze(file: string): {
 
 /** Fetches the sound effects missing from the catalog and rewrites their manifest. */
 export async function fetchLibrary(opts: { force?: boolean } = {}): Promise<void> {
-  const key = process.env.FREESOUND_API_KEY;
-  if (!key)
-    throw new Error('FREESOUND_API_KEY missing in .env (free Freesound account, API credentials).');
   for (const kind of ['sfx'] as const) {
     const catalog: Array<Wanted & { mood?: string }> = SFX_CATALOG;
     const manifest = readManifest(kind);
@@ -180,7 +178,7 @@ export async function fetchLibrary(opts: { force?: boolean } = {}): Promise<void
         out.push(...have);
         continue;
       }
-      const found = await search(w, key);
+      const found = await search(w, secret('FREESOUND_API_KEY'));
       const picked = found
         .filter((s) => !have.some((h) => h.source.id === s.id))
         .filter((s) => !out.some((o) => o.source.id === s.id))
