@@ -1,0 +1,398 @@
+{
+  "postId": "2026-12-18-lo-risolve-lotto-fine-mese",
+  "stretch": [],
+  "moves": [
+    {
+      "atMs": 0,
+      "durationMs": 0,
+      "x": 540,
+      "gait": "stand",
+      "depth": "front"
+    },
+    {
+      "atMs": 8888,
+      "durationMs": 1143,
+      "x": 860,
+      "gait": "walk",
+      "depth": "front"
+    },
+    {
+      "atMs": 21679,
+      "durationMs": 1143,
+      "x": 540,
+      "gait": "walk",
+      "depth": "front"
+    }
+  ],
+  "cues": [
+    {
+      "atMs": 0,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 1513,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 2647,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 3714,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 6049,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 6049,
+      "pose": "type",
+      "eyes": "half",
+      "lean": 2
+    },
+    {
+      "atMs": 8888,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 8888,
+      "pose": "hold",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 10968,
+      "pose": "arms-up",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 11448,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 13788,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 16477,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 19348,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 21679,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 23569,
+      "pose": "wave",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 24770,
+      "pose": "wave",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 25370,
+      "pose": "wave",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 26120,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    }
+  ],
+  "gaze": [
+    {
+      "atMs": 0,
+      "target": "camera"
+    },
+    {
+      "atMs": 0,
+      "target": "headline"
+    },
+    {
+      "atMs": 600,
+      "target": {
+        "x": 497,
+        "y": 960
+      }
+    },
+    {
+      "atMs": 1200,
+      "target": "camera"
+    },
+    {
+      "atMs": 1513,
+      "target": {
+        "x": 497,
+        "y": 960
+      }
+    },
+    {
+      "atMs": 2647,
+      "target": "headline"
+    },
+    {
+      "atMs": 3714,
+      "target": {
+        "x": 497,
+        "y": 960
+      }
+    },
+    {
+      "atMs": 6049,
+      "target": "headline"
+    },
+    {
+      "atMs": 6649,
+      "target": "camera"
+    },
+    {
+      "atMs": 8888,
+      "target": "headline"
+    },
+    {
+      "atMs": 9488,
+      "target": "camera"
+    },
+    {
+      "atMs": 9488,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 10088,
+      "target": "camera"
+    },
+    {
+      "atMs": 11448,
+      "target": "headline"
+    },
+    {
+      "atMs": 12048,
+      "target": "camera"
+    },
+    {
+      "atMs": 12048,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 12648,
+      "target": "camera"
+    },
+    {
+      "atMs": 13788,
+      "target": "headline"
+    },
+    {
+      "atMs": 14388,
+      "target": "camera"
+    },
+    {
+      "atMs": 14388,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 14988,
+      "target": "camera"
+    },
+    {
+      "atMs": 16477,
+      "target": "headline"
+    },
+    {
+      "atMs": 17077,
+      "target": "camera"
+    },
+    {
+      "atMs": 17077,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 17677,
+      "target": "camera"
+    },
+    {
+      "atMs": 19348,
+      "target": "headline"
+    },
+    {
+      "atMs": 19948,
+      "target": "camera"
+    },
+    {
+      "atMs": 19948,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 20548,
+      "target": "camera"
+    },
+    {
+      "atMs": 21679,
+      "target": "headline"
+    },
+    {
+      "atMs": 22279,
+      "target": "camera"
+    },
+    {
+      "atMs": 22279,
+      "target": {
+        "x": 497,
+        "y": 838
+      }
+    },
+    {
+      "atMs": 22879,
+      "target": "camera"
+    },
+    {
+      "atMs": 23569,
+      "target": "headline"
+    },
+    {
+      "atMs": 24169,
+      "target": "camera"
+    },
+    {
+      "atMs": 24770,
+      "target": "label"
+    },
+    {
+      "atMs": 25370,
+      "target": "camera"
+    },
+    {
+      "atMs": 25820,
+      "target": "camera"
+    }
+  ],
+  "props": [
+    {
+      "fromMs": 6049,
+      "toMs": 8888,
+      "hand": "right",
+      "prop": "calculator"
+    },
+    {
+      "fromMs": 8888,
+      "toMs": 10968,
+      "hand": "right",
+      "prop": "pdf"
+    }
+  ],
+  "gags": [
+    {
+      "fromMs": 1513,
+      "toMs": 2647,
+      "kind": "point",
+      "source": "script",
+      "beat": "b01"
+    },
+    {
+      "fromMs": 3714,
+      "toMs": 6049,
+      "kind": "point",
+      "source": "script",
+      "beat": "b02"
+    },
+    {
+      "fromMs": 7379,
+      "toMs": 8179,
+      "kind": "tap",
+      "source": "auto",
+      "beat": "b03"
+    },
+    {
+      "fromMs": 8518,
+      "toMs": 8918,
+      "kind": "type",
+      "source": "script",
+      "beat": "b03",
+      "target": "calculator",
+      "sfx": "typing"
+    },
+    {
+      "fromMs": 10968,
+      "toMs": 11448,
+      "kind": "upload",
+      "source": "script",
+      "beat": "b04",
+      "sfx": "swish"
+    },
+    {
+      "fromMs": 24770,
+      "toMs": 25370,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b10"
+    }
+  ],
+  "transitions": [
+    {
+      "beat": "b03",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b04",
+      "kind": "cut"
+    },
+    {
+      "beat": "b09",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b10",
+      "kind": "cut"
+    }
+  ],
+  "inputs": "edfe88efbe4621f8"
+}

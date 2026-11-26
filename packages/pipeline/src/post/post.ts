@@ -13,6 +13,7 @@ import {
   type PostStatus,
 } from '@reelkit/schema';
 import { alignAudio, type AlignReport } from '../align/align';
+import { analyze } from '../audio/library';
 import { mixSound, planSound, type SoundPlan } from '../audio/sound';
 import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
 import { cutVoice, MAX_TEMPO, shiftByCuts, tightenCuts } from '../audio/tighten';
@@ -123,6 +124,7 @@ export async function alignPost(
     out: scratch,
     model,
   });
+  // Pauses are only ever shortened: silence put into a single-take voice breaks it (D-042).
   const cuts = tightenCuts(raw);
   const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
   const report: AlignReport = {
@@ -339,7 +341,13 @@ export function soundPost(id: string): SoundPlan {
     throw new Error(`No mascot plan yet: run \`pnpm pipeline mascot ${id}\``);
   const mascot = MascotPlan.parse(readJson(p.mascot));
   const timeline = timelineOf(id, '', mascot);
-  const plan = { inputs: soundInputsOf(id), ...planSound(timeline, reelMs(timeline)) };
+  // Effects and music are set against this reel's voice: every Gemini take has its own level.
+  const voiceLufs = analyze(p.voice).lufs;
+  const plan = {
+    inputs: soundInputsOf(id),
+    voiceLufs,
+    ...planSound(timeline, reelMs(timeline), voiceLufs),
+  };
   writeFileSync(p.sound, JSON.stringify(plan, null, 2) + '\n');
   return plan;
 }

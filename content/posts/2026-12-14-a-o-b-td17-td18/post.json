@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-14-a-o-b-td17-td18",
+  "date": "2026-12-14",
+  "status": "ready-for-review",
+  "format": "reel",
+  "goal": "inform",
+  "rubric": "A o B?",
+  "title": "Software tedesco: TD17 o TD18?",
+  "caption": "Abbonamento software da un fornitore tedesco. TD17 o TD18?\n\nLa risposta è TD17, perché compri un servizio, e per i servizi il Paese del fornitore non cambia il codice. Il TD18 vale per i beni comprati da un fornitore europeo e spediti in Italia.\n\nL'errore classico è guardare da dove arriva la fattura invece di cosa compri. Tu l'avevi indovinato?",
+  "hashtags": [
+    "#autofattura",
+    "#TD17",
+    "#TD18",
+    "#partitaiva",
+    "#fatturaelettronica"
+  ],
+  "firstComment": "Fonte: Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (aprile 2025): TD17 integrazione o autofattura per acquisto servizi dall'estero, TD18 integrazione per acquisto di beni intracomunitari.",
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025): p. 6 TD17 integrazione/autofattura per acquisto servizi dall'estero, TD18 integrazione per acquisto di beni intracomunitari; TD17 p. 11 (any non-resident prestatore), TD18 p. 13 (cedente in another EU country)",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, blog, TD17, TD18 o TD19? (a software subscription from a German supplier is TD17, goods shipped by the same supplier are TD18)",
+      "url": "https://refattura.it/blog/td17-td18-td19-differenze",
+      "checked": "2026-11-25"
+    }
+  ]
+}

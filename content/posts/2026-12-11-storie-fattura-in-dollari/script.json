@@ -1,0 +1,97 @@
+{
+  "postId": "2026-12-11-storie-fattura-in-dollari",
+  "kicker": "Storie di fatture",
+  "payoff": "b04",
+  "beats": [
+    {
+      "id": "b01",
+      "say": "Figma ti fattura in dollari. Che cambio usi?",
+      "palette": "viola",
+      "highlight": "dollari",
+      "scene": {
+        "kind": "invoice",
+        "supplier": "Figma, Inc.",
+        "country": "Stati Uniti",
+        "number": "INV-30871",
+        "amount": 200,
+        "currency": "USD",
+        "vat": "Not charged",
+        "until": "b02"
+      },
+      "mascot": { "action": "point", "at": "cambio" }
+    },
+    {
+      "id": "b02",
+      "say": "Esempio: con la carta hai pagato 187 euro.",
+      "palette": "viola",
+      "highlight": "carta",
+      "mascot": { "action": "type", "at": "187" }
+    },
+    {
+      "id": "b03",
+      "say": "Ma quello è il cambio della tua banca.",
+      "palette": "ghiaccio",
+      "highlight": "banca"
+    },
+    {
+      "id": "b04",
+      "say": "Per l'IVA conta il cambio del giorno dell'operazione.",
+      "palette": "ghiaccio",
+      "highlight": "giorno",
+      "scene": {
+        "kind": "strike",
+        "wrong": "Cambio della carta",
+        "right": "Cambio del giorno",
+        "at": "conta"
+      }
+    },
+    {
+      "id": "b05",
+      "say": "Se la fattura non indica quel giorno, vale la sua data.",
+      "palette": "ghiaccio",
+      "highlight": "data",
+      "mascot": { "action": "point", "at": "indica" }
+    },
+    {
+      "id": "b06",
+      "say": "Di sabato non c'è quotazione, e usi quella del venerdì.",
+      "palette": "blu",
+      "highlight": "venerdì"
+    },
+    {
+      "id": "b07",
+      "say": "Puoi usare i cambi della BCE, per tutte le fatture dell'anno.",
+      "palette": "lavanda",
+      "highlight": "BCE",
+      "mascot": { "action": "stamp", "at": "anno" }
+    },
+    {
+      "id": "b08",
+      "say": "Esempio: a 0,92 i 200 dollari fanno 184 euro.",
+      "palette": "lavanda",
+      "highlight": "184",
+      "scene": { "kind": "counter", "to": 184, "unit": "€", "label": "Imponibile, esempio", "at": "0,92" }
+    },
+    {
+      "id": "b09",
+      "say": "L'IVA al 22% la calcoli su quei 184 euro.",
+      "palette": "notte",
+      "highlight": "calcoli",
+      "mascot": { "action": "type", "at": "calcoli" }
+    },
+    {
+      "id": "b10",
+      "say": "La differenza con la carta resta in contabilità.",
+      "palette": "notte",
+      "highlight": "contabilità",
+      "mascot": { "action": "inspect", "at": "differenza" }
+    },
+    {
+      "id": "b11",
+      "say": "Il cambio lo calcola Refattura. Provalo su refattura.it.",
+      "palette": "azzurro",
+      "highlight": "refattura.it",
+      "mascot": { "action": "point", "at": "refattura.it" }
+    }
+  ]
+}

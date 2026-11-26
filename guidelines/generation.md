@@ -13,8 +13,9 @@ Arc: hook, stake or problem, explanation with scenes, concrete example, product 
 
 - **Hook (beat 1)**: at most 12 words, the first word spoken by 0.3 s, the first frame already in motion (a scene card entering or the mascot mid-action). No greeting, no wave, no logo intro. It puts something at stake the viewer recognizes: money, a penalty (with its rule and source), a mistake, a situation from their week ("Ti arriva la fattura di Meta Ads senza IVA?"). Always true, never an invented number.
 - **Open loop** (optional): a promise in the first two beats that the reel pays off before the CTA; `script.json` names the paying beat in `payoff`.
-- **Length and pace**: 25 to 45 s of voice, at least 3.4 spoken words per second. The house voice speaks rapidly; `pipeline align` cuts pauses to 180 ms after a full stop, 120 ms after a comma, 100 ms elsewhere. A speed-up (`align --tempo`, at most 1.10) only with Edoardo's ear.
-- **Visual rhythm**: never more than 3 s of voice without a visual event: a scene card entering or changing state, a palette change, an authored mascot action. A new headline alone does not count.
+- **Length and pace**: 25 to 45 s of voice, at least 3.4 spoken words per second. The house voice speaks rapidly; `pipeline align` cuts every pause to 180 ms after a full stop, 120 ms after a comma, 100 ms elsewhere. A speed-up (`align --tempo`, at most 1.10) only with Edoardo's ear.
+- **Time to read** (Edoardo, 2026-11-25: the sentence changed before he could finish reading it): headlines of at most 45 characters and at most 20 characters per second on screen; a sentence too long to read becomes two beats. Never put silence into the voice to make room for reading: in a single Gemini take it cuts into the words and breaks the delivery (D-042, rejected by ear). Every headline word appears 0.6 s before the voice says it, never before its headline starts, so the whole headline stays on screen longer before it changes (D-045, approved by Edoardo); `pipeline check` warns when a whole headline lasts under 0.5 s. Shorter headlines and a voice made of separate takes were tried and dropped (D-043, D-044).
+- **Visual rhythm**: never more than 3 s of voice without a visual event: a scene card entering or changing state, a palette change, an authored mascot action. A new headline alone does not count. A beat of 10 or more spoken words lasts about 3 s: give it an authored action on a word in its middle (`mascot.at`), not only an event at its start (first rubric reels, 2026-11-25: every one failed this before the gestures moved there).
 - The CTA points to the site: "refattura.it" on screen, spoken "refattura punto it" (the pronunciation pass does it). Never "link in bio" (Edoardo, 2026-11-18).
 - Fixed header with the rubric name (the kicker) above the headline.
 
@@ -68,11 +69,12 @@ Models repeat a few phrasings far more often than people do, and readers notice 
 - If you cannot verify, do not use the statement.
 - Never promise savings or tax outcomes; numeric examples are clearly marked as examples.
 - **Delivery** (Edoardo, 2026-11-23): Refattura creates the autofattura on Fatture in Cloud, which sends it to the SdI. Say it as it is ("la crea su Fatture in Cloud, che la invia allo SdI"), never "Refattura la manda allo SdI".
-- **Suppliers**: name only suppliers that Refattura's guides list as needing an autofattura (SUPPLIER_GUIDES in @reelkit/schema): Meta Ads, OpenAI, Stripe, Adobe, Figma, Notion, LinkedIn, SumUp. Google Ads depends on the invoicing entity; AWS, Google Workspace and Microsoft invoice with Italian VAT.
+- **Suppliers**: name only suppliers that Refattura's guides list as needing an autofattura (SUPPLIER_GUIDES in @reelkit/schema): Meta Ads, OpenAI, Stripe, Adobe, Figma, Notion, LinkedIn, SumUp. Google Ads depends on the invoicing entity; AWS, Google Workspace and Microsoft invoice with Italian VAT. A reel whose point is that a supplier needs no autofattura may name it, with the supplier's own page as source; the `supplier` warning of the check is then expected.
+- **Topics from Refattura's blog**: a reel may start from an article of `refattura/src/content/posts/` (same facts as the site), but every regulatory statement is checked again on the primary source (Normattiva, Agenzia delle Entrate, the supplier's page), never on the article alone.
 
 ## On-screen text
 
-- The headline of each beat is its `say`, appearing word by word as the voice says it (brand.md, Typography); smaller when a scene card sits under it, at most 3 lines (`pipeline check` refuses a fourth). The product scene shows a karaoke line of 2 to 4 spoken words instead.
+- The headline of each beat is its `say`, appearing word by word just ahead of the voice (0.6 s, D-045; brand.md, Typography); smaller when a scene card sits under it, at most 3 lines (`pipeline check` refuses a fourth). The product scene shows a karaoke line of 2 to 4 spoken words instead.
 - One highlighted word per beat (`highlight`), on the cut-paper label (D-028). The app beats have none.
 - The highlighted word never wraps onto a line apart from the punctuation that follows it.
 
@@ -92,6 +94,8 @@ A beat may carry one `scene` in `script.json`, entering on a word of the beat (`
 | `app`          | `state` (upload, processing, review, list, xml), `focus?` | The real Refattura interface, for signup reels            |
 
 - One scene at a time; beats with a scene keep 4 to 9 words (the app beats show a karaoke line instead and have no limit).
+- A `counter` needs about 2 s to roll to its value: let it enter on the first word of its beat (no `at`), or the card leaves before the number is reached.
+- An `invoice` from a US supplier takes `currency: "USD"` and prints "$200.00"; the spoken text says "dollari".
 - The product scene: consecutive `app` beats share one window; states in the order of the real flow (upload, processing, review, list); `focus` frames a region (`dropzone`, `files`, `button`, `row`, `badge`). The mascot steps aside and can `upload` the PDF on its word (state upload, focus dropzone).
 - The first beat's card is already moving on frame 0, and the hook's words lead the voice so the whole hook is on screen by 1.5 s.
 - Suppliers and data on cards follow "Tax accuracy": only suppliers that need an autofattura, invented numbers in real formats, examples marked.
@@ -117,14 +121,15 @@ Sound is planned by `pnpm pipeline sound <id>` (D-034) after the mascot plan, an
 
 Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 
-- the voice is the reference: SFX peaks from about 3 dB (script gestures) to 13 dB (automatic layer) under the voice peaks; a quiet file is raised by 12 dB at most;
+- the voice of the reel is the reference (every Gemini take has its own level, from about -17 to -22 LUFS): each effect gets its target peak, but its loudest 400 ms never goes over the voice's integrated loudness minus 3 LU (script gestures), 4 LU (transitions), 2 LU (closing) or 10 LU (automatic layer); a dense sound (a chime, a beep, a tear) is far louder to the ear than a click with the same peak (Edoardo, 2026-11-25: some effects too loud, a "digital typing" like an alarm clock). A quiet file is raised by 12 dB at most;
+- files dropped by ear never come back (`REJECTED` in `packages/pipeline/src/audio/library.ts`), and searches skip names with beep or alarm;
 - every file is placed on its first transient, not on its start;
 - two SFX do not start less than 250 ms apart; on conflict the script gesture wins, then the transition, then the automatic layer;
 - no SFX over the attack of a highlighted word, except the gesture the script anchors there;
 - the same tag does not use the same file twice in a row; variants are seeded by the post id;
 - the music is cheerful and lively: it keeps the viewer watching. No piano and no lofi, too slow and sad under a reel (Edoardo, 2026-11-23); the library keeps marimba, upbeat and funk loops;
-- a single music loop per reel (seeded on its own, so it stays the same when the events change), about 7 LU under the voice in the pauses and about 13 LU under it while the voice speaks (ducking of about 6 dB), with fade in and fade out;
-- integrated loudness of the mix -14 LUFS (±1), true peak -1.5 dBTP, with one linear gain for the whole reel (two-pass loudnorm), so the balance above is kept.
+- a single music loop per reel (seeded on its own, so it stays the same when the events change), 7 LU under the reel's voice before ducking, so about 7 LU under it in the pauses and about 13 LU under it while the voice speaks (ducking of about 6 dB), with fade in and fade out;
+- integrated loudness of the mix -14 LUFS (±1), true peak -1.5 dBTP, with one linear gain for the whole reel (two-pass loudnorm), so the balance above is kept; a lookahead limiter at -2.5 dB after it catches the transients AAC lifts (two of the first rubric reels came out at -0.6 and -0.8 dBTP without it).
 
 ## Cover (Phase 4, draft)
 
@@ -148,7 +153,7 @@ Written before the cut-paper direction: Phase 4 designs the covers on brand.md a
 `pnpm pipeline check <id>` measures everything a machine can (D-038) and writes `out/check.json`:
 
 - **errors**: the em dash; formula contrasts, stock framing, intensifiers and hype words; voice length, pace, first word, hook length; pauses over 300 ms; more than 3 s without a visual event; a signup reel without the product scene; a last beat without "refattura.it"; stale `words.json`, `mascot.json`, `mouth.json` or `sound.json`; sources missing or checked more than 120 days before publication;
-- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words; a render older than its inputs (loudness and the return transcription were not measured).
+- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words; headlines over 45 characters or over 20 characters per second; a render older than its inputs (loudness and the return transcription were not measured).
 
 With a stale `words.json` (the script changed after `align`) the check stops at that error: the timing checks would measure the beats of another script.
 

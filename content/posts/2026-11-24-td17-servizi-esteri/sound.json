@@ -1,5 +1,6 @@
 {
   "inputs": "1e6bda0091d2dfa1",
+  "voiceLufs": -17.6,
   "events": [
     {
       "tag": "swish",
@@ -38,7 +39,7 @@
       "file": "sfx/paper-tear/fs-181773.mp3",
       "atMs": 10296,
       "startMs": 9486,
-      "gainDb": -2.5,
+      "gainDb": -8.4,
       "reason": "pieces fall into b05"
     },
     {
@@ -70,7 +71,7 @@
       "file": "sfx/paper-tear/fs-272028.mp3",
       "atMs": 15014,
       "startMs": 14514,
-      "gainDb": 7.8,
+      "gainDb": 5.2,
       "reason": "pieces fall into b07"
     },
     {
@@ -118,7 +119,7 @@
       "file": "sfx/sting/fs-541985.mp3",
       "atMs": 23117,
       "startMs": 22902,
-      "gainDb": -4.9,
+      "gainDb": -9.3,
       "reason": "autofatture sent in b10"
     },
     {
@@ -150,7 +151,7 @@
       "file": "sfx/paper-tear/fs-181773.mp3",
       "atMs": 27491,
       "startMs": 26681,
-      "gainDb": -2.5,
+      "gainDb": -8.4,
       "reason": "pieces fall into b12"
     },
     {
@@ -158,7 +159,7 @@
       "file": "sfx/pop/fs-245646.mp3",
       "atMs": 29428,
       "startMs": 29423,
-      "gainDb": -6,
+      "gainDb": -9.1,
       "reason": "closing card"
     },
     {
@@ -166,14 +167,14 @@
       "file": "sfx/sting/fs-842513.mp3",
       "atMs": 29728,
       "startMs": 29728,
-      "gainDb": -5,
+      "gainDb": -12.8,
       "reason": "logo"
     }
   ],
   "durationMs": 31533,
   "music": {
     "file": "music/marimba/fs-614726.mp3",
-    "gainDb": -11.7,
+    "gainDb": -8.3,
     "fadeInMs": 600,
     "fadeOutMs": 1400,
     "author": "code_box"

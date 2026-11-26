@@ -65,7 +65,13 @@ export const Invoice: React.FC<SceneProps<Extract<Scene, { kind: 'invoice' }>>> 
           INVOICE
         </div>
         {row('Invoice no.', scene.number)}
-        {row('Amount', `${itNumber(scene.amount, 2)} €`)}
+        {row(
+          'Amount',
+          // A US invoice prints dollars the American way ("$200.00").
+          scene.currency === 'USD'
+            ? `$${scene.amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
+            : `${itNumber(scene.amount, 2)} €`,
+        )}
         {row('VAT', scene.vat, true)}
       </div>
     </PaperCard>

@@ -1,0 +1,134 @@
+{
+  "inputs": "dfa6552e09d6c60c",
+  "voiceLufs": -21,
+  "events": [
+    {
+      "tag": "swish",
+      "file": "sfx/swish/fs-60007.mp3",
+      "atMs": -67,
+      "startMs": 0,
+      "gainDb": -7.2,
+      "reason": "choice cards in b01"
+    },
+    {
+      "tag": "paper-swoosh",
+      "file": "sfx/paper-swoosh/fs-346835.mp3",
+      "atMs": 5718,
+      "startMs": 5478,
+      "gainDb": 4,
+      "reason": "bloom into b03"
+    },
+    {
+      "tag": "swish",
+      "file": "sfx/swish/fs-60013.mp3",
+      "atMs": 5985,
+      "startMs": 5940,
+      "gainDb": -7,
+      "reason": "choice cards in b03"
+    },
+    {
+      "tag": "pop",
+      "file": "sfx/pop/fs-245645.mp3",
+      "atMs": 6652,
+      "startMs": 6647,
+      "gainDb": -6.1,
+      "reason": "choice A in b03"
+    },
+    {
+      "tag": "paper-tear",
+      "file": "sfx/paper-tear/fs-272028.mp3",
+      "atMs": 8272,
+      "startMs": 7772,
+      "gainDb": 1.8,
+      "reason": "pieces fall into b04"
+    },
+    {
+      "tag": "tap",
+      "file": "sfx/tap/fs-91043.mp3",
+      "atMs": 8802,
+      "startMs": 8717,
+      "gainDb": 2.1,
+      "reason": "foot tap in b04"
+    },
+    {
+      "tag": "stamp",
+      "file": "sfx/stamp/fs-362624.mp3",
+      "atMs": 10780,
+      "startMs": 10700,
+      "gainDb": -3,
+      "reason": "stamp in b04"
+    },
+    {
+      "tag": "paper-swoosh",
+      "file": "sfx/paper-swoosh/fs-457767.mp3",
+      "atMs": 14798,
+      "startMs": 14718,
+      "gainDb": 3.2,
+      "reason": "bloom into b06"
+    },
+    {
+      "tag": "swish",
+      "file": "sfx/swish/fs-60009.mp3",
+      "atMs": 19038,
+      "startMs": 18968,
+      "gainDb": -8.2,
+      "reason": "invoice card in b07"
+    },
+    {
+      "tag": "snip",
+      "file": "sfx/snip/fs-240473.mp3",
+      "atMs": 20871,
+      "startMs": 20826,
+      "gainDb": 0.7,
+      "reason": "cut into b08"
+    },
+    {
+      "tag": "paper-tear",
+      "file": "sfx/paper-tear/fs-342541.mp3",
+      "atMs": 21138,
+      "startMs": 21023,
+      "gainDb": 3.1,
+      "reason": "pieces fall into b08"
+    },
+    {
+      "tag": "paper-swoosh",
+      "file": "sfx/paper-swoosh/fs-346835.mp3",
+      "atMs": 26080,
+      "startMs": 25840,
+      "gainDb": 4,
+      "reason": "bloom into b10"
+    },
+    {
+      "tag": "hop",
+      "file": "sfx/hop/fs-383240.mp3",
+      "atMs": 26467,
+      "startMs": 26467,
+      "gainDb": -26.8,
+      "reason": "hop in b10"
+    },
+    {
+      "tag": "pop",
+      "file": "sfx/pop/fs-245646.mp3",
+      "atMs": 29551,
+      "startMs": 29546,
+      "gainDb": -12.5,
+      "reason": "closing card"
+    },
+    {
+      "tag": "sting",
+      "file": "sfx/sting/fs-541985.mp3",
+      "atMs": 29851,
+      "startMs": 29636,
+      "gainDb": -10.7,
+      "reason": "logo"
+    }
+  ],
+  "durationMs": 31667,
+  "music": {
+    "file": "music/marimba/fs-425971.mp3",
+    "gainDb": -14.3,
+    "fadeInMs": 600,
+    "fadeOutMs": 1400,
+    "author": "pinkinblue"
+  }
+}

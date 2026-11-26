@@ -1,0 +1,79 @@
+[
+  {
+    "level": "warning",
+    "code": "style-uniform",
+    "message": "all text: \"25 sentences, length deviation 4.2 words (people: about 12)\""
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "25.3 characters per second to read, at most 20",
+    "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "20.9 characters per second to read, at most 20",
+    "beat": "b04"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "53 characters on screen, keep it within 45",
+    "beat": "b04"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "24.6 characters per second to read, at most 20",
+    "beat": "b05"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "55 characters on screen, keep it within 45",
+    "beat": "b05"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "23.2 characters per second to read, at most 20",
+    "beat": "b06"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "55 characters on screen, keep it within 45",
+    "beat": "b06"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "22.6 characters per second to read, at most 20",
+    "beat": "b07"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "61 characters on screen, keep it within 45",
+    "beat": "b07"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "26.7 characters per second to read, at most 20",
+    "beat": "b10"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "48 characters on screen, keep it within 45",
+    "beat": "b10"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "56 characters on screen, keep it within 45",
+    "beat": "b11"
+  }
+]

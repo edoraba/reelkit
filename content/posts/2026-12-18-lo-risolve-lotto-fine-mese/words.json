@@ -1,0 +1,1618 @@
+{
+  "durationMs": 25838,
+  "screen": [
+    {
+      "text": "Fine",
+      "startMs": 0,
+      "endMs": 288,
+      "words": [
+        0,
+        0
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "mese,",
+      "startMs": 288,
+      "endMs": 486,
+      "words": [
+        1,
+        1
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "e",
+      "startMs": 486,
+      "endMs": 648,
+      "words": [
+        2,
+        2
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "hai",
+      "startMs": 648,
+      "endMs": 846,
+      "words": [
+        3,
+        3
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "cinque",
+      "startMs": 846,
+      "endMs": 1188,
+      "words": [
+        4,
+        4
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "fatture",
+      "startMs": 1188,
+      "endMs": 1513,
+      "words": [
+        5,
+        5
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "estere",
+      "startMs": 1513,
+      "endMs": 1747,
+      "words": [
+        6,
+        6
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "da",
+      "startMs": 1747,
+      "endMs": 1909,
+      "words": [
+        7,
+        7
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "integrare.",
+      "startMs": 1909,
+      "endMs": 2467,
+      "words": [
+        8,
+        8
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "Meta,",
+      "startMs": 2647,
+      "endMs": 3171,
+      "words": [
+        9,
+        9
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "OpenAI,",
+      "startMs": 3171,
+      "endMs": 3714,
+      "words": [
+        10,
+        10
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "Figma,",
+      "startMs": 3714,
+      "endMs": 4220,
+      "words": [
+        11,
+        11
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "Notion",
+      "startMs": 4220,
+      "endMs": 4669,
+      "words": [
+        12,
+        12
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "e",
+      "startMs": 4669,
+      "endMs": 4838,
+      "words": [
+        13,
+        13
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "Adobe,",
+      "startMs": 4838,
+      "endMs": 5100,
+      "words": [
+        14,
+        14
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "tre",
+      "startMs": 5220,
+      "endMs": 5517,
+      "words": [
+        15,
+        15
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "in",
+      "startMs": 5517,
+      "endMs": 5639,
+      "words": [
+        16,
+        16
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "dollari.",
+      "startMs": 5639,
+      "endMs": 5869,
+      "words": [
+        17,
+        17
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "A",
+      "startMs": 6049,
+      "endMs": 6619,
+      "words": [
+        18,
+        18
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "mano,",
+      "startMs": 6619,
+      "endMs": 6790,
+      "words": [
+        19,
+        19
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "per",
+      "startMs": 6790,
+      "endMs": 6980,
+      "words": [
+        20,
+        20
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "ognuna",
+      "startMs": 6980,
+      "endMs": 7208,
+      "words": [
+        21,
+        21
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "scegli",
+      "startMs": 7208,
+      "endMs": 7435,
+      "words": [
+        22,
+        22
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "il",
+      "startMs": 7435,
+      "endMs": 7663,
+      "words": [
+        23,
+        23
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "codice",
+      "startMs": 7663,
+      "endMs": 7910,
+      "words": [
+        24,
+        24
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "e",
+      "startMs": 7910,
+      "endMs": 8062,
+      "words": [
+        25,
+        25
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "calcoli",
+      "startMs": 8062,
+      "endMs": 8309,
+      "words": [
+        26,
+        26
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "il",
+      "startMs": 8309,
+      "endMs": 8518,
+      "words": [
+        27,
+        27
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "cambio.",
+      "startMs": 8518,
+      "endMs": 8708,
+      "words": [
+        28,
+        28
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "Con",
+      "startMs": 8888,
+      "endMs": 9457,
+      "words": [
+        29,
+        29
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "Refattura",
+      "startMs": 9457,
+      "endMs": 9848,
+      "words": [
+        30,
+        30
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "le",
+      "startMs": 9848,
+      "endMs": 9972,
+      "words": [
+        31,
+        31
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "trascini",
+      "startMs": 9972,
+      "endMs": 10257,
+      "words": [
+        32,
+        32
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "tutte",
+      "startMs": 10257,
+      "endMs": 10417,
+      "words": [
+        33,
+        33
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "insieme,",
+      "startMs": 10417,
+      "endMs": 10701,
+      "words": [
+        34,
+        34
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "in",
+      "startMs": 10701,
+      "endMs": 10968,
+      "words": [
+        35,
+        35
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "PDF.",
+      "startMs": 10968,
+      "endMs": 11270,
+      "words": [
+        36,
+        38
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "Legge",
+      "startMs": 11448,
+      "endMs": 11992,
+      "words": [
+        39,
+        39
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "fornitore",
+      "startMs": 11992,
+      "endMs": 12417,
+      "words": [
+        40,
+        40
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "e",
+      "startMs": 12417,
+      "endMs": 12537,
+      "words": [
+        41,
+        41
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "importo,",
+      "startMs": 12537,
+      "endMs": 12911,
+      "words": [
+        42,
+        42
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "anche",
+      "startMs": 12911,
+      "endMs": 13132,
+      "words": [
+        43,
+        43
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "quelli",
+      "startMs": 13132,
+      "endMs": 13313,
+      "words": [
+        44,
+        44
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "in",
+      "startMs": 13313,
+      "endMs": 13404,
+      "words": [
+        45,
+        45
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "dollari.",
+      "startMs": 13404,
+      "endMs": 13608,
+      "words": [
+        46,
+        46
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "Prima",
+      "startMs": 13788,
+      "endMs": 14251,
+      "words": [
+        47,
+        47
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "di",
+      "startMs": 14251,
+      "endMs": 14393,
+      "words": [
+        48,
+        48
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "crearle,",
+      "startMs": 14393,
+      "endMs": 14696,
+      "words": [
+        49,
+        49
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "ne",
+      "startMs": 14696,
+      "endMs": 14856,
+      "words": [
+        50,
+        50
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "apri",
+      "startMs": 14856,
+      "endMs": 14945,
+      "words": [
+        51,
+        51
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "l'XML",
+      "startMs": 14945,
+      "endMs": 15425,
+      "words": [
+        52,
+        54
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "e",
+      "startMs": 15425,
+      "endMs": 15692,
+      "words": [
+        55,
+        55
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "controlli",
+      "startMs": 15692,
+      "endMs": 15888,
+      "words": [
+        56,
+        56
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "il",
+      "startMs": 15888,
+      "endMs": 16066,
+      "words": [
+        57,
+        57
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "codice.",
+      "startMs": 16066,
+      "endMs": 16297,
+      "words": [
+        58,
+        58
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "Il",
+      "startMs": 16477,
+      "endMs": 16890,
+      "words": [
+        59,
+        59
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "cambio",
+      "startMs": 16890,
+      "endMs": 17028,
+      "words": [
+        60,
+        60
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "lo",
+      "startMs": 17028,
+      "endMs": 17183,
+      "words": [
+        61,
+        61
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "prende",
+      "startMs": 17183,
+      "endMs": 17321,
+      "words": [
+        62,
+        62
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "dalla",
+      "startMs": 17321,
+      "endMs": 17441,
+      "words": [
+        63,
+        63
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "Banca",
+      "startMs": 17441,
+      "endMs": 17665,
+      "words": [
+        64,
+        64
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "d'Italia,",
+      "startMs": 17665,
+      "endMs": 17975,
+      "words": [
+        65,
+        65
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "e",
+      "startMs": 18095,
+      "endMs": 18359,
+      "words": [
+        66,
+        66
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "tu",
+      "startMs": 18359,
+      "endMs": 18541,
+      "words": [
+        67,
+        67
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "premi",
+      "startMs": 18541,
+      "endMs": 18878,
+      "words": [
+        68,
+        68
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "Crea.",
+      "startMs": 18878,
+      "endMs": 19168,
+      "words": [
+        69,
+        69
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "Le",
+      "startMs": 19348,
+      "endMs": 19759,
+      "words": [
+        70,
+        70
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "crea",
+      "startMs": 19759,
+      "endMs": 19909,
+      "words": [
+        71,
+        71
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "su",
+      "startMs": 19909,
+      "endMs": 20021,
+      "words": [
+        72,
+        72
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "Fatture",
+      "startMs": 20021,
+      "endMs": 20246,
+      "words": [
+        73,
+        73
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "in",
+      "startMs": 20246,
+      "endMs": 20395,
+      "words": [
+        74,
+        74
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "Cloud,",
+      "startMs": 20395,
+      "endMs": 20601,
+      "words": [
+        75,
+        75
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "che",
+      "startMs": 20601,
+      "endMs": 20741,
+      "words": [
+        76,
+        76
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "le",
+      "startMs": 20741,
+      "endMs": 20854,
+      "words": [
+        77,
+        77
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "invia",
+      "startMs": 20854,
+      "endMs": 21050,
+      "words": [
+        78,
+        78
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "allo SdI.",
+      "startMs": 21050,
+      "endMs": 21499,
+      "words": [
+        79,
+        81
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "Come",
+      "startMs": 21679,
+      "endMs": 22249,
+      "words": [
+        82,
+        82
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "le",
+      "startMs": 22249,
+      "endMs": 22345,
+      "words": [
+        83,
+        83
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "fai,",
+      "startMs": 22345,
+      "endMs": 22479,
+      "words": [
+        84,
+        84
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "una",
+      "startMs": 22479,
+      "endMs": 22613,
+      "words": [
+        85,
+        85
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "per",
+      "startMs": 22613,
+      "endMs": 22747,
+      "words": [
+        86,
+        86
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "una",
+      "startMs": 22747,
+      "endMs": 22880,
+      "words": [
+        87,
+        87
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "o",
+      "startMs": 22880,
+      "endMs": 22961,
+      "words": [
+        88,
+        88
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "tutte",
+      "startMs": 22961,
+      "endMs": 23148,
+      "words": [
+        89,
+        89
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "insieme?",
+      "startMs": 23148,
+      "endMs": 23389,
+      "words": [
+        90,
+        90
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "Prova",
+      "startMs": 23569,
+      "endMs": 23987,
+      "words": [
+        91,
+        91
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "con",
+      "startMs": 23987,
+      "endMs": 24115,
+      "words": [
+        92,
+        92
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "le",
+      "startMs": 24115,
+      "endMs": 24224,
+      "words": [
+        93,
+        93
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "tue",
+      "startMs": 24224,
+      "endMs": 24360,
+      "words": [
+        94,
+        94
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "fatture",
+      "startMs": 24360,
+      "endMs": 24606,
+      "words": [
+        95,
+        95
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "su",
+      "startMs": 24606,
+      "endMs": 24770,
+      "words": [
+        96,
+        96
+      ],
+      "beat": "b10"
+    },
+    {
+      "text": "refattura.it.",
+      "startMs": 24770,
+      "endMs": 25570,
+      "words": [
+        97,
+        99
+      ],
+      "beat": "b10"
+    }
+  ],
+  "words": [
+    {
+      "word": "Fine",
+      "startMs": 0,
+      "endMs": 288,
+      "match": "close",
+      "heard": "Finne"
+    },
+    {
+      "word": "mese,",
+      "startMs": 288,
+      "endMs": 486,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 486,
+      "endMs": 648,
+      "match": "exact"
+    },
+    {
+      "word": "hai",
+      "startMs": 648,
+      "endMs": 846,
+      "match": "exact"
+    },
+    {
+      "word": "cinque",
+      "startMs": 846,
+      "endMs": 1188,
+      "match": "exact"
+    },
+    {
+      "word": "fatture",
+      "startMs": 1188,
+      "endMs": 1513,
+      "match": "exact"
+    },
+    {
+      "word": "estere",
+      "startMs": 1513,
+      "endMs": 1747,
+      "match": "exact"
+    },
+    {
+      "word": "da",
+      "startMs": 1747,
+      "endMs": 1909,
+      "match": "exact"
+    },
+    {
+      "word": "integrare.",
+      "startMs": 1909,
+      "endMs": 2467,
+      "match": "exact"
+    },
+    {
+      "word": "Meta,",
+      "startMs": 2647,
+      "endMs": 3171,
+      "match": "exact"
+    },
+    {
+      "word": "OpenAI,",
+      "startMs": 3171,
+      "endMs": 3714,
+      "match": "exact"
+    },
+    {
+      "word": "Figma,",
+      "startMs": 3714,
+      "endMs": 4220,
+      "match": "exact"
+    },
+    {
+      "word": "Notion",
+      "startMs": 4220,
+      "endMs": 4669,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 4669,
+      "endMs": 4838,
+      "match": "exact"
+    },
+    {
+      "word": "Adobe,",
+      "startMs": 4838,
+      "endMs": 5100,
+      "match": "exact"
+    },
+    {
+      "word": "tre",
+      "startMs": 5220,
+      "endMs": 5517,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 5517,
+      "endMs": 5639,
+      "match": "exact"
+    },
+    {
+      "word": "dollari.",
+      "startMs": 5639,
+      "endMs": 5869,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "startMs": 6049,
+      "endMs": 6619,
+      "match": "exact"
+    },
+    {
+      "word": "mano,",
+      "startMs": 6619,
+      "endMs": 6790,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "startMs": 6790,
+      "endMs": 6980,
+      "match": "exact"
+    },
+    {
+      "word": "ognuna",
+      "startMs": 6980,
+      "endMs": 7208,
+      "match": "exact"
+    },
+    {
+      "word": "scegli",
+      "startMs": 7208,
+      "endMs": 7435,
+      "match": "exact"
+    },
+    {
+      "word": "il",
+      "startMs": 7435,
+      "endMs": 7663,
+      "match": "exact"
+    },
+    {
+      "word": "codice",
+      "startMs": 7663,
+      "endMs": 7910,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 7910,
+      "endMs": 8062,
+      "match": "exact"
+    },
+    {
+      "word": "calcoli",
+      "startMs": 8062,
+      "endMs": 8309,
+      "match": "exact"
+    },
+    {
+      "word": "il",
+      "startMs": 8309,
+      "endMs": 8518,
+      "match": "exact"
+    },
+    {
+      "word": "cambio.",
+      "startMs": 8518,
+      "endMs": 8708,
+      "match": "exact"
+    },
+    {
+      "word": "Con",
+      "startMs": 8888,
+      "endMs": 9457,
+      "match": "exact"
+    },
+    {
+      "word": "Refattura",
+      "startMs": 9457,
+      "endMs": 9848,
+      "match": "exact"
+    },
+    {
+      "word": "le",
+      "startMs": 9848,
+      "endMs": 9972,
+      "match": "exact"
+    },
+    {
+      "word": "trascini",
+      "startMs": 9972,
+      "endMs": 10257,
+      "match": "close",
+      "heard": "trascendi"
+    },
+    {
+      "word": "tutte",
+      "startMs": 10257,
+      "endMs": 10417,
+      "match": "exact"
+    },
+    {
+      "word": "insieme,",
+      "startMs": 10417,
+      "endMs": 10701,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 10701,
+      "endMs": 10968,
+      "match": "exact"
+    },
+    {
+      "word": "pi",
+      "startMs": 10968,
+      "endMs": 11054,
+      "match": "exact"
+    },
+    {
+      "word": "di",
+      "startMs": 11054,
+      "endMs": 11140,
+      "match": "exact"
+    },
+    {
+      "word": "effe.",
+      "startMs": 11140,
+      "endMs": 11270,
+      "match": "exact"
+    },
+    {
+      "word": "Legge",
+      "startMs": 11448,
+      "endMs": 11992,
+      "match": "exact"
+    },
+    {
+      "word": "fornitore",
+      "startMs": 11992,
+      "endMs": 12417,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 12417,
+      "endMs": 12537,
+      "match": "exact"
+    },
+    {
+      "word": "importo,",
+      "startMs": 12537,
+      "endMs": 12911,
+      "match": "exact"
+    },
+    {
+      "word": "anche",
+      "startMs": 12911,
+      "endMs": 13132,
+      "match": "exact"
+    },
+    {
+      "word": "quelli",
+      "startMs": 13132,
+      "endMs": 13313,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 13313,
+      "endMs": 13404,
+      "match": "exact"
+    },
+    {
+      "word": "dollari.",
+      "startMs": 13404,
+      "endMs": 13608,
+      "match": "exact"
+    },
+    {
+      "word": "Prima",
+      "startMs": 13788,
+      "endMs": 14251,
+      "match": "exact"
+    },
+    {
+      "word": "di",
+      "startMs": 14251,
+      "endMs": 14393,
+      "match": "exact"
+    },
+    {
+      "word": "crearle,",
+      "startMs": 14393,
+      "endMs": 14696,
+      "match": "exact"
+    },
+    {
+      "word": "ne",
+      "startMs": 14696,
+      "endMs": 14856,
+      "match": "exact"
+    },
+    {
+      "word": "apri",
+      "startMs": 14856,
+      "endMs": 14945,
+      "match": "exact"
+    },
+    {
+      "word": "l'ics",
+      "startMs": 14945,
+      "endMs": 15105,
+      "match": "exact"
+    },
+    {
+      "word": "emme",
+      "startMs": 15105,
+      "endMs": 15265,
+      "match": "exact"
+    },
+    {
+      "word": "elle",
+      "startMs": 15265,
+      "endMs": 15425,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 15425,
+      "endMs": 15692,
+      "match": "exact"
+    },
+    {
+      "word": "controlli",
+      "startMs": 15692,
+      "endMs": 15888,
+      "match": "exact"
+    },
+    {
+      "word": "il",
+      "startMs": 15888,
+      "endMs": 16066,
+      "match": "exact"
+    },
+    {
+      "word": "codice.",
+      "startMs": 16066,
+      "endMs": 16297,
+      "match": "exact"
+    },
+    {
+      "word": "Il",
+      "startMs": 16477,
+      "endMs": 16890,
+      "match": "exact"
+    },
+    {
+      "word": "cambio",
+      "startMs": 16890,
+      "endMs": 17028,
+      "match": "exact"
+    },
+    {
+      "word": "lo",
+      "startMs": 17028,
+      "endMs": 17183,
+      "match": "exact"
+    },
+    {
+      "word": "prende",
+      "startMs": 17183,
+      "endMs": 17321,
+      "match": "exact"
+    },
+    {
+      "word": "dalla",
+      "startMs": 17321,
+      "endMs": 17441,
+      "match": "exact"
+    },
+    {
+      "word": "Banca",
+      "startMs": 17441,
+      "endMs": 17665,
+      "match": "exact"
+    },
+    {
+      "word": "d'Italia,",
+      "startMs": 17665,
+      "endMs": 17975,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 18095,
+      "endMs": 18359,
+      "match": "exact"
+    },
+    {
+      "word": "tu",
+      "startMs": 18359,
+      "endMs": 18541,
+      "match": "exact"
+    },
+    {
+      "word": "premi",
+      "startMs": 18541,
+      "endMs": 18878,
+      "match": "exact"
+    },
+    {
+      "word": "Crea.",
+      "startMs": 18878,
+      "endMs": 19168,
+      "match": "exact"
+    },
+    {
+      "word": "Le",
+      "startMs": 19348,
+      "endMs": 19759,
+      "match": "exact"
+    },
+    {
+      "word": "crea",
+      "startMs": 19759,
+      "endMs": 19909,
+      "match": "exact"
+    },
+    {
+      "word": "su",
+      "startMs": 19909,
+      "endMs": 20021,
+      "match": "exact"
+    },
+    {
+      "word": "Fatture",
+      "startMs": 20021,
+      "endMs": 20246,
+      "match": "close",
+      "heard": "Fattura"
+    },
+    {
+      "word": "in",
+      "startMs": 20246,
+      "endMs": 20395,
+      "match": "exact"
+    },
+    {
+      "word": "Cloud,",
+      "startMs": 20395,
+      "endMs": 20601,
+      "match": "exact"
+    },
+    {
+      "word": "che",
+      "startMs": 20601,
+      "endMs": 20741,
+      "match": "exact"
+    },
+    {
+      "word": "le",
+      "startMs": 20741,
+      "endMs": 20854,
+      "match": "exact"
+    },
+    {
+      "word": "invia",
+      "startMs": 20854,
+      "endMs": 21050,
+      "match": "exact"
+    },
+    {
+      "word": "all'esse",
+      "startMs": 21050,
+      "endMs": 21303,
+      "match": "close",
+      "heard": "all'SD."
+    },
+    {
+      "word": "di",
+      "startMs": 21303,
+      "endMs": 21415,
+      "match": "guessed"
+    },
+    {
+      "word": "i.",
+      "startMs": 21415,
+      "endMs": 21499,
+      "match": "guessed"
+    },
+    {
+      "word": "Come",
+      "startMs": 21679,
+      "endMs": 22249,
+      "match": "exact"
+    },
+    {
+      "word": "le",
+      "startMs": 22249,
+      "endMs": 22345,
+      "match": "exact"
+    },
+    {
+      "word": "fai,",
+      "startMs": 22345,
+      "endMs": 22479,
+      "match": "exact"
+    },
+    {
+      "word": "una",
+      "startMs": 22479,
+      "endMs": 22613,
+      "match": "exact"
+    },
+    {
+      "word": "per",
+      "startMs": 22613,
+      "endMs": 22747,
+      "match": "exact"
+    },
+    {
+      "word": "una",
+      "startMs": 22747,
+      "endMs": 22880,
+      "match": "exact"
+    },
+    {
+      "word": "o",
+      "startMs": 22880,
+      "endMs": 22961,
+      "match": "exact"
+    },
+    {
+      "word": "tutte",
+      "startMs": 22961,
+      "endMs": 23148,
+      "match": "exact"
+    },
+    {
+      "word": "insieme?",
+      "startMs": 23148,
+      "endMs": 23389,
+      "match": "exact"
+    },
+    {
+      "word": "Prova",
+      "startMs": 23569,
+      "endMs": 23987,
+      "match": "exact"
+    },
+    {
+      "word": "con",
+      "startMs": 23987,
+      "endMs": 24115,
+      "match": "exact"
+    },
+    {
+      "word": "le",
+      "startMs": 24115,
+      "endMs": 24224,
+      "match": "exact"
+    },
+    {
+      "word": "tue",
+      "startMs": 24224,
+      "endMs": 24360,
+      "match": "exact"
+    },
+    {
+      "word": "fatture",
+      "startMs": 24360,
+      "endMs": 24606,
+      "match": "exact"
+    },
+    {
+      "word": "su",
+      "startMs": 24606,
+      "endMs": 24770,
+      "match": "exact"
+    },
+    {
+      "word": "refattura",
+      "startMs": 24770,
+      "endMs": 25170,
+      "match": "exact"
+    },
+    {
+      "word": "punto",
+      "startMs": 25170,
+      "endMs": 25424,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "startMs": 25424,
+      "endMs": 25570,
+      "match": "exact"
+    }
+  ],
+  "pauses": [
+    {
+      "startMs": 2467,
+      "endMs": 2647
+    },
+    {
+      "startMs": 5100,
+      "endMs": 5220
+    },
+    {
+      "startMs": 5869,
+      "endMs": 6049
+    },
+    {
+      "startMs": 8708,
+      "endMs": 8888
+    },
+    {
+      "startMs": 11270,
+      "endMs": 11448
+    },
+    {
+      "startMs": 13608,
+      "endMs": 13788
+    },
+    {
+      "startMs": 16297,
+      "endMs": 16477
+    },
+    {
+      "startMs": 17975,
+      "endMs": 18095
+    },
+    {
+      "startMs": 19168,
+      "endMs": 19348
+    },
+    {
+      "startMs": 21499,
+      "endMs": 21679
+    },
+    {
+      "startMs": 23389,
+      "endMs": 23569
+    },
+    {
+      "startMs": 25570,
+      "endMs": 25833
+    }
+  ],
+  "heardRatio": 0.98,
+  "issues": [
+    {
+      "index": 0,
+      "word": "Fine",
+      "heard": "Finne"
+    },
+    {
+      "index": 32,
+      "word": "trascini",
+      "heard": "trascendi"
+    },
+    {
+      "index": 73,
+      "word": "Fatture",
+      "heard": "Fattura"
+    },
+    {
+      "index": 79,
+      "word": "all'esse",
+      "heard": "all'SD."
+    },
+    {
+      "index": 80,
+      "word": "di"
+    },
+    {
+      "index": 81,
+      "word": "i."
+    }
+  ],
+  "inputs": "4735790263df934c",
+  "tightened": {
+    "cuts": 10,
+    "removedMs": 1767,
+    "tempo": 1
+  }
+}

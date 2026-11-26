@@ -66,7 +66,7 @@ Rules:
 
 ## Typography
 
-- **Headlines**: **Sour Gummy 800** (D-024) with the digits of **Shantell Sans** (D-037: Sour Gummy's 7 reads as a 1), through `headlineFamily`. 112 px from y 480, between x 96 and 930; 76 px (`compactHeadline`, at most 3 lines) when a scene card sits under it. Each headline appears word by word as the voice says it and stays until the next beat or transition.
+- **Headlines**: **Sour Gummy 800** (D-024) with the digits of **Shantell Sans** (D-037: Sour Gummy's 7 reads as a 1), through `headlineFamily`. 112 px from y 480, between x 96 and 930; 76 px (`compactHeadline`, at most 3 lines) when a scene card sits under it. Each headline appears word by word, every word 0.6 s before the voice says it (`headlineReadAheadMs`, D-045), and stays until the next beat or transition.
 - **Key word** (D-028): a cut-paper **label**, a strip behind the whole word (ascenders and descenders included), in the label colors of the palette table. The word never sits half on the band and half on the background, and it turns to the band text color only where the strip has already arrived. The half-height highlighter (`marker`) is allowed only if its text color also reads on the background (3:1).
 - **Kicker** (the rubric name): DM Mono 500, 30 px, uppercase, tracked, under the office object right above the headline.
 - **Cards**: titles in the headline font, numbers, amounts, dates and codes in DM Mono.

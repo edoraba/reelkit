@@ -1,0 +1,113 @@
+{
+  "postId": "2026-12-07-errori-iva-due-volte",
+  "kicker": "Errori da evitare",
+  "beats": [
+    {
+      "id": "b01",
+      "say": "Fai l'autofattura anche sulla fattura di AWS?",
+      "palette": "notte",
+      "highlight": "AWS",
+      "scene": {
+        "kind": "invoice",
+        "supplier": "AWS EMEA SARL",
+        "country": "Italia",
+        "number": "IT26-0481920",
+        "amount": 100,
+        "vat": "IVA 22%",
+        "until": "b02"
+      },
+      "mascot": { "action": "point", "at": "AWS" }
+    },
+    {
+      "id": "b02",
+      "say": "Guarda le righe, l'IVA italiana c'è già.",
+      "palette": "notte",
+      "highlight": "già",
+      "mascot": { "action": "inspect", "at": "IVA" }
+    },
+    {
+      "id": "b03",
+      "say": "Da luglio 2018 ti fattura la succursale italiana di AWS.",
+      "palette": "azzurro",
+      "highlight": "italiana",
+      "mascot": { "action": "point", "at": "succursale" }
+    },
+    {
+      "id": "b04",
+      "say": "Ti addebita l'IVA al 22%, come un fornitore italiano.",
+      "palette": "azzurro",
+      "highlight": "22%",
+      "scene": { "kind": "counter", "to": 22, "unit": "%", "label": "IVA in fattura" }
+    },
+    {
+      "id": "b05",
+      "say": "Se ci aggiungi il TD17, l'IVA la conti due volte.",
+      "palette": "viola",
+      "highlight": "due",
+      "mascot": { "action": "inspect", "at": "TD17" }
+    },
+    {
+      "id": "b06",
+      "say": "È un acquisto normale, con l'IVA già pagata.",
+      "palette": "viola",
+      "highlight": "normale",
+      "scene": {
+        "kind": "strike",
+        "wrong": "Autofattura TD17",
+        "right": "Acquisto con IVA",
+        "at": "normale"
+      }
+    },
+    {
+      "id": "b07",
+      "say": "Lo stesso vale per Google Workspace.",
+      "palette": "ghiaccio",
+      "highlight": "Workspace",
+      "scene": {
+        "kind": "invoice",
+        "supplier": "Google Cloud Italy S.r.l.",
+        "country": "Italia",
+        "number": "5241887309",
+        "amount": 46.8,
+        "vat": "IVA 22%",
+        "until": "b08"
+      },
+      "mascot": { "action": "inspect", "at": "Workspace" }
+    },
+    {
+      "id": "b08",
+      "say": "Arriva da Google Cloud Italy, con l'IVA al 22%.",
+      "palette": "ghiaccio",
+      "highlight": "Italy",
+      "mascot": { "action": "point", "at": "Italy" }
+    },
+    {
+      "id": "b09",
+      "say": "Prima dell'autofattura, guarda chi ti fattura e se c'è l'IVA.",
+      "palette": "blu",
+      "highlight": "chi",
+      "mascot": { "action": "inspect", "at": "chi" }
+    },
+    {
+      "id": "b10",
+      "say": "Con l'IVA italiana in fattura, niente autofattura.",
+      "palette": "blu",
+      "highlight": "niente",
+      "mascot": { "action": "stamp", "at": "niente" }
+    },
+    {
+      "id": "b11",
+      "say": "Se l'IVA manca ed è un servizio estero, serve il TD17.",
+      "palette": "lavanda",
+      "highlight": "TD17",
+      "mascot": { "action": "point", "at": "servizio" }
+    },
+    {
+      "id": "b12",
+      "say": "Controlla il tuo fornitore su refattura.it.",
+      "palette": "notte",
+      "highlight": "refattura.it",
+      "mascot": { "pose": "wave" }
+    }
+  ]
+}

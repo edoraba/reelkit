@@ -1,5 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { cardBoxFor, compactHeadline, compactLines, safeZone } from '@reelkit/brand';
+import {
+  cardBoxFor,
+  compactHeadline,
+  compactLines,
+  headlineReadAheadMs,
+  safeZone,
+  transitionTiming,
+} from '@reelkit/brand';
 import {
   MascotPlan,
   MouthTrack,
@@ -49,6 +56,11 @@ export const RULES = {
   maxSceneWords: 9,
   maxSourceAgeDays: 120,
   maxCaptionFirstLine: 125,
+  /** How fast a headline is to read, and how long it may be (D-041). */
+  maxHeadlineCps: 20,
+  maxHeadlineChars: 45,
+  /** How long a whole headline stays on screen before it changes (D-045). */
+  minHeadlineHoldMs: 500,
   targetLufs: -14,
   lufsTolerance: 1,
   maxTruePeak: -1,
@@ -69,6 +81,49 @@ export function visualEvents(plan: MascotPlan | undefined, timeline: ReelTimelin
   // Explainer scenes entering, and every state of the product scene (D-038).
   for (const b of timeline.beats) if (b.scene) events.push(b.scene.atMs);
   return events.sort((a, b) => a - b);
+}
+
+const FPS = 30;
+const toFrame = (ms: number) => Math.round((ms / 1000) * FPS);
+
+/**
+ * When every headline is on screen, as the Reel composition draws it (Reel.tsx: `scenesOf` and
+ * `headlines`): from 3 frames before its first word to 3 frames before the next beat, or to
+ * the start of the next paper transition, or to the closing. `holdMs` is how long it stays
+ * complete after its last word appears: words lead the voice by `headlineReadAheadMs`, never
+ * before 3 frames into the headline (D-045), and the hook's words come every 3 frames.
+ */
+export function headlineTimes(
+  t: ReelTimeline,
+  plan: MascotPlan | undefined,
+): Array<{ id: string; shownMs: number; holdMs: number; text: string; app: boolean }> {
+  const sceneFrom = new Map<string, number>();
+  let scenes = 0;
+  t.beats.forEach((b, i) => {
+    if (i > 0 && b.palette === t.beats[i - 1]!.palette) return;
+    if (scenes > 0) {
+      const planned = plan?.transitions.find((x) => x.beat === b.id);
+      const kind = planned ? planned.kind : scenes % 2 === 1 ? 'bloom' : 'cut';
+      sceneFrom.set(b.id, Math.max(0, toFrame(b.startMs) - transitionTiming[kind].lead));
+    }
+    scenes++;
+  });
+  const outro = t.outro ? toFrame(t.outro.startMs) : toFrame(t.durationMs);
+  return t.beats.map((b, i) => {
+    const next = t.beats[i + 1];
+    const from = toFrame(b.startMs) - 3;
+    const to = next ? (sceneFrom.get(next.id) ?? toFrame(next.startMs) - 3) : outro;
+    const n = b.units.length;
+    const ahead = toFrame(b.units[n - 1]!.startMs - headlineReadAheadMs) - from;
+    const shownLast = from + Math.max(3, i === 0 ? Math.min(ahead, 3 + 3 * (n - 1)) : ahead);
+    return {
+      id: b.id,
+      shownMs: ((to - from) * 1000) / FPS,
+      holdMs: ((to - shownLast) * 1000) / FPS,
+      text: b.units.map((u) => u.text).join(' '),
+      app: b.scene?.kind === 'app',
+    };
+  });
 }
 
 /** The published text of a scene card (Italian copy on screen, D-038). */
@@ -127,8 +182,15 @@ export async function checkPost(id: string): Promise<Finding[]> {
     })),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
     { where: 'title', text: post.title },
-    // Card text is published too (D-038).
-    ...beats.flatMap((b) => cardTexts(b.scene).map((text) => ({ where: `card ${b.id}`, text }))),
+    // Card text is published too (D-038). A supplier name on an invoice ("Figma, Inc.") is not a
+    // verdict closer, however short.
+    ...beats.flatMap((b) =>
+      cardTexts(b.scene).map((text) => ({
+        where: `card ${b.id}`,
+        text,
+        ...(b.scene?.kind === 'invoice' ? { allow: ['punch' as const] } : {}),
+      })),
+    ),
   ];
   for (const h of styleHits(blocks)) {
     const msg = `${h.where}: "${h.text}"`;
@@ -318,6 +380,31 @@ export async function checkPost(id: string): Promise<Finding[]> {
   // Something new on screen at least every 3 s of voice (the planned stretches count as voice).
   if (plan) {
     const timeline = timelineOf(id, '', plan);
+    // Time to read every headline (D-041). The app beats show a karaoke line instead.
+    for (const h of headlineTimes(timeline, plan).filter((x) => !x.app)) {
+      const cps = h.text.length / (h.shownMs / 1000);
+      if (cps > RULES.maxHeadlineCps) {
+        warn(
+          'headline-fast',
+          `${cps.toFixed(1)} characters per second to read, at most ${RULES.maxHeadlineCps}`,
+          h.id,
+        );
+      }
+      if (h.holdMs < RULES.minHeadlineHoldMs) {
+        warn(
+          'headline-short',
+          `whole headline on screen for ${Math.round(h.holdMs)} ms, at least ${RULES.minHeadlineHoldMs}`,
+          h.id,
+        );
+      }
+      if (h.text.length > RULES.maxHeadlineChars) {
+        warn(
+          'headline-long',
+          `${h.text.length} characters on screen, keep it within ${RULES.maxHeadlineChars}`,
+          h.id,
+        );
+      }
+    }
     const from = timeline.beats[0]!.startMs;
     const to = timeline.outro ? timeline.outro.startMs : timeline.durationMs;
     const marks = [from, ...visualEvents(plan, timeline).filter((t) => t > from && t < to), to];

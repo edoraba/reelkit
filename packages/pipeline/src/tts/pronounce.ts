@@ -110,6 +110,10 @@ const RULES: Rule[] = [
   [/\bPEC\b/g, () => 'pec'],
   // "il PDF" in Italian: the letters, as an accountant says them (D-038).
   [/\bPDF\b/g, () => 'pi di effe'],
+  [/\bXML\b/g, () => 'ics emme elle'],
+  [/\bBCE\b/g, () => 'bi ci e'],
+  // The full name: letters would come out in English or Italian at random.
+  [/\bAWS\b/g, () => 'Amazon Web Services'],
   // Amounts: "49,99 €", "49,99 euro", "€ 1.220".
   [
     new RegExp(String.raw`${NUMBER}(?:,(\d{1,2}))?\s*(?:€|euro\b)`, 'g'),

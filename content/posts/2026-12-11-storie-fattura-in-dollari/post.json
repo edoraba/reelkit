@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-11-storie-fattura-in-dollari",
+  "date": "2026-12-11",
+  "status": "ready-for-review",
+  "format": "reel",
+  "goal": "inform",
+  "rubric": "Storie di fatture",
+  "title": "La fattura in dollari e il cambio giusto",
+  "caption": "Ti arriva una fattura in dollari? Per l'IVA il cambio della carta non conta.\n\nL'articolo 13 del decreto IVA vuole il cambio del giorno dell'operazione, o della data in fattura se il giorno non è indicato. Senza quotazione quel giorno, vale quella del giorno prima. Per tutte le operazioni dell'anno puoi usare i cambi della BCE.\n\nEsempio: 200 dollari a 0,92 fanno 184 euro di imponibile. Tu che cambio usi?",
+  "hashtags": [
+    "#autofattura",
+    "#partitaiva",
+    "#cambiovaluta",
+    "#TD17",
+    "#fatturaelettronica"
+  ],
+  "firstComment": "Fonte: DPR 633/1972, articolo 13, comma 4 (Normattiva). Il cambio e gli importi del reel sono un esempio.",
+  "sources": [
+    {
+      "title": "Normattiva, DPR 633/1972, art. 13 c. 4: amounts in foreign currency at the exchange rate of the day of the operation or, if the invoice does not state it, of the invoice date; without a quotation, the closest previous day; for every operation of the calendar year the ECB rate may be used",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art13!vig=",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, blog, Cambio valuta nelle fatture estere (the bank or card rate is not the tax reference; the exchange difference stays in the accounts)",
+      "url": "https://refattura.it/blog/cambio-valuta-fatture-estere",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, Cambi valuta: Banca d'Italia rates on the right date, ECB fallback (the CTA claim)",
+      "url": "https://refattura.it/docs/cambi-valuta",
+      "checked": "2026-11-25"
+    }
+  ]
+}

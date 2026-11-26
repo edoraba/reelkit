@@ -1,0 +1,513 @@
+{
+  "postId": "2026-12-11-storie-fattura-in-dollari",
+  "stretch": [
+    {
+      "atMs": 11172,
+      "addMs": 287
+    }
+  ],
+  "moves": [
+    {
+      "atMs": 0,
+      "durationMs": 0,
+      "x": 540,
+      "gait": "stand",
+      "depth": "front"
+    },
+    {
+      "atMs": 12016,
+      "durationMs": 500,
+      "x": 540,
+      "gait": "hop",
+      "depth": "front"
+    }
+  ],
+  "cues": [
+    {
+      "atMs": 0,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 1651,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 2295,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 2295,
+      "pose": "type",
+      "eyes": "half",
+      "lean": 2
+    },
+    {
+      "atMs": 4895,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 6012,
+      "pose": "neutral",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 6391,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 6612,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 7886,
+      "pose": "neutral",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 8486,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 8937,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 9689,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 10682,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 12016,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 13620,
+      "pose": "neutral",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 14132,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 14220,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 15879,
+      "pose": "stamp",
+      "eyes": "wide",
+      "lean": 0
+    },
+    {
+      "atMs": 16279,
+      "pose": "hold",
+      "eyes": "closed",
+      "lean": 0
+    },
+    {
+      "atMs": 16839,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 19243,
+      "pose": "neutral",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 19843,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 20220,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 20220,
+      "pose": "type",
+      "eyes": "half",
+      "lean": 2
+    },
+    {
+      "atMs": 23652,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 23652,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 25689,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 27893,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 29207,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    }
+  ],
+  "gaze": [
+    {
+      "atMs": 0,
+      "target": "camera"
+    },
+    {
+      "atMs": 0,
+      "target": "headline"
+    },
+    {
+      "atMs": 600,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 1200,
+      "target": "camera"
+    },
+    {
+      "atMs": 1651,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 2295,
+      "target": "headline"
+    },
+    {
+      "atMs": 2895,
+      "target": "camera"
+    },
+    {
+      "atMs": 4895,
+      "target": "headline"
+    },
+    {
+      "atMs": 5495,
+      "target": "camera"
+    },
+    {
+      "atMs": 6012,
+      "target": "label"
+    },
+    {
+      "atMs": 6391,
+      "target": "headline"
+    },
+    {
+      "atMs": 6612,
+      "target": "camera"
+    },
+    {
+      "atMs": 6991,
+      "target": "camera"
+    },
+    {
+      "atMs": 7886,
+      "target": "label"
+    },
+    {
+      "atMs": 8486,
+      "target": "camera"
+    },
+    {
+      "atMs": 8937,
+      "target": "headline"
+    },
+    {
+      "atMs": 9689,
+      "target": "headline"
+    },
+    {
+      "atMs": 12016,
+      "target": "headline"
+    },
+    {
+      "atMs": 12616,
+      "target": "camera"
+    },
+    {
+      "atMs": 13620,
+      "target": "label"
+    },
+    {
+      "atMs": 14132,
+      "target": "headline"
+    },
+    {
+      "atMs": 14220,
+      "target": "camera"
+    },
+    {
+      "atMs": 14732,
+      "target": "camera"
+    },
+    {
+      "atMs": 16839,
+      "target": "headline"
+    },
+    {
+      "atMs": 17439,
+      "target": "camera"
+    },
+    {
+      "atMs": 17582,
+      "target": {
+        "x": 497,
+        "y": 900
+      }
+    },
+    {
+      "atMs": 18182,
+      "target": "camera"
+    },
+    {
+      "atMs": 19243,
+      "target": "label"
+    },
+    {
+      "atMs": 19843,
+      "target": "camera"
+    },
+    {
+      "atMs": 20220,
+      "target": "headline"
+    },
+    {
+      "atMs": 20820,
+      "target": "camera"
+    },
+    {
+      "atMs": 23652,
+      "target": "headline"
+    },
+    {
+      "atMs": 23652,
+      "target": "headline"
+    },
+    {
+      "atMs": 25689,
+      "target": "headline"
+    },
+    {
+      "atMs": 27893,
+      "target": "headline"
+    },
+    {
+      "atMs": 28907,
+      "target": "camera"
+    }
+  ],
+  "props": [
+    {
+      "fromMs": 2295,
+      "toMs": 4895,
+      "hand": "right",
+      "prop": "calculator"
+    },
+    {
+      "fromMs": 10682,
+      "toMs": 12016,
+      "hand": "right",
+      "prop": "scissors"
+    },
+    {
+      "fromMs": 14132,
+      "toMs": 16839,
+      "hand": "right",
+      "prop": "stamp"
+    },
+    {
+      "fromMs": 20220,
+      "toMs": 23652,
+      "hand": "right",
+      "prop": "calculator"
+    },
+    {
+      "fromMs": 23652,
+      "toMs": 25689,
+      "hand": "right",
+      "prop": "magnifier"
+    }
+  ],
+  "gags": [
+    {
+      "fromMs": 1651,
+      "toMs": 2295,
+      "kind": "point",
+      "source": "script",
+      "beat": "b01"
+    },
+    {
+      "fromMs": 3754,
+      "toMs": 4895,
+      "kind": "type",
+      "source": "script",
+      "beat": "b02",
+      "target": "calculator",
+      "sfx": "typing"
+    },
+    {
+      "fromMs": 6012,
+      "toMs": 6612,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b03"
+    },
+    {
+      "fromMs": 7886,
+      "toMs": 8486,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b04"
+    },
+    {
+      "fromMs": 9689,
+      "toMs": 11549,
+      "kind": "point",
+      "source": "script",
+      "beat": "b05"
+    },
+    {
+      "fromMs": 10682,
+      "toMs": 12016,
+      "kind": "scissors",
+      "source": "auto",
+      "beat": "b06",
+      "sfx": "snip"
+    },
+    {
+      "fromMs": 12016,
+      "toMs": 12516,
+      "kind": "hop",
+      "source": "auto",
+      "beat": "b06"
+    },
+    {
+      "fromMs": 13620,
+      "toMs": 14220,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b06"
+    },
+    {
+      "fromMs": 16279,
+      "toMs": 16839,
+      "kind": "stamp",
+      "source": "script",
+      "beat": "b07",
+      "target": "stamp",
+      "sfx": "stamp"
+    },
+    {
+      "fromMs": 19243,
+      "toMs": 19843,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b08"
+    },
+    {
+      "fromMs": 21724,
+      "toMs": 23652,
+      "kind": "type",
+      "source": "script",
+      "beat": "b09",
+      "target": "calculator",
+      "sfx": "typing"
+    },
+    {
+      "fromMs": 24026,
+      "toMs": 25689,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b10",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 27893,
+      "toMs": 28849,
+      "kind": "point",
+      "source": "script",
+      "beat": "b11"
+    }
+  ],
+  "transitions": [
+    {
+      "beat": "b03",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b06",
+      "kind": "cut",
+      "trigger": "scissors"
+    },
+    {
+      "beat": "b07",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b09",
+      "kind": "cut"
+    },
+    {
+      "beat": "b11",
+      "kind": "bloom"
+    }
+  ],
+  "inputs": "82714cd6673ad2d0"
+}
