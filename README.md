@@ -39,6 +39,33 @@ pnpm render:demo
 | `pnpm lfs:usage`           | Git LFS space used compared with the free quota                                                                                                                                     |
 | `pnpm typecheck`           | Type check of the whole monorepo                                                                                                                                                    |
 
+## API keys
+
+The commands that call an API read their keys from Envergo, Redergo's secrets manager, never from a file in the repository (D-046). `.envergo` names the Envergo project (`reelkit`, env `dev`) and holds no secret. Once per machine, after installing the Envergo CLI:
+
+```bash
+envergo login
+envergo unlock   # asks your password and keeps it 7 days
+envergo whoami   # shows whether the session is still valid
+```
+
+| Key                                             | Read by                                                             | Where it comes from                                                                                                                                                                                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GEMINI_API_KEY`                                | `pnpm pipeline tts`, `say`, `pnpm tts:test` (Gemini)                | Google AI Studio. The Google project behind it must never have a billing account: on the free tier requests over the limit get HTTP 429 and nothing can be charged. On the free tier Google may use inputs and outputs to improve its models. |
+| `FREESOUND_API_KEY`                             | `pnpm pipeline audio-fetch` (when a sound is missing), `music-test` | Free Freesound account, API credentials (only the key, no OAuth)                                                                                                                                                                              |
+| `REFATTURA_DEV_EMAIL`, `REFATTURA_DEV_PASSWORD` | read by hand only                                                   | A local account on the local Refattura dev database, only to recapture the reference screens of the product scene (D-038)                                                                                                                     |
+
+A key is read the first time a command needs it: every other command works without Envergo. When Envergo is not ready the command stops and says what to run (`envergo login`, `envergo unlock`, or `envergo set --project reelkit --env dev KEY=value` for a missing key). A key already set in the environment wins, so `envergo run -- pnpm pipeline tts <id>` works too.
+
+Settings without secrets keep their defaults in code; set them in the shell for an experiment (`$env:GEMINI_TTS_VOICE = 'Kore'` in PowerShell):
+
+| Variable           | Default                | What it sets                                    |
+| ------------------ | ---------------------- | ----------------------------------------------- |
+| `TTS_PROVIDER`     | `gemini`               | `gemini`, `kokoro` or `piper` (D-029)           |
+| `GEMINI_TTS_MODEL` | `gemini-3.8-flash-tts` | Gemini TTS model id, since models leave preview |
+| `GEMINI_TTS_VOICE` | `Puck`                 | House voice (D-030)                             |
+| `WHISPER_MODEL`    | `medium`               | `small` or `medium`, for the word timings       |
+
 ## Licenses
 
 - Code: MIT, see [LICENSE](LICENSE).

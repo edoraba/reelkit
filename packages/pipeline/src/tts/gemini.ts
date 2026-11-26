@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { secret } from '../secrets';
 import { TtsQuotaError, wavInfo, type TtsProvider, type TtsRequest, type TtsResult } from './types';
 
 /**
@@ -21,12 +22,7 @@ export function geminiTts(
     name: 'gemini',
     model,
     async synthesize(req: TtsRequest): Promise<TtsResult> {
-      const key = process.env.GEMINI_API_KEY;
-      if (!key) {
-        throw new Error(
-          'GEMINI_API_KEY missing in .env (Google AI Studio key, project without billing).',
-        );
-      }
+      const key = secret('GEMINI_API_KEY');
       const body = {
         model,
         input: [
