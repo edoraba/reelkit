@@ -23,10 +23,9 @@ content/posts/*/review/
 assets/sfx/local/
 assets/music/local/
 
-# secrets
+# secrets (API keys live in Envergo, D-046)
 .env
 .env.*
-!.env.example
 
 # OS and editors
 .DS_Store

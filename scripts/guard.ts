@@ -2,7 +2,7 @@
  * Pre-commit guard (installed by simple-git-hooks on `pnpm install`). Blocks the commit if a
  * staged file:
  *   - is over 50 MB and not stored with Git LFS
- *   - is a .env file or contains something that looks like a secret
+ *   - is a .env file (API keys live in Envergo) or contains something that looks like a secret
  *   - contains an em dash (U+2014) in text we write: guidelines, docs, content, code
  * Run by hand with `pnpm guard`.
  */
@@ -47,8 +47,8 @@ const errors: string[] = [];
 
 for (const file of staged) {
   const name = path.posix.basename(file);
-  if (/^\.env(\..+)?$/.test(name) && name !== '.env.example') {
-    errors.push(`${file}: env files must never be committed`);
+  if (/^\.env(\..+)?$/.test(name)) {
+    errors.push(`${file}: env files must never be committed (API keys live in Envergo, D-046)`);
     continue;
   }
 
