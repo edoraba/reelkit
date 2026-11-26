@@ -29,9 +29,10 @@ export function secret(name: SecretName): string {
   const value = pulled.get(name);
   if (value) return value;
   const { project, env } = target();
+  const about = (ABOUT as Partial<Record<string, string>>)[name];
   throw new Error(
     `${name} is not in Envergo (project ${project}, env ${env}). Add it from your own terminal: ` +
-      `envergo set --project ${project} --env ${env} ${name}=<value> (${ABOUT[name]}).`,
+      `envergo set --project ${project} --env ${env} ${name}=<value>${about ? ` (${about})` : ''}.`,
   );
 }
 
