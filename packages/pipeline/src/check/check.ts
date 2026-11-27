@@ -12,8 +12,6 @@ import {
   MouthTrack,
   sceneSpans,
   type Scene,
-  SUPPLIER_GUIDES,
-  UNCOVERED_SUPPLIERS,
   wordsOf,
   type ReelTimeline,
 } from '@reelkit/schema';
@@ -22,6 +20,7 @@ import { mergePauses } from '../audio/pauses';
 import {
   inputsOf,
   loadPost,
+  loadPostJson,
   mouthInputsOf,
   postPaths,
   renderInputsOf,
@@ -30,8 +29,18 @@ import {
   wordsInputsOf,
 } from '../post/post';
 import type { WhisperModelName } from '../tools/registry';
+import { checkCarousel } from './carousel';
 import { heardShare, measureLoudness } from './render';
-import { STYLE_ERRORS, styleHits, type StyleBlock } from './style';
+import {
+  checkCaption,
+  checkEmDash,
+  checkSources,
+  checkStyle,
+  checkSuppliers,
+  COPY_RULES,
+  type Report,
+} from './copy';
+import type { StyleBlock } from './style';
 
 /**
  * Self-review of a post (D-038): every rule a machine can measure, as errors (the post cannot
@@ -54,8 +63,8 @@ export const RULES = {
   maxPauseMs: 300,
   maxStaticMs: 3000,
   maxSceneWords: 9,
-  maxSourceAgeDays: 120,
-  maxCaptionFirstLine: 125,
+  maxSourceAgeDays: COPY_RULES.maxSourceAgeDays,
+  maxCaptionFirstLine: COPY_RULES.maxCaptionFirstLine,
   /** How fast a headline is to read, and how long it may be (D-041). */
   maxHeadlineCps: 20,
   maxHeadlineChars: 45,
@@ -67,7 +76,6 @@ export const RULES = {
   minHeardShare: 0.9,
 } as const;
 
-const EM_DASH = String.fromCharCode(0x2014);
 /** Top of the mascot's roll at rest (D-032 geometry). */
 const MASCOT_TOP = 1172;
 
@@ -149,10 +157,9 @@ function cardTexts(scene: Scene | undefined): string[] {
 const readJson = <T>(file: string): T | undefined =>
   existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : undefined;
 
-const days = (from: string, to: string) =>
-  (new Date(to).getTime() - new Date(from).getTime()) / 86_400_000;
-
 export async function checkPost(id: string): Promise<Finding[]> {
+  // Carousels have their own checks (D-048).
+  if (loadPostJson(id).format === 'carousel') return checkCarousel(id);
   const out: Finding[] = [];
   const error = (code: string, message: string, beat?: string) =>
     out.push({ level: 'error', code, message, ...(beat ? { beat } : {}) });
@@ -165,11 +172,8 @@ export async function checkPost(id: string): Promise<Finding[]> {
   const last = beats.at(-1)!;
 
   // ------------------------------------------------------------------------- text
-  for (const file of [p.post, p.script]) {
-    if (readFileSync(file, 'utf8').includes(EM_DASH)) {
-      error('em-dash', `${file.split(/[\\/]/).pop()} contains the em dash`);
-    }
-  }
+  const r: Report = { error, warn };
+  checkEmDash([p.post, p.script], r);
   const blocks: StyleBlock[] = [
     ...beats.map((b, i) => ({
       where: `beat ${b.id}`,
@@ -192,12 +196,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
       })),
     ),
   ];
-  for (const h of styleHits(blocks)) {
-    const msg = `${h.where}: "${h.text}"`;
-    const beat = h.where.startsWith('beat ') ? h.where.slice(5) : undefined;
-    if (STYLE_ERRORS.includes(h.rule)) error(`style-${h.rule}`, msg, beat);
-    else warn(`style-${h.rule}`, msg, beat);
-  }
+  checkStyle(blocks, r);
   const hookWords = wordsOf(beats[0]!.say).length;
   if (hookWords > RULES.maxHookWords) {
     error(
@@ -224,44 +223,18 @@ export async function checkPost(id: string): Promise<Finding[]> {
       );
     }
   }
-  const firstLine = post.caption.split('\n')[0] ?? '';
-  if (firstLine.length > RULES.maxCaptionFirstLine) {
-    warn(
-      'caption-first-line',
-      `the caption's first line has ${firstLine.length} characters, at most ${RULES.maxCaptionFirstLine}`,
-    );
-  }
-  if (!post.caption.trim().endsWith('?'))
-    warn('caption-question', 'the caption does not end with a question');
+  checkCaption(post, r);
 
   // Suppliers: only those Refattura's guides say need an autofattura.
-  const copy = [
-    ...beats.map((b) => b.say),
-    ...beats.flatMap((b) => cardTexts(b.scene)),
-    post.caption,
-    post.title,
-  ].join('\n');
-  const named = (name: string) =>
-    new RegExp(
-      `(?<![\\p{L}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`,
-      'iu',
-    ).test(copy);
-  for (const s of SUPPLIER_GUIDES.suppliers) {
-    const said = [s.name, ...s.aliases].find(named);
-    if (!said || s.treatment === 'reverse-charge') continue;
-    warn(
-      'supplier',
-      s.treatment === 'dipende'
-        ? `"${said}": Refattura's guide says it depends on the invoicing entity`
-        : `"${said}": invoices with Italian VAT, no autofattura (Refattura's guide)`,
-    );
-  }
-  for (const name of UNCOVERED_SUPPLIERS.filter(named)) {
-    warn(
-      'supplier',
-      `"${name}": not covered by Refattura's supplier guides, check who invoices it`,
-    );
-  }
+  checkSuppliers(
+    [
+      ...beats.map((b) => b.say),
+      ...beats.flatMap((b) => cardTexts(b.scene)),
+      post.caption,
+      post.title,
+    ].join('\n'),
+    r,
+  );
 
   // Scene cards: inside the safe zone, above the mascot, with room under the headline.
   for (const { owner, last: end } of sceneSpans(beats)) {
@@ -308,16 +281,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
     }
   }
   // Sources behind the regulatory statements.
-  if (post.sources.length === 0) error('sources', 'no official source in post.json');
-  for (const s of post.sources) {
-    const age = days(s.checked, post.date);
-    if (age > RULES.maxSourceAgeDays) {
-      error(
-        'sources',
-        `"${s.title}" checked ${Math.round(age)} days before publication, at most ${RULES.maxSourceAgeDays}`,
-      );
-    }
-  }
+  checkSources(post, r);
 
   // --------------------------------------------------------------- files and timing
   const words = readJson<AlignReport>(p.words);

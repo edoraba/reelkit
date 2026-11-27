@@ -32,11 +32,10 @@ import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
 import { rel } from './paths';
-import { renderCarouselPost } from './post/carousel';
+import { renderCarouselPost, staleCarouselRender } from './post/carousel';
 import {
   alignPost,
   lipsyncPost,
-  loadPost,
   loadPostJson,
   mascotPost,
   postPaths,
@@ -241,19 +240,24 @@ async function main(): Promise<void> {
         return;
       }
       // Approved, published and rejected are Edoardo's decisions: never moved back from here.
-      const current = loadPost(id).post.status;
+      const current = loadPostJson(id).status;
       if (current === 'approved' || current === 'published' || current === 'rejected') {
         console.log(`not ready: ${id} is ${current}, a decision ready never overrides`);
         process.exitCode = 1;
         return;
       }
-      const stale = staleRender(id);
+      const carousel = loadPostJson(id).format === 'carousel';
+      const stale = carousel ? staleCarouselRender(id) : staleRender(id);
       if (errors > 0 || stale) {
-        if (stale)
+        if (stale && carousel)
+          console.log(
+            `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
+          );
+        else if (stale)
           console.log(
             `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}, run \`pipeline render ${id}\``,
           );
-        console.log(`not ready: status stays ${loadPost(id).post.status}`);
+        console.log(`not ready: status stays ${loadPostJson(id).status}`);
         process.exitCode = 1;
         return;
       }
