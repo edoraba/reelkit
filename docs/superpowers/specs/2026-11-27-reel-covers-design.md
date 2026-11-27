@@ -1,6 +1,6 @@
 # Reel covers in the Scena direction: design
 
-Date: 2026-11-27. Status: approved by Edoardo on 2026-11-27 ("Approvo"); built the same day (D-051, plan `docs/superpowers/plans/2026-11-27-reel-covers.md`, log `docs/superpowers/plans/2026-11-27-reel-covers-log.md`). Built differently from this text: the TikTok frame is late in the hook (400 ms before its headline leaves), not its first complete moment, where the label was still growing; the highlight is checked by `pipeline check`, not by the schema. Part of Phase 4 (covers and carousels): the reel covers and the profile grid preview, the two pieces still open after the carousels (D-049, D-050).
+Date: 2026-11-27. Status: approved by Edoardo on 2026-11-27 ("Approvo"); built the same day (D-051, plan `docs/superpowers/plans/2026-11-27-reel-covers.md`, log `docs/superpowers/plans/2026-11-27-reel-covers-log.md`). Built differently from this text: the TikTok frame is late in the hook (400 ms before its headline leaves), not its first complete moment, where the label was still growing; the highlight is checked by `pipeline check`, not by the schema; the card is drawn in the reel's own box for its kind (866 px, scaled 1.3 for invoice and calendar, 1.1 for the others), not in a 700 px box. Part of Phase 4 (covers and carousels): the reel covers and the profile grid preview, the two pieces still open after the carousels (D-049, D-050).
 
 ## Intent
 

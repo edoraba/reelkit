@@ -146,7 +146,7 @@ Every reel has a cover in the Scena direction (Edoardo, 2026-11-27, from a lab o
 - **Mascot** (optional): `pose` and `eyes`, default `point` and `open`.
 - No rubric label (D-047), no small line above the title (D-050).
 - Everything that carries meaning inside y 240 to 1680, the 3:4 tile of the profile grid; it must read as a tile about 130 px wide on a phone.
-- **TikTok**: its API takes only a frame of the video as cover, so a reel's TikTok cover is a frame of its hook, late in the hook, when label, card and motifs have settled. `pipeline cover` prints it ("drag the cover to 1.5 s") and records it in `out/cover.json` (`tiktokCoverMs`, the `video_cover_timestamp_ms` of Phase 6). The video is never changed for the cover.
+- **TikTok**: its API takes only a frame of the video as cover, so a reel's TikTok cover is a frame of its hook, late in the hook, when label, card and motifs have settled, never while the card fades out. `pipeline cover` prints it ("drag the cover to 1.5 s") and records it in `out/cover.json` (`tiktokCoverMs`, the `video_cover_timestamp_ms` of Phase 6). The video is never changed for the cover.
 - `pipeline check` refuses a reel without a `cover` block or with a title, highlight or card that breaks these rules, and warns when `out/cover.jpg` is older than its inputs (the cover block, `script.json`, `words.json`, `mascot.json`); `pipeline ready` needs a fresh cover.
 
 ## Carousels (D-048)

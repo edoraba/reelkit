@@ -1,4 +1,4 @@
-import { refattura, type Box, type CutoutPalette } from '@reelkit/brand';
+import { cardExitFrames, refattura, type Box, type CutoutPalette } from '@reelkit/brand';
 import { useCurrentFrame } from 'remotion';
 import { CutoutStickerFilter } from '../../lab/cutouts/paper';
 import { onTwos, pop } from '../../lab/cutouts/geometry';
@@ -27,7 +27,7 @@ export const card = {
 } as const;
 
 const ENTER = 8;
-const EXIT = 6;
+const EXIT = cardExitFrames;
 
 /** Enter and exit of a card on twos: a pop in with a small tilt, a quick shrink out. */
 export function cardMotion(

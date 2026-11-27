@@ -29,3 +29,17 @@ The record of how `docs/superpowers/plans/2026-11-27-reel-covers.md` was execute
 - Task 6: `pipeline grid` on the nine posts: nine tiles newest first (reel mark one square, carousel two), findings: Storie/autofattura/Errori a palette twice and three dark in a row, autofattura/Errori/Scadenzario a palette twice (the notte pair of 12-07 and 12-09, as expected). With the TD17 cover moved aside (`--count 3 --from 2026-11-01`): a gray tile and "no cover image"; cover put back.
   Task 6: complete (9ef60e1, tests: pnpm typecheck; pipeline grid full and with a missing cover -> as expected)
 - Task 7: generation.md Cover section turned into rules, strategy.md points to pipeline grid, CLAUDE.md commands and status, D-051, spec status. format:check green, typecheck green, pipeline check on all nine posts: 0 errors.
+  Task 7: complete (a41e4fb, tests: format:check, typecheck, check on nine posts -> 0 errors)
+- Final: review by a fresh reviewer (opus): no critical; 2 important, 8 minor. Review Focus 1, 2, 3 and 5 held; 4 held only literally (I1).
+- Final: fixed I1, the TikTok frame inside the card's fade on a short hook - probe (a 1.4 s counter hook before a bloom) RED frame 32 in a fade from frame 28, GREEN frame 27; the frame is now capped one frame before the card starts to fade (`cardLeaveFrame` in post/timing.ts, `cardExitFrames` and `counterThumpFrames` shared by brand and the scene kit); the five reels' frames unchanged (1.5, 1.87, 1.8, 3.53, 2.13 s); ScenesLab frame 60 identical (PSNR inf).
+- Final: fixed I2, the cover card narrower than in the reel - probe (a notification with three lines of about 40 characters) RED lines wrapped and overlapping, GREEN one line each; the card is drawn in the reel's own box (866 px), scaled 1.3 for invoice and calendar (about 700 px inside it) and 1.1 for the wider kinds; the five covers re-rendered (invoice and calendar as before, the choice card in the reel's proportions).
+- Final: Ruling: D-051 corrected: the TikTok frame is "never once the headline or the card starts leaving", and a hook too short for its card to settle shows the card fully drawn, still rolling - cost if wrong: such a TikTok cover shows a counter mid-roll.
+- Final: minor (deferred): grid shows the oldest posts without --from.
+- Final: minor (deferred): a draft reel or carousel without its JSON stops the grid.
+- Final: minor (deferred): the calendar year of a cover is not in its fingerprint.
+- Final: minor (deferred): ready names a stale render and a stale cover in two runs.
+- Final: minor (deferred): gridFindings reports a neighbor pair twice.
+- Final: minor (deferred): orphaned comment above cardSettleFrames in stage.ts.
+- Final: minor (deferred): headlineTimes import apart from the other imports in check.ts.
+- Final: minor (deferred): cardSettleFrames copied by hand from the scene kit.
+- Final: Ruling: the reviewer's "declined to judge" lines stand as it set them (lab page colors, the later-beat card on the hook palette, taste, code changes outside fingerprints as for render and carousel, a cover block on a carousel ignored, spawnSync on win32 as for the carousels, the carousels' content, Freeze in a Still outside the card checked by eye) - cost if wrong: none found on the renders.

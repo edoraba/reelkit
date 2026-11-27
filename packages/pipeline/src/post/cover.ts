@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { cardSettleFrames } from '@reelkit/brand';
+import { cardExitFrames, cardSettleFrames, counterThumpFrames } from '@reelkit/brand';
 import {
   MascotPlan,
   type PostCover,
@@ -13,7 +13,7 @@ import {
 import { writeJson } from '../json';
 import { rel, repoRoot } from '../paths';
 import { loadPost, loadPostJson, postPaths, timelineOf } from './post';
-import { FPS, headlineTimes, toFrame } from './timing';
+import { cardLeaveFrame, FPS, headlineTimes, toFrame } from './timing';
 
 /**
  * Reel covers (spec docs/superpowers/specs/2026-11-27-reel-covers-design.md): the `cover` block
@@ -63,26 +63,31 @@ function rollFramesOf(t: ReelTimeline, beat: string): number {
 
 /**
  * The TikTok cover frame: late in the hook, 400 ms before its headline leaves, when the label
- * on the highlighted word, the card and the motifs have all settled; never before every hook
- * word is on screen and the card has settled (plus 200 ms), never after the headline leaves (2
- * frames before). The first moment of a complete hook still had the label growing.
+ * on the highlighted word, the card and the motifs have all settled (the first moment of a
+ * complete hook still had the label growing); not before every hook word is on screen and the
+ * card has settled (plus 200 ms). Never once the headline leaves (2 frames before) or the card
+ * starts leaving (1 frame before its fade): a hook too short for its card to settle (a counter
+ * rolls to the end of its beat) gets the card fully drawn, still rolling, never fading.
  */
 export function tiktokCoverMs(t: ReelTimeline, plan?: MascotPlan): number {
   const hook = headlineTimes(t, plan)[0]!;
   const first = t.beats[0]!;
   let ready = hook.completeMs;
+  let lastFrame = toFrame(hook.endMs) - 2;
   const s = first.scene;
   if (s && s.kind !== 'app') {
     const settle =
       s.kind === 'counter'
-        ? 4 + rollFramesOf(t, first.id)
+        ? 4 + rollFramesOf(t, first.id) + counterThumpFrames
         : s.kind === 'choice' && s.pick
           ? cardSettleFrames['choice-pick']!
           : (cardSettleFrames[s.kind] ?? 8);
     ready = Math.max(ready, ((toFrame(s.atMs) + settle) * 1000) / FPS);
+    const leave = cardLeaveFrame(t, plan, first.id);
+    if (leave !== undefined) lastFrame = Math.min(lastFrame, leave - cardExitFrames - 1);
   }
   const late = Math.max(ready + 200, hook.endMs - 400);
-  return Math.round(Math.min(late, hook.endMs - (2 * 1000) / FPS));
+  return Math.round(Math.min(late, (lastFrame * 1000) / FPS));
 }
 
 const fileBytes = (file: string) => (existsSync(file) ? readFileSync(file) : Buffer.alloc(0));

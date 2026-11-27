@@ -38,14 +38,18 @@ export type CoverProps = {
 
 const W = 1080;
 const H = 1920;
-/** The card is drawn this much larger than in the reel, and slightly turned. */
-const CARD_SCALE = 1.3;
+/**
+ * The card is drawn in the reel's own box for its kind (so its text breaks as in the reel), larger
+ * and slightly turned: the invoice and the calendar stop at about 700 px inside it, the other
+ * kinds take its whole 866 px width, so they grow less to stay inside the frame.
+ */
+const CARD_SCALE: Record<string, number> = { invoice: 1.3, calendar: 1.3 };
+const CARD_SCALE_WIDE = 1.1;
 const CARD_TILT = -2;
 /** Frame of the card's own animation at which it is drawn: every kind has settled by then. */
 const CARD_FRAME = 60;
 /** Gap between the title and the top of the card. */
 const CARD_GAP = 70;
-const CARD_WIDTH = 700;
 /** Margin of the stamp from the right edge. */
 const EDGE = 64;
 
@@ -92,7 +96,9 @@ export const CoverComposition: React.FC<CoverProps> = ({
   const titleBottom = coverLayout.titleTop + lines.length * coverLayout.titleSize * 1.02;
   const top = titleBottom + CARD_GAP;
   // The card's own box, as the reel sizes it for its kind, centered.
-  const box = { x: (W - CARD_WIDTH) / 2, y: top, w: CARD_WIDTH, h: sceneBox(scene.kind, 0).h };
+  const reel = sceneBox(scene.kind, 0);
+  const box = { x: (W - reel.w) / 2, y: top, w: reel.w, h: reel.h };
+  const scale = CARD_SCALE[scene.kind] ?? CARD_SCALE_WIDE;
   const stampSize = 92;
   return (
     <AbsoluteFill>
@@ -111,7 +117,7 @@ export const CoverComposition: React.FC<CoverProps> = ({
             style={{
               position: 'absolute',
               inset: 0,
-              transform: `scale(${CARD_SCALE}) rotate(${CARD_TILT}deg)`,
+              transform: `scale(${scale}) rotate(${CARD_TILT}deg)`,
               transformOrigin: `${W / 2}px ${top}px`,
             }}
           >
