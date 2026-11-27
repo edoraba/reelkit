@@ -61,3 +61,4 @@ The record of how `docs/superpowers/plans/2026-11-27-carousels.md` was executed 
 - Final: minor (deferred): `pipeline ready` computes staleCarouselRender before testing errors, so an invalid carousel.json ends in a raw Zod error after the clean carousel-schema finding (fails safe).
 - Final: minor (deferred): characters missing from glyph-widths.json are measured as "o"; wider glyphs (… ->) would measure narrow.
 - Final: minor (deferred): the render fingerprint is computed after the render instead of from the file loaded before it.
+- Final: the four deferred minors fixed after the review, at Edoardo's request before the merge (D-049): verified on a scratch copy (invalid big word: ready prints only the carousel-schema finding; an arrow in a title: glyph-unknown), on the first carousel (formatted carousel.json: check warns render-stale and ready refuses until `pipeline carousel`), and by editing carousel.json during a render (stale afterwards).

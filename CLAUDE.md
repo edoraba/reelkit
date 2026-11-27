@@ -105,6 +105,7 @@ tools/           binaries downloaded by bootstrap (gitignored, root only)
 - Mascot: rig contract in `packages/video/src/mascot/rig.ts`, layer naming in `guidelines/brand.md`.
 - `.gitignore`: folder patterns that also exist inside `packages/` must be anchored to the root (`/tools/`).
 - Post videos, covers and voice in Git LFS (`.gitattributes`); fonts, logo and SFX in regular git.
+- JSON the pipeline keeps in git (`post.json`, `mascot.json`, `sound.json`, the audio manifests) is written with `writeJson` (`packages/pipeline/src/json.ts`), in Prettier's format, so `pnpm format:check` stays green. Run Prettier on a hand-written `script.json` or `carousel.json` before `tts`/`align` or `carousel`: their bytes are fingerprinted, formatting them later makes the reel or the slides stale.
 
 ## Phase status
 
