@@ -268,33 +268,6 @@ export const Title: React.FC<{
   </div>
 );
 
-/** Small uppercase label in DM Mono (the kicker of the reels). */
-export const Kicker: React.FC<{
-  text: string;
-  x: number;
-  y: number;
-  color: string;
-  size?: number;
-  style?: React.CSSProperties;
-}> = ({ text, x, y, color, size = 28, style }) => (
-  <div
-    style={{
-      position: 'absolute',
-      left: x,
-      top: y,
-      ...mono,
-      fontSize: size,
-      letterSpacing: '0.18em',
-      textTransform: 'uppercase',
-      color,
-      whiteSpace: 'nowrap',
-      ...style,
-    }}
-  >
-    {text}
-  </div>
-);
-
 /** Free text block. */
 export const Text: React.FC<{
   x: number;

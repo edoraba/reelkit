@@ -37,11 +37,10 @@ export const CoverSlide = z.object({
   sub: z.string().min(1).max(60),
 });
 
+/** No small line above the title (Edoardo, 2026-11-27): who invoices goes in the title or body. */
 export const WordSlide = z.object({
   kind: z.literal('word'),
   ...titled,
-  /** Small DM Mono line above the title (who invoices, which suppliers); one line, so at most 40. */
-  overline: z.string().min(1).max(40).optional(),
   big: Big,
   body: z.string().min(1).max(140).optional(),
   stamp: CarouselStamp.optional(),

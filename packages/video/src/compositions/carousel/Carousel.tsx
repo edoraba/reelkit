@@ -1,9 +1,11 @@
 import {
   bigSlots,
   carouselFormats,
+  carouselText,
   cutoutPalette,
   refattura,
   safeZone,
+  wrapTitle,
   type CarouselFormat,
 } from '@reelkit/brand';
 import type { Carousel, CarouselSlide } from '@reelkit/schema';
@@ -28,6 +30,17 @@ import { sampleCarousel } from './sample';
  * (final review of the carousels: a star and a frond covered it).
  */
 const FOLIO_BOTTOM = 104;
+
+/**
+ * How far the motifs of a word slide move down so they stay under its body: the motifs are set
+ * for a body of two lines, the template takes up to four.
+ */
+function motifShift(slide: CarouselSlide, format: CarouselFormat): number {
+  if (slide.kind !== 'word' || !slide.body) return 0;
+  const b = carouselText.wordBody;
+  const lines = wrapTitle(slide.body, b.size, carouselFormats[format].content.w * b.width).length;
+  return Math.max(0, lines - 2) * b.size * b.lineHeight;
+}
 
 export type CarouselProps = {
   carousel: Carousel;
@@ -69,6 +82,7 @@ export const CarouselComposition: React.FC<CarouselProps> = ({ carousel, format,
             p={p}
             format={format}
             id={id}
+            shift={motifShift(slide, format)}
           />
           <div
             style={{

@@ -1,18 +1,19 @@
 import { carouselText, fitBig, templateTitle, WORD_BODY_Y, wrapTitle } from '@reelkit/brand';
 import type { WordSlide } from '@reelkit/schema';
-import { Kicker, Layered, Text, TitleLines, VerdictStamp } from '../pieces';
-import { accentOn, baselineFor, bigColors, stampX, stepOf, type TemplateProps } from './shared';
+import { Layered, TitleLines, VerdictStamp } from '../pieces';
+import { baselineFor, bigColors, stampX, stepOf, type TemplateProps } from './shared';
 
 const BODY_Y = WORD_BODY_Y;
 
 /**
- * Word: an optional DM Mono overline, the title, one giant word or number in the middle, the body
- * under it, the stamp on paper beside the title. Lab slides 3 (TD17) and 5 (22%).
+ * Word: the title, one giant word or number in the middle, the body under it, the stamp on paper
+ * beside the title. Lab slides 3 (TD17) and 5 (22%). No small line above the title (Edoardo,
+ * 2026-11-27: "toglili proprio tutti"), so the title starts where the tags title does.
  */
 export const Word: React.FC<TemplateProps<WordSlide>> = ({ slide, p, format, cw, id }) => {
   const t = templateTitle.word;
   const lines = wrapTitle(slide.title, t.size, cw * t.width, slide.highlight);
-  const titleTop = 60;
+  const titleTop = 40;
   const titleBottom = titleTop + lines.length * t.size * 1.02;
   const { size } = fitBig(slide.big, 'word', format);
   const center = (titleBottom + 40 + BODY_Y - 20) / 2;
@@ -21,7 +22,6 @@ export const Word: React.FC<TemplateProps<WordSlide>> = ({ slide, p, format, cw,
   const stampSize = slide.stamp && slide.stamp.word.length > 3 ? 70 : 94;
   return (
     <>
-      {slide.overline && <Kicker text={slide.overline} x={0} y={2} color={accentOn(p)} size={26} />}
       <TitleLines
         lines={lines}
         highlight={slide.highlight}
