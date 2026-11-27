@@ -1,6 +1,6 @@
 # Carousels in the Manifesto direction: design
 
-Date: 2026-11-27. Status: draft, to be approved by Edoardo; read by a fresh builder (no open questions, five small calls recorded below as Claude Code's). Part of Phase 4 (covers and carousels); reel covers and the grid preview stay for later.
+Date: 2026-11-27. Status: approved by Edoardo on 2026-11-27; built the same day (D-049, execution log `docs/superpowers/plans/2026-11-27-carousels-log.md`). Built differently from this text: three paper layers on every palette, a dark front on light papers (section 3 expected two on Azzurro and Lavanda); text blocks measured and checked like the titles (`text-lines`, `title-wide`). Part of Phase 4 (covers and carousels); reel covers and the grid preview stay for later.
 
 ## Intent
 
@@ -73,25 +73,68 @@ content/posts/<yyyy-mm-dd>-<slug>/
 {
   "postId": "2026-12-02-autofattura-si-o-no",
   "slides": [
-    { "kind": "cover", "palette": "notte", "lead": "Autofattura:", "big": ["SÌ", "NO?"], "sub": "6 fornitori che paghi ogni mese" },
-    { "kind": "points", "palette": "ghiaccio", "title": "Prima guarda la fattura", "highlight": "fattura", "points": ["Chi te la manda", "Se c'è l'IVA italiana"], "object": { "kind": "magnifier", "text": "IVA?" } },
-    { "kind": "word", "palette": "blu", "overline": "Meta Platforms Ireland", "title": "Meta Ads", "big": "TD17", "body": "Arriva senza IVA: la integri tu con il TD17.", "stamp": { "word": "SÌ", "tone": "ok" } },
-    { "kind": "tags", "palette": "lavanda", "title": "Anche loro", "tags": ["OpenAI", "Figma"], "body": "Niente IVA italiana in fattura: TD17.", "stamp": { "word": "SÌ · TD17", "tone": "ok" } },
-    { "kind": "word", "palette": "viola", "overline": "AWS · Google Workspace · Microsoft 365", "title": "L'IVA italiana c'è già", "highlight": "c'è già", "big": "22%", "body": "Niente autofattura: con il TD17 la conteresti due volte.", "stamp": { "word": "NO", "tone": "no" } },
-    { "kind": "cta", "palette": "azzurro", "title": "Una guida per ogni fornitore", "highlight": "ogni", "save": "Salvalo per la prossima fattura" }
+    {
+      "kind": "cover",
+      "palette": "notte",
+      "lead": "Autofattura:",
+      "big": ["SÌ", "NO?"],
+      "sub": "6 fornitori che paghi ogni mese"
+    },
+    {
+      "kind": "points",
+      "palette": "ghiaccio",
+      "title": "Prima guarda la fattura",
+      "highlight": "fattura",
+      "points": ["Chi te la manda", "Se c'è l'IVA italiana"],
+      "object": { "kind": "magnifier", "text": "IVA?" }
+    },
+    {
+      "kind": "word",
+      "palette": "blu",
+      "overline": "Meta Platforms Ireland",
+      "title": "Meta Ads",
+      "big": "TD17",
+      "body": "Arriva senza IVA: la integri tu con il TD17.",
+      "stamp": { "word": "SÌ", "tone": "ok" }
+    },
+    {
+      "kind": "tags",
+      "palette": "lavanda",
+      "title": "Anche loro",
+      "tags": ["OpenAI", "Figma"],
+      "body": "Niente IVA italiana in fattura: TD17.",
+      "stamp": { "word": "SÌ · TD17", "tone": "ok" }
+    },
+    {
+      "kind": "word",
+      "palette": "viola",
+      "overline": "AWS · Google Workspace · Microsoft 365",
+      "title": "L'IVA italiana c'è già",
+      "highlight": "c'è già",
+      "big": "22%",
+      "body": "Niente autofattura: con il TD17 la conteresti due volte.",
+      "stamp": { "word": "NO", "tone": "no" }
+    },
+    {
+      "kind": "cta",
+      "palette": "azzurro",
+      "title": "Una guida per ogni fornitore",
+      "highlight": "ogni",
+      "save": "Salvalo per la prossima fattura"
+    }
   ]
 }
 ```
 
 Slide kinds, each a template drawn from the lab:
 
-| `kind`   | Fields                                                                        | Layout (from the lab)                                                                                                   |
-| -------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `cover`  | `lead`, `big` (one word, or two set against each other), `sub`                | lead line on top, the giant word or the pair (first top left, second bottom right, a small "o" between), sub at the bottom |
-| `word`   | `overline?`, `title`, `highlight?`, `big`, `body?`, `stamp?`                  | overline in DM Mono, title, the giant word or number in the middle, body under it, the stamp on paper beside the title   |
-| `points` | `title`, `highlight?`, `points` (2 or 3), `object?` (an office object with an optional word in it) | title top left, a giant office object top right bleeding off the edge, numbered points with layered giant numerals  |
-| `tags`   | `title`, `highlight?`, `tags` (2 or 3 names), `body?`, `stamp?`               | the names on big cut-paper tags, stacked and turned, stamp and body under them                                         |
-| `cta`    | `title`, `highlight?`, `save?`                                                | logotype card, title, "refattura.it" in DM Mono, the save line, the mascot waving at the bottom right                   |
+| `kind`   | Fields                                                                                             | Layout (from the lab)                                                                                                      |
+| -------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `cover`  | `lead`, `big` (one word, or two set against each other), `sub`                                     | lead line on top, the giant word or the pair (first top left, second bottom right, a small "o" between), sub at the bottom |
+| `word`   | `overline?`, `title`, `highlight?`, `big`, `body?`, `stamp?`                                       | overline in DM Mono, title, the giant word or number in the middle, body under it, the stamp on paper beside the title     |
+| `points` | `title`, `highlight?`, `points` (2 or 3), `object?` (an office object with an optional word in it) | title top left, a giant office object top right bleeding off the edge, numbered points with layered giant numerals         |
+| `tags`   | `title`, `highlight?`, `tags` (2 or 3 names), `body?`, `stamp?`                                    | the names on big cut-paper tags, stacked and turned, stamp and body under them                                             |
+| `cta`    | `title`, `highlight?`, `save?`                                                                     | logotype card, title, "refattura.it" in DM Mono, the save line, the mascot waving at the bottom right                      |
 
 Schema rules (Zod, in `@reelkit/schema`): 4 to 10 slides; the first is a `cover`, the last a `cta`, and only there; `highlight` is a part of its `title`; `palette` is a cut-paper palette key; `stamp.tone` is `ok` (green) or `no` (red); hard caps on text lengths, set above the warning thresholds of section 6 (Claude Code's call: the schema stops what can never fit, the check warns on what reads badly).
 

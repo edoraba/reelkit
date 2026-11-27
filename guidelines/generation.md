@@ -150,6 +150,7 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 - **Length**: 6 to 10 slides (the schema takes 4 to 10). About 30 words per slide at most.
 - **Giant words**: short, at most about 6 characters ("SÌ", "NO?", "TD17", "22%"). The schema stops more than 8; the check refuses a word too wide for its slot (`big-too-long`), so pick a shorter one.
 - **Titles**: at most about 40 characters; the check counts the lines each template has room for (`title-lines`), with the same line breaks the slide draws.
+- **Text blocks**: the cover sub (2 lines), the word body (4), each point (2) and the tags body (what is left under the tags) are broken like the titles; a block over its lines is an error (`text-lines`), and so is a word wider than its line (`title-wide`, `text-wide`). The overline is one line, at most 40 characters.
 - **Palettes**: never the same palette on two slides in a row (error); dark and light alternated (warning). A cover with two giant words needs a palette with two color sets: every one but Azzurro.
 - **No rubric label** on any slide (D-047); the rubric is in `post.json` and in the caption.
 - Every statement with its source in `post.json`, as for reels; the caption rules of "Post text" apply.

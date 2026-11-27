@@ -37,10 +37,12 @@
 ### Task 1: Word widths from the font metrics
 
 **Files:**
+
 - Create: `packages/brand/scripts/glyph-widths.ts`, `packages/brand/src/glyph-widths.json`, `packages/brand/src/measure.ts`
 - Modify: `packages/brand/src/index.ts` (export `measure`), `packages/brand/package.json` (devDependency `fontkit` and its types if published separately; check the current fontkit documentation for variable fonts), root `package.json` (`"brand:glyphs": "tsx packages/brand/scripts/glyph-widths.ts"`)
 
 **Interfaces:**
+
 - Produces: `headlineWidth(text: string, size: number): number` (px, advance widths summed, no kerning), `GLYPH_SAFETY = 1.04` (exported, multiplied in by callers that fit a box).
 
 - [ ] **Step 1:** Write `glyph-widths.ts`: open `assets/fonts/sourgummy/SourGummy-Variable.ttf` at `wght` 800 and `assets/fonts/shantellsans/ShantellSans-Variable.ttf` at `wght` 800 with fontkit; for every character of U+0020 to U+007E, U+00A0 to U+00FF, plus `€ · ’ “ ”`, store the advance width in em (advance / unitsPerEm); digits 0 to 9 come from Shantell multiplied by 0.9 (the `size-adjust` of `headlineDigits`, D-037). Write `{ "source": "...", "widths": { "a": 0.52, ... } }` with sorted keys.
@@ -52,10 +54,12 @@
 ### Task 2: Layer colors of the giant word
 
 **Files:**
+
 - Create: `packages/brand/src/carousel.ts` (exported from `packages/brand/src/index.ts`; Task 3 adds the layout to it)
 - Modify: `packages/brand/scripts/contrast.ts`
 
 **Interfaces:**
+
 - Produces: `layerColors(p: CutoutPalette, layers: 2 | 3, avoid?: readonly string[]): string[] | null` (front first; `null` when no set meets the rule; `avoid` excludes front colors already used, for the second word of a cover pair).
 
 - [ ] **Step 1:** Implement `layerColors`: candidates from `paper` (white, sky, ice, lavender, blue, navy, violet, ink); a set is valid when the back layer is `visibleOn` the paper, each layer `visibleOn` the one behind it, and the front has `contrast >= 3` on the paper. Try first the lab's sets by palette key (`notte`: `[white, sky, blue]`, then `[lavender, blue, sky]`; `blu`: `[white, sky, navy]`; `viola`: `[white, navy, lavender]`; `ghiaccio`: `[blue, navy]`), then search the candidates in a fixed order (deterministic, no randomness).
@@ -66,10 +70,12 @@
 ### Task 3: Carousel schema and shared layout
 
 **Files:**
+
 - Create: `packages/schema/src/carousel.ts`, `packages/video/src/compositions/carousel/sample.ts` (the lab content as a typed `Carousel`, postId `2026-12-09-autofattura-si-o-no`)
 - Modify: `packages/schema/src/index.ts`, `packages/brand/src/index.ts`
 
 **Interfaces:**
+
 - Produces (schema): `Carousel`, `CarouselSlide` (Zod discriminated union on `kind`), types `Carousel`, `CarouselSlide`, `CoverSlide`, `WordSlide`, `PointsSlide`, `TagsSlide`, `CtaSlide`, `CarouselStamp`.
 - Produces (brand): `type CarouselFormat = 'ig' | 'tiktok'`; `carouselFormats: Record<CarouselFormat, { width: number; height: number; content: Box }>` with `ig: { width: 1080, height: 1350, content: { x: 96, y: 110, w: 888, h: 1150 } }` and `tiktok: { width: 1080, height: 1920, content: { x: 64, y: 250, w: 866, h: 1190 } }`; `type BigSlot = 'cover-one' | 'cover-a' | 'cover-b' | 'word' | 'numeral' | 'tag'`; `fitBig(text: string, slot: BigSlot, format: CarouselFormat): { size: number; fits: boolean }`; `titleLines(text: string, size: number, width: number): number` (greedy word wrap with `headlineWidth`); `templateTitle: Record<CarouselSlide['kind'], { size: number; lines: number }>` (title size and the lines each template has room for, from the lab: cover lead 104/1, word 100/2, points 104/3, tags 104/1, cta 104/2), used by the video (Task 5) and the check (Task 7).
 
@@ -81,10 +87,12 @@
 ### Task 4: Shared drawing pieces out of the lab
 
 **Files:**
+
 - Create: `packages/video/src/compositions/carousel/pieces.tsx`
 - Modify: `packages/video/src/lab/carousels/kit.tsx` (re-export from `pieces.tsx`), `packages/video/src/lab/carousels/Manifesto.tsx` (import `Layered`, `Tag`, `Folio` from `pieces.tsx`)
 
 **Interfaces:**
+
 - Produces: `Slide`, `Cut`, `Sheet`, `VerdictStamp`, `Mascot`, `Title`, `Text`, `Logotype`, `Layered`, `Tag`, `Folio` with the lab signatures, plus `width`/`height` props on `Slide` and `Cut` (default 1080x1350) so the 9:16 format can use them. `Layered` takes `colors: readonly string[]` from `layerColors`.
 
 - [ ] **Step 1:** Move the components; the lab keeps rendering through the re-exports.
@@ -94,10 +102,12 @@
 ### Task 5: The Carousel composition and the five templates
 
 **Files:**
+
 - Create: `packages/video/src/compositions/carousel/Carousel.tsx` (default props: `sample.ts` of Task 3), `packages/video/src/compositions/carousel/motifs.ts`, `packages/video/src/compositions/carousel/kinds/{Cover,Word,Points,Tags,Cta}.tsx`
 - Modify: `packages/video/src/Root.tsx` (`Carousel-ig`, `Carousel-tiktok`)
 
 **Interfaces:**
+
 - Consumes: Tasks 1 to 4.
 - Produces: `CarouselProps = { carousel: Carousel; format: CarouselFormat; debug?: boolean }`; compositions `Carousel-ig` (1080x1350) and `Carousel-tiktok` (1080x1920), 30 fps, `calculateMetadata` sets `durationInFrames` to the number of slides; frame n draws slide n inside `<Freeze frame={150}>`. `slideMotifs(postId: string, index: number, kind: CarouselSlide['kind'], p: CutoutPalette, format: CarouselFormat): MotifPlacement[]`.
 
@@ -111,10 +121,12 @@
 ### Task 6: `pipeline carousel`
 
 **Files:**
+
 - Create: `packages/pipeline/src/post/carousel.ts`
 - Modify: `packages/pipeline/src/post/post.ts` (`postPaths` gains `carousel`, `igDir`, `tiktokDir`; new `loadPostJson(id): Post`), `packages/pipeline/src/cli.ts` (command `carousel`, `--only ig|tiktok`, `--scale`; `render` on a carousel post says to use `carousel`; usage text)
 
 **Interfaces:**
+
 - Produces: `loadCarousel(id: string): { post: Post; carousel: Carousel }` (ids of folder, post.json and carousel.json must agree); `carouselInputsOf(id: string): string` (16-hex sha256 of `carousel.json`); `renderCarouselPost(id: string, opts?: { only?: CarouselFormat; scale?: number }): void`; `staleCarouselRender(id: string): CarouselFormat | null` (first format with no slides or a recorded fingerprint different from `carouselInputsOf`). `out/render.json` for a carousel: `{ "formats": { "ig": "<hash>", "tiktok": "<hash>" } }`.
 
 - [ ] **Step 1:** `renderCarouselPost`: write the props (`{ carousel, format }`) to `packages/pipeline/out/render/<id>-<format>.json`; for each format (or `only`) run `pnpm exec remotion render Carousel-<format> <tmp dir> --sequence --image-format=jpeg --jpeg-quality=92 --props=<file>` in `packages/video` (as `renderPost` spawns it); move the frames to `out/ig/01.jpg`, `02.jpg`... (or `out/tiktok/`), removing old slides first; refuse a slide over 8 MB (ig) or 20 MB (tiktok). A `--scale` render goes to `packages/pipeline/out/render/<id>/<format>/` and records nothing. After a full render, update only the rendered format's fingerprint in `out/render.json`; set status `rendered` when both formats are fresh.
@@ -124,10 +136,12 @@
 ### Task 7: Checks for carousels
 
 **Files:**
+
 - Create: `packages/pipeline/src/check/copy.ts` (shared checks moved out of `checkPost`), `packages/pipeline/src/check/carousel.ts`
 - Modify: `packages/pipeline/src/check/check.ts` (`checkPost` dispatches on `post.format` read with `loadPostJson`; reel checks use `copy.ts`), `packages/pipeline/src/cli.ts` (`ready` uses `staleCarouselRender` for carousels and names the stale format)
 
 **Interfaces:**
+
 - Produces: `checkCopy(post: Post, files: string[], blocks: StyleBlock[], copy: string, add: { error: ..., warn: ... }): void` (em dash in the files, style hits, caption first line and question, suppliers, sources); `checkCarousel(id: string): Promise<Finding[]>`; `CAROUSEL_RULES = { maxTitleChars: 40, maxBodyChars: 90, maxSlideWords: 30 }`. Findings of a slide carry `beat: 's<n>'`.
 
 - [ ] **Step 1:** Move the shared checks into `copy.ts` without changing their messages; run `pnpm pipeline check 2026-12-07-errori-iva-due-volte` before and after. Expected: the same findings.
@@ -138,6 +152,7 @@
 ### Task 8: Guidelines and CLAUDE.md
 
 **Files:**
+
 - Modify: `guidelines/generation.md` (new section "Carousels"), `guidelines/brand.md` (giant layered type, formats, page number), `guidelines/strategy.md` (frequency), `CLAUDE.md` (commands `pnpm pipeline carousel` and `pnpm render:carousels`, structure line of a carousel post, Phase 4 status, how a carousel is made), `README.md` if it lists commands
 
 - [ ] **Step 1:** `generation.md` "Carousels": arc (cover with a question or a stake from the viewer's week; slide 2 stops the scroll on its own; one idea per slide; examples or verdicts; the `cta` slide), 6 to 10 slides, the slide kinds table of spec 2 with the limits of Tasks 3 and 7, sources as for reels, no rubric label, short giant words (at most about 6 characters).
@@ -148,6 +163,7 @@
 ### Task 9: The first carousel
 
 **Files:**
+
 - Create: `content/posts/2026-12-09-autofattura-si-o-no/post.json`, `content/posts/2026-12-09-autofattura-si-o-no/carousel.json` (the sample of Task 5), outputs under `out/`
 
 - [ ] **Step 1:** `post.json`: `format: "carousel"`, `goal: "inform"`, rubric "Errori da evitare", title "Autofattura sì o no: sei fornitori", hashtags `#autofattura #partitaiva #IVA #TD17 #fatturaelettronica`, caption and first comment in Italian following `generation.md`; draft caption:
@@ -159,6 +175,7 @@
   > Le guide per ogni fornitore sono su refattura.it. Quale fornitore estero paghi ogni mese?
 
   Sources (each with the date checked): Meta Business Help Center "Taxes on Meta ads placement", AWS Tax Help European Union, Google Workspace Help "IVA in Italia" (as in the Errori and TD17 posts), Agenzia delle Entrate guide v1.10 (TD17 p. 11), Refattura's supplier guides for OpenAI, Figma and Microsoft 365 (URLs from `../refattura/src/content/suppliers/index.ts`, read-only).
+
 - [ ] **Step 2:** `pnpm pipeline carousel 2026-12-09-autofattura-si-o-no`, `pnpm pipeline check ...`, fix until no errors, `pnpm pipeline ready ...`. Expected: status `ready-for-review`; warnings listed in the log.
 - [ ] **Step 3:** Look at the twelve slides and at the Instagram cover cropped to 3:4 (`crop=1012:1350` with ffmpeg). Expected: readable as a grid tile, no text cut, no rubric label.
 - [ ] **Step 4:** Commit: `feat(content): first carousel, autofattura sì o no`.
