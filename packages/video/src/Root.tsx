@@ -1,4 +1,4 @@
-import { formats } from '@reelkit/brand';
+import { carouselFormats, formats } from '@reelkit/brand';
 import { Composition, Still } from 'remotion';
 import './brand/fonts';
 import { Demo, DEMO_DURATION, demoDefaultProps } from './compositions/Demo';
@@ -41,9 +41,23 @@ import { Proposal, PROPOSALS } from './lab/Proposals';
 import { StyleLab, STYLE_SHEETS, styleSheetHeight } from './lab/StyleLab';
 import { StyleMotionLab, STYLE_MOTION_DURATION } from './lab/StyleMotionLab';
 import { CarouselLab, CAROUSEL_DIRECTIONS, CAROUSEL_LAB } from './lab/carousels/CarouselLab';
+import { carouselDefaults, CarouselComposition } from './compositions/carousel/Carousel';
 
 export const RemotionRoot: React.FC = () => (
   <>
+    {(['ig', 'tiktok'] as const).map((format) => (
+      <Composition
+        key={format}
+        id={`Carousel-${format}`}
+        component={CarouselComposition}
+        durationInFrames={1}
+        fps={30}
+        width={carouselFormats[format].width}
+        height={carouselFormats[format].height}
+        defaultProps={carouselDefaults(format)}
+        calculateMetadata={({ props }) => ({ durationInFrames: props.carousel.slides.length })}
+      />
+    ))}
     <Composition
       id="Reel"
       component={Reel}

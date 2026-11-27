@@ -451,3 +451,55 @@ export const Tag: React.FC<{
     </div>
   </div>
 );
+
+/**
+ * A title drawn line by line as `wrapTitle` broke it (@reelkit/brand), so the slide and the check
+ * agree; the highlighted part sits on the cut-paper label of the palette (D-028).
+ */
+export const TitleLines: React.FC<{
+  lines: readonly string[];
+  highlight?: string;
+  p: CutoutPalette;
+  size: number;
+  x: number;
+  y: number;
+  color?: string;
+  lineHeight?: number;
+}> = ({ lines, highlight, p, size, x, y, color, lineHeight = 1.02 }) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      ...head,
+      fontSize: size,
+      lineHeight,
+      letterSpacing: '-0.01em',
+      color: color ?? p.text,
+    }}
+  >
+    {lines.map((line, i) => {
+      const at = highlight ? line.indexOf(highlight) : -1;
+      return (
+        <div key={i} style={{ whiteSpace: 'nowrap' }}>
+          {at < 0 || !highlight ? (
+            line
+          ) : (
+            <>
+              {line.slice(0, at)}
+              <Highlight
+                kind="label"
+                color={p.highlight.color}
+                textColor={p.highlight.text}
+                descender={hasDescender(highlight)}
+              >
+                {highlight}
+              </Highlight>
+              {line.slice(at + highlight.length)}
+            </>
+          )}
+        </div>
+      );
+    })}
+  </div>
+);
