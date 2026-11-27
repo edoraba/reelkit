@@ -197,3 +197,58 @@ export function wrapTitle(text: string, size: number, width: number, keep?: stri
 export function titleLines(text: string, size: number, width: number, keep?: string): number {
   return wrapTitle(text, size, width, keep).length;
 }
+
+/** Widest line of a wrapped text, in px, measured as `wrapTitle` measures it. */
+export function widestLine(lines: readonly string[], size: number): number {
+  return Math.max(0, ...lines.map((l) => headlineWidth(l, size)));
+}
+
+/**
+ * Text blocks of the templates in the headline font, besides the titles: size in px, width as a
+ * share of the content box, and the lines each has room for. The templates break them with
+ * `wrapTitle` and the check counts the same lines (D-048, final review of the carousels).
+ */
+export const carouselText = {
+  /** Cover sub line, anchored to the bottom of the content box. */
+  coverSub: { size: 44, width: 0.72, lines: 2, lineHeight: 1.12 },
+  /** Word slide body, from BODY_Y down. */
+  wordBody: { size: 58, width: 0.93, lines: 4, lineHeight: 1.12 },
+  /** Each numbered point of a points slide. */
+  point: { size: 62, width: 0.78, lines: 2, lineHeight: 1.12 },
+  /** Tags slide body: its lines also have to fit the room left under the tags. */
+  tagsBody: { size: 56, width: 0.86, lines: 2, lineHeight: 1.12 },
+} as const;
+
+/** Top of the body of a word slide, in the content box. */
+export const WORD_BODY_Y = 820;
+
+/**
+ * Layout of a tags slide, shared by the template and the check: tag size and height, where the
+ * tags start and end, where the body starts and how many body lines fit under them.
+ */
+export function tagsLayout(
+  tags: readonly string[],
+  titleLines: number,
+  format: CarouselFormat,
+): {
+  size: number;
+  h: number;
+  top: number;
+  step: number;
+  last: number;
+  bodyY: number;
+  bodyLines: number;
+} {
+  const three = tags.length === 3;
+  const t = templateTitle.tags;
+  const size = Math.min(three ? 130 : 170, ...tags.map((name) => fitBig(name, 'tag', format).size));
+  const h = Math.round(size * (three ? 1.5 : 1.45));
+  const top = 40 + titleLines * t.size * 1.02 + (three ? 60 : 110);
+  const step = h + (three ? 14 : 12);
+  const last = top + (tags.length - 1) * step + h;
+  const bodyY = last + 120;
+  const b = carouselText.tagsBody;
+  const room = carouselFormats[format].content.h - bodyY;
+  const bodyLines = Math.max(0, Math.min(b.lines, Math.floor(room / (b.size * b.lineHeight))));
+  return { size, h, top, step, last, bodyY, bodyLines };
+}

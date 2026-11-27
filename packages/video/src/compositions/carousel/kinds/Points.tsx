@@ -1,4 +1,4 @@
-import { bigSlots, templateTitle, wrapTitle } from '@reelkit/brand';
+import { bigSlots, carouselText, headlineWidth, templateTitle, wrapTitle } from '@reelkit/brand';
 import type { PointsSlide } from '@reelkit/schema';
 import { Magnifier } from '../../../lab/cutouts/office';
 import { FROZEN, Cut, Layered, Text, TitleLines } from '../pieces';
@@ -9,13 +9,20 @@ const MAGNIFIER_DRIFT = {
   x: Math.sin(FROZEN * 0.05) * 90,
   y: Math.sin(FROZEN * 0.1) * 40,
 };
-const LENS = { x: 724, y: 320, scale: 2.9 };
+/** Lens center from the right edge of the content box (724 px on Instagram), and its scale. */
+const LENS = { right: 164, y: 320, scale: 2.9 };
+/** Width the word in the lens may take (the hole is about 360 px across). */
+const LENS_TEXT = 300;
 
 /**
  * Points: the title top left, a giant office object bleeding off the top right with a word in
  * its lens, and two or three numbered points with layered giant numerals. Lab slide 2.
  */
 export const Points: React.FC<TemplateProps<PointsSlide>> = ({ slide, p, cw, id }) => {
+  const lens = { x: cw - LENS.right, y: LENS.y };
+  const word = slide.object?.text;
+  const wordSize = word ? Math.min(128, Math.floor(LENS_TEXT / headlineWidth(word, 1))) : 0;
+  const pt = carouselText.point;
   const t = templateTitle.points;
   const lines = wrapTitle(slide.title, t.size, cw * t.width, slide.highlight);
   const colors = bigColors(p);
@@ -30,8 +37,8 @@ export const Points: React.FC<TemplateProps<PointsSlide>> = ({ slide, p, cw, id 
           <Cut id={`${id}obj`}>
             <Magnifier
               f={FROZEN}
-              x={LENS.x - MAGNIFIER_DRIFT.x}
-              y={LENS.y - MAGNIFIER_DRIFT.y}
+              x={lens.x - MAGNIFIER_DRIFT.x}
+              y={lens.y - MAGNIFIER_DRIFT.y}
               scale={LENS.scale}
               start={0}
               {...objectColors(p)}
@@ -39,15 +46,15 @@ export const Points: React.FC<TemplateProps<PointsSlide>> = ({ slide, p, cw, id 
               b={colors.at(-1)!}
             />
           </Cut>
-          {slide.object.text && (
+          {word && (
             <Text
-              x={LENS.x}
-              y={LENS.y}
-              size={128}
+              x={lens.x}
+              y={lens.y}
+              size={wordSize}
               color={p.text}
               style={{ transform: 'translate(-50%, -50%) rotate(-6deg)', whiteSpace: 'nowrap' }}
             >
-              {slide.object.text}
+              {word}
             </Text>
           )}
         </>
@@ -64,9 +71,14 @@ export const Points: React.FC<TemplateProps<PointsSlide>> = ({ slide, p, cw, id 
             colors={colors.slice(0, 2)}
             step={12}
           />
-          <Text x={194} y={top + i * step} width={cw - 194} size={62} color={p.text}>
-            {point}
-          </Text>
+          <TitleLines
+            lines={wrapTitle(point, pt.size, cw * pt.width)}
+            p={p}
+            size={pt.size}
+            x={cw - cw * pt.width}
+            y={top + i * step}
+            lineHeight={pt.lineHeight}
+          />
         </div>
       ))}
     </>

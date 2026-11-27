@@ -23,6 +23,12 @@ import { sampleCarousel } from './sample';
  * are grown. Rendered as `Carousel-ig` (1080x1350) and `Carousel-tiktok` (1080x1920) by
  * `pnpm pipeline carousel <id>`; the templates lay themselves out in the format's content box.
  */
+/**
+ * Bottom of the Instagram page number: above the wave bands, in a corner the motifs leave free
+ * (final review of the carousels: a star and a frond covered it).
+ */
+const FOLIO_BOTTOM = 104;
+
 export type CarouselProps = {
   carousel: Carousel;
   format: CarouselFormat;
@@ -76,7 +82,12 @@ export const CarouselComposition: React.FC<CarouselProps> = ({ carousel, format,
             <T slide={slide} p={p} format={format} cw={fmt.content.w} ch={fmt.content.h} id={id} />
           </div>
           {format === 'ig' && (
-            <Folio n={index + 1} total={carousel.slides.length} color={p.text} bottom={72} />
+            <Folio
+              n={index + 1}
+              total={carousel.slides.length}
+              color={p.text}
+              bottom={FOLIO_BOTTOM}
+            />
           )}
           {debug && <Debug format={format} kind={slide.kind} />}
         </Slide>

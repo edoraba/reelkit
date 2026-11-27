@@ -4,7 +4,10 @@ import {
   cutoutPalette,
   fitBig,
   layerColors,
+  carouselText,
+  tagsLayout,
   templateTitle,
+  widestLine,
   wrapTitle,
   type BigSlot,
   type CarouselFormat,
@@ -79,6 +82,52 @@ function bigWords(s: CarouselSlide): Array<[string, BigSlot]> {
 const titleOf = (s: CarouselSlide) =>
   s.kind === 'cover' ? { text: s.lead, keep: undefined } : { text: s.title, keep: s.highlight };
 
+/**
+ * The text blocks of a slide besides its title, broken as the template breaks them, with the
+ * lines each has room for (`carouselText`, `tagsLayout` in @reelkit/brand).
+ */
+function textBlocks(
+  s: CarouselSlide,
+  format: CarouselFormat,
+): Array<{ name: string; lines: number; room: number; wide: boolean }> {
+  const cw = carouselFormats[format].content.w;
+  const block = (
+    name: string,
+    text: string,
+    rule: { size: number; width: number },
+    room: number,
+  ) => {
+    const lines = wrapTitle(text, rule.size, cw * rule.width);
+    return {
+      name,
+      lines: lines.length,
+      room,
+      wide: widestLine(lines, rule.size) > cw * rule.width,
+    };
+  };
+  switch (s.kind) {
+    case 'cover':
+      return [block('sub', s.sub, carouselText.coverSub, carouselText.coverSub.lines)];
+    case 'word':
+      return s.body
+        ? [block('body', s.body, carouselText.wordBody, carouselText.wordBody.lines)]
+        : [];
+    case 'points':
+      return s.points.map((point, i) =>
+        block(`point ${i + 1}`, point, carouselText.point, carouselText.point.lines),
+      );
+    case 'tags': {
+      if (!s.body) return [];
+      const title = templateTitle.tags;
+      const titleLines = wrapTitle(s.title, title.size, cw * title.width, s.highlight).length;
+      const room = tagsLayout(s.tags, titleLines, format).bodyLines;
+      return [block('body', s.body, carouselText.tagsBody, room)];
+    }
+    case 'cta':
+      return [];
+  }
+}
+
 /** Self-review of a carousel post: errors and warnings, as checkPost does for reels. */
 export async function checkCarousel(id: string): Promise<Finding[]> {
   const out: Finding[] = [];
@@ -149,18 +198,38 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
       }
       const t = templateTitle[s.kind];
       const { text, keep } = titleOf(s);
-      const lines = wrapTitle(
-        text,
-        t.size,
-        carouselFormats[format as CarouselFormat].content.w * t.width,
-        keep,
-      );
+      const width = carouselFormats[format as CarouselFormat].content.w;
+      const lines = wrapTitle(text, t.size, width * t.width, keep);
       if (lines.length > t.lines) {
         r.error(
           'title-lines',
           `"${text}" takes ${lines.length} lines on ${format}, the ${s.kind} slide has room for ${t.lines}: shorten it`,
           at,
         );
+      }
+      // A single word longer than the line runs past its box: wrapTitle never breaks a word.
+      if (widestLine(lines, t.size) > width * t.width) {
+        r.error(
+          'title-wide',
+          `a line of "${text}" is wider than the ${s.kind} title box on ${format}: use shorter words`,
+          at,
+        );
+      }
+      for (const block of textBlocks(s, format)) {
+        if (block.lines > block.room) {
+          r.error(
+            'text-lines',
+            `the ${block.name} takes ${block.lines} lines on ${format}, the ${s.kind} slide has room for ${block.room}: shorten it`,
+            at,
+          );
+        }
+        if (block.wide) {
+          r.error(
+            'text-wide',
+            `a word of the ${block.name} is wider than its box on ${format}`,
+            at,
+          );
+        }
       }
     }
     if (s.kind === 'cover' && typeof s.big !== 'string') {

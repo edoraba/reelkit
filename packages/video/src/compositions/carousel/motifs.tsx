@@ -63,7 +63,7 @@ export const SlideMotifs: React.FC<{
             color={light}
             seed={seed}
           />
-          <Blob f={f} x={W + 50} y={cb + 50} r={130} color={other} seed={seed} />
+          <Blob f={f} x={W + 90} y={cb + 70} r={130} color={other} seed={seed} />
         </>
       ) : (
         <>
@@ -71,23 +71,10 @@ export const SlideMotifs: React.FC<{
           <Blob f={f} x={-30} y={cb + 60} r={140} color={other} seed={seed} />
         </>
       ),
-    points: band(cb + 40, bandColor),
+    points: band(cb + 44, bandColor),
+    // The bottom right corner stays free on every kind: the Instagram page number sits there.
     word:
       variant === 0 ? (
-        <>
-          <Frond
-            f={f}
-            x={W - 70}
-            y={cb + 100}
-            height={420}
-            scale={1.2}
-            rotate={14}
-            color={strong!}
-            seed={seed}
-          />
-          <StarBloom f={f} x={110} y={cb - 30} r={70} points={8} color={light} seed={seed} />
-        </>
-      ) : (
         <>
           <Frond
             f={f}
@@ -99,7 +86,21 @@ export const SlideMotifs: React.FC<{
             color={strong!}
             seed={seed}
           />
-          <StarBloom f={f} x={W - 110} y={cb - 20} r={70} points={8} color={light} seed={seed} />
+          <StarBloom f={f} x={W * 0.46} y={cb + 40} r={60} points={8} color={light} seed={seed} />
+        </>
+      ) : (
+        <>
+          <Frond
+            f={f}
+            x={W * 0.52}
+            y={cb + 130}
+            height={320}
+            scale={1}
+            rotate={8}
+            color={strong!}
+            seed={seed}
+          />
+          <StarBloom f={f} x={110} y={cb - 30} r={70} points={8} color={light} seed={seed} />
         </>
       ),
     tags: (
@@ -119,7 +120,7 @@ export const SlideMotifs: React.FC<{
     ),
     cta: (
       <>
-        {band(cb + 30, bandColor)}
+        {band(cb + 46, bandColor)}
         <StarBloom f={f} x={W - 110} y={c.y + 40} r={70} points={9} color={light} seed={seed} />
       </>
     ),

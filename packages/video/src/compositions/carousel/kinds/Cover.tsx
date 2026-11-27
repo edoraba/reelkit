@@ -1,20 +1,36 @@
-import { fitBig, templateTitle, wrapTitle } from '@reelkit/brand';
+import {
+  carouselText,
+  fitBig,
+  GLYPH_SAFETY,
+  headlineWidth,
+  templateTitle,
+  wrapTitle,
+} from '@reelkit/brand';
 import type { CoverSlide } from '@reelkit/schema';
 import { Layered, Text, TitleLines } from '../pieces';
 import { baselineFor, bigColors, stepOf, type TemplateProps } from './shared';
 
 /**
  * Cover: the lead line, then one giant word or two set against each other (the first top left,
- * the second bottom right, a small "o" between), the sub line at the bottom. Lab slide 1.
+ * the second bottom right, a small "o" after the first), the sub line at the bottom of the
+ * content box. Lab slide 1.
  */
 export const Cover: React.FC<TemplateProps<CoverSlide>> = ({ slide, p, format, cw, ch, id }) => {
   const t = templateTitle.cover;
   const lead = wrapTitle(slide.lead, t.size, cw * t.width);
   const first = bigColors(p);
+  const s = carouselText.coverSub;
+  const subLines = wrapTitle(slide.sub, s.size, cw * s.width);
+  // Anchored by its bottom edge, so a second line grows upward, never out of the content box.
   const sub = (
-    <Text x={0} y={ch - 64} width={cw * 0.72} size={44} color={p.text}>
-      {slide.sub}
-    </Text>
+    <TitleLines
+      lines={subLines}
+      p={p}
+      size={s.size}
+      x={0}
+      y={ch - subLines.length * s.size * s.lineHeight}
+      lineHeight={s.lineHeight}
+    />
   );
   if (typeof slide.big === 'string') {
     const { size } = fitBig(slide.big, 'cover-one', format);
@@ -40,6 +56,10 @@ export const Cover: React.FC<TemplateProps<CoverSlide>> = ({ slide, p, format, c
   const sa = fitBig(a, 'cover-a', format).size;
   const sb = fitBig(b, 'cover-b', format).size;
   const second = bigColors(p, [first[0]!]);
+  // The "o" starts after the first word's back layer, wherever its width puts it.
+  const firstRight = -6 + headlineWidth(a, sa) * GLYPH_SAFETY + 2 * stepOf(sa);
+  // On TikTok the second word's layers stay out of the right column of buttons.
+  const secondEnd = format === 'tiktok' ? cw - 2 * stepOf(sb) : cw + 6;
   return (
     <>
       <TitleLines lines={lead} p={p} size={t.size} x={0} y={66} />
@@ -54,7 +74,7 @@ export const Cover: React.FC<TemplateProps<CoverSlide>> = ({ slide, p, format, c
         rotate={-3}
       />
       <Text
-        x={cw * 0.57}
+        x={Math.max(cw * 0.57, firstRight + 24)}
         y={450}
         size={150}
         color={first[1] ?? p.text}
@@ -65,8 +85,10 @@ export const Cover: React.FC<TemplateProps<CoverSlide>> = ({ slide, p, format, c
       <Layered
         id={`${id}b`}
         text={b}
-        x={cw + 6}
-        y={1000}
+        x={secondEnd}
+        // Turned about its right end, the word drops about 60 px at its left: 950 keeps it above
+        // a two-line sub, which is anchored to the bottom of the box.
+        y={950}
         size={sb}
         colors={second}
         step={stepOf(sb)}

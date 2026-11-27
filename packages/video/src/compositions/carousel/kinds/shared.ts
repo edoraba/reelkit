@@ -60,3 +60,14 @@ export function tagColors(p: CutoutPalette, i: number): { color: string; ink: st
   const ink = contrast(paper.white, color) >= 4.5 ? paper.white : paper.ink;
   return { color, ink };
 }
+
+/**
+ * Width in px of a rubber stamp of `word` at `size` (VerdictStamp: Bricolage Grotesque 800 in
+ * capitals with 0.05 em tracking, padding and border), a generous estimate: no metrics table
+ * exists for that font. Used to keep a stamp inside the content box.
+ */
+export const stampWidth = (word: string, size: number) => (word.length * 0.7 + 0.92) * size;
+
+/** Center x of a stamp whose right edge stays `margin` px inside the content box. */
+export const stampX = (word: string, size: number, cw: number, margin = 16) =>
+  cw - margin - stampWidth(word, size) / 2;
