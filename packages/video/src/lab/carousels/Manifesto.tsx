@@ -10,14 +10,15 @@ import { Magnifier } from '../cutouts/office';
 import { COPY, SLIDES } from './content';
 import {
   Cut,
-  FROZEN,
-  head,
+  Folio,
   Kicker,
+  FROZEN,
+  Layered,
   Logotype,
   Mascot,
-  mono,
   Sheet,
   Slide,
+  Tag,
   Text,
   Title,
   VerdictStamp,
@@ -29,56 +30,6 @@ import {
  * D-026), with very little text around it. Palettes alternate dark and light. References:
  * editorial B2B data carousels (one big number per slide) and layered tonal paper.
  */
-
-/** A giant word cut three times from paper and stacked with an offset, front first. */
-const Layered: React.FC<{
-  id: string;
-  text: string;
-  x: number;
-  y: number;
-  size: number;
-  colors: readonly string[];
-  step?: number;
-  anchor?: 'start' | 'middle' | 'end';
-  rotate?: number;
-}> = ({ id, text, x, y, size, colors, step = 14, anchor = 'start', rotate = 0 }) => (
-  <Cut id={id} scale={6} freq={0.012}>
-    <g
-      transform={`rotate(${rotate} ${x} ${y})`}
-      fontFamily={headlineFamily}
-      fontWeight={800}
-      fontSize={size}
-      textAnchor={anchor}
-    >
-      {[...colors].reverse().map((c, i) => {
-        const k = colors.length - 1 - i;
-        return (
-          <text key={c + i} x={x + k * step} y={y + k * step} fill={c}>
-            {text}
-          </text>
-        );
-      })}
-    </g>
-  </Cut>
-);
-
-/** Slide number in the top right corner, like a page of a printed poster series. */
-const Folio: React.FC<{ n: number; color: string }> = ({ n, color }) => (
-  <div
-    style={{
-      position: 'absolute',
-      right: 96,
-      top: 112,
-      ...mono,
-      fontSize: 26,
-      letterSpacing: '0.14em',
-      color,
-      opacity: 0.8,
-    }}
-  >
-    {n}/{SLIDES}
-  </div>
-);
 
 const objectColors = (p: CutoutPalette) => ({
   a: p.motifs[0],
@@ -103,7 +54,7 @@ const Cover: React.FC = () => (
       <StarBloom f={f} x={930} y={330} r={150} points={11} color={paper.violet} seed="mf1" />
       <Blob f={f} x={1030} y={1310} r={130} color={paper.blue} seed="mf1b" />
     </Cut>
-    <Folio n={1} color={notte.text} />
+    <Folio n={1} total={SLIDES} top={112} color={notte.text} />
     <Text x={96} y={176} size={104} color={notte.text}>
       {COPY.cover.a}
     </Text>
@@ -168,7 +119,7 @@ const Rule: React.FC = () => (
     >
       IVA?
     </Text>
-    <Folio n={2} color={ghiaccio.text} />
+    <Folio n={2} total={SLIDES} top={112} color={ghiaccio.text} />
     <Title
       parts={['Prima guarda la ', { mark: 'fattura' }]}
       p={ghiaccio}
@@ -212,7 +163,7 @@ const Meta: React.FC = () => (
       <StarBloom f={f} x={110} y={1210} r={70} points={8} color={paper.lavender} seed="mf3s" />
     </Cut>
     <Kicker text="Meta Platforms Ireland" x={96} y={112} color={paper.sky} />
-    <Folio n={3} color={blu.text} />
+    <Folio n={3} total={SLIDES} top={112} color={blu.text} />
     <Text x={96} y={170} size={120} color={blu.text}>
       {COPY.meta.title}
     </Text>
@@ -233,54 +184,6 @@ const Meta: React.FC = () => (
   </Slide>
 );
 
-/** A cut paper tag with a crisp name on it. */
-const Tag: React.FC<{
-  id: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  color: string;
-  ink: string;
-  tilt: number;
-  text: string;
-  size: number;
-}> = ({ id, x, y, w, h, color, ink, tilt, text, size }) => (
-  <div
-    style={{
-      position: 'absolute',
-      left: x,
-      top: y,
-      width: w,
-      height: h,
-      transform: `rotate(${tilt}deg)`,
-    }}
-  >
-    <Cut id={id} width={w} height={h} scale={8}>
-      <polygon
-        points={`0,${h * 0.06} ${w * 0.52},0 ${w},${h * 0.05} ${w * 0.99},${h * 0.95} ${w * 0.47},${h} ${w * 0.01},${h * 0.93}`}
-        fill={color}
-      />
-    </Cut>
-    <div
-      style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        ...head,
-        fontSize: size,
-        color: ink,
-        lineHeight: 1,
-        paddingBottom: size * 0.08,
-      }}
-    >
-      {text}
-    </div>
-  </div>
-);
-
 const More: React.FC = () => (
   <Slide bg={lavanda.bg} id="mf4">
     <Cut id="mf4m">
@@ -296,7 +199,7 @@ const More: React.FC = () => (
         seed="mf4f"
       />
     </Cut>
-    <Folio n={4} color={lavanda.text} />
+    <Folio n={4} total={SLIDES} top={112} color={lavanda.text} />
     <Text x={96} y={150} size={104} color={lavanda.text}>
       Anche loro
     </Text>
@@ -355,7 +258,7 @@ const No: React.FC = () => (
     >
       AWS · GOOGLE WORKSPACE · MICROSOFT 365
     </Text>
-    <Folio n={5} color={viola.text} />
+    <Folio n={5} total={SLIDES} top={112} color={viola.text} />
     <Title
       parts={["L'IVA italiana ", { mark: "c'è già" }]}
       p={viola}
@@ -405,7 +308,7 @@ const Cta: React.FC = () => (
       />
       <StarBloom f={f} x={990} y={1060} r={70} points={9} color={paper.white} seed="mf6" />
     </Cut>
-    <Folio n={6} color={azzurro.text} />
+    <Folio n={6} total={SLIDES} top={112} color={azzurro.text} />
     <Sheet id="mf6logo" x={96} y={200} w={760} h={220} tilt={-2.5}>
       <Logotype x={70} y={(220 - (620 * 133) / 702) / 2} width={620} />
     </Sheet>
