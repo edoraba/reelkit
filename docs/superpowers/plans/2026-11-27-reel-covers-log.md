@@ -12,3 +12,6 @@ The record of how `docs/superpowers/plans/2026-11-27-reel-covers.md` was execute
 - T1 -> T6: gridFindings(GridPost[]). Consistent.
 - Task 1: Ruling: cardSettleFrames gets a `choice-pick` key (26) besides `choice` (12, the second card enters 4 frames late), since a picked choice settles later - cost if wrong: none.
 - Task 1: probes: Post.parse with a cover passes, a highlight outside the title throws; coverTitleLines('Meta Ads senza IVA?') = ['Meta Ads', 'senza IVA?']; gridFindings [blu, notte, notte, viola] reports the notte pair (and the three dark in a row), [blu, ghiaccio, viola, azzurro] nothing.
+  Task 1: complete (f7c95ac, tests: pnpm typecheck -> ok)
+- Task 2: Ruling: `SceneCard` takes an optional `at` (the card's frame) instead of being wrapped in `<Freeze frame={60}>` as the plan says: inside a Still the Freeze did not move the frame the card reads, so it stayed at frame 0, fully transparent (found on the first render: no card; a direct Invoice with local 60 showed it) - cost if wrong: none, the reel passes no `at` and reads its Sequence frame as before.
+- Task 2: ScenesLab frame 60 rendered before and after the SceneCard change: PSNR inf (identical). Cover still of the TD17 sample matches the lab's B cover (title, card, mascot, stamp inside y 240 to 1680).

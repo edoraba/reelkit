@@ -43,6 +43,8 @@ import { StyleMotionLab, STYLE_MOTION_DURATION } from './lab/StyleMotionLab';
 import { CarouselLab, CAROUSEL_DIRECTIONS, CAROUSEL_LAB } from './lab/carousels/CarouselLab';
 import { carouselDefaults, CarouselComposition } from './compositions/carousel/Carousel';
 import { CoverLab, COVER_DIRECTIONS, COVER_LAB } from './lab/covers/CoverLab';
+import { CoverComposition } from './compositions/cover/Cover';
+import { coverSample } from './compositions/cover/sample';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -59,6 +61,13 @@ export const RemotionRoot: React.FC = () => (
         calculateMetadata={({ props }) => ({ durationInFrames: props.carousel.slides.length })}
       />
     ))}
+    <Still
+      id="Cover"
+      component={CoverComposition}
+      width={formats.cover.width}
+      height={formats.cover.height}
+      defaultProps={coverSample}
+    />
     <Composition
       id="Reel"
       component={Reel}
