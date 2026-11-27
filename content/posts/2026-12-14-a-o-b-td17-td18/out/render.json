@@ -1,10 +1,10 @@
 {
   "inputs": {
-    "voice.wav": "87f00b0d6435ff3b",
-    "words.json": "783c38a79c7c96c3",
-    "mouth.json": "bc81b41437aed991",
-    "mascot.json": "d62af7bd329f4adb",
-    "sound.json": "c60b611da4a59f50",
-    "script.json": "d00cd02cb4216c0e"
+    "voice.wav": "8ca26e7569fca4d9",
+    "words.json": "0063ce988e554e89",
+    "mouth.json": "236dcf7cdf8950ff",
+    "mascot.json": "522eb7384fe72da8",
+    "sound.json": "7f648c06dd2d115e",
+    "script.json": "0e684fd51d899baf"
   }
 }

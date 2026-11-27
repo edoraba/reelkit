@@ -6,6 +6,28 @@
   },
   {
     "level": "warning",
+    "code": "jargon",
+    "message": "beat b01: \"integrare\" is a word of the forms, say \"aggiungi tu l'IVA\" or \"fai l'autofattura\"",
+    "beat": "b01"
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "beat b08: \"SdI\" is a word of the forms, say \"all'Agenzia delle Entrate\"",
+    "beat": "b08"
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "caption 1: \"integrare\" is a word of the forms, say \"aggiungi tu l'IVA\" or \"fai l'autofattura\""
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "caption 2: \"SdI\" is a word of the forms, say \"all'Agenzia delle Entrate\""
+  },
+  {
+    "level": "warning",
     "code": "headline-long",
     "message": "52 characters on screen, keep it within 45",
     "beat": "b01"

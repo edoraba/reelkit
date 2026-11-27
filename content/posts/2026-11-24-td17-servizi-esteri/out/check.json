@@ -6,6 +6,38 @@
   },
   {
     "level": "warning",
+    "code": "jargon",
+    "message": "beat b03: \"integri\" is a word of the forms, say \"aggiungi tu l'IVA\" or \"fai l'autofattura\"",
+    "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "beat b10: \"SdI\" is a word of the forms, say \"all'Agenzia delle Entrate\"",
+    "beat": "b10"
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "caption 2: \"integri\" is a word of the forms, say \"aggiungi tu l'IVA\" or \"fai l'autofattura\""
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "caption 2: \"reverse charge\" is a word of the forms, say nothing, or \"l'IVA la paghi tu\""
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "caption 3: \"SdI\" is a word of the forms, say \"all'Agenzia delle Entrate\""
+  },
+  {
+    "level": "warning",
+    "code": "jargon",
+    "message": "card b04: \"integrare\" is a word of the forms, say \"aggiungi tu l'IVA\" or \"fai l'autofattura\""
+  },
+  {
+    "level": "warning",
     "code": "headline-fast",
     "message": "22.6 characters per second to read, at most 20",
     "beat": "b01"
