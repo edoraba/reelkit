@@ -4,7 +4,7 @@
   "beats": [
     {
       "id": "b01",
-      "say": "Fine mese, e hai cinque fatture estere da integrare.",
+      "say": "Fine mese, e hai cinque autofatture da fare.",
       "palette": "azzurro",
       "highlight": "cinque",
       "scene": {
@@ -14,66 +14,102 @@
         "label": "5 fatture estere",
         "until": "b02"
       },
-      "mascot": { "action": "point", "at": "estere" }
+      "mascot": {
+        "action": "point",
+        "at": "autofatture"
+      }
     },
     {
       "id": "b02",
       "say": "Meta, OpenAI, Figma, Notion e Adobe, tre in dollari.",
       "palette": "azzurro",
       "highlight": "dollari",
-      "mascot": { "action": "point", "at": "Figma" }
+      "mascot": {
+        "action": "point",
+        "at": "Notion"
+      }
     },
     {
       "id": "b03",
       "say": "A mano, per ognuna scegli il codice e calcoli il cambio.",
       "palette": "notte",
       "highlight": "mano",
-      "mascot": { "action": "type", "at": "cambio" }
+      "mascot": {
+        "action": "type",
+        "at": "cambio"
+      }
     },
     {
       "id": "b04",
       "say": "Con Refattura le trascini tutte insieme, in PDF.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "upload", "focus": "dropzone" },
-      "mascot": { "action": "upload", "at": "PDF" }
+      "scene": {
+        "kind": "app",
+        "state": "upload",
+        "focus": "dropzone"
+      },
+      "mascot": {
+        "action": "upload",
+        "at": "PDF"
+      }
     },
     {
       "id": "b05",
       "say": "Legge fornitore e importo, anche quelli in dollari.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "processing" }
+      "scene": {
+        "kind": "app",
+        "state": "processing"
+      }
     },
     {
       "id": "b06",
-      "say": "Prima di crearle, ne apri l'XML e controlli il codice.",
+      "say": "Prima di crearle, apri l'anteprima e controlli il codice.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "xml" }
+      "scene": {
+        "kind": "app",
+        "state": "xml"
+      }
     },
     {
       "id": "b07",
       "say": "Il cambio lo prende dalla Banca d'Italia, e tu premi Crea.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "review", "focus": "button" }
+      "scene": {
+        "kind": "app",
+        "state": "review",
+        "focus": "button"
+      }
     },
     {
       "id": "b08",
-      "say": "Le crea su Fatture in Cloud, che le invia allo SdI.",
+      "say": "Le crea su Fatture in Cloud, che le invia all'Agenzia delle Entrate.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "list", "focus": "badge" }
+      "scene": {
+        "kind": "app",
+        "state": "list",
+        "focus": "badge"
+      }
     },
     {
       "id": "b09",
       "say": "Come le fai, una per una o tutte insieme?",
       "palette": "viola",
       "highlight": "insieme",
-      "scene": { "kind": "choice", "a": "Una per una", "b": "Tutte insieme" }
+      "scene": {
+        "kind": "choice",
+        "a": "Una per una",
+        "b": "Tutte insieme"
+      }
     },
     {
       "id": "b10",
       "say": "Prova con le tue fatture su refattura.it.",
       "palette": "lavanda",
       "highlight": "refattura.it",
-      "mascot": { "pose": "wave" }
+      "mascot": {
+        "pose": "wave"
+      }
     }
   ]
 }

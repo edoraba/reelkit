@@ -15,21 +15,30 @@
         "amount": 500,
         "vat": "VAT reverse charge"
       },
-      "mascot": { "action": "point", "at": "Meta" }
+      "mascot": {
+        "action": "point",
+        "at": "Meta"
+      }
     },
     {
       "id": "b02",
       "say": "Hai comunicato la partita IVA, quindi non te la addebita.",
       "palette": "blu",
       "highlight": "addebita",
-      "mascot": { "action": "inspect", "at": "IVA" }
+      "mascot": {
+        "action": "inspect",
+        "at": "IVA"
+      }
     },
     {
       "id": "b03",
-      "say": "L'IVA la integri tu, con l'autofattura TD17.",
+      "say": "L'IVA la aggiungi tu con l'autofattura, codice TD17.",
       "palette": "notte",
-      "highlight": "TD17",
-      "mascot": { "action": "stamp", "at": "TD17" }
+      "highlight": "autofattura",
+      "mascot": {
+        "action": "stamp",
+        "at": "TD17"
+      }
     },
     {
       "id": "b04",
@@ -40,7 +49,7 @@
         "kind": "counter",
         "to": 110,
         "unit": "€",
-        "label": "IVA da integrare",
+        "label": "IVA da aggiungere",
         "at": "500"
       }
     },
@@ -67,40 +76,64 @@
       "id": "b07",
       "say": "Con Refattura carichi il PDF della fattura.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "upload", "focus": "dropzone" },
-      "mascot": { "action": "upload", "at": "PDF" }
+      "scene": {
+        "kind": "app",
+        "state": "upload",
+        "focus": "dropzone"
+      },
+      "mascot": {
+        "action": "upload",
+        "at": "PDF"
+      }
     },
     {
       "id": "b08",
       "say": "Legge fornitore e importo, e propone il TD17.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "processing" }
+      "scene": {
+        "kind": "app",
+        "state": "processing"
+      }
     },
     {
       "id": "b09",
       "say": "Controlli, premi Crea autofatture, e sono pronte.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "review", "focus": "button" }
+      "scene": {
+        "kind": "app",
+        "state": "review",
+        "focus": "button"
+      }
     },
     {
       "id": "b10",
-      "say": "Le crea su Fatture in Cloud, che le invia allo SdI.",
+      "say": "Le crea su Fatture in Cloud, che le invia all'Agenzia delle Entrate.",
       "palette": "azzurro",
-      "scene": { "kind": "app", "state": "list", "focus": "badge" }
+      "scene": {
+        "kind": "app",
+        "state": "list",
+        "focus": "badge"
+      }
     },
     {
       "id": "b11",
       "say": "Tu come fai? A mano o col commercialista?",
       "palette": "lavanda",
       "highlight": "mano",
-      "scene": { "kind": "choice", "a": "A mano", "b": "Col commercialista" }
+      "scene": {
+        "kind": "choice",
+        "a": "A mano",
+        "b": "Col commercialista"
+      }
     },
     {
       "id": "b12",
       "say": "Provalo su refattura.it.",
       "palette": "blu",
       "highlight": "refattura.it",
-      "mascot": { "pose": "wave" }
+      "mascot": {
+        "pose": "wave"
+      }
     }
   ]
 }

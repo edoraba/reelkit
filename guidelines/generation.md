@@ -77,7 +77,7 @@ Instagram and TikTok are seen by freelancers and small businesses who never stud
 - If you are not sure, check official sources (Agenzia delle Entrate: regulations, circulars, technical specifications of the electronic invoice) and note source and verification date in `post.json`.
 - If you cannot verify, do not use the statement.
 - Never promise savings or tax outcomes; numeric examples are clearly marked as examples.
-- **Delivery** (Edoardo, 2026-11-23): Refattura creates the autofattura on Fatture in Cloud, which sends it to the SdI. Say it as it is ("la crea su Fatture in Cloud, che la invia allo SdI"), never "Refattura la manda allo SdI".
+- **Delivery** (Edoardo, 2026-11-23): Refattura creates the autofattura on Fatture in Cloud, which sends it to the SdI. Say it as it is, in plain words ("la crea su Fatture in Cloud, che la invia all'Agenzia delle Entrate"; the SdI is the Agenzia's system), never "Refattura la manda all'Agenzia".
 - **Suppliers**: name only suppliers that Refattura's guides list as needing an autofattura (SUPPLIER_GUIDES in @reelkit/schema): Meta Ads, OpenAI, Stripe, Adobe, Figma, Notion, LinkedIn, SumUp. Google Ads depends on the invoicing entity; AWS, Google Workspace and Microsoft invoice with Italian VAT. A reel whose point is that a supplier needs no autofattura may name it, with the supplier's own page as source; the `supplier` warning of the check is then expected.
 - **Topics from Refattura's blog**: a reel may start from an article of `refattura/src/content/posts/` (same facts as the site), but every regulatory statement is checked again on the primary source (Normattiva, Agenzia delle Entrate, the supplier's page), never on the article alone.
 

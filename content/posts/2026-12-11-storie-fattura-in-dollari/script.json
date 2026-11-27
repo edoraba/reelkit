@@ -18,14 +18,20 @@
         "vat": "Not charged",
         "until": "b02"
       },
-      "mascot": { "action": "point", "at": "cambio" }
+      "mascot": {
+        "action": "point",
+        "at": "cambio"
+      }
     },
     {
       "id": "b02",
       "say": "Esempio: con la carta hai pagato 187 euro.",
       "palette": "viola",
       "highlight": "carta",
-      "mascot": { "action": "type", "at": "187" }
+      "mascot": {
+        "action": "type",
+        "at": "187"
+      }
     },
     {
       "id": "b03",
@@ -50,7 +56,10 @@
       "say": "Se la fattura non indica quel giorno, vale la sua data.",
       "palette": "ghiaccio",
       "highlight": "data",
-      "mascot": { "action": "point", "at": "indica" }
+      "mascot": {
+        "action": "point",
+        "at": "indica"
+      }
     },
     {
       "id": "b06",
@@ -63,7 +72,10 @@
       "say": "Puoi usare i cambi della BCE, per tutte le fatture dell'anno.",
       "palette": "lavanda",
       "highlight": "BCE",
-      "mascot": { "action": "stamp", "at": "anno" }
+      "mascot": {
+        "action": "stamp",
+        "at": "anno"
+      }
     },
     {
       "id": "b08",
@@ -74,7 +86,7 @@
         "kind": "counter",
         "to": 184,
         "unit": "€",
-        "label": "Imponibile, esempio",
+        "label": "Importo in euro, esempio",
         "at": "0,92"
       }
     },
@@ -83,21 +95,30 @@
       "say": "L'IVA al 22% la calcoli su quei 184 euro.",
       "palette": "notte",
       "highlight": "calcoli",
-      "mascot": { "action": "type", "at": "calcoli" }
+      "mascot": {
+        "action": "type",
+        "at": "calcoli"
+      }
     },
     {
       "id": "b10",
       "say": "La differenza con la carta resta in contabilità.",
       "palette": "notte",
       "highlight": "contabilità",
-      "mascot": { "action": "inspect", "at": "differenza" }
+      "mascot": {
+        "action": "inspect",
+        "at": "differenza"
+      }
     },
     {
       "id": "b11",
       "say": "Il cambio lo calcola Refattura. Provalo su refattura.it.",
       "palette": "azzurro",
       "highlight": "refattura.it",
-      "mascot": { "action": "point", "at": "refattura.it" }
+      "mascot": {
+        "action": "point",
+        "at": "refattura.it"
+      }
     }
   ]
 }

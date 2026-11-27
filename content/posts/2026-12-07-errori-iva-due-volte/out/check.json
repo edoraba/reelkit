@@ -16,12 +16,6 @@
   },
   {
     "level": "warning",
-    "code": "headline-fast",
-    "message": "20.7 characters per second to read, at most 20",
-    "beat": "b02"
-  },
-  {
-    "level": "warning",
     "code": "headline-long",
     "message": "56 characters on screen, keep it within 45",
     "beat": "b03"
@@ -29,7 +23,7 @@
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "21.2 characters per second to read, at most 20",
+    "message": "24.5 characters per second to read, at most 20",
     "beat": "b04"
   },
   {
@@ -41,14 +35,26 @@
   {
     "level": "warning",
     "code": "headline-long",
-    "message": "49 characters on screen, keep it within 45",
+    "message": "56 characters on screen, keep it within 45",
     "beat": "b05"
   },
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "23.2 characters per second to read, at most 20",
+    "message": "24.4 characters per second to read, at most 20",
     "beat": "b06"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "23.0 characters per second to read, at most 20",
+    "beat": "b07"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "20.7 characters per second to read, at most 20",
+    "beat": "b08"
   },
   {
     "level": "warning",
@@ -59,7 +65,7 @@
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "25.4 characters per second to read, at most 20",
+    "message": "21.0 characters per second to read, at most 20",
     "beat": "b09"
   },
   {
@@ -71,7 +77,7 @@
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "24.6 characters per second to read, at most 20",
+    "message": "23.4 characters per second to read, at most 20",
     "beat": "b10"
   },
   {
@@ -82,8 +88,14 @@
   },
   {
     "level": "warning",
+    "code": "headline-fast",
+    "message": "21.4 characters per second to read, at most 20",
+    "beat": "b11"
+  },
+  {
+    "level": "warning",
     "code": "headline-long",
-    "message": "54 characters on screen, keep it within 45",
+    "message": "60 characters on screen, keep it within 45",
     "beat": "b11"
   }
 ]
