@@ -158,20 +158,15 @@ export const COVER_POSES = [
  * lives here, not in script.json, so a cover edit never makes the voice timings stale. The card
  * is always one of the reel's own scenes: the first beat's, or the beat named by `beat`.
  */
-export const PostCover = z
-  .object({
-    /** At most 6 words (the check counts them), one part on the cut-paper label. */
-    title: z.string().min(1).max(60),
-    highlight: z.string().min(1),
-    stamp: z.object({ word: z.string().min(1).max(8), tone: z.enum(['ok', 'no']) }).optional(),
-    /** Id of the beat whose scene is the card, when the hook's card does not read as a cover. */
-    beat: z.string().optional(),
-    mascot: z.object({ pose: z.enum(COVER_POSES).optional(), eyes: Eyes.optional() }).optional(),
-  })
-  .refine((c) => c.title.includes(c.highlight), {
-    message: 'the highlight must be a part of the cover title',
-    path: ['highlight'],
-  });
+export const PostCover = z.object({
+  /** At most 6 words; `highlight` is a part of it (both checked by `pipeline check`). */
+  title: z.string().min(1).max(60),
+  highlight: z.string().min(1),
+  stamp: z.object({ word: z.string().min(1).max(8), tone: z.enum(['ok', 'no']) }).optional(),
+  /** Id of the beat whose scene is the card, when the hook's card does not read as a cover. */
+  beat: z.string().optional(),
+  mascot: z.object({ pose: z.enum(COVER_POSES).optional(), eyes: Eyes.optional() }).optional(),
+});
 export type PostCover = z.infer<typeof PostCover>;
 
 /** post.json: state and published text of a post. */

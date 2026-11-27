@@ -115,6 +115,9 @@ export function renderCover(id: string, opts: { scale?: number } = {}): void {
   if (!post.cover) {
     throw new Error(`${id} has no cover block in post.json (guidelines/generation.md, "Cover")`);
   }
+  if (!post.cover.title.includes(post.cover.highlight)) {
+    throw new Error(`the highlight "${post.cover.highlight}" is not in the cover title`);
+  }
   const { script } = loadPost(id);
   const card = coverCard(script, post.cover);
   if ('error' in card) throw new Error(card.error);

@@ -23,6 +23,7 @@ import {
 } from '../post/post';
 import type { WhisperModelName } from '../tools/registry';
 import { checkCarousel } from './carousel';
+import { checkCover } from './cover';
 import { heardShare, measureLoudness } from './render';
 import {
   checkCaption,
@@ -140,6 +141,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
     })),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
     { where: 'title', text: post.title },
+    ...checkCover(id, post, script, r),
     // Card text is published too (D-038). A supplier name on an invoice ("Figma, Inc.") is not a
     // verdict closer, however short.
     ...beats.flatMap((b) =>

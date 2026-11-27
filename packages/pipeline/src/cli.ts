@@ -33,7 +33,7 @@ import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
 import { rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
-import { renderCover } from './post/cover';
+import { renderCover, staleCover } from './post/cover';
 import {
   alignPost,
   lipsyncPost,
@@ -251,7 +251,14 @@ async function main(): Promise<void> {
       // carousel.json among them) stops at the findings above.
       const carousel = loadPostJson(id).format === 'carousel';
       const stale = errors > 0 ? null : carousel ? staleCarouselRender(id) : staleRender(id);
-      if (errors > 0 || stale) {
+      // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
+      const staleCov = errors > 0 || carousel || stale ? null : staleCover(id);
+      if (staleCov) {
+        console.log(
+          `cover: out/cover.jpg is missing or older than its inputs, run \`pipeline cover ${id}\``,
+        );
+      }
+      if (errors > 0 || stale || staleCov) {
         if (stale && carousel)
           console.log(
             `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
