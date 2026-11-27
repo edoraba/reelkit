@@ -35,6 +35,7 @@ pnpm render:demo
 | `pnpm render:style-motion` | Motion test of styles 01 and 02 on three backgrounds in `packages/video/out/lab/style-motion.mp4`                                                                                   |
 | `pnpm render:moodboards`   | Seven art direction moodboards and an overview in `packages/video/out/lab/moodboards/`                                                                                              |
 | `pnpm render:cutouts`      | Papiers découpés lab: animated motif catalogue, 8 backgrounds, transition test reel, headline font tests, office objects and the palette board in `packages/video/out/lab/cutouts/` |
+| `pnpm render:carousels`    | Carousel lab: four design directions on the same six slides, with a page to swipe them in `packages/video/out/lab/carousels/`                                                       |
 | `pnpm brand:contrast`      | Hex values of the tokens and WCAG contrast of each text/background pair                                                                                                             |
 | `pnpm lfs:usage`           | Git LFS space used compared with the free quota                                                                                                                                     |
 | `pnpm typecheck`           | Type check of the whole monorepo                                                                                                                                                    |

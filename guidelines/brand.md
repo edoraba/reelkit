@@ -73,6 +73,7 @@ Rules:
 - **Product scene**: the app's own fonts inside the app cards; the karaoke line above them (2 to 4 spoken words, up to 72 px) in the headline font.
 - **Closing**: the tagline in the headline font (76 px), "refattura.it" in DM Mono (44 px).
 - Bricolage Grotesque, Caveat and the playful font sets on trial in D-002 belong to Phase 0 (`pnpm render:fontlab`, the labs): not used in reels. Every font lives in `assets/fonts/` with its `OFL.txt`.
+- **Giant words of the carousels** (D-048): Sour Gummy 800 cut two or three times from paper and stacked with an offset of 3.5% of the size, with the boiling edge; the colors come from `layerColors` in `@reelkit/brand` (every layer 2:1 on the paper and on the layer behind, the front 3:1 on the paper, D-026), printed by `pnpm brand:contrast`. Light papers take a dark front (Azzurro navy, Ghiaccio and Lavanda blue). The size fits the word to its slot (`fitBig`); titles break where `wrapTitle` breaks them, so the slide and the check agree.
 - The cover type scale is designed in Phase 4.
 
 ## Safe zone and formats
@@ -81,6 +82,7 @@ Rules:
 - No text or sticker within 250 px from the top, 480 px from the bottom, 64 px from the left, 150 px from the right (Instagram and TikTok interface, `safeZone` in `@reelkit/brand`). Values to be verified on real screenshots of the app.
 - The mascot's feet can go down into the bottom band; the face cannot.
 - Scene cards live on the stage between the headline and the mascot (`stage`, `cardBoxFor`): never over the mascot's roll (y 1172) and never outside the safe zone; `pipeline check` refuses them otherwise.
+- Carousel (D-048): Instagram 1080x1350 (the largest ratio of the publishing API), content inside x 96 to 984 and y 110 to 1260 (the 3:4 profile tile cuts 34 px at each side); TikTok 1080x1920, content inside the reel safe zone (x 64 to 930, y 250 to 1440), paper and motifs filling the rest. Page number "n/N" in DM Mono at the bottom right on Instagram only (Instagram draws its own counter at the top right; TikTok shows its own progress). The mascot appears only on the last slide.
 - Cover: title and subjects in the central 1080×1440 band (from y 240 to y 1680, `gridCrop`), the one that stays visible in the profile grid.
 
 ## Logo

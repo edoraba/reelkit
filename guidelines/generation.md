@@ -142,6 +142,28 @@ Written before the cut-paper direction: Phase 4 designs the covers on brand.md a
 - Open: the first draft made the cover the reel's first frame, but the hook now moves on frame 0 (D-038), so the cover is probably its own image.
 - It must stay readable when reduced to a grid thumbnail.
 
+## Carousels (D-048)
+
+A carousel is a different way to post, now and then between reels (strategy.md). It is written as `carousel.json` next to `post.json` (`format: "carousel"`), rendered with `pnpm pipeline carousel <id>` into Instagram (1080x1350) and TikTok (1080x1920) slides, then `pnpm pipeline check` and `ready` as for reels. Every slide is a poster in the Manifesto direction: one giant word or number cut from stacked paper, very little text around it.
+
+- **Arc**: a cover with a question or a stake from the viewer's week ("Autofattura: sì o no?"); slide 2 stops the scroll on its own (Instagram may show the carousel again from slide 2 to someone who scrolled past); one idea per slide, examples or verdicts; the last slide is the `cta` (the template prints "refattura.it" and a save or send line).
+- **Length**: 6 to 10 slides (the schema takes 4 to 10). About 30 words per slide at most.
+- **Giant words**: short, at most about 6 characters ("SÌ", "NO?", "TD17", "22%"). The schema stops more than 8; the check refuses a word too wide for its slot (`big-too-long`), so pick a shorter one.
+- **Titles**: at most about 40 characters; the check counts the lines each template has room for (`title-lines`), with the same line breaks the slide draws.
+- **Palettes**: never the same palette on two slides in a row (error); dark and light alternated (warning). A cover with two giant words needs a palette with two color sets: every one but Azzurro.
+- **No rubric label** on any slide (D-047); the rubric is in `post.json` and in the caption.
+- Every statement with its source in `post.json`, as for reels; the caption rules of "Post text" apply.
+
+| `kind`   | Fields                                                          | When                                             |
+| -------- | --------------------------------------------------------------- | ------------------------------------------------ |
+| `cover`  | `lead`, `big` (one word, or two set against each other), `sub`  | First slide only                                 |
+| `word`   | `overline?`, `title`, `highlight?`, `big`, `body?`, `stamp?`    | A verdict, a code, an amount: one giant word     |
+| `points` | `title`, `highlight?`, `points` (2 or 3), `object?` (magnifier) | Steps or checks, with the magnifier and its word |
+| `tags`   | `title`, `highlight?`, `tags` (2 or 3 names), `body?`, `stamp?` | Names that share a verdict (suppliers)           |
+| `cta`    | `title`, `highlight?`, `save?`                                  | Last slide only                                  |
+
+`stamp` is `{ "word": "SÌ", "tone": "ok" }` (green) or `"no"` (red), as on the reels' stamps.
+
 ## Post text
 
 - Caption: hook in the first line, at most 3 short paragraphs, closing question.
