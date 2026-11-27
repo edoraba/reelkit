@@ -62,6 +62,15 @@ Models repeat a few phrasings far more often than people do, and readers notice 
 - **Vary the sentence length.** All sentences of the same length read as generated.
 - Rewriting with a model "from scratch" brings the same habits back: fix the flagged sentences one by one, keeping facts, numbers and sources identical.
 
+## Language for everyone (Edoardo, 2026-11-27)
+
+Instagram and TikTok are seen by freelancers and small businesses who never studied VAT: they know the word "autofattura", not the codes and terms of the Agenzia delle Entrate. Every text (voice, screen, cards, covers, captions) uses the words they use; a technical word stays only when nobody can do without it, and then it is said what it is.
+
+- **Autofattura first, the code after.** A TD code is never the subject of a hook, a cover or a giant word on its own: say "autofattura" and then, if the code matters, "il codice TD17" ("Paghi un software tedesco. Che codice metti nell'autofattura?", not "Software tedesco. TD17 o TD18?"). Inside a reel or a carousel that already said "autofattura", the code alone is fine.
+- **Plain words** for the jargon of the forms, as `pipeline check` suggests (`jargon` warning): "aggiungi tu l'IVA" or "fai l'autofattura" for integrare; nothing or "l'IVA la paghi tu" for reverse charge; "all'Agenzia delle Entrate" for allo SdI; "merce" for beni; "importo" for imponibile; "recuperare" for detrarre; "azienda estera senza sede in Italia" for non stabilito; "fornitore" and "tu" for cedente, prestatore, cessionario, committente.
+- **Shorter beats the exact term**, as long as the statement stays true: when the plain word would change the rule (a date, a condition), keep the precise word and explain it in a few words, or leave the detail to the caption and the source.
+- `pipeline check` warns `td-code-alone` when a hook, a cover title, a carousel's first slide or the caption's first line has a TD code without "autofattura".
+
 ## Tax accuracy
 
 - Every regulatory statement must be correct and up to date at the publication date.

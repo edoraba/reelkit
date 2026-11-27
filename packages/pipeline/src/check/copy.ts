@@ -93,3 +93,47 @@ export function checkSources(post: Post, r: Report): void {
     }
   }
 }
+
+/** Jargon of the forms and the plain words to say instead (generation.md, "Language for everyone"). */
+const JARGON: ReadonlyArray<{ re: RegExp; say: string }> = [
+  {
+    re: /\bintegr(?:a|o|i|ano|are|ata|ate|azione|azioni|ando)\b/i,
+    say: '"aggiungi tu l\'IVA" or "fai l\'autofattura"',
+  },
+  { re: /\breverse charge\b|\binversione contabile\b/i, say: 'nothing, or "l\'IVA la paghi tu"' },
+  { re: /\bSdI\b/, say: '"all\'Agenzia delle Entrate"' },
+  { re: /\bbeni\b/i, say: '"merce"' },
+  { re: /\bimponibile\b/i, say: '"importo"' },
+  { re: /\bdetra(?:e|rre|rla|zione|ibile)\b/i, say: '"recuperare"' },
+  {
+    re: /\bstabilit[oa] in Italia\b|\bstabile organizzazione\b/i,
+    say: '"azienda estera senza sede in Italia"',
+  },
+  { re: /\b(?:cedente|cessionario|prestatore|committente)\b/i, say: '"fornitore" or "tu"' },
+  { re: /\besterometro\b/i, say: '"autofattura" (the esterometro is gone since 2022)' },
+];
+
+/** Texts people meet first: a TD code there must come with the word autofattura. */
+const LEADS = /^(?:beat b01|cover|slide s1|caption 1)$/;
+
+/**
+ * Language for everyone (Edoardo, 2026-11-27): warnings for the jargon of the forms, and for a
+ * TD code without "autofattura" where people meet the post first (hook, cover, first slide,
+ * caption's first line).
+ */
+export function checkPlainLanguage(blocks: readonly StyleBlock[], r: Report): void {
+  for (const b of blocks) {
+    const beat = /^(?:beat|slide) (\S+)/.exec(b.where)?.[1];
+    for (const j of JARGON) {
+      const hit = j.re.exec(b.text)?.[0];
+      if (hit) r.warn('jargon', `${b.where}: "${hit}" is a word of the forms, say ${j.say}`, beat);
+    }
+    if (LEADS.test(b.where) && /\bTD ?1[6-9]\b/.test(b.text) && !/autofattur/i.test(b.text)) {
+      r.warn(
+        'td-code-alone',
+        `${b.where}: "${b.text}" names a TD code without "autofattura": say what it is first`,
+        beat,
+      );
+    }
+  }
+}

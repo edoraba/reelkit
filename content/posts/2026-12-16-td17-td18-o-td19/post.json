@@ -5,8 +5,8 @@
   "format": "carousel",
   "goal": "inform",
   "rubric": "TD in 30 secondi",
-  "title": "TD17, TD18 o TD19: quale codice per la fattura estera",
-  "caption": "Il codice dell'autofattura dipende da cosa compri e da dove si trova la merce.\n\nPer i servizi usi il TD17, che il fornitore sia nell'UE o fuori. La merce spedita da un Paese UE va con il TD18. Se invece è già in Italia e chi la vende è estero, tocca al TD19.\n\nLe guide ai tre codici sono su refattura.it. Qual è la fattura estera che ti fa dubitare di più?",
+  "title": "Che codice mettere nell'autofattura di una fattura estera",
+  "caption": "Quando fai l'autofattura di una fattura estera, il codice dipende da cosa compri.\n\nPer i servizi usi il TD17, che il fornitore sia nell'UE o fuori. La merce spedita da un Paese UE va con il TD18. Se invece è già in Italia e la vende un'azienda estera, tocca al TD19.\n\nLe guide ai tre codici sono su refattura.it. Qual è la fattura estera che ti fa dubitare di più?",
   "hashtags": ["#autofattura", "#TD17", "#TD18", "#reversecharge", "#partitaiva"],
   "firstComment": "Fonte: Agenzia delle Entrate, guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10, paragrafi TD17, TD18 e TD19.",
   "sources": [

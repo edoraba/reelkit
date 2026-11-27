@@ -23,21 +23,17 @@
       "kind": "word",
       "palette": "blu",
       "title": "Meta Ads",
-      "big": "TD17",
-      "body": "Arriva senza IVA e la integri tu con il TD17.",
-      "stamp": {
-        "word": "SÌ",
-        "tone": "ok"
-      }
+      "big": "SÌ",
+      "body": "Arriva senza IVA, quindi l'autofattura la fai tu (codice TD17)."
     },
     {
       "kind": "tags",
       "palette": "lavanda",
       "title": "Anche loro",
       "tags": ["OpenAI", "Figma"],
-      "body": "Niente IVA italiana in fattura: TD17.",
+      "body": "Senza IVA italiana serve l'autofattura.",
       "stamp": {
-        "word": "SÌ · TD17",
+        "word": "SÌ",
         "tone": "ok"
       }
     },

@@ -21,6 +21,7 @@ import {
   checkCaption,
   checkEmDash,
   checkSources,
+  checkPlainLanguage,
   checkStyle,
   checkSuppliers,
   type Report,
@@ -158,6 +159,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
     { where: 'title', text: post.title },
   ];
   checkStyle(blocks, r);
+  checkPlainLanguage(blocks, r);
   checkSuppliers(
     [
       ...blocks.filter((b) => b.where.startsWith('slide')).map((b) => b.text),

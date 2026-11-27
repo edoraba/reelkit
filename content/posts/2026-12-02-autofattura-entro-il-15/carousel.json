@@ -6,7 +6,7 @@
       "palette": "ghiaccio",
       "lead": "Autofattura:",
       "big": "15",
-      "sub": "invio entro il 15 del mese dopo quello di ricezione"
+      "sub": "va inviata entro il 15 del mese dopo"
     },
     {
       "kind": "word",
@@ -14,7 +14,7 @@
       "title": "Fattura ricevuta il 28 marzo",
       "highlight": "28 marzo",
       "big": "15/4",
-      "body": "Esempio: il TD17 va allo SdI entro il 15 aprile. Conta il mese in cui la ricevi."
+      "body": "Esempio: l'autofattura va inviata entro il 15 aprile. Conta il mese in cui la ricevi."
     },
     {
       "kind": "points",
@@ -33,14 +33,14 @@
       "title": "Invio in ritardo o mancato",
       "highlight": "ritardo",
       "big": "2€",
-      "body": "Per ogni documento, fino a 400 euro al mese. Se invii entro 15 giorni, si dimezza."
+      "body": "Per ogni autofattura, fino a 400 euro al mese. Se la invii entro 15 giorni, si dimezza."
     },
     {
       "kind": "word",
       "palette": "lavanda",
-      "title": "Testo unico IVA dal 2027",
+      "title": "Nuova legge IVA dal 2027",
       "big": "2027",
-      "body": "La scadenza resta il 15 del mese dopo e i codici restano TD17, TD18 e TD19."
+      "body": "La scadenza resta il 15 del mese dopo e i codici delle autofatture non cambiano."
     },
     {
       "kind": "cta",

@@ -5,8 +5,8 @@
       "kind": "cover",
       "palette": "viola",
       "lead": "Sei forfettario?",
-      "big": "TD17",
-      "sub": "La fattura estera senza IVA la integri anche tu"
+      "big": "IVA",
+      "sub": "Anche tu fai l'autofattura sulle fatture estere"
     },
     {
       "kind": "word",
@@ -14,21 +14,21 @@
       "title": "Software e pubblicità",
       "highlight": "pubblicità",
       "big": "22%",
-      "body": "Se te li vende un fornitore estero, integri la fattura con l'IVA e la versi con l'F24."
+      "body": "Se li compri all'estero, aggiungi l'IVA con l'autofattura e la paghi con l'F24."
     },
     {
       "kind": "word",
       "palette": "notte",
-      "title": "IVA che puoi detrarre",
-      "highlight": "detrarre",
+      "title": "IVA che recuperi",
+      "highlight": "recuperi",
       "big": "0%",
-      "body": "Nel forfettario l'IVA sugli acquisti non si detrae, così quella che versi è un costo."
+      "body": "Nel forfettario l'IVA sugli acquisti non si recupera, quindi quella che paghi è un costo."
     },
     {
       "kind": "word",
       "palette": "azzurro",
-      "title": "Il TD17 va allo SdI",
-      "highlight": "SdI",
+      "title": "L'autofattura va inviata",
+      "highlight": "inviata",
       "big": "15",
       "body": "Entro il 15 del mese dopo quello in cui ricevi la fattura, come per tutti."
     },
@@ -37,9 +37,9 @@
       "palette": "blu",
       "title": "Ogni mese",
       "tags": ["Meta Ads", "OpenAI", "Figma"],
-      "body": "Se arrivano senza IVA, le integri con il TD17.",
+      "body": "Se arrivano senza IVA, fai l'autofattura.",
       "stamp": {
-        "word": "SÌ · TD17",
+        "word": "SÌ",
         "tone": "ok"
       }
     },

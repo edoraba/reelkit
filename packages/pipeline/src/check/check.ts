@@ -29,6 +29,7 @@ import {
   checkCaption,
   checkEmDash,
   checkSources,
+  checkPlainLanguage,
   checkStyle,
   checkSuppliers,
   COPY_RULES,
@@ -153,6 +154,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
     ),
   ];
   checkStyle(blocks, r);
+  checkPlainLanguage(blocks, r);
   const hookWords = wordsOf(beats[0]!.say).length;
   if (hookWords > RULES.maxHookWords) {
     error(

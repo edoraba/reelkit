@@ -6,7 +6,7 @@
   "goal": "inform",
   "rubric": "Scadenzario",
   "title": "Autofattura entro il 15 del mese dopo",
-  "caption": "TD17, TD18 e TD19 vanno allo SdI entro il 15 del mese dopo quello in cui ricevi la fattura.\n\nNel campo Data metti il giorno in cui l'hai ricevuta, se il fornitore è nell'UE; per l'autofattura extra UE va la data dell'operazione. Chi invia in ritardo paga 2 euro a documento, fino a 400 euro al mese, la metà se rimedia entro 15 giorni.\n\nDal 2027 arriva il Testo unico IVA e la scadenza resta il 15. Tu come tieni il conto delle fatture estere del mese?",
+  "caption": "Le autofatture delle fatture estere vanno inviate entro il 15 del mese dopo quello in cui le ricevi.\n\nNel campo Data metti il giorno in cui hai ricevuto la fattura, se il fornitore è nell'UE; per un fornitore extra UE va il giorno dell'operazione. Se la invii in ritardo paghi 2 euro per autofattura, fino a 400 euro al mese, la metà se rimedi entro 15 giorni.\n\nDal 2027 cambia la legge IVA e la scadenza resta il 15. Tu come tieni il conto delle fatture estere del mese?",
   "hashtags": ["#autofattura", "#scadenzefiscali", "#TD17", "#partitaiva", "#fatturaelettronica"],
   "firstComment": "Fonti: D.Lgs. 127/2015, art. 1, comma 3-bis. Agenzia delle Entrate, circolare 26/E del 13 luglio 2022. Guida alla compilazione delle fatture elettroniche v1.10. D.Lgs. 471/1997, art. 11, comma 2-quater. D.Lgs. 10/2026 (Testo unico IVA), artt. 77 e 171.",
   "sources": [
