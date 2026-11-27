@@ -19,6 +19,7 @@ import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
 import { cutVoice, MAX_TEMPO, shiftByCuts, tightenCuts } from '../audio/tighten';
 import { closeInPauses, rhubarb } from '../lipsync/lipsync';
 import { planMascot } from '../mascot/plan';
+import { writeJson } from '../json';
 import { contentDir, rel, repoRoot } from '../paths';
 import type { WhisperModelName } from '../tools/registry';
 import { speechMap, spokenText, type SpeechUnit } from '../tts/pronounce';
@@ -84,7 +85,7 @@ export function setStatus(
 ): void {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));
-  writeFileSync(p.post, JSON.stringify({ ...post, status }, null, 2) + '\n');
+  writeJson(p.post, { ...post, status });
 }
 
 /** Screen units of every beat, tagged with the beat id, in reading order. */
@@ -328,7 +329,7 @@ export function mascotPost(id: string): MascotPlan {
   if (problems.length > 0) {
     throw new Error(`mascot plan of ${id}:\n  ${problems.join('\n  ')}`);
   }
-  writeFileSync(postPaths(id).mascot, JSON.stringify(plan, null, 2) + '\n');
+  writeJson(postPaths(id).mascot, plan);
   return plan;
 }
 
@@ -359,7 +360,7 @@ export function soundPost(id: string): SoundPlan {
     voiceLufs,
     ...planSound(timeline, reelMs(timeline), voiceLufs),
   };
-  writeFileSync(p.sound, JSON.stringify(plan, null, 2) + '\n');
+  writeJson(p.sound, plan);
   return plan;
 }
 

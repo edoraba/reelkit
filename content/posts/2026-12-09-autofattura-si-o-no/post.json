@@ -7,13 +7,7 @@
   "rubric": "Errori da evitare",
   "title": "Autofattura sì o no, fornitore per fornitore",
   "caption": "Prima di fare l'autofattura, guarda chi ti fattura e se c'è l'IVA italiana.\n\nMeta Ads, OpenAI e Figma arrivano senza IVA italiana, che integri tu con il TD17. AWS, Google Workspace e Microsoft 365 la mettono già in fattura, quindi l'autofattura non serve.\n\nLe guide per ogni fornitore sono su refattura.it. Quale fornitore estero paghi ogni mese?",
-  "hashtags": [
-    "#autofattura",
-    "#partitaiva",
-    "#IVA",
-    "#TD17",
-    "#fatturaelettronica"
-  ],
+  "hashtags": ["#autofattura", "#partitaiva", "#IVA", "#TD17", "#fatturaelettronica"],
   "firstComment": "Fonti: Meta, Imposte sul posizionamento delle inserzioni. AWS, Tax Help European Union. Google Workspace, IVA in Italia. Microsoft Learn, informazioni di fatturazione per l'Italia. Figma Help Center, VAT and tax. OpenAI, condizioni d'uso per lo Spazio economico europeo. Agenzia delle Entrate, guida alle fatture elettroniche v1.10, paragrafo TD17. Le guide per fornitore sono su refattura.it.",
   "sources": [
     {

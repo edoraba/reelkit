@@ -5,10 +5,7 @@
       "kind": "cover",
       "palette": "notte",
       "lead": "Autofattura:",
-      "big": [
-        "SÌ",
-        "NO?"
-      ],
+      "big": ["SÌ", "NO?"],
       "sub": "6 fornitori che paghi ogni mese"
     },
     {
@@ -16,10 +13,7 @@
       "palette": "ghiaccio",
       "title": "Prima guarda la fattura",
       "highlight": "fattura",
-      "points": [
-        "Chi te la manda",
-        "Se c'è l'IVA italiana"
-      ],
+      "points": ["Chi te la manda", "Se c'è l'IVA italiana"],
       "object": {
         "kind": "magnifier",
         "text": "IVA?"
@@ -41,10 +35,7 @@
       "kind": "tags",
       "palette": "lavanda",
       "title": "Anche loro",
-      "tags": [
-        "OpenAI",
-        "Figma"
-      ],
+      "tags": ["OpenAI", "Figma"],
       "body": "Niente IVA italiana in fattura: TD17.",
       "stamp": {
         "word": "SÌ · TD17",
