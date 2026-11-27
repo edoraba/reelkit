@@ -23,6 +23,7 @@
     "render:moodboards": "pnpm --filter @reelkit/video render:moodboards",
     "render:cutouts": "pnpm --filter @reelkit/video render:cutouts",
     "brand:contrast": "tsx packages/brand/scripts/contrast.ts",
+    "brand:glyphs": "tsx packages/brand/scripts/glyph-widths.ts",
     "lfs:usage": "tsx scripts/lfs-usage.ts",
     "guard": "tsx scripts/guard.ts",
     "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
