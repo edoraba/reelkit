@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carousel lab</title>
+    <!--
+  Carousel lab viewer: the four design directions of packages/video/src/lab/carousels as
+  Instagram posts you can swipe, the slides in a row and the covers in the 3:4 profile grid.
+  `pnpm render:carousels` renders the slides and copies this page next to them.
+-->
+    <style>
+      :root {
+        --bg: #f3f4f7;
+        --card: #ffffff;
+        --ink: #17181a;
+        --muted: #6b6f78;
+        --rule: #e3e5ea;
+        --accent: #0052ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      header.top {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 24px 8px;
+      }
+      h1 {
+        font-size: 34px;
+        line-height: 1.1;
+        margin: 0 0 8px;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 720px;
+        margin: 0;
+      }
+      nav.jump {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      nav.jump a {
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-weight: 600;
+      }
+      nav.jump a span {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .grid-wrap {
+        max-width: 1280px;
+        margin: 32px auto 0;
+        padding: 0 24px;
+      }
+      .grid-wrap h2,
+      section h2 {
+        font-size: 22px;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+      }
+      .grid-note {
+        color: var(--muted);
+        margin: 0 0 14px;
+        font-size: 14px;
+      }
+      .profile {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+        background: var(--card);
+        padding: 3px;
+        border-radius: 14px;
+        border: 1px solid var(--rule);
+        max-width: 760px;
+      }
+      .profile a {
+        display: block;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        position: relative;
+      }
+      .profile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .profile .label {
+        position: absolute;
+        left: 6px;
+        bottom: 6px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+
+      section {
+        max-width: 1280px;
+        margin: 48px auto;
+        padding: 32px 24px;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 24px;
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        section {
+          grid-template-columns: 1fr;
+          margin: 24px 16px;
+          padding: 20px 16px;
+        }
+        .profile {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Phone with an Instagram post. */
+      .phone {
+        width: 100%;
+        max-width: 400px;
+        background: #fff;
+        border-radius: 36px;
+        border: 10px solid #111;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      }
+      .post-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .user {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .user small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .media {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        background: #000;
+      }
+      .track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        height: 100%;
+        scrollbar-width: none;
+        cursor: grab;
+      }
+      .track::-webkit-scrollbar {
+        display: none;
+      }
+      .track img {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        scroll-snap-align: start;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+      .count {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        font-size: 12px;
+        padding: 2px 9px;
+        border-radius: 999px;
+      }
+      .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, 0.85);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 30px;
+        color: #111;
+      }
+      .arrow.prev {
+        left: 8px;
+      }
+      .arrow.next {
+        right: 8px;
+      }
+      .arrow[disabled] {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 14px 4px;
+      }
+      .actions svg {
+        width: 24px;
+        height: 24px;
+      }
+      .dots {
+        display: flex;
+        gap: 4px;
+        margin: 0 auto;
+      }
+      .dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c7c9ce;
+      }
+      .dots i.on {
+        background: var(--accent);
+      }
+      .caption {
+        padding: 4px 14px 18px;
+        font-size: 14px;
+      }
+      .caption b {
+        margin-right: 6px;
+      }
+
+      .about p {
+        margin: 0 0 12px;
+        max-width: 680px;
+      }
+      .about .kind {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .pros {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 18px 0 24px;
+        max-width: 720px;
+      }
+      .pros div {
+        background: var(--bg);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+      .pros h3 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .pros ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      .strip img {
+        width: 100%;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        display: block;
+      }
+      .strip img.on {
+        border-color: var(--accent);
+      }
+      .strip.seamless {
+        gap: 0;
+      }
+      .strip.seamless img {
+        border-radius: 0;
+        border-width: 0;
+        outline: 2px solid transparent;
+        outline-offset: -2px;
+      }
+      .strip.seamless img.on {
+        outline-color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Carousels: four design directions</h1>
+      <p class="lead">
+        The same six slides (Errori da evitare: autofattura sì o no, six suppliers) in the cut-paper
+        system of the reels. Swipe the posts, click a slide in the row to jump to it. Slides are
+        1080×1350 (4:5, the largest ratio Instagram's publishing API takes).
+      </p>
+      <nav class="jump" id="jump"></nav>
+    </header>
+
+    <div class="grid-wrap">
+      <h2>In the profile grid</h2>
+      <p class="grid-note">Only the first slide shows in the grid, cropped to 3:4.</p>
+      <div class="profile" id="profile"></div>
+    </div>
+
+    <main id="main"></main>
+
+    <script>
+      const SLIDES = 6;
+      const DIRECTIONS = [
+        {
+          key: 'striscia',
+          name: 'A · Striscia',
+          kind: 'Seamless panorama',
+          about:
+            'One long cut-paper strip cut into six slides. The paper colors meet on scalloped edges that cross the slide borders, and the mascot, the star, the scissor line and the sun sit across them, so every slide shows a piece of the next one.',
+          pros: [
+            'The strongest pull to swipe',
+            'Closest to the reels: scenes, motifs, mascot',
+            'Feels like one object, not six cards',
+          ],
+          cons: [
+            'Every slide is laid out on the whole panorama: more work per carousel',
+            'A slide alone looks cut, by design',
+          ],
+          seamless: true,
+        },
+        {
+          key: 'manifesto',
+          name: 'B · Manifesto',
+          kind: 'Posters with one giant word',
+          about:
+            'Every slide is a poster around one giant word or number (SÌ, NO?, TD17, 22%) cut from stacked paper in tones of the same family, with very little text. Dark and light palettes alternate slide after slide.',
+          pros: [
+            'The most graphic: reads at a glance, strong in the grid',
+            'Few words per slide, fast to write',
+            'The layered paper type is new for the brand',
+          ],
+          cons: [
+            'Needs a topic with a strong word or number on every slide',
+            'The mascot only appears at the end',
+          ],
+        },
+        {
+          key: 'scheda',
+          name: 'C · Scheda',
+          kind: 'Fixed sheet to save',
+          about:
+            'The same white sheet on Blu Refattura paper on every slide, with a header, page number and binder tabs on the right edge (the current page sticks out in white). The last slide is the summary table people save.',
+          pros: [
+            'The most useful: a reference people save and send to their accountant',
+            'A fixed template: every carousel is fast to make and consistent',
+            'Fits rubrics like Scadenzario',
+          ],
+          cons: [
+            'The calmest: less cut-paper play',
+            'The blue frame is the same on every carousel, the grid tile varies only in the title',
+          ],
+        },
+        {
+          key: 'storia',
+          name: 'D · Storia',
+          kind: 'The mascot tells it',
+          about:
+            'A comic: every slide is a cut-paper scene of the reels with the mascot big at the bottom, a paper speech bubble and the invoice it is dealing with. The mascot thinks, inspects with the magnifier, stamps, points and shrugs.',
+          pros: [
+            'The warmest: the character people know from the reels',
+            'Perfect for Storie di fatture',
+            'Bubbles keep the text short',
+          ],
+          cons: [
+            'The mascot takes a third of every slide: less room for content',
+            'Close to a reel frame: less of a change in the feed',
+          ],
+        },
+      ];
+
+      const src = (d, i) => `${d.key}/element-${i}.png`;
+
+      const jump = document.getElementById('jump');
+      const profile = document.getElementById('profile');
+      const main = document.getElementById('main');
+
+      for (const d of DIRECTIONS) {
+        jump.insertAdjacentHTML(
+          'beforeend',
+          `<a href="#${d.key}">${d.name} <span>${d.kind}</span></a>`,
+        );
+        profile.insertAdjacentHTML(
+          'beforeend',
+          `<a href="#${d.key}"><img src="${src(d, 0)}" alt=""><span class="label">${d.name}</span></a>`,
+        );
+
+        const imgs = Array.from(
+          { length: SLIDES },
+          (_, i) => `<img src="${src(d, i)}" alt="slide ${i + 1}" draggable="false">`,
+        ).join('');
+        const thumbs = Array.from(
+          { length: SLIDES },
+          (_, i) => `<img src="${src(d, i)}" data-i="${i}" alt="">`,
+        ).join('');
+        const dots = Array.from({ length: SLIDES }, () => '<i></i>').join('');
+        main.insertAdjacentHTML(
+          'beforeend',
+          `
+    <section id="${d.key}">
+      <div class="phone">
+        <div class="post-head"><div class="avatar">R</div><div class="user">refattura</div></div>
+        <div class="media">
+          <div class="track">${imgs}</div>
+          <span class="count">1/${SLIDES}</span>
+          <button class="arrow prev" aria-label="Previous">‹</button>
+          <button class="arrow next" aria-label="Next">›</button>
+        </div>
+        <div class="actions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M22 3 11 14M22 3l-7 18-4-7-7-4 18-7z"/></svg>
+          <div class="dots">${dots}</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z"/></svg>
+        </div>
+        <div class="caption"><b>refattura</b>Prima di fare l'autofattura, guarda chi ti fattura e se c'è l'IVA italiana.</div>
+      </div>
+      <div class="about">
+        <div class="kind">${d.kind}</div>
+        <h2>${d.name}</h2>
+        <p>${d.about}</p>
+        <div class="pros">
+          <div><h3>Strengths</h3><ul>${d.pros.map((p) => `<li>${p}</li>`).join('')}</ul></div>
+          <div><h3>Watch out</h3><ul>${d.cons.map((p) => `<li>${p}</li>`).join('')}</ul></div>
+        </div>
+        <div class="strip ${d.seamless ? 'seamless' : ''}">${thumbs}</div>
+      </div>
+    </section>`,
+        );
+
+        const sec = document.getElementById(d.key);
+        const track = sec.querySelector('.track');
+        const count = sec.querySelector('.count');
+        const dotEls = [...sec.querySelectorAll('.dots i')];
+        const thumbEls = [...sec.querySelectorAll('.strip img')];
+        const prev = sec.querySelector('.prev');
+        const next = sec.querySelector('.next');
+        const index = () => Math.round(track.scrollLeft / track.clientWidth);
+        const go = (i) =>
+          track.scrollTo({
+            left: Math.max(0, Math.min(SLIDES - 1, i)) * track.clientWidth,
+            behavior: 'smooth',
+          });
+        const update = () => {
+          const i = index();
+          count.textContent = `${i + 1}/${SLIDES}`;
+          dotEls.forEach((el, k) => el.classList.toggle('on', k === i));
+          thumbEls.forEach((el, k) => el.classList.toggle('on', k === i));
+          prev.disabled = i === 0;
+          next.disabled = i === SLIDES - 1;
+        };
+        track.addEventListener('scroll', update, { passive: true });
+        prev.addEventListener('click', () => go(index() - 1));
+        next.addEventListener('click', () => go(index() + 1));
+        thumbEls.forEach((el) => el.addEventListener('click', () => go(Number(el.dataset.i))));
+        // Drag with the mouse, like a swipe.
+        let startX = 0,
+          startLeft = 0,
+          dragging = false;
+        track.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          dragging = true;
+          startX = e.clientX;
+          startLeft = track.scrollLeft;
+          track.style.scrollSnapType = 'none';
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (dragging) track.scrollLeft = startLeft - (e.clientX - startX);
+        });
+        window.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          const dx = e.clientX - startX;
+          const target =
+            Math.round(startLeft / track.clientWidth) + (dx < -40 ? 1 : dx > 40 ? -1 : 0);
+          track.style.scrollSnapType = '';
+          go(target);
+        });
+        update();
+      }
+    </script>
+  </body>
+</html>

@@ -40,6 +40,7 @@ import { scenesLabProps } from './lab/ScenesLab';
 import { Proposal, PROPOSALS } from './lab/Proposals';
 import { StyleLab, STYLE_SHEETS, styleSheetHeight } from './lab/StyleLab';
 import { StyleMotionLab, STYLE_MOTION_DURATION } from './lab/StyleMotionLab';
+import { CarouselLab, CAROUSEL_DIRECTIONS, CAROUSEL_LAB } from './lab/carousels/CarouselLab';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -252,5 +253,17 @@ export const RemotionRoot: React.FC = () => (
       width={MOODBOARD_OVERVIEW.width}
       height={MOODBOARD_OVERVIEW.height}
     />
+    {CAROUSEL_DIRECTIONS.map((direction) => (
+      <Composition
+        key={direction}
+        id={`Carousel-${direction}`}
+        component={CarouselLab}
+        durationInFrames={CAROUSEL_LAB.slides}
+        fps={30}
+        width={CAROUSEL_LAB.width}
+        height={CAROUSEL_LAB.height}
+        defaultProps={{ direction }}
+      />
+    ))}
   </>
 );
