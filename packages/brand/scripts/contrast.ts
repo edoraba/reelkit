@@ -6,8 +6,10 @@
 import { clampChroma, formatHex, parse, wcagContrast } from 'culori';
 import {
   backgrounds,
+  paper,
   contrast,
   cutoutPalettes,
+  layerColors,
   refattura,
   social,
   sceneLayouts,
@@ -99,5 +101,30 @@ console.log('\nCut-paper palettes');
 console.table(paletteRows);
 if (paletteFailures > 0) {
   console.error(`\n${paletteFailures} palette pair(s) below the minimum`);
+  process.exit(1);
+}
+
+// ------------------------------------------------------- giant word of the carousels (D-048)
+const name = (c: string | undefined) =>
+  c ? (Object.entries(paper).find(([, v]) => v === c)?.[0] ?? hex(c)) : '-';
+const stack = (set: string[] | null) => (set ? set.map(name).join(' / ') : 'none');
+let layerFailures = 0;
+const layerRows: Record<string, Record<string, string>> = {};
+for (const p of cutoutPalettes as readonly CutoutPalette[]) {
+  const three = layerColors(p, 3);
+  const two = layerColors(p, 2);
+  const first = three ?? two;
+  const second = first ? (layerColors(p, 3, [first[0]!]) ?? layerColors(p, 2, [first[0]!])) : null;
+  if (!two) layerFailures++;
+  layerRows[p.name] = {
+    '3 layers': stack(three),
+    '2 layers': two ? stack(two) : 'none FAIL',
+    'cover pair, second word': stack(second),
+  };
+}
+console.log('\nGiant word layers (front / middle / back)');
+console.table(layerRows);
+if (layerFailures > 0) {
+  console.error(`\n${layerFailures} palette(s) without a 2-layer giant word`);
   process.exit(1);
 }
