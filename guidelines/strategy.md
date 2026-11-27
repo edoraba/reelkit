@@ -50,4 +50,4 @@ Proposed typical week:
 - Every block of 3 consecutive posts has three different dominant palettes.
 - Every grid row has at least one light cover (Azzurro, Ghiaccio, Lavanda) and one dark cover (Blu, Notte, Viola).
 - Two neighboring covers (also vertically in the 3-column grid) do not share the same dominant palette.
-- Check with the `GridPreview` preview (Phase 4) before approving.
+- Check with `pnpm pipeline grid` (D-051) before approving: the posts newest first in the 3:4 tiles of the grid, with the rules above checked on the sequence of posts (every new post shifts the rows by one): a palette twice in three consecutive posts, three light or three dark in a row, the same palette three posts apart.

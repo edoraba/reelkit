@@ -131,16 +131,23 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 - a single music loop per reel (seeded on its own, so it stays the same when the events change), 7 LU under the reel's voice before ducking, so about 7 LU under it in the pauses and about 13 LU under it while the voice speaks (ducking of about 6 dB), with fade in and fade out;
 - integrated loudness of the mix -14 LUFS (±1), true peak -1.5 dBTP, with one linear gain for the whole reel (two-pass loudnorm), so the balance above is kept; a lookahead limiter at -2.5 dB after it catches the transients AAC lifts (two of the first rubric reels came out at -0.6 and -0.8 dBTP without it).
 
-## Cover (Phase 4, draft)
+## Cover (D-051)
 
-Written before the cut-paper direction: Phase 4 designs the covers on brand.md and turns this list into rules.
+Every reel has a cover in the Scena direction (Edoardo, 2026-11-27, from a lab of three): the hook palette, a short title with its highlighted part on the cut-paper label, the reel's own scene card large and slightly turned, the mascot pointing at it, an optional rubber stamp. It is the image of the profile grid and of the Reels tab on Instagram; it is written in `post.json` and rendered with `pnpm pipeline cover <id>` after `render`.
 
-- No rubric label (D-047).
-- Title of at most 6 words, one highlighted word.
-- A scene card or a cut-paper illustration in the center, mascot in a corner with pose and expression consistent with the topic.
-- Everything inside the central band that survives the grid crop.
-- Open: the first draft made the cover the reel's first frame, but the hook now moves on frame 0 (D-038), so the cover is probably its own image.
-- It must stay readable when reduced to a grid thumbnail.
+```json
+"cover": { "title": "Meta Ads senza IVA?", "highlight": "senza IVA", "stamp": { "word": "TD17", "tone": "ok" } }
+```
+
+- **Title**: at most 6 words (error) and about 30 characters (warning), at most 3 lines on the cover (error); the stake of the reel, true for it, often the hook shortened. The copy rules of this file apply (no hype, no verdict closer, no colon punchline, no em dash).
+- **Highlight**: one part of the title, on the label (D-028).
+- **Card**: always one of the reel's own scenes, the first beat's by default; `"beat": "b03"` picks another when the hook's card does not read as a cover. Never the product scene. A cover cannot show a supplier, amount or code the reel does not.
+- **Stamp** (optional): at most 8 characters, `ok` green or `no` red, as on the carousels.
+- **Mascot** (optional): `pose` and `eyes`, default `point` and `open`.
+- No rubric label (D-047), no small line above the title (D-050).
+- Everything that carries meaning inside y 240 to 1680, the 3:4 tile of the profile grid; it must read as a tile about 130 px wide on a phone.
+- **TikTok**: its API takes only a frame of the video as cover, so a reel's TikTok cover is a frame of its hook, late in the hook, when label, card and motifs have settled. `pipeline cover` prints it ("drag the cover to 1.5 s") and records it in `out/cover.json` (`tiktokCoverMs`, the `video_cover_timestamp_ms` of Phase 6). The video is never changed for the cover.
+- `pipeline check` refuses a reel without a `cover` block or with a title, highlight or card that breaks these rules, and warns when `out/cover.jpg` is older than its inputs (the cover block, `script.json`, `words.json`, `mascot.json`); `pipeline ready` needs a fresh cover.
 
 ## Carousels (D-048)
 
