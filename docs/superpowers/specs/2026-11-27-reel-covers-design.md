@@ -1,6 +1,6 @@
 # Reel covers in the Scena direction: design
 
-Date: 2026-11-27. Status: draft, to be approved by Edoardo. Part of Phase 4 (covers and carousels): the reel covers and the profile grid preview, the two pieces still open after the carousels (D-049, D-050).
+Date: 2026-11-27. Status: approved by Edoardo on 2026-11-27 ("Approvo"); plan `docs/superpowers/plans/2026-11-27-reel-covers.md`. Part of Phase 4 (covers and carousels): the reel covers and the profile grid preview, the two pieces still open after the carousels (D-049, D-050).
 
 ## Intent
 
