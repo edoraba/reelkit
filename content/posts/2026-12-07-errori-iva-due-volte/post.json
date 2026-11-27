@@ -30,5 +30,13 @@
       "url": "https://refattura.it/blog/5-errori-comuni-autofattura",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "L'IVA pagata due volte",
+    "highlight": "due volte",
+    "stamp": {
+      "word": "NO",
+      "tone": "no"
+    }
+  }
 }

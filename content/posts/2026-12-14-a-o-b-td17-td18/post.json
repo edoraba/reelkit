@@ -20,5 +20,16 @@
       "url": "https://refattura.it/blog/td17-td18-td19-differenze",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "Software tedesco, che codice?",
+    "highlight": "codice",
+    "stamp": {
+      "word": "A o B?",
+      "tone": "ok"
+    },
+    "mascot": {
+      "pose": "think"
+    }
+  }
 }

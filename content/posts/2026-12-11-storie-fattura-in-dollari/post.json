@@ -25,5 +25,9 @@
       "url": "https://refattura.it/docs/cambi-valuta",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "Figma in dollari, che cambio?",
+    "highlight": "cambio"
+  }
 }

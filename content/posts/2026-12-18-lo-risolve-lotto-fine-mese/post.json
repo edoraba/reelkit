@@ -30,5 +30,13 @@
       "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "5 fatture estere a fine mese",
+    "highlight": "fine mese",
+    "stamp": {
+      "word": "5 PDF",
+      "tone": "ok"
+    }
+  }
 }
