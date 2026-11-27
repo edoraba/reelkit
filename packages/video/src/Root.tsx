@@ -45,6 +45,7 @@ import { carouselDefaults, CarouselComposition } from './compositions/carousel/C
 import { CoverLab, COVER_DIRECTIONS, COVER_LAB } from './lab/covers/CoverLab';
 import { CoverComposition } from './compositions/cover/Cover';
 import { coverSample } from './compositions/cover/sample';
+import { LinkedInBanner, LINKEDIN_BANNER } from './lab/linkedin/Banner';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -61,6 +62,12 @@ export const RemotionRoot: React.FC = () => (
         calculateMetadata={({ props }) => ({ durationInFrames: props.carousel.slides.length })}
       />
     ))}
+    <Still
+      id="LinkedInBanner"
+      component={LinkedInBanner}
+      width={LINKEDIN_BANNER.width}
+      height={LINKEDIN_BANNER.height}
+    />
     <Still
       id="Cover"
       component={CoverComposition}
