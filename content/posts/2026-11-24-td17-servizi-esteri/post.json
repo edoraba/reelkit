@@ -30,5 +30,13 @@
       "url": "https://www.facebook.com/legal/country_specific_ads_terms",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "Meta Ads senza IVA?",
+    "highlight": "senza IVA",
+    "stamp": {
+      "word": "TD17",
+      "tone": "ok"
+    }
+  }
 }

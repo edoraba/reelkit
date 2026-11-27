@@ -33,6 +33,7 @@ import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
 import { rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
+import { renderCover } from './post/cover';
 import {
   alignPost,
   lipsyncPost,
@@ -275,6 +276,10 @@ async function main(): Promise<void> {
       renderPost(id, { scale: values.scale ? Number(values.scale) : undefined });
       return;
     }
+    case 'cover': {
+      renderCover(postIdArg(), { scale: values.scale ? Number(values.scale) : undefined });
+      return;
+    }
     case 'carousel': {
       const only = values.only;
       if (only !== undefined && only !== 'ig' && only !== 'tiktok') {
@@ -289,7 +294,7 @@ async function main(): Promise<void> {
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, carousel, check, ready, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, check, ready, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }
