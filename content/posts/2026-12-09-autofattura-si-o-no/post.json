@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-09-autofattura-si-o-no",
+  "date": "2026-12-09",
+  "status": "ready-for-review",
+  "format": "carousel",
+  "goal": "inform",
+  "rubric": "Errori da evitare",
+  "title": "Autofattura sì o no, fornitore per fornitore",
+  "caption": "Prima di fare l'autofattura, guarda chi ti fattura e se c'è l'IVA italiana.\n\nMeta Ads, OpenAI e Figma arrivano senza IVA italiana, che integri tu con il TD17. AWS, Google Workspace e Microsoft 365 la mettono già in fattura, quindi l'autofattura non serve.\n\nLe guide per ogni fornitore sono su refattura.it. Quale fornitore estero paghi ogni mese?",
+  "hashtags": [
+    "#autofattura",
+    "#partitaiva",
+    "#IVA",
+    "#TD17",
+    "#fatturaelettronica"
+  ],
+  "firstComment": "Fonti: Meta, Imposte sul posizionamento delle inserzioni. AWS, Tax Help European Union. Google Workspace, IVA in Italia. Microsoft Learn, informazioni di fatturazione per l'Italia. Figma Help Center, VAT and tax. OpenAI, condizioni d'uso per lo Spazio economico europeo. Agenzia delle Entrate, guida alle fatture elettroniche v1.10, paragrafo TD17. Le guide per fornitore sono su refattura.it.",
+  "sources": [
+    {
+      "title": "Meta Business Help Center, Taxes on Meta ads placement (Imposte sul posizionamento delle inserzioni di Meta): with Sold By Meta Platforms Ireland, a Sold To address in the EU outside Ireland and ads bought for business purposes, Meta does not add VAT and the advertiser self-assesses it",
+      "url": "https://www.facebook.com/business/help/133076073434794",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "AWS, Tax Help, European Union: AWS Europe has branches in 17 EU countries treated as local vendors for VAT; the Italy branch since 1 July 2018, charging VAT on service charges",
+      "url": "https://aws.amazon.com/tax-help/european-union/",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Google Workspace Help, Imposte nella tua regione, IVA in Italia: Google Cloud Italy Srl addebita un'IVA del 22% su Google Workspace",
+      "url": "https://support.google.com/a/answer/7437651?hl=it",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Microsoft Learn, Italy billing information: since 1 March 2024 Italian customers are billed by Microsoft Srl, transactions are no longer cross-border and 22% VAT applies",
+      "url": "https://learn.microsoft.com/it-it/microsoft-365/commerce/billing-and-payments/italy-billing-info",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Figma Help Center, VAT and tax: with a valid EU VAT number no VAT is charged on the invoice and the purchase may need to be reported through the reverse charge mechanism",
+      "url": "https://help.figma.com/hc/en-us/articles/4418838088983",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "OpenAI, Terms of Use for the EEA and Switzerland (updated 16 January 2026): the services are provided by OpenAI Ireland Ltd; no VAT statement on the page",
+      "url": "https://openai.com/policies/eu-terms-of-use/",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura supplier guides for OpenAI (invoice wording 'Tax to be paid on reverse charge basis', TD17), Figma (TD17) and Microsoft 365 and Azure (Italian VAT, no autofattura), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/autofattura/openai",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), TD17 p. 11: the prestatore is non-resident and without a stable organisation in Italy",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-25"
+    }
+  ]
+}

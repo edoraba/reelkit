@@ -29,7 +29,7 @@ export const sampleCarousel: Carousel = {
       overline: 'Meta Platforms Ireland',
       title: 'Meta Ads',
       big: 'TD17',
-      body: 'Arriva senza IVA: la integri tu con il TD17.',
+      body: 'Arriva senza IVA e la integri tu con il TD17.',
       stamp: { word: 'SÌ', tone: 'ok' },
     },
     {
