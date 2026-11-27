@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-16-td17-td18-o-td19",
+  "date": "2026-12-16",
+  "status": "ready-for-review",
+  "format": "carousel",
+  "goal": "inform",
+  "rubric": "TD in 30 secondi",
+  "title": "TD17, TD18 o TD19: quale codice per la fattura estera",
+  "caption": "Il codice dell'autofattura dipende da cosa compri e da dove si trova la merce.\n\nPer i servizi usi il TD17, che il fornitore sia nell'UE o fuori. La merce spedita da un Paese UE va con il TD18. Se invece è già in Italia e chi la vende è estero, tocca al TD19.\n\nLe guide ai tre codici sono su refattura.it. Qual è la fattura estera che ti fa dubitare di più?",
+  "hashtags": ["#autofattura", "#TD17", "#TD18", "#reversecharge", "#partitaiva"],
+  "firstComment": "Fonte: Agenzia delle Entrate, guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10, paragrafi TD17, TD18 e TD19.",
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), TD17 p. 11: services from a non-resident prestatore without a stable organisation, EU (integration) or non-EU (autofattura)",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, guide v1.10, TD18 p. 13: goods sold by a cedente resident in another EU country, integration under art. 46 c. 1 DL 331/1993",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, guide v1.10, TD19 p. 15: goods already in Italy (not imports nor intra-EU acquisitions) sold by a non-resident cedente without a stable organisation, art. 17 c. 2 DPR 633/1972",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura blog guides to TD17, TD18 and TD19 (the CTA's guides), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/blog/td17-td18-td19-differenze",
+      "checked": "2026-11-27"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-02-autofattura-entro-il-15",
+  "date": "2026-12-02",
+  "status": "ready-for-review",
+  "format": "carousel",
+  "goal": "inform",
+  "rubric": "Scadenzario",
+  "title": "Autofattura entro il 15 del mese dopo",
+  "caption": "TD17, TD18 e TD19 vanno allo SdI entro il 15 del mese dopo quello in cui ricevi la fattura.\n\nNel campo Data metti il giorno in cui l'hai ricevuta, se il fornitore è nell'UE; per l'autofattura extra UE va la data dell'operazione. Chi invia in ritardo paga 2 euro a documento, fino a 400 euro al mese, la metà se rimedia entro 15 giorni.\n\nDal 2027 arriva il Testo unico IVA e la scadenza resta il 15. Tu come tieni il conto delle fatture estere del mese?",
+  "hashtags": ["#autofattura", "#scadenzefiscali", "#TD17", "#partitaiva", "#fatturaelettronica"],
+  "firstComment": "Fonti: D.Lgs. 127/2015, art. 1, comma 3-bis. Agenzia delle Entrate, circolare 26/E del 13 luglio 2022. Guida alla compilazione delle fatture elettroniche v1.10. D.Lgs. 471/1997, art. 11, comma 2-quater. D.Lgs. 10/2026 (Testo unico IVA), artt. 77 e 171.",
+  "sources": [
+    {
+      "title": "Normattiva, D.Lgs. 127/2015 art. 1 c. 3-bis lett. b (in force 2026-11-27): purchase data sent 'entro il quindicesimo giorno del mese successivo a quello di ricevimento del documento comprovante l'operazione o di effettuazione dell'operazione'",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-05;127~art1!vig=2026-11-27",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, Circolare 26/E of 13 July 2022, answer 2.2 pp. 10-11: the term runs from the receipt of the invoice; from the operation only when the document is missing or late",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/4562953/circolare+n.+26+del+13.07.2022.pdf/1dd1ef7e-5561-a226-67f9-1848bb2d648f",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), field 2.1.1.3 Data: TD17 p. 13, TD18 p. 14, TD19 p. 17: the date of receipt of an EU supplier's invoice (or a date in that month), the date of the operation for an autofattura with a non-EU supplier",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Normattiva, D.Lgs. 471/1997 art. 11 c. 2-quater (in force 2026-11-27): 2 euro per invoice, at most 400 euro a month; halved, at most 200 euro a month, if sent within 15 days of the deadline",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art11!vig=2026-11-27",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Normattiva, D.Lgs. 173/2024 (Testo unico sanzioni) art. 102: applies from 1 January 2027; the same sanction moves to art. 36 c. 5",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-11-05;173!vig=2026-11-27",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Normattiva, D.Lgs. 10/2026 (Testo unico IVA): art. 171, applies from 1 January 2027; art. 77 c. 4 lett. b repeats the 15th-day term",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10!vig=2026-11-27",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, Specifiche tecniche fattura elettronica v1.10 (20 November 2026, usable from 11 January 2027): TD17, TD18 and TD19 kept",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/allegato-a-specifiche-tecniche-vers-1-10_",
+      "checked": "2026-11-27"
+    }
+  ]
+}

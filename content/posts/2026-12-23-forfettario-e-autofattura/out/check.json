@@ -1,0 +1,12 @@
+[
+  {
+    "level": "warning",
+    "code": "style-triad",
+    "message": "caption 1: \"paghi Meta Ads, OpenAI o Figma\""
+  },
+  {
+    "level": "warning",
+    "code": "style-uniform",
+    "message": "all text: \"27 sentences, length deviation 6.1 words (people: about 12)\""
+  }
+]

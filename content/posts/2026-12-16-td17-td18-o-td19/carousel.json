@@ -1,0 +1,63 @@
+{
+  "postId": "2026-12-16-td17-td18-o-td19",
+  "slides": [
+    {
+      "kind": "cover",
+      "palette": "blu",
+      "lead": "Fattura estera:",
+      "big": "TD?",
+      "sub": "TD17, TD18 o TD19, a seconda di cosa compri"
+    },
+    {
+      "kind": "points",
+      "palette": "ghiaccio",
+      "title": "Guarda cosa hai comprato",
+      "highlight": "cosa",
+      "points": ["Un servizio o un bene", "Dove si trova la merce"],
+      "object": {
+        "kind": "magnifier",
+        "text": "?"
+      }
+    },
+    {
+      "kind": "word",
+      "palette": "viola",
+      "title": "Servizi dall'estero",
+      "big": "TD17",
+      "body": "Software, pubblicità o consulenza, da fornitori UE ed extra UE."
+    },
+    {
+      "kind": "word",
+      "palette": "azzurro",
+      "title": "Beni che arrivano dall'UE",
+      "big": "TD18",
+      "body": "Esempio: un fornitore tedesco ti spedisce merce in Italia, senza IVA."
+    },
+    {
+      "kind": "word",
+      "palette": "notte",
+      "title": "Beni già in Italia",
+      "big": "TD19",
+      "body": "Merce in un deposito italiano, venduta da chi non è stabilito in Italia."
+    },
+    {
+      "kind": "word",
+      "palette": "lavanda",
+      "title": "Lo scambio più comune",
+      "highlight": "scambio",
+      "big": "TD17",
+      "body": "Un abbonamento software da un fornitore tedesco è un servizio, quindi TD17.",
+      "stamp": {
+        "word": "NON TD18",
+        "tone": "no"
+      }
+    },
+    {
+      "kind": "cta",
+      "palette": "blu",
+      "title": "Una guida per ogni codice TD",
+      "highlight": "ogni",
+      "save": "Salvalo per la prossima fattura estera"
+    }
+  ]
+}
