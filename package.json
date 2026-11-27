@@ -32,7 +32,8 @@
     "postinstall": "simple-git-hooks",
     "render:choreo": "pnpm --filter @reelkit/video render:choreo",
     "render:scenes": "pnpm --filter @reelkit/video render:scenes",
-    "render:carousels": "pnpm --filter @reelkit/video render:carousels"
+    "render:carousels": "pnpm --filter @reelkit/video render:carousels",
+    "render:covers": "pnpm --filter @reelkit/video render:covers"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec tsx scripts/guard.ts",

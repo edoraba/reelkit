@@ -42,6 +42,7 @@ import { StyleLab, STYLE_SHEETS, styleSheetHeight } from './lab/StyleLab';
 import { StyleMotionLab, STYLE_MOTION_DURATION } from './lab/StyleMotionLab';
 import { CarouselLab, CAROUSEL_DIRECTIONS, CAROUSEL_LAB } from './lab/carousels/CarouselLab';
 import { carouselDefaults, CarouselComposition } from './compositions/carousel/Carousel';
+import { CoverLab, COVER_DIRECTIONS, COVER_LAB } from './lab/covers/CoverLab';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -276,6 +277,18 @@ export const RemotionRoot: React.FC = () => (
         fps={30}
         width={CAROUSEL_LAB.width}
         height={CAROUSEL_LAB.height}
+        defaultProps={{ direction }}
+      />
+    ))}
+    {COVER_DIRECTIONS.map((direction) => (
+      <Composition
+        key={direction}
+        id={`CoverLab-${direction}`}
+        component={CoverLab}
+        durationInFrames={COVER_LAB.covers}
+        fps={30}
+        width={COVER_LAB.width}
+        height={COVER_LAB.height}
         defaultProps={{ direction }}
       />
     ))}
