@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AltScene, MascotAction, Trigger } from './mascot';
+import { AltScene, Eyes, MascotAction, Trigger } from './mascot';
 import { PostFormat, PostId, PostStatus } from './post';
 import { Scene } from './scene';
 
@@ -134,6 +134,46 @@ export const Script = z
   });
 export type Script = z.infer<typeof Script>;
 
+/** Mascot poses a cover may ask for (guidelines/generation.md, "Mascot in the beat"). */
+export const COVER_POSES = [
+  'neutral',
+  'arms-up',
+  'wave',
+  'point',
+  'shrug',
+  'think',
+  'hold',
+  'lean',
+  'lean-r',
+  'hide',
+  'type',
+  'stamp',
+  'walk',
+  'push',
+  'pull',
+] as const;
+
+/**
+ * The cover of a reel (spec docs/superpowers/specs/2026-11-27-reel-covers-design.md): its text
+ * lives here, not in script.json, so a cover edit never makes the voice timings stale. The card
+ * is always one of the reel's own scenes: the first beat's, or the beat named by `beat`.
+ */
+export const PostCover = z
+  .object({
+    /** At most 6 words (the check counts them), one part on the cut-paper label. */
+    title: z.string().min(1).max(60),
+    highlight: z.string().min(1),
+    stamp: z.object({ word: z.string().min(1).max(8), tone: z.enum(['ok', 'no']) }).optional(),
+    /** Id of the beat whose scene is the card, when the hook's card does not read as a cover. */
+    beat: z.string().optional(),
+    mascot: z.object({ pose: z.enum(COVER_POSES).optional(), eyes: Eyes.optional() }).optional(),
+  })
+  .refine((c) => c.title.includes(c.highlight), {
+    message: 'the highlight must be a part of the cover title',
+    path: ['highlight'],
+  });
+export type PostCover = z.infer<typeof PostCover>;
+
 /** post.json: state and published text of a post. */
 export const Post = z.object({
   id: PostId,
@@ -156,5 +196,7 @@ export const Post = z.object({
   sources: z.array(z.object({ title: z.string(), url: z.url(), checked: z.string() })),
   /** Human note when rejected: what to redo. */
   note: z.string().optional(),
+  /** A reel's cover (a carousel's cover is its first slide). */
+  cover: PostCover.optional(),
 });
 export type Post = z.infer<typeof Post>;
