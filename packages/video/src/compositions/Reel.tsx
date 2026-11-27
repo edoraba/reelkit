@@ -17,7 +17,6 @@ import {
 } from '@reelkit/schema';
 import { Audio } from '@remotion/media';
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from 'remotion';
-import { fontsOf } from '../brand/fonts';
 import { RevealText, type RevealWord } from '../components/RevealText';
 import { PaletteBackdrop, type MotifReaction } from '../lab/cutouts/PaletteBoard';
 import { CutoutStickerFilter } from '../lab/cutouts/paper';
@@ -60,7 +59,6 @@ export type ReelProps = ReelTimeline;
 
 export const reelDefaults: ReelProps = {
   postId: '2026-01-01-empty',
-  kicker: '',
   audio: '',
   durationMs: 1000,
   beats: [],
@@ -108,7 +106,6 @@ function scenesOf(beats: TimelineBeat[], plan?: MascotPlan): Scene[] {
   return scenes;
 }
 
-const mono = fontsOf('brand').mono;
 /** Hook reveal (frames from the headline start): first word, then one word every few frames. */
 const HOOK_FIRST = 3;
 const HOOK_EVERY = 3;
@@ -187,7 +184,7 @@ function sceneEffects(s: Scene, plan?: MascotPlan) {
 }
 
 export const Reel: React.FC<ReelProps> = (props) => {
-  const { audio, beats, speech, kicker, postId, mascot: plan } = props;
+  const { audio, beats, speech, postId, mascot: plan } = props;
   const frame = useCurrentFrame();
   const total = reelDuration(props);
   const scenes = scenesOf(beats, plan);
@@ -357,24 +354,6 @@ export const Reel: React.FC<ReelProps> = (props) => {
         </Sequence>
       ))}
       {!plan && closing}
-      {kicker && !inOutro && (
-        <div
-          style={{
-            position: 'absolute',
-            // Under the office object, right above the headline.
-            top: 418,
-            left: 96,
-            ...mono,
-            fontSize: 30,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: cp.text,
-            opacity: 0.85,
-          }}
-        >
-          {kicker}
-        </div>
-      )}
       {!plan && (
         <InvoiceRoll
           width={420}

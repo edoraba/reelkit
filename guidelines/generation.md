@@ -17,7 +17,7 @@ Arc: hook, stake or problem, explanation with scenes, concrete example, product 
 - **Time to read** (Edoardo, 2026-11-25: the sentence changed before he could finish reading it): headlines of at most 45 characters and at most 20 characters per second on screen; a sentence too long to read becomes two beats. Never put silence into the voice to make room for reading: in a single Gemini take it cuts into the words and breaks the delivery (D-042, rejected by ear). Every headline word appears 0.6 s before the voice says it, never before its headline starts, so the whole headline stays on screen longer before it changes (D-045, approved by Edoardo); `pipeline check` warns when a whole headline lasts under 0.5 s. Shorter headlines and a voice made of separate takes were tried and dropped (D-043, D-044).
 - **Visual rhythm**: never more than 3 s of voice without a visual event: a scene card entering or changing state, a palette change, an authored mascot action. A new headline alone does not count. A beat of 10 or more spoken words lasts about 3 s: give it an authored action on a word in its middle (`mascot.at`), not only an event at its start (first rubric reels, 2026-11-25: every one failed this before the gestures moved there).
 - The CTA points to the site: "refattura.it" on screen, spoken "refattura punto it" (the pronunciation pass does it). Never "link in bio" (Edoardo, 2026-11-18).
-- Fixed header with the rubric name (the kicker) above the headline.
+- No rubric label on screen (Edoardo, 2026-11-27, D-047): the rubric stays in `post.json` and in the caption.
 
 ## Beats
 
@@ -135,7 +135,7 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 
 Written before the cut-paper direction: Phase 4 designs the covers on brand.md and turns this list into rules.
 
-- Kicker at the top = rubric name.
+- No rubric label (D-047).
 - Title of at most 6 words, one highlighted word.
 - A scene card or a cut-paper illustration in the center, mascot in a corner with pose and expression consistent with the topic.
 - Everything inside the central band that survives the grid crop.

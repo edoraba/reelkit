@@ -23,7 +23,7 @@ What they have in common: little time, fear of making mistakes and getting penal
 
 The rubric names are published content and stay in Italian (English gloss in parentheses).
 
-| Rubric (kicker)                              | Pillar | Format            | Dominant palette | Frequency                                          |
+| Rubric                                       | Pillar | Format            | Dominant palette | Frequency                                          |
 | -------------------------------------------- | ------ | ----------------- | ---------------- | -------------------------------------------------- |
 | "Errori da evitare" (mistakes to avoid)      | 1      | reel              | Notte (dark)     | 1 per week                                         |
 | "TD in 30 secondi" (TD in 30 seconds)        | 3      | reel              | Blu (dark)       | 1 per week                                         |

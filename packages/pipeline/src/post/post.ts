@@ -193,7 +193,6 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
   }
   return ReelTimeline.parse({
     postId: id,
-    kicker: script.kicker,
     audio,
     durationMs: report.durationMs,
     beats: withScenes,

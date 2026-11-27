@@ -115,7 +115,6 @@ const beats: TimelineBeat[] = LAB.map((b, i) => {
 
 export const scenesLabProps: ReelTimeline = {
   postId: '2026-11-23-scenes-lab',
-  kicker: 'Lab scene',
   audio: '',
   durationMs: cursor,
   beats,
