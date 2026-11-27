@@ -349,3 +349,16 @@ Edoardo asked whether Bricolage Grotesque suits the cut-paper style. Ten OFL can
 - **No `.env`** (Edoardo, 2026-11-26): no fallback file, one source for the keys. `.env.example` is gone and the guard now refuses every `.env` file; the README lists the keys. The settings without secrets keep their defaults in code and can be set in the shell for an experiment: `TTS_PROVIDER`, `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `WHISPER_MODEL`.
 - **Move**: the four filled keys of the old `.env` were copied into Envergo by a script that never printed them. The local `.env` stays until this branch is merged, because `feat/rubric-reels` still reads it; delete it after the merge.
 - **Checked** on a copy of this branch: `pipeline say` (one Gemini request) and `audio-fetch --force` (Freesound searches and downloads) with the keys from Envergo and none in the environment; the keys never land in `process.env`; the errors with the CLI off the PATH, with the vault locked and for a key that is not there. `tts:test` was not run, to spare the Gemini free quota: its Gemini voices go through the same `geminiTts` as `say`. The expired session could not be produced without logging out; its message is the one the Envergo CLI prints.
+
+## D-047 No rubric label on screen (2026-11-27)
+
+- **Why** (Edoardo, on the five reels and the carousel lab): the small rubric label at the top ("Errori da evitare" in DM Mono, under the office object) is not needed.
+- **Decision**: the rubric name is not drawn in reels, covers or carousels; it stays in `post.json` (`rubric`) and in the caption. `Reel.tsx` no longer draws it and `ReelTimeline` has no `kicker`; `kicker` in `script.json` is optional and only a reference, so the existing scripts parse unchanged and need no new `align`.
+- **Reels**: the five `ready-for-review` reels re-rendered without the label (voice, timings, mascot and sound unchanged).
+
+## D-048 Carousels: the Manifesto direction (2026-11-27)
+
+- **Why** (Edoardo): alternate reels with a carousel now and then, on Instagram and TikTok, with a design researched on Dribbble and Behance.
+- **Platform facts** (checked 2026-11-27 on Meta and TikTok documentation): Instagram takes up to 20 slides; the app accepts 3:4 but the publishing API only 4:5 to 1.91:1, JPEG, so slides are 1080x1350; the first slide sets the ratio of all, and only it shows in the 3:4 profile grid (about 34 px cut on each side). Instagram may show a carousel again from slide 2 to someone who scrolled past. TikTok photo posts take up to 35 images, show a 4:5 slide with black bars (a 9:16 render is needed) and add music; its API posts privately until TikTok audits the app.
+- **Lab** (`pnpm render:carousels`, `packages/video/src/lab/carousels/`, page `packages/video/out/lab/carousels/index.html`, launch config `carousel-lab`): the same six slides ("Autofattura: sì o no?", six suppliers from Refattura's guides) in four directions of the cut-paper system: A Striscia (one panorama across the slides), B Manifesto (a poster per slide around one giant word or number cut from stacked tonal paper), C Scheda (a fixed sheet with binder tabs and a summary table), D Storia (the mascot tells it in speech bubbles).
+- **Chosen**: **B Manifesto**. Production design in `docs/superpowers/specs/2026-11-27-carousels-design.md` (to approve).
