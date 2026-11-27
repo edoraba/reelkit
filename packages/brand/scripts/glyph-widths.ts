@@ -29,7 +29,7 @@ function chars(): string[] {
   const out: string[] = [];
   for (let c = 0x20; c <= 0x7e; c++) out.push(String.fromCodePoint(c));
   for (let c = 0xa0; c <= 0xff; c++) out.push(String.fromCodePoint(c));
-  return [...out, '€', '·', '’', '“', '”'];
+  return [...out, '€', '·', '‘', '’', '“', '”', '…', '–', '→', '•'];
 }
 
 /** Advance width in em of one character, through the font's layout (variations applied). */

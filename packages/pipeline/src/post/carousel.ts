@@ -36,26 +36,28 @@ function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-/** post.json and carousel.json of a carousel post; the folder name and both ids must agree. */
-export function loadCarousel(id: string): { post: Post; carousel: Carousel } {
+/** Fingerprint of what the slides are made from: the bytes of carousel.json. */
+const fingerprint = (bytes: Buffer) =>
+  createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+
+/**
+ * post.json and carousel.json of a carousel post, with the fingerprint of the carousel.json it
+ * read (so a render records the file it rendered, not one edited meanwhile); the folder name
+ * and both ids must agree.
+ */
+export function loadCarousel(id: string): { post: Post; carousel: Carousel; inputs: string } {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));
-  const carousel = Carousel.parse(readJson(p.carousel));
+  if (!existsSync(p.carousel)) throw new Error(`Missing ${rel(p.carousel)}`);
+  const bytes = readFileSync(p.carousel);
+  const carousel = Carousel.parse(JSON.parse(bytes.toString('utf8')));
   if (post.id !== id || carousel.postId !== id) {
     throw new Error(
       `Post id mismatch in ${rel(p.dir)}: folder, post.json and carousel.json must agree`,
     );
   }
   if (post.format !== 'carousel') throw new Error(`${id} is a ${post.format}, not a carousel`);
-  return { post, carousel };
-}
-
-/** Fingerprint of what the slides are made from. */
-export function carouselInputsOf(id: string): string {
-  return createHash('sha256')
-    .update(readFileSync(postPaths(id).carousel))
-    .digest('hex')
-    .slice(0, 16);
+  return { post, carousel, inputs: fingerprint(bytes) };
 }
 
 const dirOf = (id: string, format: CarouselFormat) =>
@@ -73,8 +75,7 @@ function readRecord(id: string): CarouselRenderRecord {
  * null. `pipeline ready` refuses a post with a stale format.
  */
 export function staleCarouselRender(id: string): CarouselFormat | null {
-  const { carousel } = loadCarousel(id);
-  const now = carouselInputsOf(id);
+  const { carousel, inputs: now } = loadCarousel(id);
   const record = readRecord(id);
   for (const format of CAROUSEL_FORMATS) {
     const dir = dirOf(id, format);
@@ -93,7 +94,7 @@ export function renderCarouselPost(
   id: string,
   opts: { only?: CarouselFormat; scale?: number } = {},
 ): void {
-  const { carousel } = loadCarousel(id);
+  const { carousel, inputs } = loadCarousel(id);
   const formats = opts.only ? [opts.only] : CAROUSEL_FORMATS;
   const scratch = path.join(repoRoot, 'packages', 'pipeline', 'out', 'render');
   const record = readRecord(id);
@@ -143,7 +144,7 @@ export function renderCarouselPost(
     rmSync(frames, { recursive: true, force: true });
     console.log(`-> ${rel(dir)} (${rendered.length} slides)`);
     if (!opts.scale) {
-      record.formats[format] = carouselInputsOf(id);
+      record.formats[format] = inputs;
       writeFileSync(postPaths(id).renderRecord, JSON.stringify(record, null, 2) + '\n');
     }
   }

@@ -246,8 +246,10 @@ async function main(): Promise<void> {
         process.exitCode = 1;
         return;
       }
+      // With errors the render is not looked at: a post that fails its check (an invalid
+      // carousel.json among them) stops at the findings above.
       const carousel = loadPostJson(id).format === 'carousel';
-      const stale = carousel ? staleCarouselRender(id) : staleRender(id);
+      const stale = errors > 0 ? null : carousel ? staleCarouselRender(id) : staleRender(id);
       if (errors > 0 || stale) {
         if (stale && carousel)
           console.log(

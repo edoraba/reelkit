@@ -7,13 +7,14 @@ import {
   carouselText,
   tagsLayout,
   templateTitle,
+  unknownGlyphs,
   widestLine,
   wrapTitle,
   type BigSlot,
   type CarouselFormat,
 } from '@reelkit/brand';
 import { wordsOf, type CarouselSlide } from '@reelkit/schema';
-import { CAROUSEL_FORMATS, loadCarousel } from '../post/carousel';
+import { CAROUSEL_FORMATS, loadCarousel, staleCarouselRender } from '../post/carousel';
 import { loadPostJson, postPaths } from '../post/post';
 import type { Finding } from './check';
 import {
@@ -174,6 +175,18 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
 
   slides.forEach((s, i) => {
     const at = `s${i + 1}`;
+    const unknown = unknownGlyphs(
+      slideBlocks(s, at)
+        .map((b) => b.text)
+        .join(' '),
+    );
+    if (unknown.length > 0) {
+      r.warn(
+        'glyph-unknown',
+        `${unknown.join(' ')} not in the headline font's width table, measured as its widest glyph: add it to packages/brand/scripts/glyph-widths.ts and run \`pnpm brand:glyphs\``,
+        at,
+      );
+    }
     const pal = cutoutPalette(s.palette);
     const prev = i > 0 ? slides[i - 1] : undefined;
     if (prev && prev.palette === s.palette) {
@@ -268,5 +281,14 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
       );
     }
   });
+
+  // As for reels: the slides on record are the ones made from this carousel.json.
+  const stale = staleCarouselRender(id);
+  if (stale !== null) {
+    r.warn(
+      'render-stale',
+      `the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel\``,
+    );
+  }
   return out;
 }

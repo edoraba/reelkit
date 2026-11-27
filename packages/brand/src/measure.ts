@@ -7,7 +7,8 @@ import glyphs from './glyph-widths.json';
  * the same numbers: a word the check accepts is a word the slide can hold.
  */
 const WIDTHS: Record<string, number> = glyphs.widths;
-const FALLBACK = WIDTHS['o'] ?? 0.6;
+/** A character missing from the table is measured as the widest one: never too narrow. */
+const FALLBACK = Math.max(...Object.values(WIDTHS));
 
 /** Margin for kerning and the boiling cut edge when a word must fit a box. */
 export const GLYPH_SAFETY = 1.04;
@@ -17,4 +18,9 @@ export function headlineWidth(text: string, size: number): number {
   let em = 0;
   for (const ch of text) em += WIDTHS[ch] ?? FALLBACK;
   return em * size;
+}
+
+/** Characters of `text` missing from the width table, once each, in order of appearance. */
+export function unknownGlyphs(text: string): string[] {
+  return [...new Set([...text].filter((ch) => WIDTHS[ch] === undefined && !/\s/.test(ch)))];
 }
