@@ -15,6 +15,8 @@
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
  *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered)
+ *   pnpm pipeline carousel <id> [--only ig|tiktok] [--scale 0.5]
+ *                                           out/ig and out/tiktok slides of a carousel post (D-048)
  *   pnpm pipeline check <id>                self-review: errors and warnings, out/check.json (D-038)
  *   pnpm pipeline ready <id>                check, fresh render, then status ready-for-review
  *   pnpm pipeline audio-fetch [--force]     CC0 sound effects and music from Freesound (D-034)
@@ -30,10 +32,12 @@ import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
 import { rel } from './paths';
+import { renderCarouselPost } from './post/carousel';
 import {
   alignPost,
   lipsyncPost,
   loadPost,
+  loadPostJson,
   mascotPost,
   postPaths,
   renderPost,
@@ -257,13 +261,29 @@ async function main(): Promise<void> {
       console.log(`${id} -> ready-for-review (approved or rejected is Edoardo's call)`);
       return;
     }
-    case 'render':
-      renderPost(postIdArg(), { scale: values.scale ? Number(values.scale) : undefined });
+    case 'render': {
+      const id = postIdArg();
+      if (loadPostJson(id).format === 'carousel') {
+        throw new Error(`${id} is a carousel: run \`pipeline carousel ${id}\``);
+      }
+      renderPost(id, { scale: values.scale ? Number(values.scale) : undefined });
       return;
+    }
+    case 'carousel': {
+      const only = values.only;
+      if (only !== undefined && only !== 'ig' && only !== 'tiktok') {
+        throw new Error(`--only takes ig or tiktok, not "${only}"`);
+      }
+      renderCarouselPost(postIdArg(), {
+        only,
+        scale: values.scale ? Number(values.scale) : undefined,
+      });
+      return;
+    }
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, check, ready, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, carousel, check, ready, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }

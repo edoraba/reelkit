@@ -45,12 +45,24 @@ export function postPaths(id: string) {
     reel: path.join(dir, 'out', 'reel.mp4'),
     /** Fingerprints of the inputs of the last full render (D-038). */
     renderRecord: path.join(dir, 'out', 'render.json'),
+    /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
+    carousel: path.join(dir, 'carousel.json'),
+    igDir: path.join(dir, 'out', 'ig'),
+    tiktokDir: path.join(dir, 'out', 'tiktok'),
   };
 }
 
 function readJson(file: string): unknown {
   if (!existsSync(file)) throw new Error(`Missing ${rel(file)}`);
   return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/** post.json alone: every post has it, reels and carousels. */
+export function loadPostJson(id: string): Post {
+  const p = postPaths(id);
+  const post = Post.parse(readJson(p.post));
+  if (post.id !== id) throw new Error(`Post id mismatch in ${rel(p.dir)}: folder and post.json`);
+  return post;
 }
 
 export function loadPost(id: string): { post: Post; script: Script } {
