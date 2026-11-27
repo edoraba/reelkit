@@ -23,6 +23,7 @@
     "render:moodboards": "pnpm --filter @reelkit/video render:moodboards",
     "render:cutouts": "pnpm --filter @reelkit/video render:cutouts",
     "brand:contrast": "tsx packages/brand/scripts/contrast.ts",
+    "brand:glyphs": "tsx packages/brand/scripts/glyph-widths.ts",
     "lfs:usage": "tsx scripts/lfs-usage.ts",
     "guard": "tsx scripts/guard.ts",
     "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
@@ -30,7 +31,8 @@
     "format:check": "prettier --check .",
     "postinstall": "simple-git-hooks",
     "render:choreo": "pnpm --filter @reelkit/video render:choreo",
-    "render:scenes": "pnpm --filter @reelkit/video render:scenes"
+    "render:scenes": "pnpm --filter @reelkit/video render:scenes",
+    "render:carousels": "pnpm --filter @reelkit/video render:carousels"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec tsx scripts/guard.ts",

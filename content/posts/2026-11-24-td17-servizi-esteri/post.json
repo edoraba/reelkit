@@ -7,13 +7,7 @@
   "rubric": "TD in 30 secondi",
   "title": "TD17: la fattura di Meta Ads senza IVA",
   "caption": "Paghi Meta Ads con la partita IVA? La fattura arriva senza IVA, ed è giusto così.\n\nMeta fattura dall'Irlanda in reverse charge, quindi l'IVA la integri tu con l'autofattura TD17. Esempio: su 500 euro di pubblicità, 110 euro di IVA da integrare.\n\nCon Refattura carichi il PDF e controlli il tipo. L'autofattura si crea su Fatture in Cloud, che la invia allo SdI.\n\nTu come le gestisci oggi?",
-  "hashtags": [
-    "#autofattura",
-    "#TD17",
-    "#partitaiva",
-    "#metaads",
-    "#fatturaelettronica"
-  ],
+  "hashtags": ["#autofattura", "#TD17", "#partitaiva", "#metaads", "#fatturaelettronica"],
   "firstComment": "Fonti: Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro, versione 1.10 del 1 aprile 2025, paragrafo TD17. Meta, Centro assistenza per le aziende, Imposte sul posizionamento delle inserzioni di Meta. Refattura, guida all'autofattura per Meta Ads. L'importo è un esempio.",
   "sources": [
     {

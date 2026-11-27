@@ -36,7 +36,13 @@
       "say": "Esempio: 500 euro di pubblicità, 110 di IVA.",
       "palette": "notte",
       "highlight": "110",
-      "scene": { "kind": "counter", "to": 110, "unit": "€", "label": "IVA da integrare", "at": "500" }
+      "scene": {
+        "kind": "counter",
+        "to": 110,
+        "unit": "€",
+        "label": "IVA da integrare",
+        "at": "500"
+      }
     },
     {
       "id": "b05",

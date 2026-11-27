@@ -24,7 +24,6 @@ export type TimelineBeat = z.infer<typeof TimelineBeat>;
 
 export const ReelTimeline = z.object({
   postId: PostId,
-  kicker: z.string(),
   /** Voice track, path inside the Remotion public folder. */
   audio: z.string(),
   durationMs: z.number(),

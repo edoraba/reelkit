@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { writeJson } from '../json';
 import { postPaths } from '../post/post';
 import { rel, repoRoot } from '../paths';
 import { secret } from '../secrets';
@@ -192,7 +193,7 @@ export function pickMusic(keep: number[]): void {
   }
   const dropped = candidates.filter((c) => !keep.includes(c.id)).map((c) => c.id);
   const rejected = [...new Set([...readRejected(), ...dropped])].sort((a, b) => a - b);
-  writeFileSync(rejectedPath, JSON.stringify({ ids: rejected }, null, 2) + '\n');
+  writeJson(rejectedPath, { ids: rejected });
   writeManifest('music', files);
   console.log(
     `music: ${files.length} kept, ${dropped.length} rejected (${rejected.length} in all)`,

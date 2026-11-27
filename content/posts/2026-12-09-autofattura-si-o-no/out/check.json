@@ -1,0 +1,32 @@
+[
+  {
+    "level": "warning",
+    "code": "style-triad",
+    "message": "caption 2: \"Meta Ads, OpenAI e Figma\""
+  },
+  {
+    "level": "warning",
+    "code": "style-triad",
+    "message": "caption 2: \"AWS, Google Workspace e Microsoft\""
+  },
+  {
+    "level": "warning",
+    "code": "style-uniform",
+    "message": "all text: \"31 sentences, length deviation 4.1 words (people: about 12)\""
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"AWS\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"Google Workspace\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"Microsoft\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  }
+]

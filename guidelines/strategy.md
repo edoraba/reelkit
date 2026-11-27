@@ -23,7 +23,7 @@ What they have in common: little time, fear of making mistakes and getting penal
 
 The rubric names are published content and stay in Italian (English gloss in parentheses).
 
-| Rubric (kicker)                              | Pillar | Format            | Dominant palette | Frequency                                          |
+| Rubric                                       | Pillar | Format            | Dominant palette | Frequency                                          |
 | -------------------------------------------- | ------ | ----------------- | ---------------- | -------------------------------------------------- |
 | "Errori da evitare" (mistakes to avoid)      | 1      | reel              | Notte (dark)     | 1 per week                                         |
 | "TD in 30 secondi" (TD in 30 seconds)        | 3      | reel              | Blu (dark)       | 1 per week                                         |
@@ -36,13 +36,13 @@ The dominant palette is the palette of the hook scene and of the cover; the rest
 
 ## Frequency
 
-Starting point: **3 reels and 1 carousel per week**, to be confirmed with Edoardo.
+Reels stay the main format. A carousel now and then, alternating with reels (Edoardo, 2026-11-27: "un carosello ogni tanto"), about one every week or two, on any rubric; "Scadenzario" fits it best (D-048). Starting point to confirm: 3 reels per week, a carousel in place of one of them every week or two.
 
 Proposed typical week:
 
 - Monday: "Errori da evitare" reel;
 - Wednesday: "TD in 30 secondi" reel;
-- Thursday: "Scadenzario" carousel;
+- Thursday, every week or two: a carousel ("Scadenzario" or any rubric) in place of a reel;
 - Friday: "Storie di fatture" or "Lo risolve Refattura" reel, in alternate weeks.
 
 ## Profile grid

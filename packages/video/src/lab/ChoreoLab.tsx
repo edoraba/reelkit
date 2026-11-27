@@ -230,7 +230,6 @@ const labPlan: MascotPlan = {
 
 export const choreoLabProps: ReelTimeline = {
   postId: '2026-11-18-choreo-lab',
-  kicker: 'Choreography lab',
   audio: '',
   durationMs: LAB_BEATS.length * BEAT_MS + 400,
   beats: labBeats,

@@ -19,6 +19,7 @@ import { shiftMs, stretchVoice, type Stretch } from '../audio/stretch';
 import { cutVoice, MAX_TEMPO, shiftByCuts, tightenCuts } from '../audio/tighten';
 import { closeInPauses, rhubarb } from '../lipsync/lipsync';
 import { planMascot } from '../mascot/plan';
+import { writeJson } from '../json';
 import { contentDir, rel, repoRoot } from '../paths';
 import type { WhisperModelName } from '../tools/registry';
 import { speechMap, spokenText, type SpeechUnit } from '../tts/pronounce';
@@ -45,12 +46,24 @@ export function postPaths(id: string) {
     reel: path.join(dir, 'out', 'reel.mp4'),
     /** Fingerprints of the inputs of the last full render (D-038). */
     renderRecord: path.join(dir, 'out', 'render.json'),
+    /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
+    carousel: path.join(dir, 'carousel.json'),
+    igDir: path.join(dir, 'out', 'ig'),
+    tiktokDir: path.join(dir, 'out', 'tiktok'),
   };
 }
 
 function readJson(file: string): unknown {
   if (!existsSync(file)) throw new Error(`Missing ${rel(file)}`);
   return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/** post.json alone: every post has it, reels and carousels. */
+export function loadPostJson(id: string): Post {
+  const p = postPaths(id);
+  const post = Post.parse(readJson(p.post));
+  if (post.id !== id) throw new Error(`Post id mismatch in ${rel(p.dir)}: folder and post.json`);
+  return post;
 }
 
 export function loadPost(id: string): { post: Post; script: Script } {
@@ -72,7 +85,7 @@ export function setStatus(
 ): void {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));
-  writeFileSync(p.post, JSON.stringify({ ...post, status }, null, 2) + '\n');
+  writeJson(p.post, { ...post, status });
 }
 
 /** Screen units of every beat, tagged with the beat id, in reading order. */
@@ -193,7 +206,6 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
   }
   return ReelTimeline.parse({
     postId: id,
-    kicker: script.kicker,
     audio,
     durationMs: report.durationMs,
     beats: withScenes,
@@ -317,7 +329,7 @@ export function mascotPost(id: string): MascotPlan {
   if (problems.length > 0) {
     throw new Error(`mascot plan of ${id}:\n  ${problems.join('\n  ')}`);
   }
-  writeFileSync(postPaths(id).mascot, JSON.stringify(plan, null, 2) + '\n');
+  writeJson(postPaths(id).mascot, plan);
   return plan;
 }
 
@@ -348,7 +360,7 @@ export function soundPost(id: string): SoundPlan {
     voiceLufs,
     ...planSound(timeline, reelMs(timeline), voiceLufs),
   };
-  writeFileSync(p.sound, JSON.stringify(plan, null, 2) + '\n');
+  writeJson(p.sound, plan);
   return plan;
 }
 

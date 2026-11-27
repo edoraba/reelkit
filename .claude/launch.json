@@ -20,6 +20,20 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--dir", "../refattura", "dev"],
       "port": 3000
+    },
+    {
+      "name": "carousel-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5179",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "packages/video/out/lab/carousels"
+      ],
+      "port": 5179
     }
   ]
 }

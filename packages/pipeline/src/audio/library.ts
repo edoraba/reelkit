@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { writeJson } from '../json';
 import { repoRoot, rel } from '../paths';
 import { secret } from '../secrets';
 import { bin } from '../tools/registry';
@@ -106,7 +107,7 @@ export function readManifest(kind: 'sfx' | 'music'): Manifest {
 
 export function writeManifest(kind: 'sfx' | 'music', files: LibraryFile[]): void {
   const { $comment } = readManifest(kind);
-  writeFileSync(manifestPath(kind), JSON.stringify({ $comment, files }, null, 2) + '\n');
+  writeJson(manifestPath(kind), { $comment, files });
 }
 
 export async function search(w: Wanted & { mood?: string }, key: string): Promise<FsSound[]> {
@@ -254,10 +255,7 @@ export async function fetchLibrary(opts: { force?: boolean } = {}): Promise<void
         );
       }
     }
-    writeFileSync(
-      manifestPath(kind),
-      JSON.stringify({ $comment: manifest.$comment, files: out }, null, 2) + '\n',
-    );
+    writeJson(manifestPath(kind), { $comment: manifest.$comment, files: out });
     console.log(`${kind}: ${out.length} files -> ${rel(manifestPath(kind))}`);
   }
 }

@@ -17,7 +17,7 @@ Arc: hook, stake or problem, explanation with scenes, concrete example, product 
 - **Time to read** (Edoardo, 2026-11-25: the sentence changed before he could finish reading it): headlines of at most 45 characters and at most 20 characters per second on screen; a sentence too long to read becomes two beats. Never put silence into the voice to make room for reading: in a single Gemini take it cuts into the words and breaks the delivery (D-042, rejected by ear). Every headline word appears 0.6 s before the voice says it, never before its headline starts, so the whole headline stays on screen longer before it changes (D-045, approved by Edoardo); `pipeline check` warns when a whole headline lasts under 0.5 s. Shorter headlines and a voice made of separate takes were tried and dropped (D-043, D-044).
 - **Visual rhythm**: never more than 3 s of voice without a visual event: a scene card entering or changing state, a palette change, an authored mascot action. A new headline alone does not count. A beat of 10 or more spoken words lasts about 3 s: give it an authored action on a word in its middle (`mascot.at`), not only an event at its start (first rubric reels, 2026-11-25: every one failed this before the gestures moved there).
 - The CTA points to the site: "refattura.it" on screen, spoken "refattura punto it" (the pronunciation pass does it). Never "link in bio" (Edoardo, 2026-11-18).
-- Fixed header with the rubric name (the kicker) above the headline.
+- No rubric label on screen (Edoardo, 2026-11-27, D-047): the rubric stays in `post.json` and in the caption.
 
 ## Beats
 
@@ -135,12 +135,35 @@ Mix rules (in the code, `packages/pipeline/src/audio/sound.ts`):
 
 Written before the cut-paper direction: Phase 4 designs the covers on brand.md and turns this list into rules.
 
-- Kicker at the top = rubric name.
+- No rubric label (D-047).
 - Title of at most 6 words, one highlighted word.
 - A scene card or a cut-paper illustration in the center, mascot in a corner with pose and expression consistent with the topic.
 - Everything inside the central band that survives the grid crop.
 - Open: the first draft made the cover the reel's first frame, but the hook now moves on frame 0 (D-038), so the cover is probably its own image.
 - It must stay readable when reduced to a grid thumbnail.
+
+## Carousels (D-048)
+
+A carousel is a different way to post, now and then between reels (strategy.md). It is written as `carousel.json` next to `post.json` (`format: "carousel"`), rendered with `pnpm pipeline carousel <id>` into Instagram (1080x1350) and TikTok (1080x1920) slides, then `pnpm pipeline check` and `ready` as for reels. Every slide is a poster in the Manifesto direction: one giant word or number cut from stacked paper, very little text around it.
+
+- **Arc**: a cover with a question or a stake from the viewer's week ("Autofattura: sì o no?"); slide 2 stops the scroll on its own (Instagram may show the carousel again from slide 2 to someone who scrolled past); one idea per slide, examples or verdicts; the last slide is the `cta` (the template prints "refattura.it" and a save or send line).
+- **Length**: 6 to 10 slides (the schema takes 4 to 10). About 30 words per slide at most.
+- **Giant words**: short, at most about 6 characters ("SÌ", "NO?", "TD17", "22%"). The schema stops more than 8; the check refuses a word too wide for its slot (`big-too-long`), so pick a shorter one.
+- **Titles**: at most about 40 characters; the check counts the lines each template has room for (`title-lines`), with the same line breaks the slide draws.
+- **Text blocks**: the cover sub (2 lines), the word body (4), each point (2) and the tags body (what is left under the tags) are broken like the titles; a block over its lines is an error (`text-lines`), and so is a word wider than its line (`title-wide`, `text-wide`). The overline is one line, at most 40 characters.
+- **Palettes**: never the same palette on two slides in a row (error); dark and light alternated (warning). A cover with two giant words needs a palette with two color sets: every one but Azzurro.
+- **No rubric label** on any slide (D-047); the rubric is in `post.json` and in the caption.
+- Every statement with its source in `post.json`, as for reels; the caption rules of "Post text" apply.
+
+| `kind`   | Fields                                                          | When                                             |
+| -------- | --------------------------------------------------------------- | ------------------------------------------------ |
+| `cover`  | `lead`, `big` (one word, or two set against each other), `sub`  | First slide only                                 |
+| `word`   | `overline?`, `title`, `highlight?`, `big`, `body?`, `stamp?`    | A verdict, a code, an amount: one giant word     |
+| `points` | `title`, `highlight?`, `points` (2 or 3), `object?` (magnifier) | Steps or checks, with the magnifier and its word |
+| `tags`   | `title`, `highlight?`, `tags` (2 or 3 names), `body?`, `stamp?` | Names that share a verdict (suppliers)           |
+| `cta`    | `title`, `highlight?`, `save?`                                  | Last slide only                                  |
+
+`stamp` is `{ "word": "SÌ", "tone": "ok" }` (green) or `"no"` (red), as on the reels' stamps.
 
 ## Post text
 

@@ -88,8 +88,8 @@ export type Beat = z.infer<typeof Beat>;
 export const Script = z
   .object({
     postId: PostId,
-    /** Fixed header of reels under 40 s: the rubric kicker (published, Italian). */
-    kicker: z.string(),
+    /** Rubric name, for reference only: no rubric label is drawn on screen (D-047). */
+    kicker: z.string().optional(),
     beats: z.array(Beat).min(2),
     /** Open loop: the beat that pays off the hook's promise, before the CTA (D-038). */
     payoff: z.string().optional(),
