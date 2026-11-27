@@ -5,53 +5,81 @@
   "beats": [
     {
       "id": "b01",
-      "say": "Abbonamento software da un fornitore tedesco. TD17 o TD18?",
+      "say": "Software tedesco. Nell'autofattura metti TD17 o TD18?",
       "palette": "lavanda",
-      "highlight": "tedesco",
-      "scene": { "kind": "choice", "a": "TD17", "b": "TD18", "until": "b02" },
-      "mascot": { "action": "point", "at": "TD17" }
+      "highlight": "autofattura",
+      "scene": {
+        "kind": "choice",
+        "a": "TD17",
+        "b": "TD18",
+        "until": "b02"
+      },
+      "mascot": {
+        "action": "point",
+        "at": "TD17"
+      }
     },
     {
       "id": "b02",
       "say": "Pensaci un attimo, la risposta arriva subito.",
       "palette": "lavanda",
       "highlight": "attimo",
-      "mascot": { "action": "inspect", "at": "Pensaci" }
+      "mascot": {
+        "action": "inspect",
+        "at": "Pensaci"
+      }
     },
     {
       "id": "b03",
       "say": "È TD17, perché compri un servizio.",
       "palette": "notte",
       "highlight": "servizio",
-      "scene": { "kind": "choice", "a": "TD17", "b": "TD18", "pick": "a" },
-      "mascot": { "action": "point", "at": "TD17" }
+      "scene": {
+        "kind": "choice",
+        "a": "TD17",
+        "b": "TD18",
+        "pick": "a"
+      },
+      "mascot": {
+        "action": "point",
+        "at": "TD17"
+      }
     },
     {
       "id": "b04",
       "say": "Per i servizi il Paese del fornitore non cambia il codice.",
       "palette": "ghiaccio",
       "highlight": "Paese",
-      "mascot": { "action": "stamp", "at": "codice" }
+      "mascot": {
+        "action": "stamp",
+        "at": "codice"
+      }
     },
     {
       "id": "b05",
       "say": "Pubblicità da Dublino o software da New York, sempre TD17.",
       "palette": "ghiaccio",
       "highlight": "sempre",
-      "mascot": { "action": "point", "at": "York" }
+      "mascot": {
+        "action": "point",
+        "at": "York"
+      }
     },
     {
       "id": "b06",
-      "say": "Il TD18 vale per i beni comprati da un fornitore europeo.",
+      "say": "Il TD18 è per la merce comprata da un fornitore europeo.",
       "palette": "viola",
-      "highlight": "beni",
-      "mascot": { "action": "point", "at": "beni" }
+      "highlight": "merce",
+      "mascot": {
+        "action": "point",
+        "at": "merce"
+      }
     },
     {
       "id": "b07",
       "say": "Se ti spedisce merce dalla Germania, è TD18.",
       "palette": "viola",
-      "highlight": "merce",
+      "highlight": "Germania",
       "scene": {
         "kind": "invoice",
         "supplier": "Hallstedt GmbH",
@@ -67,21 +95,29 @@
       "say": "L'errore classico è guardare il Paese, invece di cosa compri.",
       "palette": "azzurro",
       "highlight": "cosa",
-      "mascot": { "action": "point", "at": "Paese" }
+      "mascot": {
+        "action": "point",
+        "at": "Paese"
+      }
     },
     {
       "id": "b09",
       "say": "Refattura legge la fattura e ti propone il codice.",
       "palette": "azzurro",
       "highlight": "propone",
-      "mascot": { "action": "inspect", "at": "legge" }
+      "mascot": {
+        "action": "inspect",
+        "at": "legge"
+      }
     },
     {
       "id": "b10",
       "say": "Altri casi, fornitore per fornitore, su refattura.it.",
       "palette": "blu",
       "highlight": "refattura.it",
-      "mascot": { "pose": "wave" }
+      "mascot": {
+        "pose": "wave"
+      }
     }
   ]
 }

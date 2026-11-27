@@ -23,6 +23,31 @@ export const karaokeLine = { y: 470, size: 72 } as const;
 /** Space between the headline and a card: the sticker border and the tilt need room. */
 const GAP = 44;
 /** Height of each inline card at most (its drawing fits in it): the obstacle the mascot avoids. */
+/**
+ * Frames after a card enters until its own animation is done, read from the scene kit
+ * (packages/video/src/scenes/kit): the entry pop of Card.tsx (ENTER 8); the invoice's VAT mark
+ * ramp(12, 8); the calendar circle ramp(10, 10); the choice's second card 4 frames late, or its
+ * pick ramp(PICK_AT 18, 8); the stamp slam pop(0, 6) inside the entry; the strike's right line
+ * pop(16, 8); the notification's lines pop(6 + 8 i, 8), three lines at most. A counter settles
+ * with the reel's roll (SceneLayer.tsx) and its thump: 4 + clamp(beat end - entry - 4, 12, 45)
+ * + counterThumpFrames.
+ */
+export const cardSettleFrames: Record<string, number> = {
+  invoice: 20,
+  calendar: 20,
+  choice: 12,
+  'choice-pick': 26,
+  stamp: 8,
+  strike: 24,
+  notification: 30,
+};
+
+/** Frames a card takes to leave (Card.tsx): it fades and shrinks before its scene ends. */
+export const cardExitFrames = 6;
+
+/** Frames of a counter's thump after its number lands (Counter.tsx). */
+export const counterThumpFrames = 8;
+
 const CARD_HEIGHT: Record<string, number> = {
   counter: 260,
   stamp: 260,

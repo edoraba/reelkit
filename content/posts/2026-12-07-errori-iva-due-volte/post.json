@@ -6,7 +6,7 @@
   "goal": "inform",
   "rubric": "Errori da evitare",
   "title": "Per AWS e Google Workspace niente autofattura",
-  "caption": "Prima di fare l'autofattura per AWS, guarda se in fattura c'è già l'IVA italiana.\n\nDa luglio 2018 AWS fattura ai clienti italiani dalla sua succursale in Italia, con l'IVA al 22%. Google Workspace arriva da Google Cloud Italy, anche lui con l'IVA. Un TD17 su quelle fatture conta l'IVA due volte.\n\nSe l'IVA italiana è già in fattura, l'autofattura non serve. Tu controlli chi ti fattura?",
+  "caption": "Prima di fare l'autofattura per AWS, guarda se in fattura c'è già l'IVA italiana.\n\nDa luglio 2018 AWS fattura ai clienti italiani dalla sua succursale in Italia, con l'IVA al 22%. Google Workspace arriva da Google Cloud Italy, anche lui con l'IVA. Un'autofattura su quelle fatture conta l'IVA due volte.\n\nSe l'IVA italiana è già in fattura, l'autofattura non serve. Tu controlli chi ti fattura?",
   "hashtags": ["#autofattura", "#partitaiva", "#IVA", "#AWS", "#fatturaelettronica"],
   "firstComment": "Fonti: AWS, Tax Help European Union (la succursale italiana è un venditore locale ai fini IVA dal 1 luglio 2018). Google Workspace, Imposte nella tua regione, IVA in Italia. Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10, paragrafo TD17. Le guide per fornitore sono su refattura.it.",
   "sources": [
@@ -30,5 +30,13 @@
       "url": "https://refattura.it/blog/5-errori-comuni-autofattura",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "L'IVA pagata due volte",
+    "highlight": "due volte",
+    "stamp": {
+      "word": "NO",
+      "tone": "no"
+    }
+  }
 }

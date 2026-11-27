@@ -26,7 +26,6 @@ export const sampleCarousel: Carousel = {
     {
       kind: 'word',
       palette: 'blu',
-      overline: 'Meta Platforms Ireland',
       title: 'Meta Ads',
       big: 'TD17',
       body: 'Arriva senza IVA e la integri tu con il TD17.',
@@ -43,11 +42,9 @@ export const sampleCarousel: Carousel = {
     {
       kind: 'word',
       palette: 'viola',
-      overline: 'AWS · Google Workspace · Microsoft 365',
-      title: "L'IVA italiana c'è già",
-      highlight: "c'è già",
+      title: 'AWS, Google Workspace, Microsoft 365',
       big: '22%',
-      body: 'Niente autofattura: con il TD17 la conteresti due volte.',
+      body: "L'IVA italiana c'è già: con il TD17 la conteresti due volte.",
       stamp: { word: 'NO', tone: 'no' },
     },
     {

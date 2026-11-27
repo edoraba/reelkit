@@ -106,8 +106,8 @@ export type CarouselKindName = 'cover' | 'word' | 'points' | 'tags' | 'cta';
 
 /**
  * Title of each template: size in px, the lines it has room for, and its width as a share of the
- * content box (the points title leaves the top right to the giant object). The cover's title is
- * its `lead`.
+ * content box (the points title leaves the top right to the giant object, the tags title to the
+ * paper blob, which covered a one-line title that ran to the edge). The cover's title is its `lead`.
  */
 export const templateTitle: Record<
   CarouselKindName,
@@ -116,7 +116,7 @@ export const templateTitle: Record<
   cover: { size: 104, lines: 1, width: 1 },
   word: { size: 100, lines: 2, width: 1 },
   points: { size: 100, lines: 3, width: 0.6 },
-  tags: { size: 104, lines: 2, width: 1 },
+  tags: { size: 104, lines: 2, width: 0.78 },
   cta: { size: 104, lines: 2, width: 0.92 },
 };
 

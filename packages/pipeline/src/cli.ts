@@ -31,8 +31,10 @@ import { fetchLibrary } from './audio/library';
 import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
+import { renderGrid } from './grid';
 import { rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
+import { renderCover, staleCover } from './post/cover';
 import {
   alignPost,
   lipsyncPost,
@@ -75,6 +77,8 @@ const { positionals, values } = parseArgs({
     scale: { type: 'string' },
     keep: { type: 'string' },
     tempo: { type: 'string' },
+    from: { type: 'string' },
+    count: { type: 'string' },
   },
 });
 
@@ -250,7 +254,14 @@ async function main(): Promise<void> {
       // carousel.json among them) stops at the findings above.
       const carousel = loadPostJson(id).format === 'carousel';
       const stale = errors > 0 ? null : carousel ? staleCarouselRender(id) : staleRender(id);
-      if (errors > 0 || stale) {
+      // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
+      const staleCov = errors > 0 || carousel || stale ? null : staleCover(id);
+      if (staleCov) {
+        console.log(
+          `cover: out/cover.jpg is missing or older than its inputs, run \`pipeline cover ${id}\``,
+        );
+      }
+      if (errors > 0 || stale || staleCov) {
         if (stale && carousel)
           console.log(
             `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
@@ -275,6 +286,19 @@ async function main(): Promise<void> {
       renderPost(id, { scale: values.scale ? Number(values.scale) : undefined });
       return;
     }
+    case 'cover': {
+      renderCover(postIdArg(), { scale: values.scale ? Number(values.scale) : undefined });
+      return;
+    }
+    case 'grid': {
+      const { findings } = renderGrid({
+        from: values.from,
+        count: values.count ? Number(values.count) : undefined,
+      });
+      console.log(findings.length === 0 ? 'grid: no findings' : `${findings.length} grid findings`);
+      for (const f of findings) console.log(`  ${f}`);
+      return;
+    }
     case 'carousel': {
       const only = values.only;
       if (only !== undefined && only !== 'ig' && only !== 'tiktok') {
@@ -289,7 +313,7 @@ async function main(): Promise<void> {
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, carousel, check, ready, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, grid, check, ready, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }

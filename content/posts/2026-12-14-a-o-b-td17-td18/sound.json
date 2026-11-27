@@ -1,132 +1,124 @@
 {
-  "inputs": "dfa6552e09d6c60c",
-  "voiceLufs": -21,
+  "inputs": "891bdf85b2d6f312",
+  "voiceLufs": -18.8,
   "events": [
     {
       "tag": "swish",
       "file": "sfx/swish/fs-60007.mp3",
       "atMs": -67,
       "startMs": 0,
-      "gainDb": -7.2,
+      "gainDb": -7,
       "reason": "choice cards in b01"
     },
     {
       "tag": "paper-swoosh",
       "file": "sfx/paper-swoosh/fs-346835.mp3",
-      "atMs": 5718,
-      "startMs": 5478,
+      "atMs": 5177,
+      "startMs": 4937,
       "gainDb": 4,
       "reason": "bloom into b03"
     },
     {
       "tag": "swish",
       "file": "sfx/swish/fs-60013.mp3",
-      "atMs": 5985,
-      "startMs": 5940,
-      "gainDb": -7,
+      "atMs": 5444,
+      "startMs": 5399,
+      "gainDb": -4.8,
       "reason": "choice cards in b03"
     },
     {
       "tag": "pop",
       "file": "sfx/pop/fs-245645.mp3",
-      "atMs": 6652,
-      "startMs": 6647,
+      "atMs": 6111,
+      "startMs": 6106,
       "gainDb": -6.1,
       "reason": "choice A in b03"
     },
     {
       "tag": "paper-tear",
       "file": "sfx/paper-tear/fs-272028.mp3",
-      "atMs": 8272,
-      "startMs": 7772,
-      "gainDb": 1.8,
+      "atMs": 7854,
+      "startMs": 7354,
+      "gainDb": 4,
       "reason": "pieces fall into b04"
-    },
-    {
-      "tag": "tap",
-      "file": "sfx/tap/fs-91043.mp3",
-      "atMs": 8802,
-      "startMs": 8717,
-      "gainDb": 2.1,
-      "reason": "foot tap in b04"
     },
     {
       "tag": "stamp",
       "file": "sfx/stamp/fs-362624.mp3",
-      "atMs": 10780,
-      "startMs": 10700,
-      "gainDb": -3,
+      "atMs": 9824,
+      "startMs": 9744,
+      "gainDb": -1.6,
       "reason": "stamp in b04"
     },
     {
       "tag": "paper-swoosh",
-      "file": "sfx/paper-swoosh/fs-457767.mp3",
-      "atMs": 14798,
-      "startMs": 14718,
-      "gainDb": 3.2,
+      "file": "sfx/paper-swoosh/fs-397548.mp3",
+      "atMs": 13059,
+      "startMs": 12844,
+      "gainDb": 1.5,
       "reason": "bloom into b06"
     },
     {
       "tag": "swish",
       "file": "sfx/swish/fs-60009.mp3",
-      "atMs": 19038,
-      "startMs": 18968,
-      "gainDb": -8.2,
+      "atMs": 16957,
+      "startMs": 16887,
+      "gainDb": -7.3,
       "reason": "invoice card in b07"
     },
     {
       "tag": "snip",
       "file": "sfx/snip/fs-240473.mp3",
-      "atMs": 20871,
-      "startMs": 20826,
+      "atMs": 18101,
+      "startMs": 18056,
       "gainDb": 0.7,
       "reason": "cut into b08"
     },
     {
       "tag": "paper-tear",
       "file": "sfx/paper-tear/fs-342541.mp3",
-      "atMs": 21138,
-      "startMs": 21023,
-      "gainDb": 3.1,
+      "atMs": 18368,
+      "startMs": 18253,
+      "gainDb": 5.3,
       "reason": "pieces fall into b08"
     },
     {
       "tag": "paper-swoosh",
       "file": "sfx/paper-swoosh/fs-346835.mp3",
-      "atMs": 26080,
-      "startMs": 25840,
+      "atMs": 22950,
+      "startMs": 22710,
       "gainDb": 4,
       "reason": "bloom into b10"
     },
     {
       "tag": "hop",
-      "file": "sfx/hop/fs-383240.mp3",
-      "atMs": 26467,
-      "startMs": 26467,
-      "gainDb": -26.8,
+      "file": "sfx/hop/fs-618961.mp3",
+      "atMs": 23337,
+      "startMs": 23337,
+      "gainDb": -18.9,
       "reason": "hop in b10"
     },
     {
       "tag": "pop",
       "file": "sfx/pop/fs-245646.mp3",
-      "atMs": 29551,
-      "startMs": 29546,
-      "gainDb": -12.5,
+      "atMs": 26303,
+      "startMs": 26298,
+      "gainDb": -10.3,
       "reason": "closing card"
     },
     {
       "tag": "sting",
-      "file": "sfx/sting/fs-541985.mp3",
-      "atMs": 29851,
-      "startMs": 29636,
-      "gainDb": -10.7,
+      "file": "sfx/sting/fs-842513.mp3",
+      "atMs": 26603,
+      "startMs": 26603,
+      "gainDb": -14,
       "reason": "logo"
     }
   ],
-  "durationMs": 31667,
+  "durationMs": 28400,
   "music": {
     "file": "music/marimba/fs-425971.mp3",
-    "gainDb": -14.3,
+    "gainDb": -12.1,
     "fadeInMs": 600,
     "fadeOutMs": 1400,
     "author": "pinkinblue"

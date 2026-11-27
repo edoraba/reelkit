@@ -1,0 +1,54 @@
+{
+  "postId": "2026-12-23-forfettario-e-autofattura",
+  "slides": [
+    {
+      "kind": "cover",
+      "palette": "viola",
+      "lead": "Sei forfettario?",
+      "big": "IVA",
+      "sub": "Anche tu fai l'autofattura sulle fatture estere"
+    },
+    {
+      "kind": "word",
+      "palette": "ghiaccio",
+      "title": "Software e pubblicità",
+      "highlight": "pubblicità",
+      "big": "22%",
+      "body": "Se li compri all'estero, aggiungi l'IVA con l'autofattura e la paghi con l'F24."
+    },
+    {
+      "kind": "word",
+      "palette": "notte",
+      "title": "IVA che recuperi",
+      "highlight": "recuperi",
+      "big": "0%",
+      "body": "Nel forfettario l'IVA sugli acquisti non si recupera, quindi quella che paghi è un costo."
+    },
+    {
+      "kind": "word",
+      "palette": "azzurro",
+      "title": "L'autofattura va inviata",
+      "highlight": "inviata",
+      "big": "15",
+      "body": "Entro il 15 del mese dopo quello in cui ricevi la fattura, come per tutti."
+    },
+    {
+      "kind": "tags",
+      "palette": "blu",
+      "title": "Ogni mese",
+      "tags": ["Meta Ads", "OpenAI", "Figma"],
+      "body": "Se arrivano senza IVA, fai l'autofattura.",
+      "stamp": {
+        "word": "SÌ",
+        "tone": "ok"
+      }
+    },
+    {
+      "kind": "cta",
+      "palette": "lavanda",
+      "title": "Una guida per ogni fornitore",
+      "highlight": "ogni",
+      "save": "Mandalo a chi è forfettario"
+    }
+  ]
+}

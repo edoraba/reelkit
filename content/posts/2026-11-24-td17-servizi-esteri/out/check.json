@@ -2,18 +2,18 @@
   {
     "level": "warning",
     "code": "style-uniform",
-    "message": "all text: \"27 sentences, length deviation 3.3 words (people: about 12)\""
+    "message": "all text: \"28 sentences, length deviation 3.5 words (people: about 12)\""
   },
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "22.6 characters per second to read, at most 20",
+    "message": "24.3 characters per second to read, at most 20",
     "beat": "b01"
   },
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "28.0 characters per second to read, at most 20",
+    "message": "30.0 characters per second to read, at most 20",
     "beat": "b02"
   },
   {
@@ -24,20 +24,26 @@
   },
   {
     "level": "warning",
-    "code": "headline-short",
-    "message": "whole headline on screen for 367 ms, at least 500",
+    "code": "headline-long",
+    "message": "52 characters on screen, keep it within 45",
+    "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "20.3 characters per second to read, at most 20",
     "beat": "b04"
   },
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "20.9 characters per second to read, at most 20",
-    "beat": "b05"
+    "message": "24.3 characters per second to read, at most 20",
+    "beat": "b06"
   },
   {
     "level": "warning",
     "code": "headline-fast",
-    "message": "23.2 characters per second to read, at most 20",
+    "message": "24.6 characters per second to read, at most 20",
     "beat": "b11"
   }
 ]

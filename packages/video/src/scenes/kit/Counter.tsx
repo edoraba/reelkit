@@ -1,4 +1,4 @@
-import { headlineFamily } from '@reelkit/brand';
+import { counterThumpFrames, headlineFamily } from '@reelkit/brand';
 import type { Scene } from '@reelkit/schema';
 import { fontsOf } from '../../brand/fonts';
 import { onTwos, ramp } from '../../lab/cutouts/geometry';
@@ -15,7 +15,10 @@ export const Counter: React.FC<
   const value = from + (scene.to - from) * t;
   const decimals = scene.unit === '€' && !Number.isInteger(scene.to) ? 2 : 0;
   const landed = onTwos(local) - 4 - rollFrames;
-  const thump = landed >= 0 && landed < 8 ? 1 + 0.08 * Math.sin((landed / 8) * Math.PI) : 1;
+  const thump =
+    landed >= 0 && landed < counterThumpFrames
+      ? 1 + 0.08 * Math.sin((landed / counterThumpFrames) * Math.PI)
+      : 1;
   const text = `${itNumber(value, decimals)}${scene.unit === '%' ? '%' : ''}`;
   return (
     <PaperCard id={`counter${box.y}`} box={box} local={local} exitIn={exitIn}>

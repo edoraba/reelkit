@@ -13,7 +13,8 @@ import { Cut, FROZEN } from './pieces';
  * Organic motifs of a slide (cut paper as in the reels): one or two per kind, in the corners the
  * template leaves free, colors from the palette (all visible on its paper, D-026). The variant
  * and the colors come from seededRandom(postId, 'carousel', index); on TikTok a band of paper
- * above and below the content box gets its own motifs.
+ * above and below the content box gets its own motifs. `shift` moves the motifs of a word slide
+ * down, under a body longer than two lines (a star covered the last line of a four-line body).
  */
 export const SlideMotifs: React.FC<{
   postId: string;
@@ -22,7 +23,8 @@ export const SlideMotifs: React.FC<{
   p: CutoutPalette;
   format: CarouselFormat;
   id: string;
-}> = ({ postId, index, kind, p, format, id }) => {
+  shift?: number;
+}> = ({ postId, index, kind, p, format, id, shift = 0 }) => {
   const f = FROZEN;
   const { width: W, height: H, content: c } = carouselFormats[format];
   const cb = c.y + c.h;
@@ -79,28 +81,44 @@ export const SlideMotifs: React.FC<{
           <Frond
             f={f}
             x={70}
-            y={cb + 100}
+            y={cb + 100 + shift}
             height={400}
             scale={1.15}
             rotate={-12}
             color={strong!}
             seed={seed}
           />
-          <StarBloom f={f} x={W * 0.46} y={cb + 40} r={60} points={8} color={light} seed={seed} />
+          <StarBloom
+            f={f}
+            x={W * 0.46}
+            y={cb + 40 + shift}
+            r={60}
+            points={8}
+            color={light}
+            seed={seed}
+          />
         </>
       ) : (
         <>
           <Frond
             f={f}
             x={W * 0.52}
-            y={cb + 130}
+            y={cb + 130 + shift}
             height={320}
             scale={1}
             rotate={8}
             color={strong!}
             seed={seed}
           />
-          <StarBloom f={f} x={110} y={cb - 30} r={70} points={8} color={light} seed={seed} />
+          <StarBloom
+            f={f}
+            x={110}
+            y={Math.min(cb - 30 + shift, H - 60)}
+            r={70}
+            points={8}
+            color={light}
+            seed={seed}
+          />
         </>
       ),
     tags: (

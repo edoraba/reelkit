@@ -21,6 +21,7 @@ import {
   checkCaption,
   checkEmDash,
   checkSources,
+  checkPlainLanguage,
   checkStyle,
   checkSuppliers,
   type Report,
@@ -43,13 +44,7 @@ function slideBlocks(s: CarouselSlide, where: string): StyleBlock[] {
     case 'cover':
       return [...prose(s.lead), ...prose(s.sub), ...[s.big].flat().flatMap(label)];
     case 'word':
-      return [
-        ...label(s.overline),
-        ...prose(s.title),
-        ...label(s.big),
-        ...prose(s.body),
-        ...label(s.stamp?.word),
-      ];
+      return [...prose(s.title), ...label(s.big), ...prose(s.body), ...label(s.stamp?.word)];
     case 'points':
       return [...prose(s.title), ...s.points.flatMap(label), ...label(s.object?.text)];
     case 'tags':
@@ -164,6 +159,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
     { where: 'title', text: post.title },
   ];
   checkStyle(blocks, r);
+  checkPlainLanguage(blocks, r);
   checkSuppliers(
     [
       ...blocks.filter((b) => b.where.startsWith('slide')).map((b) => b.text),

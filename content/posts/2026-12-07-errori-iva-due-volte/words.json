@@ -1,10 +1,10 @@
 {
-  "durationMs": 30924,
+  "durationMs": 30783,
   "screen": [
     {
       "text": "Fai",
       "startMs": 0,
-      "endMs": 234,
+      "endMs": 274,
       "words": [
         0,
         0
@@ -13,8 +13,8 @@
     },
     {
       "text": "l'autofattura",
-      "startMs": 234,
-      "endMs": 723,
+      "startMs": 274,
+      "endMs": 960,
       "words": [
         1,
         1
@@ -23,8 +23,8 @@
     },
     {
       "text": "anche",
-      "startMs": 723,
-      "endMs": 898,
+      "startMs": 960,
+      "endMs": 1215,
       "words": [
         2,
         2
@@ -33,8 +33,8 @@
     },
     {
       "text": "sulla",
-      "startMs": 898,
-      "endMs": 1055,
+      "startMs": 1215,
+      "endMs": 1371,
       "words": [
         3,
         3
@@ -43,8 +43,8 @@
     },
     {
       "text": "fattura",
-      "startMs": 1055,
-      "endMs": 1367,
+      "startMs": 1371,
+      "endMs": 1704,
       "words": [
         4,
         4
@@ -53,8 +53,8 @@
     },
     {
       "text": "di",
-      "startMs": 1367,
-      "endMs": 1523,
+      "startMs": 1704,
+      "endMs": 1861,
       "words": [
         5,
         5
@@ -63,8 +63,8 @@
     },
     {
       "text": "AWS?",
-      "startMs": 1523,
-      "endMs": 2383,
+      "startMs": 1861,
+      "endMs": 2703,
       "words": [
         6,
         8
@@ -73,8 +73,8 @@
     },
     {
       "text": "Guarda",
-      "startMs": 2383,
-      "endMs": 2949,
+      "startMs": 2703,
+      "endMs": 3252,
       "words": [
         9,
         9
@@ -83,8 +83,8 @@
     },
     {
       "text": "le",
-      "startMs": 2949,
-      "endMs": 3066,
+      "startMs": 3252,
+      "endMs": 3350,
       "words": [
         10,
         10
@@ -93,8 +93,8 @@
     },
     {
       "text": "righe,",
-      "startMs": 3066,
-      "endMs": 3339,
+      "startMs": 3350,
+      "endMs": 3644,
       "words": [
         11,
         11
@@ -103,8 +103,8 @@
     },
     {
       "text": "l'IVA",
-      "startMs": 3339,
-      "endMs": 3711,
+      "startMs": 3644,
+      "endMs": 3918,
       "words": [
         12,
         12
@@ -113,8 +113,8 @@
     },
     {
       "text": "italiana",
-      "startMs": 3711,
-      "endMs": 4003,
+      "startMs": 3918,
+      "endMs": 4349,
       "words": [
         13,
         13
@@ -123,8 +123,8 @@
     },
     {
       "text": "c'è",
-      "startMs": 4003,
-      "endMs": 4160,
+      "startMs": 4349,
+      "endMs": 4604,
       "words": [
         14,
         14
@@ -133,8 +133,8 @@
     },
     {
       "text": "già.",
-      "startMs": 4160,
-      "endMs": 4355,
+      "startMs": 4604,
+      "endMs": 4819,
       "words": [
         15,
         15
@@ -143,8 +143,8 @@
     },
     {
       "text": "Da",
-      "startMs": 4535,
-      "endMs": 5048,
+      "startMs": 4999,
+      "endMs": 5504,
       "words": [
         16,
         16
@@ -153,8 +153,8 @@
     },
     {
       "text": "luglio",
-      "startMs": 5048,
-      "endMs": 5295,
+      "startMs": 5504,
+      "endMs": 5739,
       "words": [
         17,
         17
@@ -163,8 +163,8 @@
     },
     {
       "text": "2018",
-      "startMs": 5295,
-      "endMs": 5903,
+      "startMs": 5739,
+      "endMs": 6262,
       "words": [
         18,
         18
@@ -173,8 +173,8 @@
     },
     {
       "text": "ti",
-      "startMs": 5903,
-      "endMs": 6055,
+      "startMs": 6262,
+      "endMs": 6407,
       "words": [
         19,
         19
@@ -183,8 +183,8 @@
     },
     {
       "text": "fattura",
-      "startMs": 6055,
-      "endMs": 6339,
+      "startMs": 6407,
+      "endMs": 6678,
       "words": [
         20,
         20
@@ -193,8 +193,8 @@
     },
     {
       "text": "la",
-      "startMs": 6339,
-      "endMs": 6643,
+      "startMs": 6678,
+      "endMs": 6822,
       "words": [
         21,
         21
@@ -203,8 +203,8 @@
     },
     {
       "text": "succursale",
-      "startMs": 6643,
-      "endMs": 7118,
+      "startMs": 6822,
+      "endMs": 7273,
       "words": [
         22,
         22
@@ -213,8 +213,8 @@
     },
     {
       "text": "italiana",
-      "startMs": 7118,
-      "endMs": 7536,
+      "startMs": 7273,
+      "endMs": 7616,
       "words": [
         23,
         23
@@ -223,8 +223,8 @@
     },
     {
       "text": "di",
-      "startMs": 7536,
-      "endMs": 7688,
+      "startMs": 7616,
+      "endMs": 7779,
       "words": [
         24,
         24
@@ -233,8 +233,8 @@
     },
     {
       "text": "AWS.",
-      "startMs": 7688,
-      "endMs": 8581,
+      "startMs": 7779,
+      "endMs": 8627,
       "words": [
         25,
         27
@@ -243,8 +243,8 @@
     },
     {
       "text": "Ti",
-      "startMs": 8581,
-      "endMs": 8961,
+      "startMs": 8807,
+      "endMs": 9078,
       "words": [
         28,
         28
@@ -253,8 +253,8 @@
     },
     {
       "text": "addebita",
-      "startMs": 8961,
-      "endMs": 9227,
+      "startMs": 9078,
+      "endMs": 9387,
       "words": [
         29,
         29
@@ -263,8 +263,8 @@
     },
     {
       "text": "l'IVA",
-      "startMs": 9227,
-      "endMs": 9417,
+      "startMs": 9387,
+      "endMs": 9522,
       "words": [
         30,
         30
@@ -273,8 +273,8 @@
     },
     {
       "text": "al",
-      "startMs": 9417,
-      "endMs": 9531,
+      "startMs": 9522,
+      "endMs": 9638,
       "words": [
         31,
         31
@@ -283,8 +283,8 @@
     },
     {
       "text": "22%,",
-      "startMs": 9531,
-      "endMs": 10271,
+      "startMs": 9638,
+      "endMs": 10334,
       "words": [
         32,
         34
@@ -293,8 +293,8 @@
     },
     {
       "text": "come",
-      "startMs": 10271,
-      "endMs": 10442,
+      "startMs": 10334,
+      "endMs": 10489,
       "words": [
         35,
         35
@@ -303,8 +303,8 @@
     },
     {
       "text": "un",
-      "startMs": 10442,
-      "endMs": 10537,
+      "startMs": 10489,
+      "endMs": 10624,
       "words": [
         36,
         36
@@ -313,8 +313,8 @@
     },
     {
       "text": "fornitore",
-      "startMs": 10537,
-      "endMs": 10898,
+      "startMs": 10624,
+      "endMs": 10972,
       "words": [
         37,
         37
@@ -323,8 +323,8 @@
     },
     {
       "text": "italiano.",
-      "startMs": 10898,
-      "endMs": 11259,
+      "startMs": 10972,
+      "endMs": 11339,
       "words": [
         38,
         38
@@ -333,8 +333,8 @@
     },
     {
       "text": "Se",
-      "startMs": 11439,
-      "endMs": 11759,
+      "startMs": 11339,
+      "endMs": 11726,
       "words": [
         39,
         39
@@ -343,8 +343,8 @@
     },
     {
       "text": "ci",
-      "startMs": 11759,
-      "endMs": 11891,
+      "startMs": 11726,
+      "endMs": 11900,
       "words": [
         40,
         40
@@ -352,9 +352,9 @@
       "beat": "b05"
     },
     {
-      "text": "aggiungi",
-      "startMs": 11891,
-      "endMs": 12173,
+      "text": "fai",
+      "startMs": 11900,
+      "endMs": 12035,
       "words": [
         41,
         41
@@ -362,9 +362,9 @@
       "beat": "b05"
     },
     {
-      "text": "il",
-      "startMs": 12173,
-      "endMs": 12342,
+      "text": "anche",
+      "startMs": 12035,
+      "endMs": 12286,
       "words": [
         42,
         42
@@ -372,19 +372,39 @@
       "beat": "b05"
     },
     {
-      "text": "TD17,",
-      "startMs": 12342,
-      "endMs": 13001,
+      "text": "l'autofattura,",
+      "startMs": 12286,
+      "endMs": 12982,
       "words": [
         43,
-        45
+        43
       ],
       "beat": "b05"
     },
     {
       "text": "l'IVA",
-      "startMs": 13001,
-      "endMs": 13302,
+      "startMs": 12982,
+      "endMs": 13214,
+      "words": [
+        44,
+        44
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "la",
+      "startMs": 13214,
+      "endMs": 13311,
+      "words": [
+        45,
+        45
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "conti",
+      "startMs": 13311,
+      "endMs": 13562,
       "words": [
         46,
         46
@@ -392,9 +412,9 @@
       "beat": "b05"
     },
     {
-      "text": "la",
-      "startMs": 13302,
-      "endMs": 13396,
+      "text": "due",
+      "startMs": 13562,
+      "endMs": 13697,
       "words": [
         47,
         47
@@ -402,9 +422,9 @@
       "beat": "b05"
     },
     {
-      "text": "conti",
-      "startMs": 13396,
-      "endMs": 13603,
+      "text": "volte.",
+      "startMs": 13697,
+      "endMs": 13968,
       "words": [
         48,
         48
@@ -412,29 +432,29 @@
       "beat": "b05"
     },
     {
-      "text": "due",
-      "startMs": 13603,
-      "endMs": 13754,
+      "text": "È",
+      "startMs": 14148,
+      "endMs": 14589,
       "words": [
         49,
         49
       ],
-      "beat": "b05"
+      "beat": "b06"
     },
     {
-      "text": "volte.",
-      "startMs": 13754,
-      "endMs": 14036,
+      "text": "un",
+      "startMs": 14589,
+      "endMs": 14695,
       "words": [
         50,
         50
       ],
-      "beat": "b05"
+      "beat": "b06"
     },
     {
-      "text": "È",
-      "startMs": 14036,
-      "endMs": 14431,
+      "text": "acquisto",
+      "startMs": 14695,
+      "endMs": 14907,
       "words": [
         51,
         51
@@ -442,9 +462,9 @@
       "beat": "b06"
     },
     {
-      "text": "un",
-      "startMs": 14431,
-      "endMs": 14544,
+      "text": "normale,",
+      "startMs": 14907,
+      "endMs": 15260,
       "words": [
         52,
         52
@@ -452,9 +472,9 @@
       "beat": "b06"
     },
     {
-      "text": "acquisto",
-      "startMs": 14544,
-      "endMs": 14807,
+      "text": "con",
+      "startMs": 15260,
+      "endMs": 15472,
       "words": [
         53,
         53
@@ -462,9 +482,9 @@
       "beat": "b06"
     },
     {
-      "text": "normale,",
-      "startMs": 14807,
-      "endMs": 15203,
+      "text": "l'IVA",
+      "startMs": 15472,
+      "endMs": 15631,
       "words": [
         54,
         54
@@ -472,9 +492,9 @@
       "beat": "b06"
     },
     {
-      "text": "con",
-      "startMs": 15203,
-      "endMs": 15372,
+      "text": "già",
+      "startMs": 15631,
+      "endMs": 15790,
       "words": [
         55,
         55
@@ -482,9 +502,9 @@
       "beat": "b06"
     },
     {
-      "text": "l'IVA",
-      "startMs": 15372,
-      "endMs": 15523,
+      "text": "pagata.",
+      "startMs": 15790,
+      "endMs": 16178,
       "words": [
         56,
         56
@@ -492,29 +512,29 @@
       "beat": "b06"
     },
     {
-      "text": "già",
-      "startMs": 15523,
-      "endMs": 15654,
+      "text": "Lo",
+      "startMs": 16178,
+      "endMs": 16443,
       "words": [
         57,
         57
       ],
-      "beat": "b06"
+      "beat": "b07"
     },
     {
-      "text": "pagata.",
-      "startMs": 15654,
-      "endMs": 15993,
+      "text": "stesso",
+      "startMs": 16443,
+      "endMs": 16619,
       "words": [
         58,
         58
       ],
-      "beat": "b06"
+      "beat": "b07"
     },
     {
-      "text": "Lo",
-      "startMs": 16173,
-      "endMs": 16638,
+      "text": "vale",
+      "startMs": 16619,
+      "endMs": 16725,
       "words": [
         59,
         59
@@ -522,9 +542,9 @@
       "beat": "b07"
     },
     {
-      "text": "stesso",
-      "startMs": 16638,
-      "endMs": 16853,
+      "text": "per",
+      "startMs": 16725,
+      "endMs": 16884,
       "words": [
         60,
         60
@@ -532,9 +552,9 @@
       "beat": "b07"
     },
     {
-      "text": "vale",
-      "startMs": 16853,
-      "endMs": 16960,
+      "text": "Google",
+      "startMs": 16884,
+      "endMs": 17131,
       "words": [
         61,
         61
@@ -542,9 +562,9 @@
       "beat": "b07"
     },
     {
-      "text": "per",
-      "startMs": 16960,
-      "endMs": 17139,
+      "text": "Workspace.",
+      "startMs": 17131,
+      "endMs": 17555,
       "words": [
         62,
         62
@@ -552,29 +572,29 @@
       "beat": "b07"
     },
     {
-      "text": "Google",
-      "startMs": 17139,
-      "endMs": 17408,
+      "text": "Arriva",
+      "startMs": 17730,
+      "endMs": 18079,
       "words": [
         63,
         63
       ],
-      "beat": "b07"
+      "beat": "b08"
     },
     {
-      "text": "Workspace.",
-      "startMs": 17408,
-      "endMs": 17962,
+      "text": "da",
+      "startMs": 18079,
+      "endMs": 18219,
       "words": [
         64,
         64
       ],
-      "beat": "b07"
+      "beat": "b08"
     },
     {
-      "text": "Arriva",
-      "startMs": 17962,
-      "endMs": 18410,
+      "text": "Google",
+      "startMs": 18219,
+      "endMs": 18498,
       "words": [
         65,
         65
@@ -582,9 +602,9 @@
       "beat": "b08"
     },
     {
-      "text": "da",
-      "startMs": 18410,
-      "endMs": 18535,
+      "text": "Cloud",
+      "startMs": 18498,
+      "endMs": 18690,
       "words": [
         66,
         66
@@ -592,9 +612,9 @@
       "beat": "b08"
     },
     {
-      "text": "Google",
-      "startMs": 18535,
-      "endMs": 18875,
+      "text": "Italy,",
+      "startMs": 18690,
+      "endMs": 18934,
       "words": [
         67,
         67
@@ -602,9 +622,9 @@
       "beat": "b08"
     },
     {
-      "text": "Cloud",
-      "startMs": 18875,
-      "endMs": 19072,
+      "text": "con",
+      "startMs": 18934,
+      "endMs": 19109,
       "words": [
         68,
         68
@@ -612,9 +632,9 @@
       "beat": "b08"
     },
     {
-      "text": "Italy,",
-      "startMs": 19072,
-      "endMs": 19322,
+      "text": "l'IVA",
+      "startMs": 19109,
+      "endMs": 19248,
       "words": [
         69,
         69
@@ -622,9 +642,9 @@
       "beat": "b08"
     },
     {
-      "text": "con",
-      "startMs": 19322,
-      "endMs": 19501,
+      "text": "al",
+      "startMs": 19248,
+      "endMs": 19353,
       "words": [
         70,
         70
@@ -632,39 +652,39 @@
       "beat": "b08"
     },
     {
-      "text": "l'IVA",
-      "startMs": 19501,
-      "endMs": 19701,
+      "text": "22%.",
+      "startMs": 19353,
+      "endMs": 20191,
       "words": [
         71,
-        71
-      ],
-      "beat": "b08"
-    },
-    {
-      "text": "al",
-      "startMs": 19701,
-      "endMs": 19834,
-      "words": [
-        72,
-        72
-      ],
-      "beat": "b08"
-    },
-    {
-      "text": "22%.",
-      "startMs": 19834,
-      "endMs": 20664,
-      "words": [
-        73,
-        75
+        73
       ],
       "beat": "b08"
     },
     {
       "text": "Prima",
-      "startMs": 20844,
-      "endMs": 21132,
+      "startMs": 20371,
+      "endMs": 20727,
+      "words": [
+        74,
+        74
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "dell'autofattura,",
+      "startMs": 20727,
+      "endMs": 21438,
+      "words": [
+        75,
+        75
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "guarda",
+      "startMs": 21438,
+      "endMs": 21853,
       "words": [
         76,
         76
@@ -672,9 +692,9 @@
       "beat": "b09"
     },
     {
-      "text": "dell'autofattura,",
-      "startMs": 21132,
-      "endMs": 21641,
+      "text": "chi",
+      "startMs": 21853,
+      "endMs": 22071,
       "words": [
         77,
         77
@@ -682,9 +702,9 @@
       "beat": "b09"
     },
     {
-      "text": "guarda",
-      "startMs": 21641,
-      "endMs": 21878,
+      "text": "ti",
+      "startMs": 22071,
+      "endMs": 22268,
       "words": [
         78,
         78
@@ -692,9 +712,9 @@
       "beat": "b09"
     },
     {
-      "text": "chi",
-      "startMs": 21878,
-      "endMs": 22014,
+      "text": "fattura",
+      "startMs": 22268,
+      "endMs": 22624,
       "words": [
         79,
         79
@@ -702,9 +722,9 @@
       "beat": "b09"
     },
     {
-      "text": "ti",
-      "startMs": 22014,
-      "endMs": 22124,
+      "text": "e",
+      "startMs": 22624,
+      "endMs": 22742,
       "words": [
         80,
         80
@@ -712,9 +732,9 @@
       "beat": "b09"
     },
     {
-      "text": "fattura",
-      "startMs": 22124,
-      "endMs": 22372,
+      "text": "se",
+      "startMs": 22742,
+      "endMs": 22881,
       "words": [
         81,
         81
@@ -722,9 +742,9 @@
       "beat": "b09"
     },
     {
-      "text": "e",
-      "startMs": 22372,
-      "endMs": 22455,
+      "text": "c'è",
+      "startMs": 22881,
+      "endMs": 23019,
       "words": [
         82,
         82
@@ -732,9 +752,9 @@
       "beat": "b09"
     },
     {
-      "text": "se",
-      "startMs": 22455,
-      "endMs": 22565,
+      "text": "l'IVA.",
+      "startMs": 23019,
+      "endMs": 23256,
       "words": [
         83,
         83
@@ -742,29 +762,29 @@
       "beat": "b09"
     },
     {
-      "text": "c'è",
-      "startMs": 22565,
-      "endMs": 22675,
+      "text": "Con",
+      "startMs": 23256,
+      "endMs": 23612,
       "words": [
         84,
         84
       ],
-      "beat": "b09"
+      "beat": "b10"
     },
     {
-      "text": "l'IVA.",
-      "startMs": 22675,
-      "endMs": 23065,
+      "text": "l'IVA",
+      "startMs": 23612,
+      "endMs": 23810,
       "words": [
         85,
         85
       ],
-      "beat": "b09"
+      "beat": "b10"
     },
     {
-      "text": "Con",
-      "startMs": 23245,
-      "endMs": 23427,
+      "text": "italiana",
+      "startMs": 23810,
+      "endMs": 24106,
       "words": [
         86,
         86
@@ -772,9 +792,9 @@
       "beat": "b10"
     },
     {
-      "text": "l'IVA",
-      "startMs": 23427,
-      "endMs": 23689,
+      "text": "in",
+      "startMs": 24106,
+      "endMs": 24225,
       "words": [
         87,
         87
@@ -782,9 +802,9 @@
       "beat": "b10"
     },
     {
-      "text": "italiana",
-      "startMs": 23689,
-      "endMs": 23931,
+      "text": "fattura,",
+      "startMs": 24225,
+      "endMs": 24580,
       "words": [
         88,
         88
@@ -792,9 +812,9 @@
       "beat": "b10"
     },
     {
-      "text": "in",
-      "startMs": 23931,
-      "endMs": 24072,
+      "text": "niente",
+      "startMs": 24580,
+      "endMs": 25035,
       "words": [
         89,
         89
@@ -802,9 +822,9 @@
       "beat": "b10"
     },
     {
-      "text": "fattura,",
-      "startMs": 24072,
-      "endMs": 24415,
+      "text": "autofattura.",
+      "startMs": 25035,
+      "endMs": 25628,
       "words": [
         90,
         90
@@ -812,29 +832,29 @@
       "beat": "b10"
     },
     {
-      "text": "niente",
-      "startMs": 24415,
-      "endMs": 24899,
+      "text": "Se",
+      "startMs": 25628,
+      "endMs": 25944,
       "words": [
         91,
         91
       ],
-      "beat": "b10"
+      "beat": "b11"
     },
     {
-      "text": "autofattura.",
-      "startMs": 24899,
-      "endMs": 25504,
+      "text": "l'IVA",
+      "startMs": 25944,
+      "endMs": 26141,
       "words": [
         92,
         92
       ],
-      "beat": "b10"
+      "beat": "b11"
     },
     {
-      "text": "Se",
-      "startMs": 25504,
-      "endMs": 25887,
+      "text": "manca",
+      "startMs": 26141,
+      "endMs": 26477,
       "words": [
         93,
         93
@@ -842,9 +862,9 @@
       "beat": "b11"
     },
     {
-      "text": "l'IVA",
-      "startMs": 25887,
-      "endMs": 26170,
+      "text": "ed",
+      "startMs": 26477,
+      "endMs": 26576,
       "words": [
         94,
         94
@@ -852,9 +872,9 @@
       "beat": "b11"
     },
     {
-      "text": "manca",
-      "startMs": 26170,
-      "endMs": 26392,
+      "text": "è",
+      "startMs": 26576,
+      "endMs": 26675,
       "words": [
         95,
         95
@@ -862,9 +882,9 @@
       "beat": "b11"
     },
     {
-      "text": "ed",
-      "startMs": 26392,
-      "endMs": 26492,
+      "text": "un",
+      "startMs": 26675,
+      "endMs": 26833,
       "words": [
         96,
         96
@@ -872,9 +892,9 @@
       "beat": "b11"
     },
     {
-      "text": "è",
-      "startMs": 26492,
-      "endMs": 26573,
+      "text": "servizio",
+      "startMs": 26833,
+      "endMs": 27189,
       "words": [
         97,
         97
@@ -882,9 +902,9 @@
       "beat": "b11"
     },
     {
-      "text": "un",
-      "startMs": 26573,
-      "endMs": 26714,
+      "text": "estero,",
+      "startMs": 27189,
+      "endMs": 27465,
       "words": [
         98,
         98
@@ -892,9 +912,9 @@
       "beat": "b11"
     },
     {
-      "text": "servizio",
-      "startMs": 26714,
-      "endMs": 27057,
+      "text": "serve",
+      "startMs": 27465,
+      "endMs": 27703,
       "words": [
         99,
         99
@@ -902,9 +922,9 @@
       "beat": "b11"
     },
     {
-      "text": "estero,",
-      "startMs": 27057,
-      "endMs": 27339,
+      "text": "l'autofattura.",
+      "startMs": 27703,
+      "endMs": 28335,
       "words": [
         100,
         100
@@ -912,92 +932,62 @@
       "beat": "b11"
     },
     {
-      "text": "serve",
-      "startMs": 27339,
-      "endMs": 27622,
+      "text": "Controlla",
+      "startMs": 28515,
+      "endMs": 29060,
       "words": [
         101,
         101
-      ],
-      "beat": "b11"
-    },
-    {
-      "text": "il",
-      "startMs": 27622,
-      "endMs": 27783,
-      "words": [
-        102,
-        102
-      ],
-      "beat": "b11"
-    },
-    {
-      "text": "TD17.",
-      "startMs": 27783,
-      "endMs": 28469,
-      "words": [
-        103,
-        105
-      ],
-      "beat": "b11"
-    },
-    {
-      "text": "Controlla",
-      "startMs": 28649,
-      "endMs": 29292,
-      "words": [
-        106,
-        106
       ],
       "beat": "b12"
     },
     {
       "text": "il",
-      "startMs": 29292,
-      "endMs": 29392,
+      "startMs": 29060,
+      "endMs": 29172,
       "words": [
-        107,
-        107
+        102,
+        102
       ],
       "beat": "b12"
     },
     {
       "text": "tuo",
-      "startMs": 29392,
-      "endMs": 29516,
+      "startMs": 29172,
+      "endMs": 29313,
       "words": [
-        108,
-        108
+        103,
+        103
       ],
       "beat": "b12"
     },
     {
       "text": "fornitore",
-      "startMs": 29516,
-      "endMs": 29790,
+      "startMs": 29313,
+      "endMs": 29622,
       "words": [
-        109,
-        109
+        104,
+        104
       ],
       "beat": "b12"
     },
     {
       "text": "su",
-      "startMs": 29790,
-      "endMs": 29919,
+      "startMs": 29622,
+      "endMs": 29758,
       "words": [
-        110,
-        110
+        105,
+        105
       ],
       "beat": "b12"
     },
     {
       "text": "refattura.it.",
-      "startMs": 29919,
-      "endMs": 30674,
+      "startMs": 29758,
+      "endMs": 30575,
       "words": [
-        111,
-        113
+        106,
+        108
       ],
       "beat": "b12"
     }
@@ -1006,747 +996,721 @@
     {
       "word": "Fai",
       "startMs": 0,
-      "endMs": 234,
+      "endMs": 274,
       "match": "exact"
     },
     {
       "word": "l'autofattura",
-      "startMs": 234,
-      "endMs": 723,
+      "startMs": 274,
+      "endMs": 960,
       "match": "exact"
     },
     {
       "word": "anche",
-      "startMs": 723,
-      "endMs": 898,
+      "startMs": 960,
+      "endMs": 1215,
       "match": "exact"
     },
     {
       "word": "sulla",
-      "startMs": 898,
-      "endMs": 1055,
+      "startMs": 1215,
+      "endMs": 1371,
       "match": "exact"
     },
     {
       "word": "fattura",
-      "startMs": 1055,
-      "endMs": 1367,
+      "startMs": 1371,
+      "endMs": 1704,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 1367,
-      "endMs": 1523,
+      "startMs": 1704,
+      "endMs": 1861,
       "match": "exact"
     },
     {
       "word": "Amazon",
-      "startMs": 1523,
-      "endMs": 1738,
+      "startMs": 1861,
+      "endMs": 2096,
       "match": "exact"
     },
     {
       "word": "Web",
-      "startMs": 1738,
-      "endMs": 1972,
+      "startMs": 2096,
+      "endMs": 2331,
       "match": "exact"
     },
     {
       "word": "Services?",
-      "startMs": 1972,
-      "endMs": 2383,
+      "startMs": 2331,
+      "endMs": 2703,
       "match": "exact"
     },
     {
       "word": "Guarda",
-      "startMs": 2383,
-      "endMs": 2949,
+      "startMs": 2703,
+      "endMs": 3252,
       "match": "exact"
     },
     {
       "word": "le",
-      "startMs": 2949,
-      "endMs": 3066,
+      "startMs": 3252,
+      "endMs": 3350,
       "match": "exact"
     },
     {
       "word": "righe,",
-      "startMs": 3066,
-      "endMs": 3339,
+      "startMs": 3350,
+      "endMs": 3644,
       "match": "exact"
     },
     {
       "word": "l'Iva",
-      "startMs": 3339,
-      "endMs": 3711,
+      "startMs": 3644,
+      "endMs": 3918,
       "match": "exact"
     },
     {
       "word": "italiana",
-      "startMs": 3711,
-      "endMs": 4003,
+      "startMs": 3918,
+      "endMs": 4349,
       "match": "exact"
     },
     {
       "word": "c'è",
-      "startMs": 4003,
-      "endMs": 4160,
+      "startMs": 4349,
+      "endMs": 4604,
       "match": "exact"
     },
     {
       "word": "già.",
-      "startMs": 4160,
-      "endMs": 4355,
+      "startMs": 4604,
+      "endMs": 4819,
       "match": "exact"
     },
     {
       "word": "Da",
-      "startMs": 4535,
-      "endMs": 5048,
-      "match": "exact"
+      "startMs": 4999,
+      "endMs": 5504,
+      "match": "close",
+      "heard": "Dal"
     },
     {
       "word": "luglio",
-      "startMs": 5048,
-      "endMs": 5295,
+      "startMs": 5504,
+      "endMs": 5739,
       "match": "exact"
     },
     {
       "word": "duemiladiciotto",
-      "startMs": 5295,
-      "endMs": 5903,
+      "startMs": 5739,
+      "endMs": 6262,
       "match": "exact"
     },
     {
       "word": "ti",
-      "startMs": 5903,
-      "endMs": 6055,
+      "startMs": 6262,
+      "endMs": 6407,
       "match": "exact"
     },
     {
       "word": "fattura",
-      "startMs": 6055,
-      "endMs": 6339,
+      "startMs": 6407,
+      "endMs": 6678,
       "match": "exact"
     },
     {
       "word": "la",
-      "startMs": 6339,
-      "endMs": 6643,
-      "match": "guessed",
-      "heard": "l'assù"
+      "startMs": 6678,
+      "endMs": 6822,
+      "match": "exact"
     },
     {
       "word": "succursale",
-      "startMs": 6643,
-      "endMs": 7118,
-      "match": "close",
-      "heard": "cursale"
+      "startMs": 6822,
+      "endMs": 7273,
+      "match": "exact"
     },
     {
       "word": "italiana",
-      "startMs": 7118,
-      "endMs": 7536,
+      "startMs": 7273,
+      "endMs": 7616,
       "match": "exact"
     },
     {
       "word": "di",
-      "startMs": 7536,
-      "endMs": 7688,
+      "startMs": 7616,
+      "endMs": 7779,
       "match": "exact"
     },
     {
       "word": "Amazon",
-      "startMs": 7688,
-      "endMs": 7935,
+      "startMs": 7779,
+      "endMs": 7995,
       "match": "exact"
     },
     {
       "word": "Web",
-      "startMs": 7935,
-      "endMs": 8182,
+      "startMs": 7995,
+      "endMs": 8230,
       "match": "exact"
     },
     {
       "word": "Services.",
-      "startMs": 8182,
-      "endMs": 8581,
+      "startMs": 8230,
+      "endMs": 8627,
       "match": "exact"
     },
     {
       "word": "Ti",
-      "startMs": 8581,
-      "endMs": 8961,
+      "startMs": 8807,
+      "endMs": 9078,
       "match": "exact"
     },
     {
       "word": "addebita",
-      "startMs": 8961,
-      "endMs": 9227,
+      "startMs": 9078,
+      "endMs": 9387,
       "match": "close",
-      "heard": "adibita"
+      "heard": "debita"
     },
     {
       "word": "l'Iva",
-      "startMs": 9227,
-      "endMs": 9417,
+      "startMs": 9387,
+      "endMs": 9522,
       "match": "exact"
     },
     {
       "word": "al",
-      "startMs": 9417,
-      "endMs": 9531,
+      "startMs": 9522,
+      "endMs": 9638,
       "match": "exact"
     },
     {
       "word": "ventidue",
-      "startMs": 9531,
-      "endMs": 9868,
+      "startMs": 9638,
+      "endMs": 9954,
       "match": "exact"
     },
     {
       "word": "per",
-      "startMs": 9868,
-      "endMs": 10036,
+      "startMs": 9954,
+      "endMs": 10113,
       "match": "exact"
     },
     {
       "word": "cento,",
-      "startMs": 10036,
-      "endMs": 10271,
+      "startMs": 10113,
+      "endMs": 10334,
       "match": "exact"
     },
     {
       "word": "come",
-      "startMs": 10271,
-      "endMs": 10442,
+      "startMs": 10334,
+      "endMs": 10489,
       "match": "exact"
     },
     {
       "word": "un",
-      "startMs": 10442,
-      "endMs": 10537,
+      "startMs": 10489,
+      "endMs": 10624,
       "match": "exact"
     },
     {
       "word": "fornitore",
-      "startMs": 10537,
-      "endMs": 10898,
+      "startMs": 10624,
+      "endMs": 10972,
       "match": "exact"
     },
     {
       "word": "italiano.",
-      "startMs": 10898,
-      "endMs": 11259,
+      "startMs": 10972,
+      "endMs": 11339,
       "match": "exact"
     },
     {
       "word": "Se",
-      "startMs": 11439,
-      "endMs": 11759,
+      "startMs": 11339,
+      "endMs": 11726,
       "match": "exact"
     },
     {
       "word": "ci",
-      "startMs": 11759,
-      "endMs": 11891,
+      "startMs": 11726,
+      "endMs": 11900,
       "match": "exact"
     },
     {
-      "word": "aggiungi",
-      "startMs": 11891,
-      "endMs": 12173,
+      "word": "fai",
+      "startMs": 11900,
+      "endMs": 12035,
       "match": "exact"
     },
     {
-      "word": "il",
-      "startMs": 12173,
-      "endMs": 12342,
+      "word": "anche",
+      "startMs": 12035,
+      "endMs": 12286,
       "match": "exact"
     },
     {
-      "word": "ti",
-      "startMs": 12342,
-      "endMs": 12467,
-      "match": "exact"
-    },
-    {
-      "word": "di",
-      "startMs": 12467,
-      "endMs": 12593,
-      "match": "exact"
-    },
-    {
-      "word": "diciassette,",
-      "startMs": 12593,
-      "endMs": 13001,
+      "word": "l'autofattura,",
+      "startMs": 12286,
+      "endMs": 12982,
       "match": "exact"
     },
     {
       "word": "l'Iva",
-      "startMs": 13001,
-      "endMs": 13302,
+      "startMs": 12982,
+      "endMs": 13214,
       "match": "exact"
     },
     {
       "word": "la",
-      "startMs": 13302,
-      "endMs": 13396,
+      "startMs": 13214,
+      "endMs": 13311,
       "match": "exact"
     },
     {
       "word": "conti",
-      "startMs": 13396,
-      "endMs": 13603,
+      "startMs": 13311,
+      "endMs": 13562,
       "match": "exact"
     },
     {
       "word": "due",
-      "startMs": 13603,
-      "endMs": 13754,
+      "startMs": 13562,
+      "endMs": 13697,
       "match": "exact"
     },
     {
       "word": "volte.",
-      "startMs": 13754,
-      "endMs": 14036,
+      "startMs": 13697,
+      "endMs": 13968,
       "match": "exact"
     },
     {
       "word": "È",
-      "startMs": 14036,
-      "endMs": 14431,
+      "startMs": 14148,
+      "endMs": 14589,
       "match": "exact"
     },
     {
       "word": "un",
-      "startMs": 14431,
-      "endMs": 14544,
+      "startMs": 14589,
+      "endMs": 14695,
       "match": "exact"
     },
     {
       "word": "acquisto",
-      "startMs": 14544,
-      "endMs": 14807,
+      "startMs": 14695,
+      "endMs": 14907,
       "match": "exact"
     },
     {
       "word": "normale,",
-      "startMs": 14807,
-      "endMs": 15203,
+      "startMs": 14907,
+      "endMs": 15260,
       "match": "exact"
     },
     {
       "word": "con",
-      "startMs": 15203,
-      "endMs": 15372,
+      "startMs": 15260,
+      "endMs": 15472,
       "match": "exact"
     },
     {
       "word": "l'Iva",
-      "startMs": 15372,
-      "endMs": 15523,
+      "startMs": 15472,
+      "endMs": 15631,
       "match": "exact"
     },
     {
       "word": "già",
-      "startMs": 15523,
-      "endMs": 15654,
+      "startMs": 15631,
+      "endMs": 15790,
       "match": "exact"
     },
     {
       "word": "pagata.",
-      "startMs": 15654,
-      "endMs": 15993,
+      "startMs": 15790,
+      "endMs": 16178,
       "match": "exact"
     },
     {
       "word": "Lo",
-      "startMs": 16173,
-      "endMs": 16638,
+      "startMs": 16178,
+      "endMs": 16443,
       "match": "exact"
     },
     {
       "word": "stesso",
-      "startMs": 16638,
-      "endMs": 16853,
+      "startMs": 16443,
+      "endMs": 16619,
       "match": "exact"
     },
     {
       "word": "vale",
-      "startMs": 16853,
-      "endMs": 16960,
+      "startMs": 16619,
+      "endMs": 16725,
       "match": "exact"
     },
     {
       "word": "per",
-      "startMs": 16960,
-      "endMs": 17139,
+      "startMs": 16725,
+      "endMs": 16884,
       "match": "exact"
     },
     {
       "word": "Google",
-      "startMs": 17139,
-      "endMs": 17408,
+      "startMs": 16884,
+      "endMs": 17131,
       "match": "exact"
     },
     {
       "word": "Workspace.",
-      "startMs": 17408,
-      "endMs": 17962,
+      "startMs": 17131,
+      "endMs": 17555,
       "match": "exact"
     },
     {
       "word": "Arriva",
-      "startMs": 17962,
-      "endMs": 18410,
+      "startMs": 17730,
+      "endMs": 18079,
       "match": "exact"
     },
     {
       "word": "da",
-      "startMs": 18410,
-      "endMs": 18535,
+      "startMs": 18079,
+      "endMs": 18219,
       "match": "exact"
     },
     {
       "word": "Google",
-      "startMs": 18535,
-      "endMs": 18875,
+      "startMs": 18219,
+      "endMs": 18498,
       "match": "exact"
     },
     {
       "word": "Cloud",
-      "startMs": 18875,
-      "endMs": 19072,
+      "startMs": 18498,
+      "endMs": 18690,
       "match": "exact"
     },
     {
       "word": "Italy,",
-      "startMs": 19072,
-      "endMs": 19322,
+      "startMs": 18690,
+      "endMs": 18934,
       "match": "exact"
     },
     {
       "word": "con",
-      "startMs": 19322,
-      "endMs": 19501,
+      "startMs": 18934,
+      "endMs": 19109,
       "match": "exact"
     },
     {
       "word": "l'Iva",
-      "startMs": 19501,
-      "endMs": 19701,
+      "startMs": 19109,
+      "endMs": 19248,
       "match": "exact"
     },
     {
       "word": "al",
-      "startMs": 19701,
-      "endMs": 19834,
+      "startMs": 19248,
+      "endMs": 19353,
       "match": "exact"
     },
     {
       "word": "ventidue",
-      "startMs": 19834,
-      "endMs": 20167,
+      "startMs": 19353,
+      "endMs": 19734,
       "match": "exact"
     },
     {
       "word": "per",
-      "startMs": 20167,
-      "endMs": 20373,
+      "startMs": 19734,
+      "endMs": 19925,
       "match": "exact"
     },
     {
       "word": "cento.",
-      "startMs": 20373,
-      "endMs": 20664,
+      "startMs": 19925,
+      "endMs": 20191,
       "match": "exact"
     },
     {
       "word": "Prima",
-      "startMs": 20844,
-      "endMs": 21132,
+      "startMs": 20371,
+      "endMs": 20727,
       "match": "exact"
     },
     {
       "word": "dell'autofattura,",
-      "startMs": 21132,
-      "endMs": 21641,
+      "startMs": 20727,
+      "endMs": 21438,
       "match": "exact"
     },
     {
       "word": "guarda",
-      "startMs": 21641,
-      "endMs": 21878,
+      "startMs": 21438,
+      "endMs": 21853,
       "match": "exact"
     },
     {
       "word": "chi",
-      "startMs": 21878,
-      "endMs": 22014,
+      "startMs": 21853,
+      "endMs": 22071,
       "match": "exact"
     },
     {
       "word": "ti",
-      "startMs": 22014,
-      "endMs": 22124,
+      "startMs": 22071,
+      "endMs": 22268,
       "match": "exact"
     },
     {
       "word": "fattura",
-      "startMs": 22124,
-      "endMs": 22372,
+      "startMs": 22268,
+      "endMs": 22624,
       "match": "exact"
     },
     {
       "word": "e",
-      "startMs": 22372,
-      "endMs": 22455,
+      "startMs": 22624,
+      "endMs": 22742,
       "match": "exact"
     },
     {
       "word": "se",
-      "startMs": 22455,
-      "endMs": 22565,
+      "startMs": 22742,
+      "endMs": 22881,
       "match": "exact"
     },
     {
       "word": "c'è",
-      "startMs": 22565,
-      "endMs": 22675,
+      "startMs": 22881,
+      "endMs": 23019,
       "match": "exact"
     },
     {
       "word": "l'Iva.",
-      "startMs": 22675,
-      "endMs": 23065,
+      "startMs": 23019,
+      "endMs": 23256,
       "match": "exact"
     },
     {
       "word": "Con",
-      "startMs": 23245,
-      "endMs": 23427,
+      "startMs": 23256,
+      "endMs": 23612,
       "match": "exact"
     },
     {
       "word": "l'Iva",
-      "startMs": 23427,
-      "endMs": 23689,
+      "startMs": 23612,
+      "endMs": 23810,
       "match": "exact"
     },
     {
       "word": "italiana",
-      "startMs": 23689,
-      "endMs": 23931,
+      "startMs": 23810,
+      "endMs": 24106,
       "match": "exact"
     },
     {
       "word": "in",
-      "startMs": 23931,
-      "endMs": 24072,
+      "startMs": 24106,
+      "endMs": 24225,
       "match": "exact"
     },
     {
       "word": "fattura,",
-      "startMs": 24072,
-      "endMs": 24415,
+      "startMs": 24225,
+      "endMs": 24580,
       "match": "exact"
     },
     {
       "word": "niente",
-      "startMs": 24415,
-      "endMs": 24899,
+      "startMs": 24580,
+      "endMs": 25035,
       "match": "exact"
     },
     {
       "word": "autofattura.",
-      "startMs": 24899,
-      "endMs": 25504,
+      "startMs": 25035,
+      "endMs": 25628,
       "match": "exact"
     },
     {
       "word": "Se",
-      "startMs": 25504,
-      "endMs": 25887,
+      "startMs": 25628,
+      "endMs": 25944,
       "match": "exact"
     },
     {
       "word": "l'Iva",
-      "startMs": 25887,
-      "endMs": 26170,
+      "startMs": 25944,
+      "endMs": 26141,
       "match": "exact"
     },
     {
       "word": "manca",
-      "startMs": 26170,
-      "endMs": 26392,
+      "startMs": 26141,
+      "endMs": 26477,
       "match": "exact"
     },
     {
       "word": "ed",
-      "startMs": 26392,
-      "endMs": 26492,
+      "startMs": 26477,
+      "endMs": 26576,
       "match": "exact"
     },
     {
       "word": "è",
-      "startMs": 26492,
-      "endMs": 26573,
+      "startMs": 26576,
+      "endMs": 26675,
       "match": "exact"
     },
     {
       "word": "un",
-      "startMs": 26573,
-      "endMs": 26714,
+      "startMs": 26675,
+      "endMs": 26833,
       "match": "exact"
     },
     {
       "word": "servizio",
-      "startMs": 26714,
-      "endMs": 27057,
+      "startMs": 26833,
+      "endMs": 27189,
       "match": "exact"
     },
     {
       "word": "estero,",
-      "startMs": 27057,
-      "endMs": 27339,
+      "startMs": 27189,
+      "endMs": 27465,
       "match": "exact"
     },
     {
       "word": "serve",
-      "startMs": 27339,
-      "endMs": 27622,
+      "startMs": 27465,
+      "endMs": 27703,
       "match": "exact"
     },
     {
-      "word": "il",
-      "startMs": 27622,
-      "endMs": 27783,
-      "match": "exact"
-    },
-    {
-      "word": "ti",
-      "startMs": 27783,
-      "endMs": 27914,
-      "match": "exact"
-    },
-    {
-      "word": "di",
-      "startMs": 27914,
-      "endMs": 28044,
-      "match": "exact"
-    },
-    {
-      "word": "diciassette.",
-      "startMs": 28044,
-      "endMs": 28469,
+      "word": "l'autofattura.",
+      "startMs": 27703,
+      "endMs": 28335,
       "match": "exact"
     },
     {
       "word": "Controlla",
-      "startMs": 28649,
-      "endMs": 29292,
+      "startMs": 28515,
+      "endMs": 29060,
       "match": "exact"
     },
     {
       "word": "il",
-      "startMs": 29292,
-      "endMs": 29392,
+      "startMs": 29060,
+      "endMs": 29172,
       "match": "exact"
     },
     {
       "word": "tuo",
-      "startMs": 29392,
-      "endMs": 29516,
+      "startMs": 29172,
+      "endMs": 29313,
       "match": "exact"
     },
     {
       "word": "fornitore",
-      "startMs": 29516,
-      "endMs": 29790,
+      "startMs": 29313,
+      "endMs": 29622,
       "match": "exact"
     },
     {
       "word": "su",
-      "startMs": 29790,
-      "endMs": 29919,
+      "startMs": 29622,
+      "endMs": 29758,
       "match": "exact"
     },
     {
       "word": "refattura",
-      "startMs": 29919,
-      "endMs": 30296,
-      "match": "exact"
+      "startMs": 29758,
+      "endMs": 30166,
+      "match": "close",
+      "heard": "reffattura.it"
     },
     {
       "word": "punto",
-      "startMs": 30296,
-      "endMs": 30537,
-      "match": "exact"
+      "startMs": 30166,
+      "endMs": 30426,
+      "match": "guessed"
     },
     {
       "word": "it.",
-      "startMs": 30537,
-      "endMs": 30674,
-      "match": "exact"
+      "startMs": 30426,
+      "endMs": 30575,
+      "match": "guessed"
     }
   ],
   "pauses": [
     {
-      "startMs": 4355,
-      "endMs": 4535
+      "startMs": 4819,
+      "endMs": 4999
     },
     {
-      "startMs": 11259,
-      "endMs": 11439
+      "startMs": 8627,
+      "endMs": 8807
     },
     {
-      "startMs": 15993,
-      "endMs": 16173
+      "startMs": 13968,
+      "endMs": 14148
     },
     {
-      "startMs": 20664,
-      "endMs": 20844
+      "startMs": 17555,
+      "endMs": 17730
     },
     {
-      "startMs": 23065,
-      "endMs": 23245
+      "startMs": 20191,
+      "endMs": 20371
     },
     {
-      "startMs": 28469,
-      "endMs": 28560
+      "startMs": 28335,
+      "endMs": 28515
     },
     {
-      "startMs": 28560,
-      "endMs": 28649
-    },
-    {
-      "startMs": 30674,
-      "endMs": 30924
+      "startMs": 30575,
+      "endMs": 30783
     }
   ],
-  "heardRatio": 0.9912280701754386,
+  "heardRatio": 0.981651376146789,
   "issues": [
     {
-      "index": 21,
-      "word": "la",
-      "heard": "l'assù"
-    },
-    {
-      "index": 22,
-      "word": "succursale",
-      "heard": "cursale"
+      "index": 16,
+      "word": "Da",
+      "heard": "Dal"
     },
     {
       "index": 29,
       "word": "addebita",
-      "heard": "adibita"
+      "heard": "debita"
+    },
+    {
+      "index": 106,
+      "word": "refattura",
+      "heard": "reffattura.it"
+    },
+    {
+      "index": 107,
+      "word": "punto"
+    },
+    {
+      "index": 108,
+      "word": "it."
     }
   ],
-  "inputs": "b0864486848e6e63",
+  "inputs": "0788ff9742407bcf",
   "tightened": {
-    "cuts": 6,
-    "removedMs": 956,
+    "cuts": 5,
+    "removedMs": 777,
     "tempo": 1
   }
 }

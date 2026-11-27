@@ -80,3 +80,30 @@ export function scallopEdge(x0: number, amp: number, seed: number, height = H): 
   }
   return pts.join(' ');
 }
+
+/** Small uppercase label in DM Mono, used only by the lab: production slides have none (D-050). */
+export const Kicker: React.FC<{
+  text: string;
+  x: number;
+  y: number;
+  color: string;
+  size?: number;
+  style?: React.CSSProperties;
+}> = ({ text, x, y, color, size = 28, style }) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      ...mono,
+      fontSize: size,
+      letterSpacing: '0.18em',
+      textTransform: 'uppercase',
+      color,
+      whiteSpace: 'nowrap',
+      ...style,
+    }}
+  >
+    {text}
+  </div>
+);

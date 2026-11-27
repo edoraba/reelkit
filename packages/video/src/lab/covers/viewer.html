@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copertine reel</title>
+    <style>
+      :root {
+        --bg: #f4f2ee;
+        --ink: #1d1b22;
+        --muted: #6d6a75;
+        --line: #dcd8d0;
+        --accent: #3b4cf0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        padding: 28px 32px 8px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 760px;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        padding: 16px 32px;
+        flex-wrap: wrap;
+      }
+      nav button {
+        font: inherit;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+      }
+      nav button[aria-pressed='true'] {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        gap: 32px;
+        padding: 8px 32px 48px;
+        align-items: start;
+      }
+      h2 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .covers {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 16px;
+      }
+      .cover {
+        position: relative;
+      }
+      .cover img {
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+      }
+      .band .cover::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 12.5%;
+        bottom: 12.5%;
+        border-top: 2px dashed #ff3b3b;
+        border-bottom: 2px dashed #ff3b3b;
+        pointer-events: none;
+      }
+      .cover span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      label {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .phone {
+        background: #fff;
+        border-radius: 28px;
+        padding: 16px 0 0;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        position: sticky;
+        top: 16px;
+      }
+      .profile {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 0 16px 14px;
+      }
+      .avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .profile b {
+        display: block;
+      }
+      .profile small {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+      .tile {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        background: #ddd;
+      }
+      .tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .tile svg {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 18px;
+        height: 18px;
+        fill: #fff;
+        filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.5));
+      }
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        .phone {
+          position: static;
+          max-width: 400px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Copertine dei reel: tre direzioni</h1>
+      <p>
+        I cinque reel come copertina 1080x1920. A destra il profilo Instagram con reel e caroselli
+        insieme, dal più recente, nelle caselle 3:4 della griglia (le date delle cartelle sono
+        provvisorie).
+      </p>
+    </header>
+    <nav id="nav"></nav>
+    <main>
+      <section>
+        <h2>Copertine</h2>
+        <label><input type="checkbox" id="band" /> mostra la fascia che resta nella griglia</label>
+        <div class="covers" id="covers"></div>
+      </section>
+      <section class="phone">
+        <div class="profile">
+          <div class="avatar">R</div>
+          <div><b>refattura</b><small>9 post</small></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+    <script>
+      const DIRECTIONS = [
+        { key: 'manifesto', label: 'A · Manifesto' },
+        { key: 'scena', label: 'B · Scena' },
+        { key: 'mascotte', label: 'C · Mascotte' },
+      ];
+      const REEL =
+        '<svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm6 6v6l5-3-5-3Z"/></svg>';
+      const CAROUSEL =
+        '<svg viewBox="0 0 24 24"><path d="M7 3h13a1 1 0 0 1 1 1v13h-2V5H7V3Zm-3 4h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/></svg>';
+      let posts = [];
+      let current = localStorage.getItem('cover-lab') || 'manifesto';
+      const src = (p) =>
+        p.format === 'reel' ? `${current}/element-${p.n}.jpeg` : `carousels/${p.id}.jpg`;
+      function render() {
+        document.getElementById('nav').innerHTML = DIRECTIONS.map(
+          (d) =>
+            `<button aria-pressed="${d.key === current}" data-k="${d.key}">${d.label}</button>`,
+        ).join('');
+        document.querySelectorAll('nav button').forEach((b) =>
+          b.addEventListener('click', () => {
+            current = b.dataset.k;
+            try {
+              localStorage.setItem('cover-lab', current);
+            } catch {}
+            render();
+          }),
+        );
+        const reels = posts.filter((p) => p.format === 'reel');
+        document.getElementById('covers').innerHTML = reels
+          .map(
+            (p) =>
+              `<div class="cover"><img src="${src(p)}" alt="${p.title}"><span>${p.rubric}</span></div>`,
+          )
+          .join('');
+        document.getElementById('grid').innerHTML = [...posts]
+          .reverse()
+          .map(
+            (p) =>
+              `<div class="tile"><img src="${src(p)}" alt="${p.title}">${p.format === 'reel' ? REEL : CAROUSEL}</div>`,
+          )
+          .join('');
+      }
+      document.getElementById('band').addEventListener('change', (e) => {
+        document.getElementById('covers').parentElement.classList.toggle('band', e.target.checked);
+      });
+      fetch('posts.json')
+        .then((r) => r.json())
+        .then((list) => {
+          posts = list;
+          render();
+        });
+    </script>
+  </body>
+</html>

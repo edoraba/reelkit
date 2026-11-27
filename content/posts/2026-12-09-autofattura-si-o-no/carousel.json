@@ -22,34 +22,28 @@
     {
       "kind": "word",
       "palette": "blu",
-      "overline": "Meta Platforms Ireland",
       "title": "Meta Ads",
-      "big": "TD17",
-      "body": "Arriva senza IVA e la integri tu con il TD17.",
-      "stamp": {
-        "word": "SÌ",
-        "tone": "ok"
-      }
+      "big": "SÌ",
+      "body": "Arriva senza IVA, quindi l'autofattura la fai tu (codice TD17)."
     },
     {
       "kind": "tags",
       "palette": "lavanda",
       "title": "Anche loro",
       "tags": ["OpenAI", "Figma"],
-      "body": "Niente IVA italiana in fattura: TD17.",
+      "body": "Senza IVA italiana serve l'autofattura.",
       "stamp": {
-        "word": "SÌ · TD17",
+        "word": "SÌ",
         "tone": "ok"
       }
     },
     {
       "kind": "word",
       "palette": "viola",
-      "overline": "AWS · Google Workspace · Microsoft 365",
       "title": "L'IVA italiana c'è già",
       "highlight": "c'è già",
       "big": "22%",
-      "body": "Niente autofattura: con il TD17 la conteresti due volte.",
+      "body": "AWS, Google Workspace e Microsoft 365 la mettono in fattura.",
       "stamp": {
         "word": "NO",
         "tone": "no"

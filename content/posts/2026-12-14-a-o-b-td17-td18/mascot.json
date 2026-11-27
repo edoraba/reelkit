@@ -10,7 +10,7 @@
       "depth": "front"
     },
     {
-      "atMs": 26347,
+      "atMs": 23217,
       "durationMs": 500,
       "x": 540,
       "gait": "hop",
@@ -25,127 +25,127 @@
       "lean": 0
     },
     {
-      "atMs": 2056,
+      "atMs": 2025,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 4041,
+      "atMs": 3575,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 4041,
+      "atMs": 3575,
       "pose": "hold",
       "eyes": "wide",
       "lean": -2
     },
     {
-      "atMs": 5985,
+      "atMs": 5444,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 6285,
+      "atMs": 6186,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 8405,
+      "atMs": 7987,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 10380,
+      "atMs": 9424,
       "pose": "stamp",
       "eyes": "wide",
       "lean": 0
     },
     {
-      "atMs": 10780,
+      "atMs": 9824,
       "pose": "hold",
       "eyes": "closed",
       "lean": 0
     },
     {
-      "atMs": 11384,
+      "atMs": 10121,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 13283,
+      "atMs": 11977,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 15065,
+      "atMs": 13326,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 16735,
+      "atMs": 14786,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 18232,
+      "atMs": 16285,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 21271,
+      "atMs": 18501,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 22572,
+      "atMs": 20042,
       "pose": "point",
       "eyes": "open",
       "lean": 3
     },
     {
-      "atMs": 24070,
+      "atMs": 21188,
       "pose": "neutral",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 24070,
+      "atMs": 21188,
       "pose": "hold",
       "eyes": "wide",
       "lean": -2
     },
     {
-      "atMs": 26347,
+      "atMs": 23217,
       "pose": "wave",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 28153,
+      "atMs": 25026,
       "pose": "wave",
       "eyes": "happy",
       "lean": 0
     },
     {
-      "atMs": 28753,
+      "atMs": 25626,
       "pose": "wave",
       "eyes": "open",
       "lean": 0
     },
     {
-      "atMs": 29551,
+      "atMs": 26303,
       "pose": "wave",
       "eyes": "happy",
       "lean": 0
@@ -172,175 +172,168 @@
       "target": "camera"
     },
     {
-      "atMs": 2056,
+      "atMs": 2025,
       "target": {
         "x": 497,
         "y": 920
       }
     },
     {
-      "atMs": 4041,
+      "atMs": 3575,
       "target": "headline"
     },
     {
-      "atMs": 4041,
+      "atMs": 3575,
       "target": "headline"
     },
     {
-      "atMs": 5985,
+      "atMs": 5444,
       "target": "headline"
     },
     {
-      "atMs": 6285,
+      "atMs": 6044,
       "target": {
         "x": 497,
         "y": 838
       }
     },
     {
-      "atMs": 6585,
+      "atMs": 6186,
       "target": {
         "x": 497,
         "y": 838
       }
     },
     {
-      "atMs": 7185,
+      "atMs": 6644,
       "target": "camera"
     },
     {
-      "atMs": 8405,
+      "atMs": 7987,
       "target": "headline"
     },
     {
-      "atMs": 9005,
+      "atMs": 8587,
       "target": "camera"
     },
     {
-      "atMs": 11384,
+      "atMs": 10121,
       "target": "headline"
     },
     {
-      "atMs": 13283,
+      "atMs": 11977,
       "target": "headline"
     },
     {
-      "atMs": 15065,
+      "atMs": 13326,
       "target": "headline"
     },
     {
-      "atMs": 16735,
+      "atMs": 14786,
       "target": "headline"
     },
     {
-      "atMs": 18232,
+      "atMs": 16285,
       "target": "headline"
     },
     {
-      "atMs": 18832,
+      "atMs": 16885,
       "target": "camera"
     },
     {
-      "atMs": 19038,
+      "atMs": 16957,
       "target": {
         "x": 497,
         "y": 935
       }
     },
     {
-      "atMs": 19638,
+      "atMs": 17557,
       "target": "camera"
     },
     {
-      "atMs": 21271,
+      "atMs": 18501,
       "target": "headline"
     },
     {
-      "atMs": 22572,
+      "atMs": 20042,
       "target": "headline"
     },
     {
-      "atMs": 24070,
+      "atMs": 21188,
       "target": "headline"
     },
     {
-      "atMs": 24070,
+      "atMs": 21188,
       "target": "headline"
     },
     {
-      "atMs": 26347,
+      "atMs": 23217,
       "target": "headline"
     },
     {
-      "atMs": 26947,
+      "atMs": 23817,
       "target": "camera"
     },
     {
-      "atMs": 28153,
+      "atMs": 25026,
       "target": "label"
     },
     {
-      "atMs": 28753,
+      "atMs": 25626,
       "target": "camera"
     },
     {
-      "atMs": 29251,
+      "atMs": 26003,
       "target": "camera"
     }
   ],
   "props": [
     {
-      "fromMs": 4041,
-      "toMs": 5985,
+      "fromMs": 3575,
+      "toMs": 5444,
       "hand": "right",
       "prop": "magnifier"
     },
     {
-      "fromMs": 8405,
-      "toMs": 11384,
+      "fromMs": 7987,
+      "toMs": 10121,
       "hand": "right",
       "prop": "stamp"
     },
     {
-      "fromMs": 24070,
-      "toMs": 26347,
+      "fromMs": 21188,
+      "toMs": 23217,
       "hand": "right",
       "prop": "magnifier"
     }
   ],
   "gags": [
     {
-      "fromMs": 2056,
-      "toMs": 4041,
+      "fromMs": 2025,
+      "toMs": 3575,
       "kind": "point",
       "source": "script",
       "beat": "b01"
     },
     {
-      "fromMs": 4341,
-      "toMs": 5985,
+      "fromMs": 3875,
+      "toMs": 5444,
       "kind": "inspect",
       "source": "script",
       "beat": "b02",
       "target": "magnifier"
     },
     {
-      "fromMs": 6285,
-      "toMs": 8405,
+      "fromMs": 6186,
+      "toMs": 7987,
       "kind": "point",
       "source": "script",
       "beat": "b03"
     },
     {
-      "fromMs": 8702,
-      "toMs": 9502,
-      "kind": "tap",
-      "source": "auto",
-      "beat": "b04"
-    },
-    {
-      "fromMs": 10780,
-      "toMs": 11384,
+      "fromMs": 9824,
+      "toMs": 10224,
       "kind": "stamp",
       "source": "script",
       "beat": "b04",
@@ -348,44 +341,44 @@
       "sfx": "stamp"
     },
     {
-      "fromMs": 13283,
-      "toMs": 15065,
+      "fromMs": 11977,
+      "toMs": 13326,
       "kind": "point",
       "source": "script",
       "beat": "b05"
     },
     {
-      "fromMs": 16735,
-      "toMs": 18232,
+      "fromMs": 14786,
+      "toMs": 16285,
       "kind": "point",
       "source": "script",
       "beat": "b06"
     },
     {
-      "fromMs": 22572,
-      "toMs": 24070,
+      "fromMs": 20042,
+      "toMs": 21188,
       "kind": "point",
       "source": "script",
       "beat": "b08"
     },
     {
-      "fromMs": 24631,
-      "toMs": 26347,
+      "fromMs": 21533,
+      "toMs": 23217,
       "kind": "inspect",
       "source": "script",
       "beat": "b09",
       "target": "magnifier"
     },
     {
-      "fromMs": 26347,
-      "toMs": 26847,
+      "fromMs": 23217,
+      "toMs": 23717,
       "kind": "hop",
       "source": "auto",
       "beat": "b10"
     },
     {
-      "fromMs": 28153,
-      "toMs": 28753,
+      "fromMs": 25026,
+      "toMs": 25626,
       "kind": "react",
       "source": "auto",
       "beat": "b10"
@@ -413,5 +406,5 @@
       "kind": "bloom"
     }
   ],
-  "inputs": "370d1d0fac4f6917"
+  "inputs": "c1d94615a5a12907"
 }

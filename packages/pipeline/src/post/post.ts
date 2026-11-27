@@ -46,6 +46,9 @@ export function postPaths(id: string) {
     reel: path.join(dir, 'out', 'reel.mp4'),
     /** Fingerprints of the inputs of the last full render (D-038). */
     renderRecord: path.join(dir, 'out', 'render.json'),
+    /** A reel's cover (D-051) and what it was made from, with the TikTok cover frame. */
+    cover: path.join(dir, 'out', 'cover.jpg'),
+    coverRecord: path.join(dir, 'out', 'cover.json'),
     /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
     carousel: path.join(dir, 'carousel.json'),
     igDir: path.join(dir, 'out', 'ig'),

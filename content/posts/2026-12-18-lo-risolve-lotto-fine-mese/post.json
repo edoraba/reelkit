@@ -5,8 +5,8 @@
   "format": "reel",
   "goal": "signup",
   "rubric": "Lo risolve Refattura",
-  "title": "Cinque fatture estere a fine mese",
-  "caption": "Fine mese, e hai cinque fatture estere da integrare, tre in dollari.\n\nCon Refattura carichi tutti i PDF insieme. Legge fornitore e importo e propone il codice, con il cambio della Banca d'Italia. Prima di crearle controlli l'XML, poi le crea su Fatture in Cloud, che le invia allo SdI.\n\nTu come le fai, una per una o tutte insieme?",
+  "title": "Cinque autofatture a fine mese",
+  "caption": "Fine mese, e hai cinque autofatture da fare per le fatture estere, tre in dollari.\n\nCon Refattura carichi tutti i PDF insieme. Legge fornitore e importo e propone il codice, con il cambio della Banca d'Italia. Prima di crearle controlli l'anteprima, poi le crea su Fatture in Cloud, che le invia all'Agenzia delle Entrate.\n\nTu come le fai, una per una o tutte insieme?",
   "hashtags": ["#autofattura", "#partitaiva", "#fatturaelettronica", "#fattureincloud", "#TD17"],
   "firstComment": "Come funziona, passo per passo, nella documentazione su refattura.it/docs. Le fatture del reel sono un esempio.",
   "sources": [
@@ -30,5 +30,13 @@
       "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
       "checked": "2026-11-25"
     }
-  ]
+  ],
+  "cover": {
+    "title": "5 autofatture a fine mese",
+    "highlight": "fine mese",
+    "stamp": {
+      "word": "5 PDF",
+      "tone": "ok"
+    }
+  }
 }

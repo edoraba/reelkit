@@ -1,5 +1,5 @@
 import { cardBoxFor, type Box, type CutoutPalette } from '@reelkit/brand';
-import { sceneSpans, type TimelineBeat } from '@reelkit/schema';
+import { sceneSpans, type Scene, type TimelineBeat } from '@reelkit/schema';
 import { Sequence, useCurrentFrame } from 'remotion';
 import { Calendar } from './Calendar';
 import { Choice } from './Choice';
@@ -9,8 +9,6 @@ import { Notification } from './Notification';
 import { Stamp } from './Stamp';
 import { Strike } from './Strike';
 import { AppScene, TOSS_MS, type AppSegment } from '../../app-ui/AppScene';
-
-type Timed = NonNullable<TimelineBeat['scene']>;
 
 /** The words of a beat as its headline shows them. */
 const textOf = (beat: TimelineBeat): string => beat.units.map((u) => u.text).join(' ');
@@ -56,15 +54,24 @@ export function appGroups(beats: TimelineBeat[]): Array<{
   }
   return groups;
 }
-const One: React.FC<{
-  scene: Timed;
+/**
+ * One scene card by its kind, its local frame from the Sequence around it or `at`. Exported for
+ * the reel cover, which draws the reel's own card fully entered (spec 2026-11-27 covers): a still
+ * has no timeline to freeze, so it passes the frame (a Freeze in a Still left the card at frame
+ * 0, fully transparent). The product scene has its own layer and draws nothing here.
+ */
+export const SceneCard: React.FC<{
+  scene: Scene;
   box: Box;
   p: CutoutPalette;
   duration: number;
   rollFrames: number;
   year: number;
-}> = ({ scene, box, p, duration, rollFrames, year }) => {
-  const local = useCurrentFrame();
+  /** Frame of the card's own animation, instead of the current frame. */
+  at?: number;
+}> = ({ scene, box, p, duration, rollFrames, year, at }) => {
+  const frame = useCurrentFrame();
+  const local = at ?? frame;
   const props = {
     box,
     p,
@@ -119,7 +126,7 @@ export const SceneLayer: React.FC<{
         const rollFrames = Math.max(12, Math.min(45, toFrame(b.endMs) - from - 4));
         return (
           <Sequence key={b.id} from={from} durationInFrames={duration}>
-            <One
+            <SceneCard
               scene={s}
               box={box}
               p={palette(b.palette)}
