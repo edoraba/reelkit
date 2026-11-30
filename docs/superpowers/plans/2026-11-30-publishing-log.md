@@ -1,0 +1,8 @@
+# Publishing, milestone 1: execution log
+
+Plan `docs/superpowers/plans/2026-11-30-publishing.md`, spec `docs/superpowers/specs/2026-11-30-publishing-design.md`. Decisions taken on Edoardo's behalf, one line each.
+
+- Setup: Ruling: no worktree, the work is on the branch `feat/publishing` in place - CLAUDE.md asks for no git worktrees - cost if wrong: none.
+- Setup: Ruling: no unit tests; every step is verified by running the real command - CLAUDE.md "Minimal tests" - cost if wrong: a regression a unit test would have caught slips through.
+- Task 1: Ruling: the sources lines now go through the published-text checks; five were shortened to the new rule (short, name and edition): the guide of the Agenzia delle Entrate is cited as "guida alle fatture elettroniche v1.10" (its full title has "esterometro", a jargon warning), the A o B line drops the code definitions ("integrazione", "beni"), Lo risolve drops "passo per passo" (a style error) - cost if wrong: Edoardo prefers the full official titles; the old texts are in git.
+- Task 1: Ruling: the warning `style-punch` on "L'importo è un esempio." (TD17) stays: a short factual disclaimer, not a punchline - cost if wrong: one rewrite.

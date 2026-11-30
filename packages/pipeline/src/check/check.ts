@@ -141,6 +141,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
       ],
     })),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
+    ...(post.sourceLine ? [{ where: 'source line', text: post.sourceLine }] : []),
     { where: 'title', text: post.title },
     ...checkCover(id, post, script, r),
     // Card text is published too (D-038). A supplier name on an invoice ("Figma, Inc.") is not a
@@ -189,6 +190,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
       ...beats.map((b) => b.say),
       ...beats.flatMap((b) => cardTexts(b.scene)),
       post.caption,
+      post.sourceLine ?? '',
       post.title,
     ].join('\n'),
     r,

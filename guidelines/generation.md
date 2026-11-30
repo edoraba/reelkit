@@ -38,7 +38,7 @@ Arc: hook, stake or problem, explanation with scenes, concrete example, product 
 
 ## Selling without overselling (Edoardo, 2026-11-23)
 
-The reels exist to bring people to Refattura, so the copy sells; it does it with facts from the viewer's week, never with hype. Applies to voice, on-screen text, captions, first comments and covers.
+The reels exist to bring people to Refattura, so the copy sells; it does it with facts from the viewer's week, never with hype. Applies to voice, on-screen text, captions, the sources line and covers.
 
 - **Concrete over adjectives.** Say what happens ("carichi il PDF e l'autofattura è pronta"), not what the product is ("la piattaforma innovativa per le autofatture"). No "rivoluzionario", "incredibile", "il migliore", "magia", "zero stress", "in un click", "100%".
 - **Numbers only when true.** A time or a saving ("in 30 secondi", "risparmi 2 ore") only if measured on Refattura and noted in `post.json`; tax amounts only as marked examples (see Tax accuracy).
@@ -186,7 +186,8 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 
 - Caption: hook in the first line, at most 3 short paragraphs, closing question.
 - 3 to 5 relevant hashtags.
-- Optional first comment (regulatory source, link).
+- The sources line (`sourceLine` in `post.json`): the last line before the hashtags, "Fonte: ..." or "Fonti: ...", short, the source's name and its edition or date, no link (links are not clickable in Instagram and TikTok captions). Every post with `sources` has one; the full list with links stays in `sources`, for the reviewer. It replaces the first comment, a paid feature on Buffer (spec `docs/superpowers/specs/2026-11-30-publishing-design.md`).
+- Published text on every channel: caption, a blank line, the sources line, a blank line, the hashtags; at most 2200 characters together (`pipeline check` errors `caption-long`).
 
 ## Self-review
 

@@ -84,7 +84,7 @@ export function loadPost(id: string): { post: Post; script: Script } {
 /** Moves the post forward. Claude Code never sets approved, published or rejected. */
 export function setStatus(
   id: string,
-  status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review'>,
+  status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review' | 'sent'>,
 ): void {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));

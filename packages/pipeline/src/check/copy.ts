@@ -15,7 +15,18 @@ export interface Report {
 export const COPY_RULES = {
   maxSourceAgeDays: 120,
   maxCaptionFirstLine: 125,
+  /** Caption, sources line and hashtags together: the Instagram and TikTok limit. */
+  maxPublishedText: 2200,
 } as const;
+
+/**
+ * The text a channel publishes (publishing spec, "Sources"): the caption, the sources line when
+ * there is one, the hashtags. Redo composes the same with a per-channel caption when it has one.
+ */
+export function publishedText(post: Post): string {
+  const parts = [post.caption, ...(post.sourceLine ? [post.sourceLine] : [])];
+  return `${parts.join('\n\n')}\n\n${post.hashtags.join(' ')}`;
+}
 
 const EM_DASH = String.fromCharCode(0x2014);
 
@@ -53,6 +64,22 @@ export function checkCaption(post: Post, r: Report): void {
   }
   if (!post.caption.trim().endsWith('?'))
     r.warn('caption-question', 'the caption does not end with a question');
+  const published = [...publishedText(post)].length;
+  if (published > COPY_RULES.maxPublishedText) {
+    r.error(
+      'caption-long',
+      `caption, sources line and hashtags have ${published} characters, at most ${COPY_RULES.maxPublishedText}`,
+    );
+  }
+  if (post.sources.length > 0 && !post.sourceLine) {
+    r.warn('source-line-missing', 'the post has sources and no sourceLine to publish them');
+  }
+  if (post.sourceLine?.includes('http')) {
+    r.warn(
+      'source-line-url',
+      'the sources line has a link, which is not clickable in a caption: name the source instead',
+    );
+  }
 }
 
 /** Suppliers: only those Refattura's guides say need an autofattura. */

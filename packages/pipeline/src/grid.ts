@@ -27,7 +27,7 @@ function tilesOf(from: string | undefined, count: number): Tile[] {
   const posts = readdirSync(dir)
     .filter((id) => existsSync(path.join(dir, id, 'post.json')))
     .map((id) => loadPostJson(id))
-    .filter((p) => p.status !== 'rejected' && (!from || p.date >= from))
+    .filter((p) => !from || p.date >= from)
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
     .slice(0, count);
   return posts

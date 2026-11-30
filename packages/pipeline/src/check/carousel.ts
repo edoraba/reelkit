@@ -156,6 +156,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
   const blocks: StyleBlock[] = [
     ...slides.flatMap((s, i) => slideBlocks(s, `slide s${i + 1}`)),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
+    ...(post.sourceLine ? [{ where: 'source line', text: post.sourceLine }] : []),
     { where: 'title', text: post.title },
   ];
   checkStyle(blocks, r);
@@ -164,6 +165,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
     [
       ...blocks.filter((b) => b.where.startsWith('slide')).map((b) => b.text),
       post.caption,
+      post.sourceLine ?? '',
       post.title,
     ].join('\n'),
     r,

@@ -243,13 +243,7 @@ async function main(): Promise<void> {
         if (errors > 0) process.exitCode = 1;
         return;
       }
-      // Approved, published and rejected are Edoardo's decisions: never moved back from here.
-      const current = loadPostJson(id).status;
-      if (current === 'approved' || current === 'published' || current === 'rejected') {
-        console.log(`not ready: ${id} is ${current}, a decision ready never overrides`);
-        process.exitCode = 1;
-        return;
-      }
+      // reelkit holds no editorial decision (they live in Redo): any post that passes is ready.
       // With errors the render is not looked at: a post that fails its check (an invalid
       // carousel.json among them) stops at the findings above.
       const carousel = loadPostJson(id).format === 'carousel';
