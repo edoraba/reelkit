@@ -155,8 +155,8 @@ Every reel has a cover in the Scena direction (Edoardo, 2026-11-27, from a lab o
 - **Mascot** (optional): `pose` and `eyes`, default `point` and `open`.
 - No rubric label (D-047), no small line above the title (D-050).
 - Everything that carries meaning inside y 240 to 1680, the 3:4 tile of the profile grid; it must read as a tile about 130 px wide on a phone.
-- **TikTok**: its API takes only a frame of the video as cover, so a reel's TikTok cover is a frame of its hook, late in the hook, when label, card and motifs have settled, never while the card fades out. `pipeline cover` prints it ("drag the cover to 1.5 s") and records it in `out/cover.json` (`tiktokCoverMs`, the `video_cover_timestamp_ms` of Phase 6). The video is never changed for the cover.
-- `pipeline check` refuses a reel without a `cover` block or with a title, highlight or card that breaks these rules, and warns when `out/cover.jpg` is older than its inputs (the cover block, `script.json`, `words.json`, `mascot.json`); `pipeline ready` needs a fresh cover.
+- **The published copy** (D-053, D-055): Buffer Free cannot set a cover, and Instagram, TikTok and LinkedIn take the first frame of the video, so `pipeline cover` also writes `out/publish.mp4`, the reel with its first `COVER_FRAMES` frames (1, 33 ms; 3 if a platform does not show it) replaced by `out/cover.jpg`. The reel itself (`out/reel.mp4`) is never changed; the published copy is what goes to Redo. The TikTok frame of D-051 (`tiktokCoverMs` in `out/cover.json`) is no longer used.
+- `pipeline check` refuses a reel without a `cover` block or with a title, highlight or card that breaks these rules, and with a missing or stale `out/publish.mp4` (`publish-missing`, `publish-stale`); it warns when `out/cover.jpg` is older than its inputs (the cover block, `script.json`, `words.json`, `mascot.json`). `pipeline ready` needs a fresh cover and published copy.
 
 ## Carousels (D-048)
 
@@ -171,6 +171,7 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 - **No rubric label** on any slide (D-047); the rubric is in `post.json` and in the caption.
 - **No small line above the titles** (Edoardo, 2026-11-27, D-050: "toglili proprio tutti"): no overline on any slide; who invoices, which suppliers or which case goes in the title or the body.
 - Every statement with its source in `post.json`, as for reels; the caption rules of "Post text" apply.
+- **Channels** (D-055): Instagram gets the Instagram slides as a carousel, TikTok the TikTok slides as a photo post, LinkedIn a document (`out/linkedin.pdf`, the Instagram slides as pages, titled with the post's `title`), which it shows as a swipeable carousel. `pipeline carousel` writes the PDF after the Instagram slides; `--only linkedin` packs the existing ones.
 
 | `kind`   | Fields                                                          | When                                             |
 | -------- | --------------------------------------------------------------- | ------------------------------------------------ |
