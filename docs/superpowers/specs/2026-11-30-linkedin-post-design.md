@@ -1,6 +1,6 @@
 # The LinkedIn post: design
 
-Date: 2026-11-30. Status: draft, to be approved by Edoardo. Builds on D-055 (reelkit only generates, posts are handed to Redo, Buffer publishes) and D-056 (LinkedIn: two audiences, unique posts, the sober creative system approved from the LinkedIn lab).
+Date: 2026-11-30. Status: approved by Edoardo on 2026-11-30 ("Approvo"), with `recommend` as a third goal and images as the default format; not built yet (no plan yet). Builds on D-055 (reelkit only generates, posts are handed to Redo, Buffer publishes) and D-056 (LinkedIn: two audiences, unique posts, the sober creative system approved from the LinkedIn lab).
 
 ## Intent
 
@@ -140,7 +140,7 @@ No unit tests beyond the schema's. By running it: two real LinkedIn posts writte
 - Module names, the move of the lab's code into the composition, the shape of the printed output.
 - Which more app states get drawn for 4:5 when a post needs them.
 
-## Open questions for Edoardo
+## Answered by Edoardo (2026-11-30)
 
-- `"recommend"` as a third goal for LinkedIn posts (a commercialista who recommends Refattura to the clients): keep it, or another wording of the goals?
-- Images by default, the PDF document by choice: or the other way round?
+- `recommend` is kept as a third goal, for LinkedIn posts only.
+- Images by default; the PDF document when chosen for a post.
