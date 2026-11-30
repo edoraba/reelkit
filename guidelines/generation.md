@@ -183,6 +183,23 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 
 `stamp` is `{ "word": "SÌ", "tone": "ok" }` (green) or `"no"` (red), as on the reels' stamps.
 
+## LinkedIn posts (D-056)
+
+LinkedIn speaks to two audiences, and every post is written for one of them:
+
+- **Commercialisti**, the studios that do their clients' autofatture in monthly batches: the words of the forms are their words, so TD codes, "integrazione" and "reverse charge" are fine.
+- **PMI e partite IVA**: "Language for everyone" applies as on Instagram and TikTok.
+
+Rules:
+
+- **Every post is unique** (Edoardo, 2026-11-30: "Sempre solo post unici pensati"): never two posts with nearly the same text or image for the two audiences, never one post adapted to the other by changing a few words. A topic that matters to both gets two posts from two different angles (in the lab: the same German supplier with two codes for the commercialisti; who invoices with Italian VAT and who does not for the PMI).
+- Each post has an audience and a goal; goals vary from post to post, to learn which work.
+- The hook is in the first ~140 characters, what the mobile feed shows before "...altro".
+- Facts and sources as everywhere: every regulatory statement with its source, the sources line at the end of the text.
+- 0 to 3 hashtags. No engagement bait ("commenta con...", "metti like se...") and no tagging for attention; a sincere question is fine.
+- Not every post needs an image; most have one, from the templates of `brand.md`, "LinkedIn".
+- Write like a person: LinkedIn lets members report AI-written posts and cuts their reach.
+
 ## Post text
 
 - Caption: hook in the first line, at most 3 short paragraphs, closing question.

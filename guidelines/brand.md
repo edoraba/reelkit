@@ -155,3 +155,18 @@ Applies to mascot, motifs, office objects and cards:
 - Direct and ironic about tax bureaucracy, never about the reader.
 - No useless jargon: every technical term (TD17, reverse charge, integrazione) explained in one sentence the first time it appears.
 - Never the em dash in texts.
+
+## LinkedIn: the sober system (D-056)
+
+LinkedIn is not Instagram or TikTok: its images are "serie, pulite, curate" (Edoardo, 2026-11-30), like the creatives of the B2B brands there (Pennylane, Qonto). Nothing of the reels' cut-paper world appears on LinkedIn: no paper, grain, motifs, mascot, stacked giant words or the comic headline font. Reference: the LinkedIn lab (`pnpm render:linkedin`, `packages/video/src/lab/linkedin/`).
+
+- **Format**: 1080x1350 (4:5, the tallest image the feed shows), alone, as a sequence of images, or as the pages of a PDF document. Margins 96 px.
+- **Grounds**: flat, from the app tokens: light (`paperCool`), grey (`sheetGrey`), ink blue (`inkBlue`), navy (`paper.navy`). Never a gradient in the background (Edoardo: "gradient nel titolo ok, ma nel bg no").
+- **Texture**: a fine ledger grid (54 px, 6 to 7% opacity) fading from the top right, and the logo mark as a large, faint supergraphic (5 to 6% opacity) cut by the bottom right corner. Nothing else behind the content.
+- **Type**: the Refattura site's fonts: Bricolage Grotesque for titles (650, tight tracking), Inter for text, DM Mono for codes, invoices and data. No italic, no handwriting font. Titles and short texts with balanced lines (`text-wrap: balance`).
+- **Key words**: on a flat pill of the brand color (ink blue with white text on light grounds; white or sky with ink text on dark ones), always on one line.
+- **Gradient**: only inside the big numbers (ink blue to violet on light grounds, white to sky on dark ones).
+- **Logo**: the real logotype bottom left on light grounds; on dark grounds the mark all white, every part of it, and "Refattura" in Bricolage. A thin rule above the footer; on the right "refattura.it" or the page number, in DM Mono.
+- **Pictures**: the product drawn with the app's own components (`app-ui`) on a white panel with some depth (a window behind, a state chip floating out); invoices as clean documents, with the month's other invoices stacked under them and the line that matters framed, green when the invoice is fine as it is, red when it needs an autofattura; small charts and timelines, from sourced facts only; suppliers' logos from Simple Icons (CC0) in their own colors on a white tile, or the name or its initial on a plain tile when Simple Icons has none (AWS, OpenAI, Microsoft asked to be removed). Never a redrawn or altered logo, never a layout that suggests a partnership.
+- **Leaders**: a leader starts exactly on what it points from (the edge of the framed line, with a dot) and ends on the dot of its note; no loose curves.
+- **Templates** (lab): Il numero (a big number with a timeline or a bar), La regola (a table of codes, or logos), Il caso (an invoice and the line that matters), Il confronto (two columns of logos or cases), Il prodotto (a state of the app), La checklist (a sequence of images, or one card).
