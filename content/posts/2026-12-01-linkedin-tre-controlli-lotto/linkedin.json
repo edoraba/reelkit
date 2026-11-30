@@ -1,0 +1,45 @@
+{
+  "postId": "2026-12-01-linkedin-tre-controlli-lotto",
+  "as": "document",
+  "slides": [
+    {
+      "template": "checklist",
+      "bg": "navy",
+      "kind": "cover",
+      "title": "3 controlli prima di inviare il lotto delle autofatture",
+      "highlight": "3 controlli"
+    },
+    {
+      "template": "checklist",
+      "bg": "light",
+      "kind": "point",
+      "n": "01",
+      "title": "C'è già l'IVA italiana in fattura?",
+      "body": "AWS, Google Workspace e Microsoft 365 fatturano ai clienti italiani con l'IVA. Su queste fatture l'autofattura non serve."
+    },
+    {
+      "template": "checklist",
+      "bg": "light",
+      "kind": "point",
+      "n": "02",
+      "title": "Il cliente ha comprato un servizio o della merce?",
+      "body": "Servizi dall'estero: TD17. Merce spedita da un fornitore UE: TD18. Merce già in Italia: TD19."
+    },
+    {
+      "template": "checklist",
+      "bg": "light",
+      "kind": "point",
+      "n": "03",
+      "title": "Quale data conta?",
+      "body": "Fornitore UE: la data in cui il cliente riceve la fattura. Extra UE: la data dell'operazione. Poi l'invio entro il 15 del mese dopo."
+    },
+    {
+      "template": "checklist",
+      "bg": "ink",
+      "kind": "cta",
+      "title": "Una guida per ogni fornitore estero",
+      "highlight": "ogni fornitore",
+      "body": "I casi più comuni, spiegati uno per uno su refattura.it"
+    }
+  ]
+}
