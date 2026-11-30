@@ -51,3 +51,25 @@ Proposed typical week:
 - Every grid row has at least one light cover (Azzurro, Ghiaccio, Lavanda) and one dark cover (Blu, Notte, Viola).
 - Two neighboring covers (also vertically in the 3-column grid) do not share the same dominant palette.
 - Check with `pnpm pipeline grid` (D-051) before approving: the posts newest first in the 3:4 tiles of the grid, with the rules above checked on the sequence of posts (every new post shifts the rows by one): a palette twice in three consecutive posts, three light or three dark in a row, the same palette three posts apart.
+
+## Profiles
+
+The Instagram and TikTok accounts of Refattura (D-054, Edoardo, 2026-11-30). The texts are published content, in Italian.
+
+- **Profile picture**: the two-tone logo mark of the site icon on sheet white paper, the same on both. From `packages/video`: `pnpm exec remotion still ProfilePicture out/lab/profile/icona.png --props='{"variant":"icona"}'` (1080x1080, cropped to a circle by the apps).
+- **Account type**: Instagram professional account, business; TikTok business account. Buffer publishes automatically only to these (D-053).
+- **Username**: `refattura` on both (fallback `refattura.it`).
+- **Name**: "Refattura | Autofatture estere" (30 characters, the limit). Instagram searches the name field, so it holds the word people look for.
+- **Category**: Software, or the nearest one the app offers.
+- **Instagram bio** (129 of 150 characters):
+
+  ```text
+  Le autofatture delle fatture estere, dal PDF al tuo gestionale.
+  Per partite IVA e commercialisti.
+  Prova gratis con 3 autofatture.
+  ```
+
+- **TikTok bio** (63 of 80 characters): "Le autofatture delle fatture estere, dal PDF al tuo gestionale." When the website field is missing, a second line "refattura.it".
+- **Links**: `https://refattura.it/?utm_source=instagram&utm_medium=social&utm_campaign=bio` and the same with `utm_source=tiktok`, so visits from the bio show in Analytics.
+- **Contact**: info@refattura.it, no phone number.
+- **Facts**: the free trial with 3 autofatture is the one of refattura.it/pricing (checked 2026-11-30): change the bio when the pricing changes. "Dal PDF al tuo gestionale" is the tagline of the LinkedIn banner.
