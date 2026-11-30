@@ -1,8 +1,13 @@
 [
   {
     "level": "warning",
+    "code": "style-punch",
+    "message": "source line: \"L'importo è un esempio.\""
+  },
+  {
+    "level": "warning",
     "code": "style-uniform",
-    "message": "all text: \"28 sentences, length deviation 3.5 words (people: about 12)\""
+    "message": "all text: \"32 sentences, length deviation 3.7 words (people: about 12)\""
   },
   {
     "level": "warning",

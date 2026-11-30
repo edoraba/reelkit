@@ -156,6 +156,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
   const blocks: StyleBlock[] = [
     ...slides.flatMap((s, i) => slideBlocks(s, `slide s${i + 1}`)),
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
+    ...(post.sourceLine ? [{ where: 'source line', text: post.sourceLine }] : []),
     { where: 'title', text: post.title },
   ];
   checkStyle(blocks, r);
@@ -164,6 +165,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
     [
       ...blocks.filter((b) => b.where.startsWith('slide')).map((b) => b.text),
       post.caption,
+      post.sourceLine ?? '',
       post.title,
     ].join('\n'),
     r,
@@ -280,7 +282,12 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
 
   // As for reels: the slides on record are the ones made from this carousel.json.
   const stale = staleCarouselRender(id);
-  if (stale !== null) {
+  if (stale === 'linkedin') {
+    r.warn(
+      'render-stale',
+      `out/linkedin.pdf is missing or older than carousel.json, run \`pipeline carousel ${id} --only linkedin\``,
+    );
+  } else if (stale !== null) {
     r.warn(
       'render-stale',
       `the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel\``,

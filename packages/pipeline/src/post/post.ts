@@ -49,10 +49,14 @@ export function postPaths(id: string) {
     /** A reel's cover (D-051) and what it was made from, with the TikTok cover frame. */
     cover: path.join(dir, 'out', 'cover.jpg'),
     coverRecord: path.join(dir, 'out', 'cover.json'),
+    /** The reel as published: the cover on its first frames (publishing spec). Not in git. */
+    publish: path.join(dir, 'out', 'publish.mp4'),
     /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
     carousel: path.join(dir, 'carousel.json'),
     igDir: path.join(dir, 'out', 'ig'),
     tiktokDir: path.join(dir, 'out', 'tiktok'),
+    /** A carousel's LinkedIn document, from the Instagram slides (publishing spec). Not in git. */
+    linkedinPdf: path.join(dir, 'out', 'linkedin.pdf'),
   };
 }
 
@@ -81,10 +85,10 @@ export function loadPost(id: string): { post: Post; script: Script } {
   return { post, script };
 }
 
-/** Moves the post forward. Claude Code never sets approved, published or rejected. */
+/** Sets the status of a post; review, schedule and publication are Redo's, never set here. */
 export function setStatus(
   id: string,
-  status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review'>,
+  status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review' | 'sent'>,
 ): void {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));

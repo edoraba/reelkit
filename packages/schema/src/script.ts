@@ -186,12 +186,27 @@ export const Post = z.object({
     .array(z.string().regex(/^#\S+$/))
     .min(3)
     .max(5),
-  firstComment: z.string().optional(),
+  /**
+   * The sources line, published after the caption and before the hashtags ("Fonte: ..."):
+   * Buffer Free has no first comment (publishing spec, "Sources").
+   */
+  sourceLine: z.string().optional(),
   /** Official sources behind every regulatory statement, with the date they were checked. */
   sources: z.array(z.object({ title: z.string(), url: z.url(), checked: z.string() })),
-  /** Human note when rejected: what to redo. */
-  note: z.string().optional(),
   /** A reel's cover (a carousel's cover is its first slide). */
   cover: PostCover.optional(),
+  /**
+   * The hand-off to Redo (publishing spec, `redo-push`): the document, when it was pushed, the
+   * SHA-256 of the value written in each field (to never overwrite a person's edits) and the
+   * uploaded media by SHA-256.
+   */
+  redo: z
+    .object({
+      documentId: z.string(),
+      pushedAt: z.string(),
+      fields: z.record(z.string(), z.string()),
+      assets: z.record(z.string(), z.string()),
+    })
+    .optional(),
 });
 export type Post = z.infer<typeof Post>;

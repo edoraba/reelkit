@@ -1,13 +1,16 @@
+import { existsSync } from 'node:fs';
 import { coverLayout, coverTitleLines, unknownGlyphs, widestLine } from '@reelkit/brand';
 import { wordsOf, type Post, type Script } from '@reelkit/schema';
 import { coverCard, staleCover } from '../post/cover';
+import { postPaths } from '../post/post';
 import type { Report } from './copy';
 import type { StyleBlock } from './style';
 
 /**
  * Checks of a reel's cover (spec docs/superpowers/specs/2026-11-27-reel-covers-design.md): the
  * `cover` block, its title measured as the Cover still draws it, the card, and the freshness of
- * out/cover.jpg. Returns the cover's text as style blocks for the shared copy check.
+ * out/cover.jpg and of the published copy out/publish.mp4 (publishing spec). Returns the cover's
+ * text as style blocks for the shared copy check.
  */
 export function checkCover(id: string, post: Post, script: Script, r: Report): StyleBlock[] {
   const cover = post.cover;
@@ -55,11 +58,20 @@ export function checkCover(id: string, post: Post, script: Script, r: Report): S
   }
   const card = coverCard(script, cover);
   if ('error' in card) r.error('cover-scene', card.error);
-  else if (staleCover(id)) {
-    r.warn(
-      'cover-stale',
-      `out/cover.jpg is missing or older than its inputs, run \`pipeline cover ${id}\``,
-    );
+  else {
+    const stale = staleCover(id);
+    if (stale === 'cover.jpg') {
+      r.warn(
+        'cover-stale',
+        `out/cover.jpg is missing or older than its inputs, run \`pipeline cover ${id}\``,
+      );
+    } else if (stale === 'publish.mp4') {
+      const missing = !existsSync(postPaths(id).publish);
+      r.error(
+        missing ? 'publish-missing' : 'publish-stale',
+        `out/publish.mp4 ${missing ? 'is missing' : 'was made from another reel, cover or number of cover frames'}, run \`pipeline cover ${id}\``,
+      );
+    }
   }
   return [
     { where: 'cover', text: title },

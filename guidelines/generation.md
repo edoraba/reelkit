@@ -38,7 +38,7 @@ Arc: hook, stake or problem, explanation with scenes, concrete example, product 
 
 ## Selling without overselling (Edoardo, 2026-11-23)
 
-The reels exist to bring people to Refattura, so the copy sells; it does it with facts from the viewer's week, never with hype. Applies to voice, on-screen text, captions, first comments and covers.
+The reels exist to bring people to Refattura, so the copy sells; it does it with facts from the viewer's week, never with hype. Applies to voice, on-screen text, captions, the sources line and covers.
 
 - **Concrete over adjectives.** Say what happens ("carichi il PDF e l'autofattura è pronta"), not what the product is ("la piattaforma innovativa per le autofatture"). No "rivoluzionario", "incredibile", "il migliore", "magia", "zero stress", "in un click", "100%".
 - **Numbers only when true.** A time or a saving ("in 30 secondi", "risparmi 2 ore") only if measured on Refattura and noted in `post.json`; tax amounts only as marked examples (see Tax accuracy).
@@ -155,8 +155,8 @@ Every reel has a cover in the Scena direction (Edoardo, 2026-11-27, from a lab o
 - **Mascot** (optional): `pose` and `eyes`, default `point` and `open`.
 - No rubric label (D-047), no small line above the title (D-050).
 - Everything that carries meaning inside y 240 to 1680, the 3:4 tile of the profile grid; it must read as a tile about 130 px wide on a phone.
-- **TikTok**: its API takes only a frame of the video as cover, so a reel's TikTok cover is a frame of its hook, late in the hook, when label, card and motifs have settled, never while the card fades out. `pipeline cover` prints it ("drag the cover to 1.5 s") and records it in `out/cover.json` (`tiktokCoverMs`, the `video_cover_timestamp_ms` of Phase 6). The video is never changed for the cover.
-- `pipeline check` refuses a reel without a `cover` block or with a title, highlight or card that breaks these rules, and warns when `out/cover.jpg` is older than its inputs (the cover block, `script.json`, `words.json`, `mascot.json`); `pipeline ready` needs a fresh cover.
+- **The published copy** (D-053, D-055): Buffer Free cannot set a cover, and Instagram, TikTok and LinkedIn take the first frame of the video, so `pipeline cover` also writes `out/publish.mp4`, the reel with its first `COVER_FRAMES` frames (1, 33 ms; 3 if a platform does not show it) replaced by `out/cover.jpg`. The reel itself (`out/reel.mp4`) is never changed; the published copy is what goes to Redo. The TikTok frame of D-051 (`tiktokCoverMs` in `out/cover.json`) is no longer used.
+- `pipeline check` refuses a reel without a `cover` block or with a title, highlight or card that breaks these rules, and with a missing or stale `out/publish.mp4` (`publish-missing`, `publish-stale`); it warns when `out/cover.jpg` is older than its inputs (the cover block, `script.json`, `words.json`, `mascot.json`). `pipeline ready` needs a fresh cover and published copy.
 
 ## Carousels (D-048)
 
@@ -171,6 +171,7 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 - **No rubric label** on any slide (D-047); the rubric is in `post.json` and in the caption.
 - **No small line above the titles** (Edoardo, 2026-11-27, D-050: "toglili proprio tutti"): no overline on any slide; who invoices, which suppliers or which case goes in the title or the body.
 - Every statement with its source in `post.json`, as for reels; the caption rules of "Post text" apply.
+- **Channels** (D-055): Instagram gets the Instagram slides as a carousel, TikTok the TikTok slides as a photo post, LinkedIn a document (`out/linkedin.pdf`, the Instagram slides as pages, titled with the post's `title`), which it shows as a swipeable carousel. `pipeline carousel` writes the PDF after the Instagram slides; `--only linkedin` packs the existing ones.
 
 | `kind`   | Fields                                                          | When                                             |
 | -------- | --------------------------------------------------------------- | ------------------------------------------------ |
@@ -186,17 +187,18 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 
 - Caption: hook in the first line, at most 3 short paragraphs, closing question.
 - 3 to 5 relevant hashtags.
-- Optional first comment (regulatory source, link).
+- The sources line (`sourceLine` in `post.json`): the last line before the hashtags, "Fonte: ..." or "Fonti: ...", short, the source's name and its edition or date, no link (links are not clickable in Instagram and TikTok captions). Every post with `sources` has one; the full list with links stays in `sources`, for the reviewer. It replaces the first comment, a paid feature on Buffer (spec `docs/superpowers/specs/2026-11-30-publishing-design.md`).
+- Published text on every channel: caption, a blank line, the sources line, a blank line, the hashtags; at most 2200 characters together (`pipeline check` errors `caption-long`).
 
 ## Self-review
 
 `pnpm pipeline check <id>` measures everything a machine can (D-038) and writes `out/check.json`:
 
-- **errors**: the em dash; formula contrasts, stock framing, intensifiers and hype words; voice length, pace, first word, hook length; pauses over 300 ms; more than 3 s without a visual event; a signup reel without the product scene; a last beat without "refattura.it"; stale `words.json`, `mascot.json`, `mouth.json` or `sound.json`; sources missing or checked more than 120 days before publication;
-- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; beats with a scene over 9 words; headlines over 45 characters or over 20 characters per second; a render older than its inputs (loudness and the return transcription were not measured).
+- **errors**: the em dash; formula contrasts, stock framing, intensifiers and hype words; voice length, pace, first word, hook length; pauses over 300 ms; more than 3 s without a visual event; a signup reel without the product scene; a last beat without "refattura.it"; stale `words.json`, `mascot.json`, `mouth.json` or `sound.json`; a missing or stale published reel (`publish-missing`, `publish-stale`); caption, sources line and hashtags over 2200 characters (`caption-long`); sources missing or checked more than 120 days before publication;
+- **warnings**: the other phrasings of "Writing like a person"; a supplier the Refattura guides do not list as needing an autofattura; a caption first line over 125 characters or a caption that does not end with a question; sources without a sources line, or a link in it (`source-line-missing`, `source-line-url`); beats with a scene over 9 words; headlines over 45 characters or over 20 characters per second; a render older than its inputs (loudness and the return transcription were not measured).
 
 With a stale `words.json` (the script changed after `align`) the check stops at that error: the timing checks would measure the beats of another script.
 
-`pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with a full-size render newer than its inputs. `approved` and `rejected` stay Edoardo's.
+`pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with every output newer than its inputs (the full-size render, a reel's cover and published copy, a carousel's slides and LinkedIn document). Review, requests for changes, schedule and publication happen in Redo (D-055).
 
 What the check cannot measure is still reviewed on extracted frames: text cut or outside the safe zone, readable contrast, the cover as a thumbnail, the fit of a joke. At most 3 correction iterations, then report the remaining problems.

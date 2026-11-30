@@ -15,6 +15,14 @@ export const coverLayout = {
   maxChars: 30,
 } as const;
 
+/**
+ * Frames of the published reel replaced by its cover (D-053, spec
+ * docs/superpowers/specs/2026-11-30-publishing-design.md): Buffer Free cannot set a cover, so
+ * Instagram and TikTok take the first frame. As few as possible (Edoardo); 3 if a platform does
+ * not show the cover with 1.
+ */
+export const COVER_FRAMES = 1;
+
 /** The cover title broken into the lines the composition draws. */
 export function coverTitleLines(title: string, highlight?: string): string[] {
   return wrapTitle(title, coverLayout.titleSize, coverLayout.titleWidth, highlight);

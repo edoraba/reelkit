@@ -1,18 +1,12 @@
 import { z } from 'zod';
 
 /**
- * Post lifecycle. Claude Code may move a post forward only up to `ready-for-review`;
- * `approved` and `rejected` are set by the human (planner app or by hand).
+ * Post lifecycle in reelkit, which only generates (spec
+ * docs/superpowers/specs/2026-11-30-publishing-design.md): up to `ready-for-review`, then `sent`
+ * once `pipeline redo-push` has handed the post to Redo. Review, requests for changes, schedule
+ * and publication are Redo's states, never mirrored here.
  */
-export const PostStatus = z.enum([
-  'idea',
-  'scripted',
-  'rendered',
-  'ready-for-review',
-  'approved',
-  'published',
-  'rejected',
-]);
+export const PostStatus = z.enum(['idea', 'scripted', 'rendered', 'ready-for-review', 'sent']);
 export type PostStatus = z.infer<typeof PostStatus>;
 
 /** Folder name of a post: `<yyyy-mm-dd>-<slug>`. Also the seed of every random choice. */
