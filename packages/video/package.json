@@ -18,7 +18,8 @@
     "render:scenes": "remotion render ScenesLab out/lab/scenes/scenes.mp4",
     "render:choreo": "remotion still MascotPoseSheet out/lab/mascot-poses.png --scale=0.5 && remotion render ChoreoLab out/lab/choreo.mp4 --scale=0.5",
     "render:carousels": "remotion render Carousel-striscia out/lab/carousels/striscia --sequence --image-format=png && remotion render Carousel-manifesto out/lab/carousels/manifesto --sequence --image-format=png && remotion render Carousel-scheda out/lab/carousels/scheda --sequence --image-format=png && remotion render Carousel-storia out/lab/carousels/storia --sequence --image-format=png && node -e \"require('fs').copyFileSync('src/lab/carousels/viewer.html','out/lab/carousels/index.html')\"",
-    "render:covers": "remotion render CoverLab-manifesto out/lab/covers/manifesto --sequence --image-format=jpeg && remotion render CoverLab-scena out/lab/covers/scena --sequence --image-format=jpeg && remotion render CoverLab-mascotte out/lab/covers/mascotte --sequence --image-format=jpeg && node src/lab/covers/collect.mjs"
+    "render:covers": "remotion render CoverLab-manifesto out/lab/covers/manifesto --sequence --image-format=jpeg && remotion render CoverLab-scena out/lab/covers/scena --sequence --image-format=jpeg && remotion render CoverLab-mascotte out/lab/covers/mascotte --sequence --image-format=jpeg && node src/lab/covers/collect.mjs",
+    "render:linkedin": "remotion render LinkedInLab out/lab/linkedin/frames --sequence --image-format=jpeg && node src/lab/linkedin/collect.mjs"
   },
   "dependencies": {
     "@reelkit/brand": "workspace:*",
@@ -34,6 +35,7 @@
   "devDependencies": {
     "@types/node": "^22.19.0",
     "@types/react": "^19.3.0",
+    "simple-icons": "^16.39.0",
     "typescript": "~5.9.3"
   }
 }

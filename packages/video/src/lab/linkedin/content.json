@@ -1,0 +1,281 @@
+{
+  "creatives": [
+    {
+      "id": "numero-commercialisti",
+      "template": "numero",
+      "audience": "commercialisti",
+      "post": "Le autofatture TD17, TD18 e TD19 di novembre vanno inviate entro il 15 dicembre. Conta il mese in cui il cliente riceve la fattura, e con un lotto di venti clienti la data giusta è la prima cosa da controllare.",
+      "slides": [
+        {
+          "bg": "light",
+          "title": "Autofatture TD17, TD18 e TD19",
+          "big": "15",
+          "unit": "del mese dopo",
+          "timeline": [
+            { "date": "28 novembre", "label": "Il cliente riceve la fattura" },
+            { "date": "15 dicembre", "label": "Ultimo giorno per l'invio" }
+          ],
+          "caption": "Esempio con un fornitore UE. Extra UE: conta la data dell'operazione."
+        }
+      ]
+    },
+    {
+      "id": "numero-pmi",
+      "template": "numero",
+      "audience": "pmi",
+      "post": "Paghi Meta Ads ogni mese? La fattura arriva dall'Irlanda senza IVA italiana, e il 22% lo aggiungi tu con l'autofattura. Ti spieghiamo come si fa, in tre passaggi.",
+      "slides": [
+        {
+          "bg": "ink",
+          "title": "Fattura di Meta Ads senza IVA italiana?",
+          "big": "22%",
+          "unit": "di IVA da aggiungere",
+          "split": { "base": "500,00 €", "vat": "110,00 €", "share": 0.18 },
+          "caption": "Esempio su una fattura di 500 euro. L'IVA la aggiungi tu, con l'autofattura."
+        }
+      ]
+    },
+    {
+      "id": "regola-commercialisti",
+      "template": "regola",
+      "audience": "commercialisti",
+      "post": "Il codice dell'autofattura dipende da cosa compra il cliente. Tre casi che tornano ogni mese nei lotti degli studi, con l'errore più comune: l'abbonamento software tedesco messo in TD18.",
+      "slides": [
+        {
+          "bg": "light",
+          "title": "Il codice dipende da cosa compra il cliente",
+          "highlight": "cosa compra",
+          "rows": [
+            ["TD17", "Servizi da fornitori esteri, UE ed extra UE"],
+            ["TD18", "Merce spedita in Italia da un fornitore UE"],
+            ["TD19", "Merce già in Italia, venduta da un'azienda estera"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regola-pmi",
+      "template": "regola",
+      "audience": "pmi",
+      "post": "Se una fattura estera non ha l'IVA italiana, l'autofattura tocca a te. Succede con Meta Ads, OpenAI, Figma e tanti servizi che paghi online con la partita IVA.",
+      "slides": [
+        {
+          "bg": "navy",
+          "title": "Fattura estera senza IVA italiana? L'autofattura la fai tu",
+          "highlight": "la fai tu",
+          "body": "Succede con i servizi che paghi online dall'estero. Tre esempi:",
+          "chips": [
+            { "name": "Meta Ads", "icon": "meta" },
+            { "name": "OpenAI" },
+            { "name": "Figma", "icon": "figma" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caso-commercialisti",
+      "template": "caso",
+      "audience": "commercialisti",
+      "post": "AWS fattura ai clienti italiani dalla sua succursale in Italia, con l'IVA al 22%. Se la fattura finisce nel lotto delle autofatture, l'IVA si conta due volte. Lo stesso vale per Google Workspace.",
+      "slides": [
+        {
+          "bg": "grey",
+          "title": "AWS nel lotto del cliente? Guarda la riga dell'IVA",
+          "highlight": "la riga dell'IVA",
+          "invoice": {
+            "supplier": "AWS EMEA SARL",
+            "badge": "AWS",
+            "branch": "Succursale italiana",
+            "number": "IT26-0481920",
+            "date": "02/11/2026",
+            "amount": "100,00 €",
+            "vat": "IVA 22%"
+          },
+          "note": "IVA italiana già in fattura: niente autofattura.",
+          "tone": "no"
+        }
+      ]
+    },
+    {
+      "id": "caso-pmi",
+      "template": "caso",
+      "audience": "pmi",
+      "post": "Questa è una fattura di Meta Ads come quella che ricevi ogni mese. La riga da guardare è l'ultima: VAT reverse charge vuol dire che l'IVA italiana la aggiungi tu.",
+      "slides": [
+        {
+          "bg": "grey",
+          "title": "Nella fattura di Meta Ads, la riga da guardare è l'ultima",
+          "highlight": "l'ultima",
+          "invoice": {
+            "supplier": "Meta Platforms Ireland Ltd.",
+            "icon": "meta",
+            "branch": "Dublino, Irlanda",
+            "number": "FBADS-118204",
+            "date": "01/11/2026",
+            "amount": "500,00 €",
+            "vat": "VAT reverse charge"
+          },
+          "note": "Nessuna IVA italiana: serve l'autofattura.",
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "id": "confronto-commercialisti",
+      "template": "confronto",
+      "audience": "commercialisti",
+      "post": "Lo stesso fornitore tedesco può finire in due codici nello stesso mese. L'abbonamento software è un servizio e va in TD17. L'hardware spedito dalla Germania è merce comprata nell'UE e va in TD18. Il paese del fornitore è lo stesso, il codice lo decide cosa ha comprato il cliente.",
+      "slides": [
+        {
+          "bg": "grey",
+          "title": "Stesso fornitore tedesco, due codici diversi",
+          "highlight": "due codici",
+          "columns": [
+            {
+              "label": "Un servizio",
+              "tone": "code",
+              "verdict": "TD17",
+              "items": ["Abbonamento software", "Licenza in cloud", "Assistenza tecnica"]
+            },
+            {
+              "label": "Della merce",
+              "tone": "code",
+              "verdict": "TD18",
+              "items": [
+                "Hardware spedito in Italia",
+                "Ricambi dal magazzino UE",
+                "Materiale per l'ufficio"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confronto-pmi",
+      "template": "confronto",
+      "audience": "pmi",
+      "post": "Prima di fare un'autofattura, guarda chi ti fattura. AWS, Google Workspace e Microsoft 365 mettono già l'IVA italiana. Meta Ads, OpenAI e Figma no: lì l'autofattura la fai tu.",
+      "slides": [
+        {
+          "bg": "light",
+          "title": "Chi ti fattura con l'IVA italiana, e chi no",
+          "highlight": "con l'IVA italiana",
+          "columns": [
+            {
+              "label": "Con IVA italiana",
+              "tone": "ok",
+              "verdict": "Niente autofattura",
+              "brands": [
+                { "name": "AWS" },
+                { "name": "Google Workspace", "icon": "google" },
+                { "name": "Microsoft 365" }
+              ]
+            },
+            {
+              "label": "Senza IVA italiana",
+              "tone": "no",
+              "verdict": "Serve l'autofattura",
+              "brands": [
+                { "name": "Meta Ads", "icon": "meta" },
+                { "name": "OpenAI" },
+                { "name": "Figma", "icon": "figma" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prodotto-commercialisti",
+      "template": "prodotto",
+      "audience": "commercialisti",
+      "post": "Refattura prepara le autofatture dai PDF dei fornitori esteri dei tuoi clienti e le passa al gestionale dello studio: su Fatture in Cloud, in XML per Genya, in XML e CSV per Zucchetti Ago Infinity.",
+      "slides": [
+        {
+          "bg": "ink",
+          "title": "Dal PDF del fornitore all'XML per il gestionale",
+          "highlight": "all'XML",
+          "screen": "xml",
+          "body": "Fatture in Cloud, Genya, Zucchetti Ago Infinity"
+        }
+      ]
+    },
+    {
+      "id": "prodotto-pmi",
+      "template": "prodotto",
+      "audience": "pmi",
+      "post": "Carichi il PDF della fattura estera, Refattura legge i dati e propone il codice. Tu controlli e confermi, e l'autofattura è pronta. Le prime 3 sono gratis.",
+      "slides": [
+        {
+          "bg": "navy",
+          "title": "Carichi il PDF, l'autofattura è pronta",
+          "highlight": "è pronta",
+          "screen": "review",
+          "body": "Refattura legge i dati e propone il codice. Tu controlli e confermi."
+        }
+      ]
+    },
+    {
+      "id": "checklist-commercialisti",
+      "template": "checklist",
+      "audience": "commercialisti",
+      "post": "Tre controlli da fare su ogni fattura estera prima di metterla nel lotto di fine mese. Il primo salva più errori degli altri due insieme.",
+      "slides": [
+        {
+          "bg": "navy",
+          "kind": "cover",
+          "title": "3 controlli prima di inviare il lotto delle autofatture",
+          "highlight": "3 controlli"
+        },
+        {
+          "bg": "light",
+          "kind": "point",
+          "n": "01",
+          "title": "C'è già l'IVA italiana in fattura?",
+          "body": "AWS, Google Workspace e Microsoft 365 fatturano ai clienti italiani con l'IVA. Su queste fatture l'autofattura non serve."
+        },
+        {
+          "bg": "light",
+          "kind": "point",
+          "n": "02",
+          "title": "Il cliente ha comprato un servizio o della merce?",
+          "body": "Servizi dall'estero: TD17. Merce spedita da un fornitore UE: TD18. Merce già in Italia: TD19."
+        },
+        {
+          "bg": "light",
+          "kind": "point",
+          "n": "03",
+          "title": "Quale data conta?",
+          "body": "Fornitore UE: la data in cui il cliente riceve la fattura. Extra UE: la data dell'operazione. Poi l'invio entro il 15 del mese dopo."
+        },
+        {
+          "bg": "ink",
+          "kind": "cta",
+          "title": "Una guida per ogni fornitore estero",
+          "highlight": "ogni fornitore",
+          "body": "I casi più comuni, spiegati uno per uno su refattura.it"
+        }
+      ]
+    },
+    {
+      "id": "checklist-pmi",
+      "template": "checklist",
+      "audience": "pmi",
+      "post": "Tre domande da farti davanti a una fattura estera. Se alla prima rispondi no, ti serve l'autofattura.",
+      "slides": [
+        {
+          "bg": "light",
+          "kind": "card",
+          "title": "3 domande davanti a una fattura estera",
+          "highlight": "3 domande",
+          "items": [
+            "C'è l'IVA italiana in fattura?",
+            "Compri un servizio o della merce?",
+            "Quando l'hai ricevuta?"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -129,6 +129,9 @@ importers:
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
+      simple-icons:
+        specifier: ^16.39.0
+        version: 16.39.0
       typescript:
         specifier: ~5.9.3
         version: 5.9.3
@@ -1573,6 +1576,10 @@ packages:
   simple-git-hooks@2.14.0:
     resolution: {integrity: sha512-kkTORPAuxQz2g1QUuN0J8yGWT28tjGBfPOdJ4xT7Vbeu30veKUZQIoID2qGgCDAakaQn59UeZJJ4cFGB8PVP2A==}
     hasBin: true
+
+  simple-icons@16.39.0:
+    resolution: {integrity: sha512-LHSABBcOUtTnBTclT0cNigYQkcYrJQONMD3E3FTIfkg3i2BOH7y8U8dYJapwxODMLgK5QRNlmKGzLZF1gLE6mQ==}
+    engines: {node: '>=0.12.18'}
 
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
@@ -3224,6 +3231,8 @@ snapshots:
   signal-exit@3.0.7: {}
 
   simple-git-hooks@2.14.0: {}
+
+  simple-icons@16.39.0: {}
 
   sisteransi@1.0.5: {}
 

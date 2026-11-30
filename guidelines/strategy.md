@@ -73,3 +73,12 @@ The Instagram and TikTok accounts of Refattura (D-054, Edoardo, 2026-11-30). The
 - **Links**: `https://refattura.it/?utm_source=instagram&utm_medium=social&utm_campaign=bio` and the same with `utm_source=tiktok`, so visits from the bio show in Analytics.
 - **Contact**: info@refattura.it, no phone number.
 - **Facts**: the free trial with 3 autofatture is the one of refattura.it/pricing (checked 2026-11-30): change the bio when the pricing changes. "Dal PDF al tuo gestionale" is the tagline of the LinkedIn banner.
+
+## LinkedIn (D-056, draft to approve)
+
+- About 3 page posts a week, alternating the two audiences (commercialisti; PMI e partite IVA) and the formats: a PDF document or a sequence of images for steps, one image for a number, a case or the product, text alone now and then. Every post unique (`generation.md`, "LinkedIn posts").
+- Goals vary from post to post (sign-ups, informing, being recommended by a commercialista to the clients); after a few weeks the numbers say which work.
+- Best slots in the European data: Tuesday and Wednesday afternoon (no Italian data exists).
+- Reels: under 30 seconds they reach less on LinkedIn (0.86 times the average): only some, chosen.
+- The strongest lever is people: the same text posted by a person reaches 2.7 times the page, and an employee's post in their own words 7.7 times a plain reshare. Proposal to decide: a personal version of some posts for Edoardo's profile.
+- Facts from the study of 2026-11-30 (Socialinsider, Metricool and Buffer 2026 benchmarks, van der Blom's November 2026 update, LinkedIn Help): on company pages document posts have the highest engagement but lost 15% of reach in 2026; posts with 5 or more images reach 1.75 times a single image; LinkedIn shows images up to 4:5.
