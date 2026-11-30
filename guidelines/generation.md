@@ -205,22 +205,22 @@ Rules:
 
 A LinkedIn post is a folder under `content/posts/` like the others: `post.json` with `format: "linkedin"`, `audience` (`commercialisti` or `pmi`) and `goal` (`signup`, `inform`, or `recommend`: a commercialista recommends Refattura to the clients, LinkedIn only); `rubric` is optional, no `cover` block (the first image is the post's image). Then one of:
 
-- **A creative of its own**: `linkedin.json` with `postId`, `as` and 1 to 10 `slides`. `"as": "images"` (the default) publishes the images as a multi-image post (more reach on pages); `"as": "document"` also packs them as a PDF, published as a document (a swipeable carousel on LinkedIn, the best for steps and checklists).
+- **A creative of its own**: `linkedin.json` with `postId`, `as` and 1 to 10 `slides`. `"as": "images"` (the default) publishes the images as a multi-image post (more reach on pages; at most 9, Buffer's limit on LinkedIn); `"as": "document"` also packs them as a PDF, published as a document (a swipeable carousel on LinkedIn, the best for steps and checklists, up to 10).
 - **Another post's media**: `linkedin.json` with `postId` and `"reuse": { "post": "<id>", "media": "video" }` (a reel's `out/publish.mp4`) or `"document"` (a carousel's `out/linkedin.pdf`), always with a LinkedIn text of its own. Reels and carousels reach LinkedIn only this way.
 - **Text only**: no `linkedin.json`.
 
-Run Prettier on a hand-written `linkedin.json` (its bytes are fingerprinted), then `pnpm pipeline linkedin <id>` (images in `out/linkedin/`, the PDF in `out/linkedin.pdf`, neither in git; `--scale 0.5` for a quick look), look at the images, then `pnpm pipeline check <id>` and `ready`. A text out of its box stops the render with the slide and the field ("linkedin-overflow: slide 3, columns: runs into the footer"): shorten that text.
+Run Prettier on a hand-written `linkedin.json` (its bytes are fingerprinted), then `pnpm pipeline linkedin <id>` (images in `out/linkedin/`, the PDF in `out/linkedin.pdf`, neither in git; `--scale 0.5` for a quick look), look at the images, then `pnpm pipeline check <id>` and `ready`. A text out of its box stops the render with the slide and the field ("linkedin-overflow: slide 3, columns: runs into the footer"): shorten that text. A post switched to `reuse` or to text only keeps the images and PDF of its earlier creative until `pipeline linkedin` removes them (`check` errors `render-stale` until then).
 
 Every slide has a `bg` (`light`, `grey`, `ink`, `navy`) and a `template`; a `highlight` is a part of its `title`, on the pill. The caps of the schema stop what can never fit; the render's check stops the rest.
 
-| `template`  | Fields                                                                                                                                                            |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `numero`    | `title`, `highlight?`, `big` (at most 4 characters), `unit`, either `timeline` (two `{ date, label }`) or `split` (`base`, `vat`, `share` of the bar), `caption?` |
-| `regola`    | `title`, `highlight?`, either `rows` (2 to 4 `{ code, text }`) or `body` and `brands` (1 to 4)                                                                    |
-| `caso`      | `title`, `highlight?`, `invoice` (`supplier`, `icon?` or `badge?`, `branch`, `number`, `date`, `amount`, `vat`), `note`, `tone` (`ok` green, `no` red)            |
-| `confronto` | `title`, `highlight?`, two `columns` (`label`, `tone` `ok` `no` or `code`, `verdict`, 1 to 4 `brands` or `items`)                                                 |
-| `prodotto`  | `title`, `highlight?`, `screen` (`review` or `xml`, the app states drawn for 4:5), `body`                                                                         |
-| `checklist` | `kind`: `cover` (`title`, `highlight?`), `point` (`n`, `title`, `body`), `cta` (`title`, `highlight?`, `body`) or `card` (`title`, `highlight?`, 2 to 4 `items`)  |
+| `template`  | Fields                                                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `numero`    | `title`, `highlight?`, `big` (at most 4 characters), `unit`, either `timeline` (two `{ date, label }`) or `split` (`base`, `vat`, `share` of the bar, `rate?` 4, 5, 10 or 22, the default), `caption?` |
+| `regola`    | `title`, `highlight?`, either `rows` (2 to 4 `{ code, text }`) or `body` and `brands` (1 to 4)                                                                                                         |
+| `caso`      | `title`, `highlight?`, `invoice` (`supplier`, `icon?` or `badge?`, `branch`, `number`, `date`, `amount`, `vat`), `note`, `tone` (`ok` green, `no` red)                                                 |
+| `confronto` | `title`, `highlight?`, two `columns` (`label`, `tone` `ok` `no` or `code`, `verdict`, 1 to 4 `brands` or `items`)                                                                                      |
+| `prodotto`  | `title`, `highlight?`, `screen` (`review` or `xml`, the app states drawn for 4:5), `body`                                                                                                              |
+| `checklist` | `kind`: `cover` (`title`, `highlight?`), `point` (`n`, `title`, `body`), `cta` (`title`, `highlight?`, `body`) or `card` (`title`, `highlight?`, 2 to 4 `items`)                                       |
 
 A brand is `{ "name": "Meta Ads", "icon": "meta" }`; `icon` is one of `meta`, `figma`, `google`, `stripe`, `notion` (Simple Icons); without it the tile shows the name, or its initial when longer than three letters.
 
@@ -246,7 +246,7 @@ On every post, the fields of its format are errors: `rubric-missing` and `hashta
 
 A LinkedIn post (D-057) gets the copy checks above on every published text (each slide's text, the caption, the sources line, the title), `jargon` and `td-code-alone` only for `audience: "pmi"`, and:
 
-- **errors**: `linkedin-schema` (an invalid `linkedin.json`); `caption-long` (caption, sources line and hashtags over 3000 characters); `reuse-stale` (the reused post is missing, is not a reel for `video` or a carousel for `document`, or its media is stale, with the command that fixes it); `render-stale` (images or PDF missing or older than `linkedin.json` or the title); `linkedin-duplicate` (above, "LinkedIn posts");
+- **errors**: `linkedin-schema` (an invalid `linkedin.json`); `caption-long` (caption, sources line and hashtags over 3000 characters); `reuse-stale` (the reused post is missing, is not a reel for `video` or a carousel for `document`, or its media is stale, with the command that fixes it); `render-stale` (images or PDF missing or older than `linkedin.json` or the title, or left over from an earlier creative); `linkedin-duplicate` (above, "LinkedIn posts");
 - **warnings**: `linkedin-hook` (a first sentence over 140 characters), `source-line-missing`, `example-unmarked` (an image of `numero`, `caso` or `prodotto` and no "esempio" anywhere). The Instagram caption warnings (first line over 125, closing question, link in the sources line) do not apply.
 
 `pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with every output newer than its inputs (the full-size render, a reel's cover and published copy, a carousel's slides and LinkedIn document, a LinkedIn post's images and PDF, or the media it reuses). Review, requests for changes, schedule and publication happen in Redo (D-055).

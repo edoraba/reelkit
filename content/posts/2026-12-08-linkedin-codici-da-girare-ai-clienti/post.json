@@ -29,6 +29,11 @@
       "title": "Refattura blog guides to TD17, TD18 and TD19 (the CTA's guides), refattura repository at 0e9a7b0c",
       "url": "https://refattura.it/blog/td17-td18-td19-differenze",
       "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura supplier guides for OpenAI (invoice wording 'Tax to be paid on reverse charge basis', TD17), Figma (TD17) and Microsoft 365 and Azure (Italian VAT, no autofattura), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/autofattura/openai",
+      "checked": "2026-11-27"
     }
   ]
 }

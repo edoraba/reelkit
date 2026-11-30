@@ -54,6 +54,11 @@
       "title": "Microsoft Learn, Italy billing information: since 1 March 2024 Italian customers are billed by Microsoft Srl, transactions are no longer cross-border and 22% VAT applies",
       "url": "https://learn.microsoft.com/it-it/microsoft-365/commerce/billing-and-payments/italy-billing-info",
       "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura supplier guides for OpenAI (invoice wording 'Tax to be paid on reverse charge basis', TD17), Figma (TD17) and Microsoft 365 and Azure (Italian VAT, no autofattura), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/autofattura/openai",
+      "checked": "2026-11-27"
     }
   ]
 }
