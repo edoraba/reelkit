@@ -1,0 +1,38 @@
+[
+  {
+    "level": "warning",
+    "code": "style-triad",
+    "message": "slide s2: \"AWS, Google Workspace e Microsoft\"",
+    "beat": "s2"
+  },
+  {
+    "level": "warning",
+    "code": "style-triad",
+    "message": "caption 2: \"AWS, Google Workspace e Microsoft\""
+  },
+  {
+    "level": "warning",
+    "code": "style-triad",
+    "message": "source line: \"AWS, Google Workspace e Microsoft\""
+  },
+  {
+    "level": "warning",
+    "code": "style-uniform",
+    "message": "all text: \"27 sentences, length deviation 5.1 words (people: about 12)\""
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"AWS\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"Google Workspace\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  },
+  {
+    "level": "warning",
+    "code": "supplier",
+    "message": "\"Microsoft\": invoices with Italian VAT, no autofattura (Refattura's guide)"
+  }
+]

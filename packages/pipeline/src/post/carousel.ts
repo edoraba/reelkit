@@ -14,7 +14,7 @@ import path from 'node:path';
 import type { CarouselFormat } from '@reelkit/brand';
 import { Carousel, Post } from '@reelkit/schema';
 import { rel, repoRoot } from '../paths';
-import { writeLinkedinPdf } from './linkedin';
+import { writeSlidesPdf } from './pdf';
 import { postPaths, setStatus } from './post';
 
 /**
@@ -105,8 +105,9 @@ async function linkedinFromSlides(id: string): Promise<void> {
       `the Instagram slides of ${id} are missing or older than carousel.json: render them first (\`pipeline carousel ${id} --only ig\`)`,
     );
   }
-  const { inputs } = loadCarousel(id);
-  await writeLinkedinPdf(id);
+  const { inputs, post } = loadCarousel(id);
+  const p = postPaths(id);
+  await writeSlidesPdf({ dir: p.igDir, out: p.linkedinPdf, title: post.title, date: post.date });
   const record = readRecord(id);
   record.linkedin = inputs;
   writeFileSync(postPaths(id).renderRecord, JSON.stringify(record, null, 2) + '\n');

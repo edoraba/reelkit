@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { AltScene, Eyes, MascotAction, Trigger } from './mascot';
-import { PostFormat, PostId, PostStatus } from './post';
+import { LinkedInAudience, PostFormat, PostId, PostStatus } from './post';
 import { Scene } from './scene';
 
 /**
@@ -176,16 +176,20 @@ export const Post = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   status: PostStatus,
   format: PostFormat,
-  /** What the post is for (D-038): sign-ups on refattura.it, or informing on Refattura's topics. */
-  goal: z.enum(['signup', 'inform']),
-  /** Rubric name as published (guidelines/strategy.md). */
-  rubric: z.string(),
+  /**
+   * What the post is for (D-038): sign-ups on refattura.it, or informing on Refattura's topics;
+   * `recommend` (a commercialista recommends Refattura to the clients) only on LinkedIn posts
+   * (LinkedIn post spec, checked by `pipeline check`).
+   */
+  goal: z.enum(['signup', 'inform', 'recommend']),
+  /** Rubric name as published (guidelines/strategy.md); required on reels and carousels by `check`. */
+  rubric: z.string().optional(),
+  /** Who a LinkedIn post is written for (D-056); only on LinkedIn posts (`check`). */
+  audience: LinkedInAudience.optional(),
   title: z.string(),
   caption: z.string(),
-  hashtags: z
-    .array(z.string().regex(/^#\S+$/))
-    .min(3)
-    .max(5),
+  /** 3 to 5 on reels and carousels, 0 to 3 on LinkedIn posts (`check`). */
+  hashtags: z.array(z.string().regex(/^#\S+$/)).max(5),
   /**
    * The sources line, published after the caption and before the hashtags ("Fonte: ..."):
    * Buffer Free has no first comment (publishing spec, "Sources").
@@ -193,7 +197,7 @@ export const Post = z.object({
   sourceLine: z.string().optional(),
   /** Official sources behind every regulatory statement, with the date they were checked. */
   sources: z.array(z.object({ title: z.string(), url: z.url(), checked: z.string() })),
-  /** A reel's cover (a carousel's cover is its first slide). */
+  /** A reel's cover (a carousel's cover is its first slide, a LinkedIn post's its first image). */
   cover: PostCover.optional(),
   /**
    * The hand-off to Redo (publishing spec, `redo-push`): the document, when it was pushed, the

@@ -10,3 +10,4 @@ export * from './app';
 export * from './measure';
 export * from './carousel';
 export * from './cover';
+export * from './linkedin';

@@ -1,0 +1,49 @@
+{
+  "postId": "2026-12-02-linkedin-chi-ti-fattura-con-iva",
+  "as": "images",
+  "slides": [
+    {
+      "template": "confronto",
+      "bg": "light",
+      "title": "Chi ti fattura con l'IVA italiana, e chi no",
+      "highlight": "con l'IVA italiana",
+      "columns": [
+        {
+          "label": "Con IVA italiana",
+          "tone": "ok",
+          "verdict": "Niente autofattura",
+          "brands": [
+            {
+              "name": "AWS"
+            },
+            {
+              "name": "Google Workspace",
+              "icon": "google"
+            },
+            {
+              "name": "Microsoft 365"
+            }
+          ]
+        },
+        {
+          "label": "Senza IVA italiana",
+          "tone": "no",
+          "verdict": "Serve l'autofattura",
+          "brands": [
+            {
+              "name": "Meta Ads",
+              "icon": "meta"
+            },
+            {
+              "name": "OpenAI"
+            },
+            {
+              "name": "Figma",
+              "icon": "figma"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -24,10 +24,12 @@ import {
 import type { WhisperModelName } from '../tools/registry';
 import { checkCarousel } from './carousel';
 import { checkCover } from './cover';
+import { checkLinkedIn } from './linkedin';
 import { heardShare, measureLoudness } from './render';
 import {
   checkCaption,
   checkEmDash,
+  checkFormatFields,
   checkSources,
   checkPlainLanguage,
   checkStyle,
@@ -114,8 +116,10 @@ const readJson = <T>(file: string): T | undefined =>
   existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : undefined;
 
 export async function checkPost(id: string): Promise<Finding[]> {
-  // Carousels have their own checks (D-048).
-  if (loadPostJson(id).format === 'carousel') return checkCarousel(id);
+  // Carousels (D-048) and LinkedIn posts (D-056) have their own checks.
+  const format = loadPostJson(id).format;
+  if (format === 'carousel') return checkCarousel(id);
+  if (format === 'linkedin') return checkLinkedIn(id);
   const out: Finding[] = [];
   const error = (code: string, message: string, beat?: string) =>
     out.push({ level: 'error', code, message, ...(beat ? { beat } : {}) });
@@ -130,6 +134,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
   // ------------------------------------------------------------------------- text
   const r: Report = { error, warn };
   checkEmDash([p.post, p.script], r);
+  checkFormatFields(post, r);
   const blocks: StyleBlock[] = [
     ...beats.map((b, i) => ({
       where: `beat ${b.id}`,

@@ -10,7 +10,7 @@ const { creatives } = JSON.parse(readFileSync('src/lab/linkedin/content.json', '
 let frame = 0;
 const posts = creatives.map((c) => ({
   id: c.id,
-  template: c.template,
+  template: c.slides[0].template,
   audience: c.audience,
   post: c.post,
   images: c.slides.map(() => `frames/element-${String(frame++).padStart(2, '0')}.jpeg`),

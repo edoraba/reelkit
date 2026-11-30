@@ -1,6 +1,6 @@
 # The LinkedIn post: design
 
-Date: 2026-11-30. Status: approved by Edoardo on 2026-11-30 ("Approvo"), with `recommend` as a third goal and images as the default format; not built yet (no plan yet). Builds on D-055 (reelkit only generates, posts are handed to Redo, Buffer publishes) and D-056 (LinkedIn: two audiences, unique posts, the sober creative system approved from the LinkedIn lab).
+Date: 2026-11-30. Status: approved by Edoardo on 2026-11-30 ("Approvo"), with `recommend` as a third goal and images as the default format; built on 2026-11-30 (D-057) from the plan `docs/superpowers/plans/2026-11-30-linkedin-post.md`, decisions taken along the way in its log. Builds on D-055 (reelkit only generates, posts are handed to Redo, Buffer publishes) and D-056 (LinkedIn: two audiences, unique posts, the sober creative system approved from the LinkedIn lab).
 
 ## Intent
 

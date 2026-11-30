@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-08-linkedin-codici-da-girare-ai-clienti",
+  "date": "2026-12-08",
+  "status": "ready-for-review",
+  "format": "linkedin",
+  "goal": "recommend",
+  "audience": "commercialisti",
+  "title": "Il documento sui codici dell'autofattura da girare ai clienti",
+  "caption": "Un documento da girare ai clienti che vi chiedono perché due fatture estere finiscono in due codici diversi.\n\nSpiega con parole semplici i tre casi che tornano più spesso nei lotti. I servizi dall'estero vanno in TD17, la merce spedita da un paese UE in TD18, la merce già in Italia venduta da un'azienda estera in TD19.\n\nSu refattura.it ci sono anche le guide fornitore per fornitore, per i clienti con domande più precise.",
+  "hashtags": ["#autofattura", "#commercialisti"],
+  "sourceLine": "Fonte: Agenzia delle Entrate, guida alle fatture elettroniche v1.10, paragrafi TD17, TD18 e TD19.",
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), TD17 p. 11: services from a non-resident prestatore without a stable organisation, EU (integration) or non-EU (autofattura)",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, guide v1.10, TD18 p. 13: goods sold by a cedente resident in another EU country, integration under art. 46 c. 1 DL 331/1993",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, guide v1.10, TD19 p. 15: goods already in Italy (not imports nor intra-EU acquisitions) sold by a non-resident cedente without a stable organisation, art. 17 c. 2 DPR 633/1972",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura blog guides to TD17, TD18 and TD19 (the CTA's guides), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/blog/td17-td18-td19-differenze",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura supplier guides for OpenAI (invoice wording 'Tax to be paid on reverse charge basis', TD17), Figma (TD17) and Microsoft 365 and Azure (Italian VAT, no autofattura), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/autofattura/openai",
+      "checked": "2026-11-27"
+    }
+  ]
+}

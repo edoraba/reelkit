@@ -20,6 +20,9 @@
  *   pnpm pipeline carousel <id> [--only ig|tiktok|linkedin] [--scale 0.5]
  *                                           out/ig and out/tiktok slides of a carousel post (D-048)
  *                                           and out/linkedin.pdf from the Instagram slides (D-055)
+ *   pnpm pipeline linkedin <id> [--scale 0.5]
+ *                                           out/linkedin images of a LinkedIn post (D-056), and
+ *                                           out/linkedin.pdf when it is published as a document
  *   pnpm pipeline check <id>                self-review: errors and warnings, out/check.json (D-038)
  *   pnpm pipeline ready <id>                check, fresh render, then status ready-for-review
  *   pnpm pipeline audio-fetch [--force]     CC0 sound effects and music from Freesound (D-034)
@@ -38,6 +41,7 @@ import { renderGrid } from './grid';
 import { rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
 import { renderCover, staleCover } from './post/cover';
+import { renderLinkedInPost } from './post/linkedin';
 import {
   alignPost,
   lipsyncPost,
@@ -249,10 +253,18 @@ async function main(): Promise<void> {
       // reelkit holds no editorial decision (they live in Redo): any post that passes is ready.
       // With errors the render is not looked at: a post that fails its check (an invalid
       // carousel.json among them) stops at the findings above.
-      const carousel = loadPostJson(id).format === 'carousel';
-      const stale = errors > 0 ? null : carousel ? staleCarouselRender(id) : staleRender(id);
+      const format = loadPostJson(id).format;
+      const carousel = format === 'carousel';
+      // A LinkedIn post's stale images and stale reused media are errors of its own check
+      // (`render-stale`, `reuse-stale`), so a LinkedIn post without errors is fresh.
+      const stale =
+        errors > 0 || format === 'linkedin'
+          ? null
+          : carousel
+            ? staleCarouselRender(id)
+            : staleRender(id);
       // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
-      const staleCov = errors > 0 || carousel || stale ? null : staleCover(id);
+      const staleCov = errors > 0 || format !== 'reel' || stale ? null : staleCover(id);
       if (staleCov) {
         console.log(
           `cover: out/${staleCov} is missing or older than its inputs, run \`pipeline cover ${id}\``,
@@ -281,14 +293,27 @@ async function main(): Promise<void> {
     }
     case 'render': {
       const id = postIdArg();
-      if (loadPostJson(id).format === 'carousel') {
-        throw new Error(`${id} is a carousel: run \`pipeline carousel ${id}\``);
-      }
+      const format = loadPostJson(id).format;
+      if (format !== 'reel')
+        throw new Error(`${id} is a ${format}: run \`pipeline ${format} ${id}\``);
       renderPost(id, { scale: values.scale ? Number(values.scale) : undefined });
       return;
     }
+    case 'linkedin': {
+      await renderLinkedInPost(postIdArg(), {
+        scale: values.scale ? Number(values.scale) : undefined,
+      });
+      return;
+    }
     case 'cover': {
-      renderCover(postIdArg(), {
+      const id = postIdArg();
+      const format = loadPostJson(id).format;
+      if (format === 'linkedin') {
+        throw new Error(
+          `${id} is a LinkedIn post: its first image is its cover, run \`pipeline linkedin ${id}\``,
+        );
+      }
+      renderCover(id, {
         scale: values.scale ? Number(values.scale) : undefined,
         force: values.force,
       });
@@ -317,7 +342,7 @@ async function main(): Promise<void> {
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, grid, check, ready, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, linkedin, grid, check, ready, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }
