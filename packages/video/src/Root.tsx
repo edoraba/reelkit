@@ -46,6 +46,7 @@ import { CoverLab, COVER_DIRECTIONS, COVER_LAB } from './lab/covers/CoverLab';
 import { CoverComposition } from './compositions/cover/Cover';
 import { coverSample } from './compositions/cover/sample';
 import { LinkedInBanner, LINKEDIN_BANNER } from './lab/linkedin/Banner';
+import { PROFILE_PICTURE, ProfilePicture } from './lab/profile/ProfilePicture';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -67,6 +68,13 @@ export const RemotionRoot: React.FC = () => (
       component={LinkedInBanner}
       width={LINKEDIN_BANNER.width}
       height={LINKEDIN_BANNER.height}
+    />
+    <Still
+      id="ProfilePicture"
+      component={ProfilePicture}
+      width={PROFILE_PICTURE.width}
+      height={PROFILE_PICTURE.height}
+      defaultProps={{ variant: 'icona' as const }}
     />
     <Still
       id="Cover"
