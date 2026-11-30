@@ -73,7 +73,7 @@ The TikTok frame of D-051 (`tiktokCoverMs`, "drag the cover to 1.5 s") is no lon
 
 ### The LinkedIn document of a carousel
 
-`pipeline carousel <id>` also writes `out/linkedin.pdf`: the Instagram slides (1080x1350) as pages, in order, with the post's `title` as the document title. LinkedIn shows a document post as a swipeable carousel, the native form of a carousel there. The PDF never enters git (`.gitignore`): it goes to Redo. Its staleness follows the Instagram slides (already fingerprinted against `carousel.json`). If the Buffer connector cannot post a document, Redo falls back to the Instagram slides as a multi-image post (at most 9 images on LinkedIn through Buffer; our carousels have 6 or 7).
+`pipeline carousel <id>` also writes `out/linkedin.pdf`: the Instagram slides (1080x1350) as pages, in order, with the post's `title` as the document title. LinkedIn shows a document post as a swipeable carousel, the native form of a carousel there. The PDF never enters git (`.gitignore`): it goes to Redo. Its staleness follows the Instagram slides (already fingerprinted against `carousel.json`). If the Buffer connector cannot post a document, Redo falls back to the Instagram slides as a multi-image post (at most 9 images on LinkedIn through Buffer; our carousels have 6 or 7). Since the LinkedIn post design (`docs/superpowers/specs/2026-11-30-linkedin-post-design.md`), a carousel reaches LinkedIn only through a LinkedIn post that reuses this PDF with its own text; the `carousel` type of Redo has no `document` field and publishes on Instagram and TikTok only.
 
 TikTok gets the TikTok slides (1080x1920) as a photo post; Instagram the Instagram slides as a carousel.
 
@@ -97,14 +97,13 @@ One space, slug `refattura-social`, name "Refattura social", locale `it`, house 
 | apiName         | Kind                     | reel     | carousel | Written by reelkit from                                                    |
 | --------------- | ------------------------ | -------- | -------- | -------------------------------------------------------------------------- |
 | `reelkitId`     | text                     | required | required | the post id (folder name), never changed                                   |
-| `title`         | text                     | required | required | `post.title` (internal title, and the LinkedIn document title)             |
+| `title`         | text                     | required | required | `post.title` (internal title)                                              |
 | `caption`       | text, multi-line         | required | required | `post.caption`                                                             |
 | `hashtags`      | list of text             | required | required | `post.hashtags` (3 to 5, with `#`)                                         |
 | `video`         | media, video             | required | -        | `out/publish.mp4`                                                          |
 | `cover`         | media, image             | required | -        | `out/cover.jpg` (for the preview and the grid; Buffer does not use it)     |
-| `slides`        | gallery, image           | -        | required | `out/ig/*.jpg` in order (Instagram; LinkedIn fallback)                     |
+| `slides`        | gallery, image           | -        | required | `out/ig/*.jpg` in order (Instagram)                                        |
 | `slidesTiktok`  | gallery, image           | -        | required | `out/tiktok/*.jpg` in order                                                |
-| `document`      | media, file              | -        | required | `out/linkedin.pdf`                                                         |
 | `rubric`        | text                     | required | required | `post.rubric`                                                              |
 | `goal`          | choice `signup`,`inform` | required | required | `post.goal`                                                                |
 | `sourceLine`    | text                     | optional | optional | `post.sourceLine` (published after the caption, see "Sources")             |
