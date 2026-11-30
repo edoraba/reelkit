@@ -101,8 +101,9 @@ const GROUND: Record<
 
 type G = (typeof GROUND)[Bg];
 const dark = (bg: Bg) => bg === 'ink' || bg === 'navy';
-const toneColor = (tone?: 'ok' | 'no') =>
-  tone === 'no' ? refattura.stampRed : refattura.stampGreen;
+/** Green for "fine as it is", red for "needs an autofattura", ink blue for a code (neutral). */
+const toneColor = (tone?: 'ok' | 'no' | 'code') =>
+  tone === 'no' ? refattura.stampRed : tone === 'code' ? refattura.inkBlue : refattura.stampGreen;
 
 /** Text filled with a brand gradient: ink blue to violet on light grounds, white to sky on dark. */
 const gradientText = (bg: Bg): React.CSSProperties => ({
@@ -224,7 +225,14 @@ interface Slide {
   };
   note?: string;
   tone?: 'ok' | 'no';
-  columns?: { label: string; tone: 'ok' | 'no'; verdict: string; brands: Brand[] }[];
+  /** Two columns: suppliers' logos (`brands`) or plain cases (`items`), each with a verdict. */
+  columns?: {
+    label: string;
+    tone: 'ok' | 'no' | 'code';
+    verdict: string;
+    brands?: Brand[];
+    items?: string[];
+  }[];
   screen?: 'xml' | 'review';
   kind?: 'cover' | 'point' | 'cta' | 'card';
   n?: string;
@@ -738,6 +746,8 @@ const Confronto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
               borderRadius: 20,
               boxShadow: '0 2px 4px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08)',
               padding: '40px 36px 36px',
+              display: 'flex',
+              flexDirection: 'column',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -749,7 +759,7 @@ const Confronto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
               </div>
             </div>
             <div style={{ height: 1.5, background: refattura.ruleLine, margin: '24px 0 10px' }} />
-            {c.brands.map((b) => (
+            {c.brands?.map((b) => (
               <div
                 key={b.name}
                 style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '22px 0' }}
@@ -762,17 +772,36 @@ const Confronto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
                 </div>
               </div>
             ))}
+            {c.items?.map((item) => (
+              <div
+                key={item}
+                style={{
+                  ...font.text,
+                  ...balance,
+                  fontWeight: 500,
+                  fontSize: 32,
+                  lineHeight: 1.3,
+                  color: refattura.graphite,
+                  padding: '22px 0',
+                  borderBottom: `1.5px solid ${refattura.ruleLine}`,
+                }}
+              >
+                {item}
+              </div>
+            ))}
+            {/* Pushes the verdict to the bottom, so both columns end on the same line. */}
+            <div style={{ flex: 1, minHeight: 26 }} />
             <div
               style={{
-                marginTop: 18,
-                ...font.text,
+                ...(c.tone === 'code' ? font.mono : font.text),
                 fontWeight: 600,
-                fontSize: 28,
-                color: mark,
-                background: `color-mix(in oklch, ${mark} 9%, white)`,
-                borderRadius: 999,
-                padding: '10px 22px',
-                display: 'inline-block',
+                fontSize: c.tone === 'code' ? 40 : 28,
+                color: c.tone === 'code' ? refattura.sheetWhite : mark,
+                background:
+                  c.tone === 'code' ? refattura.inkBlue : `color-mix(in oklch, ${mark} 9%, white)`,
+                borderRadius: c.tone === 'code' ? 12 : 999,
+                padding: c.tone === 'code' ? '8px 22px' : '10px 22px',
+                alignSelf: 'flex-start',
               }}
             >
               {c.verdict}

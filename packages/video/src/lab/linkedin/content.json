@@ -124,31 +124,27 @@
       "id": "confronto-commercialisti",
       "template": "confronto",
       "audience": "commercialisti",
-      "post": "Nei lotti di fine mese tornano sempre gli stessi fornitori esteri. Alcuni fatturano ai clienti italiani con l'IVA, altri no, e solo i secondi vanno in autofattura. Ecco i sei più comuni.",
+      "post": "Lo stesso fornitore tedesco può finire in due codici nello stesso mese. L'abbonamento software è un servizio e va in TD17. L'hardware spedito dalla Germania è merce comprata nell'UE e va in TD18. Il paese del fornitore è lo stesso, il codice lo decide cosa ha comprato il cliente.",
       "slides": [
         {
           "bg": "grey",
-          "title": "Chi fattura ai clienti con l'IVA italiana, e chi no",
-          "highlight": "con l'IVA italiana",
+          "title": "Stesso fornitore tedesco, due codici diversi",
+          "highlight": "due codici",
           "columns": [
             {
-              "label": "Con IVA italiana",
-              "tone": "ok",
-              "verdict": "Niente autofattura",
-              "brands": [
-                { "name": "AWS" },
-                { "name": "Google Workspace", "icon": "google" },
-                { "name": "Microsoft 365" }
-              ]
+              "label": "Un servizio",
+              "tone": "code",
+              "verdict": "TD17",
+              "items": ["Abbonamento software", "Licenza in cloud", "Assistenza tecnica"]
             },
             {
-              "label": "Senza IVA italiana",
-              "tone": "no",
-              "verdict": "Serve l'autofattura",
-              "brands": [
-                { "name": "Meta Ads", "icon": "meta" },
-                { "name": "OpenAI" },
-                { "name": "Figma", "icon": "figma" }
+              "label": "Della merce",
+              "tone": "code",
+              "verdict": "TD18",
+              "items": [
+                "Hardware spedito in Italia",
+                "Ricambi dal magazzino UE",
+                "Materiale per l'ufficio"
               ]
             }
           ]
