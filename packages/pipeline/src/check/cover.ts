@@ -9,7 +9,8 @@ import type { StyleBlock } from './style';
 /**
  * Checks of a reel's cover (spec docs/superpowers/specs/2026-11-27-reel-covers-design.md): the
  * `cover` block, its title measured as the Cover still draws it, the card, and the freshness of
- * out/cover.jpg. Returns the cover's text as style blocks for the shared copy check.
+ * out/cover.jpg and of the published copy out/publish.mp4 (publishing spec). Returns the cover's
+ * text as style blocks for the shared copy check.
  */
 export function checkCover(id: string, post: Post, script: Script, r: Report): StyleBlock[] {
   const cover = post.cover;

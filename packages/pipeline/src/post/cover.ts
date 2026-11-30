@@ -18,8 +18,9 @@ import { cardLeaveFrame, FPS, headlineTimes, toFrame } from './timing';
 
 /**
  * Reel covers (spec docs/superpowers/specs/2026-11-27-reel-covers-design.md): the `cover` block
- * of post.json and the reel's own scene card drawn by the `Cover` still into out/cover.jpg, and
- * the time of the TikTok cover frame, both recorded with their fingerprint in out/cover.json.
+ * of post.json and the reel's own scene card drawn by the `Cover` still into out/cover.jpg, then
+ * the published copy out/publish.mp4 with the cover on its first frame (publishing spec), both
+ * recorded with their fingerprint in out/cover.json.
  */
 
 /** Largest cover the Instagram API takes (`cover_url`). */
@@ -128,24 +129,28 @@ export function staleCover(id: string): 'cover.jpg' | 'publish.mp4' | null {
 
 /**
  * Makes the cover of a reel and its published copy: renders out/cover.jpg when it is missing or
- * stale (an unchanged cover is not drawn again), then writes out/publish.mp4 when it is missing
- * or stale, and records both in out/cover.json. A scaled render is a check: it goes to
- * packages/pipeline/out/render/<id>-cover.jpg and records nothing. The status never changes.
+ * stale (an unchanged cover is not drawn again; `force` draws it anyway, after a change to the
+ * Cover composition, the brand or the fonts, which the fingerprint does not see), then writes
+ * out/publish.mp4 when it is missing or stale, and records both in out/cover.json. A scaled
+ * render is a check: it goes to packages/pipeline/out/render/<id>-cover.jpg and records
+ * nothing. The status never changes.
  */
-export function renderCover(id: string, opts: { scale?: number } = {}): void {
+export function renderCover(id: string, opts: { scale?: number; force?: boolean } = {}): void {
   if (opts.scale) {
     renderCoverStill(id, opts);
     return;
   }
-  if (staleCover(id) === 'cover.jpg') renderCoverStill(id, {});
+  if (opts.force || staleCover(id) === 'cover.jpg') renderCoverStill(id, {});
   else console.log(`${rel(postPaths(id).cover)} is up to date`);
-  if (staleCover(id) === null) {
+  if (!opts.force && staleCover(id) === null) {
     console.log(`${rel(postPaths(id).publish)} is up to date`);
     return;
   }
+  // The fingerprint of the files as read, before ffmpeg: an edit meanwhile leaves it stale.
+  const publish = publishInputsOf(id);
   writePublishVideo(id);
   const p = postPaths(id);
-  writeJson(p.coverRecord, { ...readCoverRecord(id), publish: publishInputsOf(id) });
+  writeJson(p.coverRecord, { ...readCoverRecord(id), publish });
   console.log(`-> ${rel(p.publish)} (cover on the first ${COVER_FRAMES} frame(s))`);
 }
 

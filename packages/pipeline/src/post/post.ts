@@ -85,7 +85,7 @@ export function loadPost(id: string): { post: Post; script: Script } {
   return { post, script };
 }
 
-/** Moves the post forward. Claude Code never sets approved, published or rejected. */
+/** Sets the status of a post; review, schedule and publication are Redo's, never set here. */
 export function setStatus(
   id: string,
   status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review' | 'sent'>,

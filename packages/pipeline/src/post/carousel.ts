@@ -115,18 +115,19 @@ async function linkedinFromSlides(id: string): Promise<void> {
 /**
  * Renders the slides of a carousel post into out/ig/01.jpg... and out/tiktok/01.jpg..., then the
  * LinkedIn document out/linkedin.pdf from the Instagram slides; `only` makes one output
- * (`linkedin` packs the existing Instagram slides, without Remotion). A scaled render is a
- * check: it goes to packages/pipeline/out/render/<id>/ and records nothing. After a full render
- * the post is `rendered` once every output is fresh.
+ * (`linkedin` packs the existing Instagram slides, without Remotion, and leaves the status). A
+ * scaled render is a check: it goes to packages/pipeline/out/render/<id>/ and records nothing.
+ * After a full render the post is `rendered` once every output is fresh.
  */
 export async function renderCarouselPost(
   id: string,
   opts: { only?: CarouselOutput; scale?: number } = {},
 ): Promise<void> {
+  // Packing slides that did not change is not a new render: the status stays, as with
+  // `pipeline cover` writing the published reel (the PDF is not in git, so every clone repacks it).
   if (opts.only === 'linkedin') {
     if (opts.scale) throw new Error('--only linkedin makes no slides: drop --scale');
     await linkedinFromSlides(id);
-    if (staleCarouselRender(id) === null) setStatus(id, 'rendered');
     return;
   }
   const { carousel, inputs } = loadCarousel(id);

@@ -15,8 +15,11 @@
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
  *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered)
+ *   pnpm pipeline cover <id> [--scale 0.5] [--force]
+ *                                           out/cover.jpg and the published copy out/publish.mp4
  *   pnpm pipeline carousel <id> [--only ig|tiktok|linkedin] [--scale 0.5]
  *                                           out/ig and out/tiktok slides of a carousel post (D-048)
+ *                                           and out/linkedin.pdf from the Instagram slides (D-055)
  *   pnpm pipeline check <id>                self-review: errors and warnings, out/check.json (D-038)
  *   pnpm pipeline ready <id>                check, fresh render, then status ready-for-review
  *   pnpm pipeline audio-fetch [--force]     CC0 sound effects and music from Freesound (D-034)
@@ -285,7 +288,10 @@ async function main(): Promise<void> {
       return;
     }
     case 'cover': {
-      renderCover(postIdArg(), { scale: values.scale ? Number(values.scale) : undefined });
+      renderCover(postIdArg(), {
+        scale: values.scale ? Number(values.scale) : undefined,
+        force: values.force,
+      });
       return;
     }
     case 'grid': {
