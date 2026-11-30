@@ -199,11 +199,37 @@ Rules:
 - 0 to 3 hashtags. No engagement bait ("commenta con...", "metti like se...") and no tagging for attention; a sincere question is fine.
 - Not every post needs an image; most have one, from the templates of `brand.md`, "LinkedIn".
 - Write like a person: LinkedIn lets members report AI-written posts and cuts their reach.
+- **Examples are said to be examples**: an image with amounts, dates or an invoice (Il numero, Il caso, Il prodotto) shows examples, never statistics without a source; a slide, the caption or the sources line says so ("Esempio con un fornitore UE", "L'importo è un esempio").
+
+### How a LinkedIn post is made (D-057)
+
+A LinkedIn post is a folder under `content/posts/` like the others: `post.json` with `format: "linkedin"`, `audience` (`commercialisti` or `pmi`) and `goal` (`signup`, `inform`, or `recommend`: a commercialista recommends Refattura to the clients, LinkedIn only); `rubric` is optional, no `cover` block (the first image is the post's image). Then one of:
+
+- **A creative of its own**: `linkedin.json` with `postId`, `as` and 1 to 10 `slides`. `"as": "images"` (the default) publishes the images as a multi-image post (more reach on pages); `"as": "document"` also packs them as a PDF, published as a document (a swipeable carousel on LinkedIn, the best for steps and checklists).
+- **Another post's media**: `linkedin.json` with `postId` and `"reuse": { "post": "<id>", "media": "video" }` (a reel's `out/publish.mp4`) or `"document"` (a carousel's `out/linkedin.pdf`), always with a LinkedIn text of its own. Reels and carousels reach LinkedIn only this way.
+- **Text only**: no `linkedin.json`.
+
+Run Prettier on a hand-written `linkedin.json` (its bytes are fingerprinted), then `pnpm pipeline linkedin <id>` (images in `out/linkedin/`, the PDF in `out/linkedin.pdf`, neither in git; `--scale 0.5` for a quick look), look at the images, then `pnpm pipeline check <id>` and `ready`. A text out of its box stops the render with the slide and the field ("linkedin-overflow: slide 3, columns: runs into the footer"): shorten that text.
+
+Every slide has a `bg` (`light`, `grey`, `ink`, `navy`) and a `template`; a `highlight` is a part of its `title`, on the pill. The caps of the schema stop what can never fit; the render's check stops the rest.
+
+| `template`  | Fields                                                                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `numero`    | `title`, `highlight?`, `big` (at most 4 characters), `unit`, either `timeline` (two `{ date, label }`) or `split` (`base`, `vat`, `share` of the bar), `caption?` |
+| `regola`    | `title`, `highlight?`, either `rows` (2 to 4 `{ code, text }`) or `body` and `brands` (1 to 4)                                                                    |
+| `caso`      | `title`, `highlight?`, `invoice` (`supplier`, `icon?` or `badge?`, `branch`, `number`, `date`, `amount`, `vat`), `note`, `tone` (`ok` green, `no` red)            |
+| `confronto` | `title`, `highlight?`, two `columns` (`label`, `tone` `ok` `no` or `code`, `verdict`, 1 to 4 `brands` or `items`)                                                 |
+| `prodotto`  | `title`, `highlight?`, `screen` (`review` or `xml`, the app states drawn for 4:5), `body`                                                                         |
+| `checklist` | `kind`: `cover` (`title`, `highlight?`), `point` (`n`, `title`, `body`), `cta` (`title`, `highlight?`, `body`) or `card` (`title`, `highlight?`, 2 to 4 `items`)  |
+
+A brand is `{ "name": "Meta Ads", "icon": "meta" }`; `icon` is one of `meta`, `figma`, `google`, `stripe`, `notion` (Simple Icons); without it the tile shows the name, or its initial when longer than three letters.
+
+**When `linkedin-duplicate` fires**, the post says nearly the same thing as another LinkedIn post: on the image (every slide's text and the suppliers' names) or on the text (caption and title), each compared on its own, so a new caption does not save the same image. Write a new angle for the audience, never a rewording. The same media reused twice fails too, and so does a caption close to the one of the post whose media it reuses.
 
 ## Post text
 
-- Caption: hook in the first line, at most 3 short paragraphs, closing question.
-- 3 to 5 relevant hashtags.
+- Caption: hook in the first line, at most 3 short paragraphs, closing question (Instagram and TikTok; LinkedIn posts have their own rules, "LinkedIn posts").
+- 3 to 5 relevant hashtags on reels and carousels (`pipeline check` errors `hashtags`), 0 to 3 on LinkedIn posts.
 - The sources line (`sourceLine` in `post.json`): the last line before the hashtags, "Fonte: ..." or "Fonti: ...", short, the source's name and its edition or date, no link (links are not clickable in Instagram and TikTok captions). Every post with `sources` has one; the full list with links stays in `sources`, for the reviewer. It replaces the first comment, a paid feature on Buffer (spec `docs/superpowers/specs/2026-11-30-publishing-design.md`).
 - Published text on every channel: caption, a blank line, the sources line, a blank line, the hashtags; at most 2200 characters together (`pipeline check` errors `caption-long`).
 
@@ -216,6 +242,13 @@ Rules:
 
 With a stale `words.json` (the script changed after `align`) the check stops at that error: the timing checks would measure the beats of another script.
 
-`pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with every output newer than its inputs (the full-size render, a reel's cover and published copy, a carousel's slides and LinkedIn document). Review, requests for changes, schedule and publication happen in Redo (D-055).
+On every post, the fields of its format are errors: `rubric-missing` and `hashtags` (outside 3 to 5) on reels and carousels, `audience-not-linkedin` and `goal-linkedin` (`recommend`) on them; `audience-missing` and `hashtags-linkedin` (more than 3) on LinkedIn posts.
+
+A LinkedIn post (D-057) gets the copy checks above on every published text (each slide's text, the caption, the sources line, the title), `jargon` and `td-code-alone` only for `audience: "pmi"`, and:
+
+- **errors**: `linkedin-schema` (an invalid `linkedin.json`); `caption-long` (caption, sources line and hashtags over 3000 characters); `reuse-stale` (the reused post is missing, is not a reel for `video` or a carousel for `document`, or its media is stale, with the command that fixes it); `render-stale` (images or PDF missing or older than `linkedin.json` or the title); `linkedin-duplicate` (above, "LinkedIn posts");
+- **warnings**: `linkedin-hook` (a first sentence over 140 characters), `source-line-missing`, `example-unmarked` (an image of `numero`, `caso` or `prodotto` and no "esempio" anywhere). The Instagram caption warnings (first line over 125, closing question, link in the sources line) do not apply.
+
+`pnpm pipeline ready <id>` runs the check and moves the post to `ready-for-review` only without errors and with every output newer than its inputs (the full-size render, a reel's cover and published copy, a carousel's slides and LinkedIn document, a LinkedIn post's images and PDF, or the media it reuses). Review, requests for changes, schedule and publication happen in Redo (D-055).
 
 What the check cannot measure is still reviewed on extracted frames: text cut or outside the safe zone, readable contrast, the cover as a thumbnail, the fit of a joke. At most 3 correction iterations, then report the remaining problems.
