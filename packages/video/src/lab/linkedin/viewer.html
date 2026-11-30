@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Creatività LinkedIn</title>
+    <style>
+      :root {
+        --bg: #f4f2ee;
+        --card: #fff;
+        --ink: #191919;
+        --muted: #666;
+        --line: #e8e5df;
+        --blue: #0a66c2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.42 -apple-system,
+          'Segoe UI',
+          Roboto,
+          system-ui,
+          sans-serif;
+      }
+      header {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 16px 8px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      p.lead {
+        margin: 0 0 14px;
+        color: var(--muted);
+        max-width: 80ch;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls button {
+        font: inherit;
+        border: 1px solid #8c8c8c;
+        background: #fff;
+        border-radius: 16px;
+        padding: 4px 12px;
+        cursor: pointer;
+      }
+      .controls button.on {
+        background: #e8f1fb;
+        border-color: var(--blue);
+        color: var(--blue);
+        font-weight: 600;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 8px 16px 48px;
+      }
+      .row {
+        margin-top: 26px;
+      }
+      .row h2 {
+        font-size: 16px;
+        margin: 0 0 10px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 555px));
+        gap: 24px;
+      }
+      body.mobile .pair {
+        grid-template-columns: repeat(2, minmax(0, 390px));
+      }
+      .label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+      .post {
+        background: var(--card);
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+      .head {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px 0;
+        align-items: center;
+      }
+      .head .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        background: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .head .avatar img {
+        width: 34px;
+        height: 34px;
+      }
+      .head b {
+        display: block;
+        font-size: 14px;
+      }
+      .head span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .text {
+        padding: 8px 16px 10px;
+        white-space: pre-wrap;
+      }
+      .text .more {
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .media img {
+        display: block;
+        width: 100%;
+        cursor: zoom-in;
+      }
+      .multi .thumbs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        margin-top: 2px;
+      }
+      .multi .thumbs div {
+        position: relative;
+      }
+      .multi .thumbs div span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 600;
+        pointer-events: none;
+      }
+      .bar {
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid var(--line);
+        margin: 8px 16px 0;
+        padding: 6px 0 8px;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        z-index: 10;
+      }
+      .lightbox.on {
+        display: flex;
+      }
+      .lightbox img {
+        max-height: 92vh;
+        max-width: 80vw;
+      }
+      .lightbox button {
+        font-size: 28px;
+        background: none;
+        color: #fff;
+        border: 0;
+        cursor: pointer;
+        padding: 12px;
+      }
+      @media (max-width: 860px) {
+        .pair,
+        body.mobile .pair {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Creatività LinkedIn: laboratorio</h1>
+      <p class="lead">
+        Cinque modelli per la pagina LinkedIn di Refattura, ognuno per i due pubblici. Ogni immagine
+        è 1080x1350 (4:5), il formato più alto che il feed mostra. Il testo del post si tronca come
+        su mobile, a circa 140 caratteri: clicca "altro" per leggerlo tutto, clicca un'immagine per
+        sfogliarla.
+      </p>
+      <div class="controls">
+        <button data-width="desktop" class="on">Desktop</button>
+        <button data-width="mobile">Telefono</button>
+      </div>
+    </header>
+    <main id="rows"></main>
+    <div class="lightbox" id="lb">
+      <button id="prev">‹</button><img id="lbimg" alt="" /><button id="next">›</button>
+    </div>
+    <script>
+      const NAMES = {
+        numero: 'Il numero',
+        regola: 'La regola',
+        caso: 'Il caso',
+        prodotto: 'Il prodotto',
+        checklist: 'La checklist',
+      };
+      const AUDIENCE = { commercialisti: 'Commercialisti', pmi: 'PMI e partite IVA' };
+      const CUT = 140;
+      const lb = {
+        el: document.getElementById('lb'),
+        img: document.getElementById('lbimg'),
+        list: [],
+        i: 0,
+      };
+      const show = (i) => {
+        lb.i = (i + lb.list.length) % lb.list.length;
+        lb.img.src = lb.list[lb.i];
+      };
+      const open = (list, i) => {
+        lb.list = list;
+        show(i);
+        lb.el.classList.add('on');
+      };
+      document.getElementById('prev').onclick = (e) => {
+        e.stopPropagation();
+        show(lb.i - 1);
+      };
+      document.getElementById('next').onclick = (e) => {
+        e.stopPropagation();
+        show(lb.i + 1);
+      };
+      lb.el.onclick = () => lb.el.classList.remove('on');
+      document.addEventListener('keydown', (e) => {
+        if (!lb.el.classList.contains('on')) return;
+        if (e.key === 'ArrowLeft') show(lb.i - 1);
+        if (e.key === 'ArrowRight') show(lb.i + 1);
+        if (e.key === 'Escape') lb.el.classList.remove('on');
+      });
+      document.querySelectorAll('[data-width]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll('[data-width]')
+              .forEach((x) => x.classList.toggle('on', x === b));
+            document.body.classList.toggle('mobile', b.dataset.width === 'mobile');
+          }),
+      );
+
+      function card(p) {
+        const el = document.createElement('div');
+        const short = p.post.length > CUT ? p.post.slice(0, p.post.lastIndexOf(' ', CUT)) : p.post;
+        el.innerHTML = `
+      <p class="label">${AUDIENCE[p.audience]}</p>
+      <article class="post">
+        <div class="head"><div class="avatar"><img src="logo.svg" alt=""></div>
+          <div><b>Refattura</b><span>Pagina aziendale · 1 g</span></div></div>
+        <div class="text"></div>
+        <div class="media ${p.images.length > 1 ? 'multi' : ''}"></div>
+        <div class="bar"><span>Consiglia</span><span>Commenta</span><span>Diffondi il post</span><span>Invia</span></div>
+      </article>`;
+        const text = el.querySelector('.text');
+        const full = () => {
+          text.textContent = p.post;
+        };
+        if (short.length < p.post.length) {
+          text.textContent = short + '… ';
+          const more = document.createElement('span');
+          more.className = 'more';
+          more.textContent = 'altro';
+          more.onclick = full;
+          text.appendChild(more);
+        } else full();
+        const media = el.querySelector('.media');
+        const first = document.createElement('img');
+        first.src = p.images[0];
+        first.onclick = () => open(p.images, 0);
+        media.appendChild(first);
+        if (p.images.length > 1) {
+          const thumbs = document.createElement('div');
+          thumbs.className = 'thumbs';
+          p.images.slice(1, 4).forEach((src, k) => {
+            const d = document.createElement('div');
+            const im = document.createElement('img');
+            im.src = src;
+            im.onclick = () => open(p.images, k + 1);
+            d.appendChild(im);
+            if (k === 2 && p.images.length > 4) {
+              const s = document.createElement('span');
+              s.textContent = `+${p.images.length - 4}`;
+              d.appendChild(s);
+            }
+            thumbs.appendChild(d);
+          });
+          media.appendChild(thumbs);
+        }
+        return el;
+      }
+
+      fetch('posts.json')
+        .then((r) => r.json())
+        .then((posts) => {
+          const rows = document.getElementById('rows');
+          for (const t of Object.keys(NAMES)) {
+            const row = document.createElement('section');
+            row.className = 'row';
+            row.innerHTML = `<h2>${NAMES[t]}</h2><div class="pair"></div>`;
+            for (const a of Object.keys(AUDIENCE)) {
+              const p = posts.find((x) => x.template === t && x.audience === a);
+              if (p) row.querySelector('.pair').appendChild(card(p));
+            }
+            rows.appendChild(row);
+          }
+        });
+    </script>
+  </body>
+</html>

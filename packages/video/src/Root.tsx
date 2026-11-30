@@ -46,6 +46,7 @@ import { CoverLab, COVER_DIRECTIONS, COVER_LAB } from './lab/covers/CoverLab';
 import { CoverComposition } from './compositions/cover/Cover';
 import { coverSample } from './compositions/cover/sample';
 import { LinkedInBanner, LINKEDIN_BANNER } from './lab/linkedin/Banner';
+import { LinkedInLab, LINKEDIN_FRAMES, LINKEDIN_LAB } from './lab/linkedin/LinkedInLab';
 import { PROFILE_PICTURE, ProfilePicture } from './lab/profile/ProfilePicture';
 
 export const RemotionRoot: React.FC = () => (
@@ -316,5 +317,13 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{ direction }}
       />
     ))}
+    <Composition
+      id="LinkedInLab"
+      component={LinkedInLab}
+      durationInFrames={LINKEDIN_FRAMES.length}
+      fps={30}
+      width={LINKEDIN_LAB.width}
+      height={LINKEDIN_LAB.height}
+    />
   </>
 );

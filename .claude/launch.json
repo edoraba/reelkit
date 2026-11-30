@@ -48,6 +48,20 @@
         "packages/video/out/lab/covers"
       ],
       "port": 5180
+    },
+    {
+      "name": "linkedin-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5183",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "packages/video/out/lab/linkedin"
+      ],
+      "port": 5183
     }
   ]
 }
