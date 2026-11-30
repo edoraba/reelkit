@@ -171,7 +171,7 @@ A carousel is a different way to post, now and then between reels (strategy.md).
 - **No rubric label** on any slide (D-047); the rubric is in `post.json` and in the caption.
 - **No small line above the titles** (Edoardo, 2026-11-27, D-050: "toglili proprio tutti"): no overline on any slide; who invoices, which suppliers or which case goes in the title or the body.
 - Every statement with its source in `post.json`, as for reels; the caption rules of "Post text" apply.
-- **Channels** (D-055): Instagram gets the Instagram slides as a carousel, TikTok the TikTok slides as a photo post, LinkedIn a document (`out/linkedin.pdf`, the Instagram slides as pages, titled with the post's `title`), which it shows as a swipeable carousel. `pipeline carousel` writes the PDF after the Instagram slides; `--only linkedin` packs the existing ones.
+- **Channels** (D-055, D-056): Instagram gets the Instagram slides as a carousel, TikTok the TikTok slides as a photo post. `pipeline carousel` also writes `out/linkedin.pdf` (the Instagram slides as pages, titled with the post's `title`; `--only linkedin` packs the existing ones), which reaches LinkedIn only through a LinkedIn post that reuses it with its own text ("LinkedIn posts").
 
 | `kind`   | Fields                                                          | When                                             |
 | -------- | --------------------------------------------------------------- | ------------------------------------------------ |

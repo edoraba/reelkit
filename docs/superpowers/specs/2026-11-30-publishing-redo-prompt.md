@@ -28,7 +28,6 @@ I want Redo Content to handle Refattura's social posts (Instagram, TikTok, the R
    | `cover`         | media, image             | required | -        |
    | `slides`        | gallery, image           | -        | required |
    | `slidesTiktok`  | gallery, image           | -        | required |
-   | `document`      | media, file (PDF)        | -        | required |
    | `rubric`        | text                     | required | required |
    | `goal`          | choice `signup`,`inform` | required | required |
    | `sourceLine`    | text                     | optional | optional |
@@ -36,7 +35,7 @@ I want Redo Content to handle Refattura's social posts (Instagram, TikTok, the R
    | `suggestedDate` | datetime                 | optional | optional |
    | `reviewNotes`   | richText                 | optional | optional |
 
-   Plus fields Redo owns and reelkit only reads: the channels a post goes to (`instagram`, `tiktok`, `linkedin`, all three by default), an optional caption per channel (when empty, `caption` is used). `sources` and `reviewNotes` are for the reviewer and are never published.
+   Plus fields Redo owns and reelkit only reads: the channels a post goes to (`instagram` and `tiktok`, both by default; LinkedIn has posts of its own, see the addendum), an optional caption per channel (when empty, `caption` is used). `sources` and `reviewNotes` are for the reviewer and are never published.
 
 2. **A review state.** Today whoever can write publishes. Add a way for a person to send a document back ("Richiedi modifiche") with a note: a state readable through the API (with the note, who and when), shown in the list and the editor. It clears through an explicit action, "changes made", callable by a person from the app and by an API token (reelkit calls it after pushing the regenerated post; note that a personal token writes with source `token`, not `connector`, so the clearing cannot hang on the revision source). Generic comments on content documents would be welcome too, but the state with its note is what reelkit needs.
 
@@ -44,7 +43,7 @@ I want Redo Content to handle Refattura's social posts (Instagram, TikTok, the R
 
 4. **The Buffer connector.**
    - Per space: a Buffer API key (kept as a secret the way this repository keeps secrets, never returned by the API) and the mapping of our three channels to Buffer channel ids (read from Buffer's API).
-   - When a document of a social type is published (by a person or by the schedule sweep), create one Buffer post per selected channel, to go out now: reel as Instagram Reel with share to feed, TikTok video, LinkedIn video; carousel as Instagram carousel (`slides`), TikTok photo post (`slidesTiktok`), LinkedIn document (`document`, title = `title`), falling back to `slides` as images if the document post is not available. Published text = the channel's caption or `caption`, a blank line, `sourceLine` when present (the sources, published in the caption because Buffer Free has no first comment), a blank line, the hashtags separated by spaces.
+   - When a document of a social type is published (by a person or by the schedule sweep), create one Buffer post per selected channel, to go out now: reel as Instagram Reel with share to feed and TikTok video; carousel as Instagram carousel (`slides`) and TikTok photo post (`slidesTiktok`). LinkedIn posts are the `linkedin` type of the addendum. Published text = the channel's caption or `caption`, a blank line, `sourceLine` when present (the sources, published in the caption because Buffer Free has no first comment), a blank line, the hashtags separated by spaces.
    - Media go to Buffer as public, direct, stable HTTPS URLs of the published assets (the original MP4, untouched).
    - Record the outcome per channel on the document, readable through the API: Buffer post id, status (pending, sent, failed), sent time, the post's link when Buffer gives it, the error. Follow up on pending posts until sent or failed. On failure, notify the person who scheduled it (as a failed schedule does today) and offer a retry per channel.
    - Respect Buffer's rate limits; never send the same document twice to a channel.
@@ -58,3 +57,32 @@ I want Redo Content to handle Refattura's social posts (Instagram, TikTok, the R
 Out of scope: the reelkit side, Stories, Facebook, YouTube, analytics, any paid Buffer feature.
 
 When the design is ready, tell me what you changed from this contract, so the reelkit spec can follow.
+
+---
+
+## Addendum: the LinkedIn type (2026-11-30)
+
+If the prompt above was already given to the Redo session, paste this part as a follow-up; otherwise give both together. The reelkit side is `docs/superpowers/specs/2026-11-30-linkedin-post-design.md`.
+
+The Refattura LinkedIn page also gets posts of its own, written for one of two audiences (commercialisti, or PMI e partite IVA), never published on Instagram or TikTok. Add a third type to the `refattura-social` space, `linkedin`, with these fields (same rules as the other two: reelkit writes them, Redo owns review, schedule and the hand-off):
+
+| apiName         | Kind                                             |
+| --------------- | ------------------------------------------------ |
+| `reelkitId`     | text, required                                   |
+| `title`         | text, required                                   |
+| `caption`       | text, multi-line, required                       |
+| `sourceLine`    | text                                             |
+| `hashtags`      | list of text (0 to 3)                            |
+| `audience`      | choice `commercialisti`, `pmi`, required         |
+| `goal`          | choice `signup`, `inform`, `recommend`, required |
+| `images`        | gallery, image (1080x1350, up to 10)             |
+| `document`      | media, file (PDF)                                |
+| `thumbnail`     | media, image (the document's first page)         |
+| `video`         | media, video                                     |
+| `sources`       | richText                                         |
+| `suggestedDate` | datetime                                         |
+| `reviewNotes`   | richText                                         |
+
+At most one of `images`, `document`, `video` is set; none for a text-only post; `thumbnail` comes with `document` (Buffer's document asset needs a thumbnail and a title). Its only channel is LinkedIn. The Buffer hand-off posts the published text (caption, a blank line, `sourceLine`, a blank line, the hashtags) and then the images as a multi-image post, the document as a PDF post with `title` as its title and `thumbnail` as its thumbnail, or the video.
+
+**Change to the first part**: the `reel` and `carousel` types publish on Instagram and TikTok only, and the carousel type has no `document` field. A reel or a carousel reaches LinkedIn only through a `linkedin` post that carries its media (the reel's video, or the carousel's PDF) with a LinkedIn text of its own, so LinkedIn never gets an Instagram caption and the same media never goes out twice. The preview shows it as a LinkedIn post (the caption cut at about 140 characters, "... altro", the images as LinkedIn lays them out), and the list of the space shows the audience, so a person can see at a glance that the two audiences alternate.
