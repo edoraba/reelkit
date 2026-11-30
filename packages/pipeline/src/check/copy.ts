@@ -17,15 +17,81 @@ export const COPY_RULES = {
   maxCaptionFirstLine: 125,
   /** Caption, sources line and hashtags together: the Instagram and TikTok limit. */
   maxPublishedText: 2200,
+  /** The same on LinkedIn (LinkedIn post spec, Constraints). */
+  maxLinkedInText: 3000,
+  /** What LinkedIn's mobile feed shows before "...altro": the hook goes there. */
+  maxLinkedInHook: 140,
+  /** Hashtags: reels and carousels, and LinkedIn posts (generation.md). */
+  hashtags: { min: 3, max: 5, maxLinkedIn: 3 },
 } as const;
 
 /**
  * The text a channel publishes (publishing spec, "Sources"): the caption, the sources line when
- * there is one, the hashtags. Redo composes the same with a per-channel caption when it has one.
+ * there is one, the hashtags when there are any. Redo composes the same with a per-channel
+ * caption when it has one.
  */
 export function publishedText(post: Post): string {
-  const parts = [post.caption, ...(post.sourceLine ? [post.sourceLine] : [])];
-  return `${parts.join('\n\n')}\n\n${post.hashtags.join(' ')}`;
+  return [
+    post.caption,
+    ...(post.sourceLine ? [post.sourceLine] : []),
+    ...(post.hashtags.length > 0 ? [post.hashtags.join(' ')] : []),
+  ].join('\n\n');
+}
+
+/**
+ * The fields that depend on the format (LinkedIn post spec): the audience and the `recommend`
+ * goal only on LinkedIn posts, the rubric on reels and carousels, 3 to 5 hashtags on reels and
+ * carousels and at most 3 on LinkedIn.
+ */
+export function checkFormatFields(post: Post, r: Report): void {
+  const h = COPY_RULES.hashtags;
+  if (post.format === 'linkedin') {
+    if (!post.audience) {
+      r.error('audience-missing', 'a LinkedIn post needs `audience`: "commercialisti" or "pmi"');
+    }
+    if (post.hashtags.length > h.maxLinkedIn) {
+      r.error(
+        'hashtags-linkedin',
+        `${post.hashtags.length} hashtags, at most ${h.maxLinkedIn} on LinkedIn`,
+      );
+    }
+    return;
+  }
+  if (post.audience) {
+    r.error('audience-not-linkedin', `\`audience\` is for LinkedIn posts, not a ${post.format}`);
+  }
+  if (post.goal === 'recommend') {
+    r.error('goal-linkedin', `the goal "recommend" is for LinkedIn posts, not a ${post.format}`);
+  }
+  if (!post.rubric) r.error('rubric-missing', `a ${post.format} needs its \`rubric\``);
+  if (post.hashtags.length < h.min || post.hashtags.length > h.max) {
+    r.error('hashtags', `${post.hashtags.length} hashtags, keep ${h.min} to ${h.max}`);
+  }
+}
+
+/**
+ * The caption of a LinkedIn post: the published text within 3000 characters, the hook within
+ * what the feed shows, the sources line. No closing question asked (a sincere one is fine).
+ */
+export function checkLinkedInCaption(post: Post, r: Report): void {
+  const published = [...publishedText(post)].length;
+  if (published > COPY_RULES.maxLinkedInText) {
+    r.error(
+      'caption-long',
+      `caption, sources line and hashtags have ${published} characters, at most ${COPY_RULES.maxLinkedInText}`,
+    );
+  }
+  const hook = /^.*?[.!?…](?=\s|$)/su.exec(post.caption.trim())?.[0] ?? post.caption.trim();
+  const first = hook.split('\n')[0]!;
+  if ([...first].length > COPY_RULES.maxLinkedInHook) {
+    r.warn(
+      'linkedin-hook',
+      `the first sentence has ${[...first].length} characters, LinkedIn shows about ${COPY_RULES.maxLinkedInHook} before "...altro": move the hook up`,
+    );
+  }
+  if (post.sources.length > 0 && !post.sourceLine) {
+    r.warn('source-line-missing', 'the post has sources and no sourceLine to publish them');
+  }
 }
 
 const EM_DASH = String.fromCharCode(0x2014);

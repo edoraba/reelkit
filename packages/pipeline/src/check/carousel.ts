@@ -20,6 +20,7 @@ import type { Finding } from './check';
 import {
   checkCaption,
   checkEmDash,
+  checkFormatFields,
   checkSources,
   checkPlainLanguage,
   checkStyle,
@@ -136,6 +137,7 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
   const p = postPaths(id);
   const post = loadPostJson(id);
   checkEmDash(existsSync(p.carousel) ? [p.post, p.carousel] : [p.post], r);
+  checkFormatFields(post, r);
   checkCaption(post, r);
   checkSources(post, r);
   let slides: CarouselSlide[];

@@ -79,6 +79,79 @@ export function loadLinkedIn(id: string): {
 export const slidesOf = (l: LinkedIn | null): LinkedInSlide[] =>
   l && 'slides' in l ? l.slides : [];
 
+/** A published text of a slide; `label` for short labels that are not sentences. */
+export interface SlideText {
+  field: string;
+  text: string;
+  label: boolean;
+}
+
+/** Every text a slide publishes, in reading order, the suppliers' names included. */
+export function slideTexts(s: LinkedInSlide): SlideText[] {
+  const prose = (field: string, text: string | undefined): SlideText[] =>
+    text ? [{ field, text, label: false }] : [];
+  const label = (field: string, text: string | undefined): SlideText[] =>
+    text ? [{ field, text, label: true }] : [];
+  const brands = (field: string, list: Array<{ name: string }> | undefined) =>
+    (list ?? []).flatMap((b) => label(field, b.name));
+  switch (s.template) {
+    case 'numero':
+      return [
+        ...prose('title', s.title),
+        ...label('big', s.big),
+        ...label('unit', s.unit),
+        ...(s.timeline ?? []).flatMap((p) => [
+          ...label('timeline', p.date),
+          ...label('timeline', p.label),
+        ]),
+        ...label('split', s.split?.base),
+        ...label('split', s.split?.vat),
+        ...prose('caption', s.caption),
+      ];
+    case 'regola':
+      return [
+        ...prose('title', s.title),
+        ...(s.rows ?? []).flatMap((r) => [...label('rows', r.code), ...prose('rows', r.text)]),
+        ...prose('body', s.body),
+        ...brands('brands', s.brands),
+      ];
+    case 'caso': {
+      const i = s.invoice;
+      return [
+        ...prose('title', s.title),
+        ...label('invoice', i.supplier),
+        ...label('invoice', i.branch),
+        ...label('invoice', i.amount),
+        ...label('invoice', i.vat),
+        ...prose('note', s.note),
+      ];
+    }
+    case 'confronto':
+      return [
+        ...prose('title', s.title),
+        ...s.columns.flatMap((c) => [
+          ...label('columns', c.label),
+          ...brands('columns', c.brands),
+          ...(c.items ?? []).flatMap((item) => label('columns', item)),
+          ...label('columns', c.verdict),
+        ]),
+      ];
+    case 'prodotto':
+      return [...prose('title', s.title), ...prose('body', s.body)];
+    case 'checklist':
+      switch (s.kind) {
+        case 'cover':
+          return prose('title', s.title);
+        case 'point':
+          return [...label('n', s.n), ...prose('title', s.title), ...prose('body', s.body)];
+        case 'cta':
+          return [...prose('title', s.title), ...prose('body', s.body)];
+        case 'card':
+          return [...prose('title', s.title), ...s.items.flatMap((item) => label('items', item))];
+      }
+  }
+}
+
 /** What the PDF is made from: the slides, and the title and date in its metadata. */
 export const pdfInputsOf = (inputs: string, post: Post): string =>
   fingerprint(inputs, '\n', post.title, '\n', post.date);
@@ -199,7 +272,7 @@ export async function renderLinkedInPost(id: string, opts: { scale?: number } = 
     }
   }
   rmSync(frames, { recursive: true, force: true });
-  console.log(`-> ${rel(dir)} (${rendered.length} images)`);
+  console.log(`-> ${rel(dir)} (${rendered.length} image${rendered.length === 1 ? '' : 's'})`);
   if (opts.scale) return;
 
   const record: LinkedInRenderRecord = { slides: inputs };

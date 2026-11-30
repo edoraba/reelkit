@@ -253,10 +253,18 @@ async function main(): Promise<void> {
       // reelkit holds no editorial decision (they live in Redo): any post that passes is ready.
       // With errors the render is not looked at: a post that fails its check (an invalid
       // carousel.json among them) stops at the findings above.
-      const carousel = loadPostJson(id).format === 'carousel';
-      const stale = errors > 0 ? null : carousel ? staleCarouselRender(id) : staleRender(id);
+      const format = loadPostJson(id).format;
+      const carousel = format === 'carousel';
+      // A LinkedIn post's stale images and stale reused media are errors of its own check
+      // (`render-stale`, `reuse-stale`), so a LinkedIn post without errors is fresh.
+      const stale =
+        errors > 0 || format === 'linkedin'
+          ? null
+          : carousel
+            ? staleCarouselRender(id)
+            : staleRender(id);
       // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
-      const staleCov = errors > 0 || carousel || stale ? null : staleCover(id);
+      const staleCov = errors > 0 || format !== 'reel' || stale ? null : staleCover(id);
       if (staleCov) {
         console.log(
           `cover: out/${staleCov} is missing or older than its inputs, run \`pipeline cover ${id}\``,
