@@ -47,6 +47,11 @@ import { CoverComposition } from './compositions/cover/Cover';
 import { coverSample } from './compositions/cover/sample';
 import { LinkedInBanner, LINKEDIN_BANNER } from './lab/linkedin/Banner';
 import { LinkedInLab, LINKEDIN_FRAMES, LINKEDIN_LAB } from './lab/linkedin/LinkedInLab';
+import {
+  LINKEDIN_POST,
+  linkedinDefaults,
+  LinkedInPostComposition,
+} from './compositions/linkedin/LinkedInPost';
 import { PROFILE_PICTURE, ProfilePicture } from './lab/profile/ProfilePicture';
 
 export const RemotionRoot: React.FC = () => (
@@ -64,6 +69,16 @@ export const RemotionRoot: React.FC = () => (
         calculateMetadata={({ props }) => ({ durationInFrames: props.carousel.slides.length })}
       />
     ))}
+    <Composition
+      id="LinkedInPost"
+      component={LinkedInPostComposition}
+      durationInFrames={1}
+      fps={30}
+      width={LINKEDIN_POST.width}
+      height={LINKEDIN_POST.height}
+      defaultProps={linkedinDefaults}
+      calculateMetadata={({ props }) => ({ durationInFrames: props.slides.length })}
+    />
     <Still
       id="LinkedInBanner"
       component={LinkedInBanner}

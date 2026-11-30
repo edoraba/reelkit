@@ -3,17 +3,23 @@ import { loadFont } from '@remotion/fonts';
 import { cancelRender, continueRender, delayRender, staticFile } from 'remotion';
 
 // Load every font once at module level; loadFont delays the render until the font is ready.
-for (const f of Object.values(fontFiles)) {
-  if ('sizeAdjust' in f) loadAdjusted(f);
-  else {
-    void loadFont({
-      family: f.family,
-      url: staticFile(f.file),
-      weight: f.weight,
-      style: 'style' in f ? f.style : 'normal',
-    });
-  }
-}
+const loads = Object.values(fontFiles).map((f) =>
+  'sizeAdjust' in f
+    ? loadAdjusted(f)
+    : loadFont({
+        family: f.family,
+        url: staticFile(f.file),
+        weight: f.weight,
+        style: 'style' in f ? f.style : 'normal',
+      }),
+);
+
+/**
+ * Resolves once every face is loaded and added to the document. `document.fonts.ready` is not
+ * enough: a face joins the document only after its load, so `ready` can resolve before it (the
+ * LinkedIn overflow check measures text after this).
+ */
+export const fontsReady: Promise<void> = Promise.all(loads).then(() => undefined);
 
 /**
  * A face limited to some characters and scaled (the headline digits, D-037). `loadFont` has
@@ -25,7 +31,7 @@ function loadAdjusted(f: {
   weight: string;
   unicodeRange: string;
   sizeAdjust: string;
-}): void {
+}): Promise<void> {
   const handle = delayRender(`Loading font ${f.family}`);
   const descriptors = { weight: f.weight, unicodeRange: f.unicodeRange, sizeAdjust: f.sizeAdjust };
   const face = new FontFace(
@@ -33,7 +39,7 @@ function loadAdjusted(f: {
     `url('${staticFile(f.file)}') format('truetype')`,
     descriptors,
   );
-  face
+  return face
     .load()
     .then(() => {
       document.fonts.add(face);

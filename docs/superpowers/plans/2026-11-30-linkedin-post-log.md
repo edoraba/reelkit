@@ -13,3 +13,16 @@ Decisions taken on Edoardo's behalf while writing and executing `2026-11-30-link
 - Plan: Ruling: the Instagram caption warnings (`caption-first-line` at 125, `caption-question`, `source-line-url`) do not apply to LinkedIn posts: LinkedIn has its own hook rule (`linkedin-hook` at 140), does not ask for a closing question (`generation.md`: "a sincere question is fine"), and shows links. Cost if wrong: a LinkedIn caption without a question, or with a link, goes to review without a warning.
 - Plan: Ruling: with `rubric` optional in the schema, `check` errors `rubric-missing` on reels and carousels, and errors `hashtags` outside 3 to 5 on them (the schema's old minimum). Cost if wrong: none for the nine posts, which all have both.
 - Plan: Ruling: `regola.rows` are objects `{ code, text }` instead of the lab's pairs. Cost if wrong: a rename in `linkedin.json` files.
+
+## Task 1
+
+- Task 1: Ruling: the schema went in its own commit without the lab's `content.json`, which moved with the composition in Task 2, so every commit typechecks (the old lab read the old shape). Cost if wrong: none.
+- Task 1: Ruling: every slide shape is a strict object, and `linkedin.json` is read by its key (`reuse` or `slides`) rather than through the union, so a misspelled field or a file with both shapes fails with the field's name instead of Zod's "no union member matched". Cost if wrong: none.
+
+## Task 2
+
+- Task 2: Ruling: `brand/fonts.ts` exports `fontsReady`, the promise of every face loaded and added: `@remotion/fonts` adds a face to `document.fonts` only after loading it, so `document.fonts.ready` can resolve while the type is still the fallback and the check would measure the wrong text. Cost if wrong: none, the other compositions keep their render delays.
+- Task 2: Ruling: the overflow check measures only across (`scrollWidth` against `clientWidth`, the right margin) and the bottom against the footer rule; not `scrollHeight`, because a title at line-height 1.1 has glyphs reaching past its line boxes (73 px of scroll in 70 px on the first lab image), which is no overflow. Cost if wrong: a text that overflows only inside a fixed-height box would pass; no template has one.
+- Task 2: Ruling: Remotion mounts a composition in an off-screen portal of no size and moves it into the page later, so the check waits (every 20 ms, up to 5 s) for the image to have a size before measuring; in a render, an image never laid out fails the render, in Studio the check gives up silently. Cost if wrong: a five-second wait before an error that should never happen.
+- Task 2: Ruling: the app panel of Il prodotto is not measured: its window behind and its chip overhang on purpose, and its size is fixed. Cost if wrong: none, its only text (`body`) is measured.
+- Task 2: Result: `pnpm render:linkedin` through the new composition gives 14 of 16 images identical to the baseline and two at PSNR 82 and 84 dB (JPEG noise).
