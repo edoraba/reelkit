@@ -252,7 +252,7 @@ async function main(): Promise<void> {
       const staleCov = errors > 0 || carousel || stale ? null : staleCover(id);
       if (staleCov) {
         console.log(
-          `cover: out/cover.jpg is missing or older than its inputs, run \`pipeline cover ${id}\``,
+          `cover: out/${staleCov} is missing or older than its inputs, run \`pipeline cover ${id}\``,
         );
       }
       if (errors > 0 || stale || staleCov) {
@@ -269,7 +269,7 @@ async function main(): Promise<void> {
         return;
       }
       setStatus(id, 'ready-for-review');
-      console.log(`${id} -> ready-for-review (approved or rejected is Edoardo's call)`);
+      console.log(`${id} -> ready-for-review (review and schedule happen in Redo)`);
       return;
     }
     case 'render': {

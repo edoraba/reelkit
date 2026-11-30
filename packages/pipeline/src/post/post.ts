@@ -49,6 +49,8 @@ export function postPaths(id: string) {
     /** A reel's cover (D-051) and what it was made from, with the TikTok cover frame. */
     cover: path.join(dir, 'out', 'cover.jpg'),
     coverRecord: path.join(dir, 'out', 'cover.json'),
+    /** The reel as published: the cover on its first frames (publishing spec). Not in git. */
+    publish: path.join(dir, 'out', 'publish.mp4'),
     /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
     carousel: path.join(dir, 'carousel.json'),
     igDir: path.join(dir, 'out', 'ig'),

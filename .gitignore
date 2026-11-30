@@ -37,3 +37,7 @@ Thumbs.db
 
 # plan execution scratch (ledger, briefs, review packages)
 /.superpowers/
+
+# The published copy of a reel and the LinkedIn document of a carousel go to Redo, never to git
+/content/posts/*/out/publish.mp4
+/content/posts/*/out/publish.tmp.mp4

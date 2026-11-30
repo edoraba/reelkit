@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { cardExitFrames, cardSettleFrames, counterThumpFrames } from '@reelkit/brand';
+import { cardExitFrames, cardSettleFrames, COVER_FRAMES, counterThumpFrames } from '@reelkit/brand';
 import {
   MascotPlan,
   type PostCover,
@@ -13,6 +13,7 @@ import {
 import { writeJson } from '../json';
 import { rel, repoRoot } from '../paths';
 import { loadPost, loadPostJson, postPaths, timelineOf } from './post';
+import { publishInputsOf, writePublishVideo } from './publish';
 import { cardLeaveFrame, FPS, headlineTimes, toFrame } from './timing';
 
 /**
@@ -24,11 +25,16 @@ import { cardLeaveFrame, FPS, headlineTimes, toFrame } from './timing';
 /** Largest cover the Instagram API takes (`cover_url`). */
 const MAX_BYTES = 8 * 1024 ** 2;
 
-/** out/cover.json: what the cover was made from, and the TikTok cover frame. */
+/** out/cover.json: what the cover was made from, the TikTok cover frame, the published copy. */
 export interface CoverRecord {
   inputs: string;
-  /** `video_cover_timestamp_ms` of the TikTok Content Posting API. */
+  /**
+   * `video_cover_timestamp_ms` of the TikTok Content Posting API. Unused since the published
+   * copy carries the cover on its first frame (publishing spec); kept for a paid plan or an API.
+   */
   tiktokCoverMs: number;
+  /** Fingerprint of out/publish.mp4 (`publishInputsOf`), once written. */
+  publish?: string;
 }
 
 /**
@@ -101,19 +107,50 @@ export function coverInputsOf(id: string): string {
   return h.digest('hex').slice(0, 16);
 }
 
-/** "cover.jpg" when the cover is missing or was made from other inputs, else null. */
-export function staleCover(id: string): string | null {
-  const p = postPaths(id);
-  if (!existsSync(p.cover) || !existsSync(p.coverRecord)) return 'cover.jpg';
-  const record = JSON.parse(readFileSync(p.coverRecord, 'utf8')) as Partial<CoverRecord>;
-  return record.inputs === coverInputsOf(id) ? null : 'cover.jpg';
+function readCoverRecord(id: string): Partial<CoverRecord> {
+  const file = postPaths(id).coverRecord;
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Partial<CoverRecord>) : {};
 }
 
 /**
- * Renders out/cover.jpg of a reel and writes out/cover.json. A scaled render is a check: it goes
- * to packages/pipeline/out/render/<id>-cover.jpg and records nothing. The status never changes.
+ * "cover.jpg" when the cover is missing or was made from other inputs; "publish.mp4" when the
+ * cover is fresh and the published copy is missing or was made from another reel, cover or
+ * COVER_FRAMES; else null.
+ */
+export function staleCover(id: string): 'cover.jpg' | 'publish.mp4' | null {
+  const p = postPaths(id);
+  if (!existsSync(p.cover) || !existsSync(p.coverRecord)) return 'cover.jpg';
+  const record = readCoverRecord(id);
+  if (record.inputs !== coverInputsOf(id)) return 'cover.jpg';
+  if (!existsSync(p.publish) || !existsSync(p.reel)) return 'publish.mp4';
+  return record.publish === publishInputsOf(id) ? null : 'publish.mp4';
+}
+
+/**
+ * Makes the cover of a reel and its published copy: renders out/cover.jpg when it is missing or
+ * stale (an unchanged cover is not drawn again), then writes out/publish.mp4 when it is missing
+ * or stale, and records both in out/cover.json. A scaled render is a check: it goes to
+ * packages/pipeline/out/render/<id>-cover.jpg and records nothing. The status never changes.
  */
 export function renderCover(id: string, opts: { scale?: number } = {}): void {
+  if (opts.scale) {
+    renderCoverStill(id, opts);
+    return;
+  }
+  if (staleCover(id) === 'cover.jpg') renderCoverStill(id, {});
+  else console.log(`${rel(postPaths(id).cover)} is up to date`);
+  if (staleCover(id) === null) {
+    console.log(`${rel(postPaths(id).publish)} is up to date`);
+    return;
+  }
+  writePublishVideo(id);
+  const p = postPaths(id);
+  writeJson(p.coverRecord, { ...readCoverRecord(id), publish: publishInputsOf(id) });
+  console.log(`-> ${rel(p.publish)} (cover on the first ${COVER_FRAMES} frame(s))`);
+}
+
+/** Renders out/cover.jpg and records it, or a scaled check render that records nothing. */
+function renderCoverStill(id: string, opts: { scale?: number }): void {
   const post = loadPostJson(id);
   if (post.format === 'carousel')
     throw new Error(`${id} is a carousel: its first slide is its cover`);
@@ -178,10 +215,8 @@ export function renderCover(id: string, opts: { scale?: number } = {}): void {
   }
   mkdirSync(path.dirname(p.cover), { recursive: true });
   renameSync(tmp, p.cover);
+  // A new cover makes the published copy stale: its fingerprint is dropped with the old record.
   const record: CoverRecord = { inputs, tiktokCoverMs: tiktokCoverMs(timeline, plan) };
   writeJson(p.coverRecord, record);
   console.log(`-> ${rel(p.cover)}`);
-  console.log(
-    `TikTok: drag the cover to ${(record.tiktokCoverMs / 1000).toFixed(1)} s (video_cover_timestamp_ms ${record.tiktokCoverMs})`,
-  );
 }
