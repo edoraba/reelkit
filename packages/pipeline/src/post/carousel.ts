@@ -14,6 +14,7 @@ import path from 'node:path';
 import type { CarouselFormat } from '@reelkit/brand';
 import { Carousel, Post } from '@reelkit/schema';
 import { rel, repoRoot } from '../paths';
+import { writeLinkedinPdf } from './linkedin';
 import { postPaths, setStatus } from './post';
 
 /**
@@ -26,10 +27,17 @@ export const CAROUSEL_FORMATS: readonly CarouselFormat[] = ['ig', 'tiktok'];
 /** Largest slide each platform takes (Instagram publishing API, TikTok photo posts). */
 const MAX_BYTES: Record<CarouselFormat, number> = { ig: 8 * 1024 ** 2, tiktok: 20 * 1024 ** 2 };
 
-/** out/render.json of a carousel: the fingerprint of carousel.json at each format's render. */
+/**
+ * out/render.json of a carousel: the fingerprint of carousel.json at each format's render, and
+ * at the LinkedIn document's (made from the Instagram slides).
+ */
 interface CarouselRenderRecord {
   formats: Partial<Record<CarouselFormat, string>>;
+  linkedin?: string;
 }
+
+/** What a carousel post produces: the slides of each format and the LinkedIn document. */
+export type CarouselOutput = CarouselFormat | 'linkedin';
 
 function readJson(file: string): unknown {
   if (!existsSync(file)) throw new Error(`Missing ${rel(file)}`);
@@ -67,33 +75,60 @@ function readRecord(id: string): CarouselRenderRecord {
   const file = postPaths(id).renderRecord;
   if (!existsSync(file)) return { formats: {} };
   const raw = readJson(file) as Partial<CarouselRenderRecord>;
-  return { formats: raw.formats ?? {} };
+  return { formats: raw.formats ?? {}, ...(raw.linkedin ? { linkedin: raw.linkedin } : {}) };
+}
+
+/** True when a format's slides are all there and were rendered from this carousel.json. */
+function freshFormat(id: string, format: CarouselFormat): boolean {
+  const { carousel, inputs: now } = loadCarousel(id);
+  const dir = dirOf(id, format);
+  const slides = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')) : [];
+  return slides.length === carousel.slides.length && readRecord(id).formats[format] === now;
 }
 
 /**
- * The first format whose slides are missing or were rendered from another carousel.json, else
- * null. `pipeline ready` refuses a post with a stale format.
+ * The first output that is missing or was made from another carousel.json (the Instagram
+ * slides, the TikTok slides, then the LinkedIn document), else null. `pipeline ready` refuses a
+ * post with a stale output.
  */
-export function staleCarouselRender(id: string): CarouselFormat | null {
-  const { carousel, inputs: now } = loadCarousel(id);
-  const record = readRecord(id);
-  for (const format of CAROUSEL_FORMATS) {
-    const dir = dirOf(id, format);
-    const slides = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jpg')) : [];
-    if (slides.length !== carousel.slides.length || record.formats[format] !== now) return format;
-  }
+export function staleCarouselRender(id: string): CarouselOutput | null {
+  for (const format of CAROUSEL_FORMATS) if (!freshFormat(id, format)) return format;
+  const { inputs: now } = loadCarousel(id);
+  if (!existsSync(postPaths(id).linkedinPdf) || readRecord(id).linkedin !== now) return 'linkedin';
   return null;
 }
 
+/** Writes the LinkedIn document from fresh Instagram slides and records it. */
+async function linkedinFromSlides(id: string): Promise<void> {
+  if (!freshFormat(id, 'ig')) {
+    throw new Error(
+      `the Instagram slides of ${id} are missing or older than carousel.json: render them first (\`pipeline carousel ${id} --only ig\`)`,
+    );
+  }
+  const { inputs } = loadCarousel(id);
+  await writeLinkedinPdf(id);
+  const record = readRecord(id);
+  record.linkedin = inputs;
+  writeFileSync(postPaths(id).renderRecord, JSON.stringify(record, null, 2) + '\n');
+}
+
 /**
- * Renders the slides of a carousel post into out/ig/01.jpg... and out/tiktok/01.jpg...; `only`
- * renders one format. A scaled render is a check: it goes to packages/pipeline/out/render/<id>/
- * and records nothing. After a full render the post is `rendered` once both formats are fresh.
+ * Renders the slides of a carousel post into out/ig/01.jpg... and out/tiktok/01.jpg..., then the
+ * LinkedIn document out/linkedin.pdf from the Instagram slides; `only` makes one output
+ * (`linkedin` packs the existing Instagram slides, without Remotion). A scaled render is a
+ * check: it goes to packages/pipeline/out/render/<id>/ and records nothing. After a full render
+ * the post is `rendered` once every output is fresh.
  */
-export function renderCarouselPost(
+export async function renderCarouselPost(
   id: string,
-  opts: { only?: CarouselFormat; scale?: number } = {},
-): void {
+  opts: { only?: CarouselOutput; scale?: number } = {},
+): Promise<void> {
+  if (opts.only === 'linkedin') {
+    if (opts.scale) throw new Error('--only linkedin makes no slides: drop --scale');
+    await linkedinFromSlides(id);
+    if (staleCarouselRender(id) === null) setStatus(id, 'rendered');
+    return;
+  }
   const { carousel, inputs } = loadCarousel(id);
   const formats = opts.only ? [opts.only] : CAROUSEL_FORMATS;
   const scratch = path.join(repoRoot, 'packages', 'pipeline', 'out', 'render');
@@ -148,5 +183,6 @@ export function renderCarouselPost(
       writeFileSync(postPaths(id).renderRecord, JSON.stringify(record, null, 2) + '\n');
     }
   }
+  if (!opts.scale && formats.includes('ig')) await linkedinFromSlides(id);
   if (!opts.scale && staleCarouselRender(id) === null) setStatus(id, 'rendered');
 }

@@ -15,7 +15,7 @@
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
  *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered)
- *   pnpm pipeline carousel <id> [--only ig|tiktok] [--scale 0.5]
+ *   pnpm pipeline carousel <id> [--only ig|tiktok|linkedin] [--scale 0.5]
  *                                           out/ig and out/tiktok slides of a carousel post (D-048)
  *   pnpm pipeline check <id>                self-review: errors and warnings, out/check.json (D-038)
  *   pnpm pipeline ready <id>                check, fresh render, then status ready-for-review
@@ -256,7 +256,11 @@ async function main(): Promise<void> {
         );
       }
       if (errors > 0 || stale || staleCov) {
-        if (stale && carousel)
+        if (stale === 'linkedin')
+          console.log(
+            `render: out/linkedin.pdf is missing or older than carousel.json, run \`pipeline carousel ${id} --only linkedin\``,
+          );
+        else if (stale && carousel)
           console.log(
             `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
           );
@@ -295,10 +299,10 @@ async function main(): Promise<void> {
     }
     case 'carousel': {
       const only = values.only;
-      if (only !== undefined && only !== 'ig' && only !== 'tiktok') {
-        throw new Error(`--only takes ig or tiktok, not "${only}"`);
+      if (only !== undefined && only !== 'ig' && only !== 'tiktok' && only !== 'linkedin') {
+        throw new Error(`--only takes ig, tiktok or linkedin, not "${only}"`);
       }
-      renderCarouselPost(postIdArg(), {
+      await renderCarouselPost(postIdArg(), {
         only,
         scale: values.scale ? Number(values.scale) : undefined,
       });

@@ -55,6 +55,8 @@ export function postPaths(id: string) {
     carousel: path.join(dir, 'carousel.json'),
     igDir: path.join(dir, 'out', 'ig'),
     tiktokDir: path.join(dir, 'out', 'tiktok'),
+    /** A carousel's LinkedIn document, from the Instagram slides (publishing spec). Not in git. */
+    linkedinPdf: path.join(dir, 'out', 'linkedin.pdf'),
   };
 }
 

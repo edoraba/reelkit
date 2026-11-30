@@ -282,7 +282,12 @@ export async function checkCarousel(id: string): Promise<Finding[]> {
 
   // As for reels: the slides on record are the ones made from this carousel.json.
   const stale = staleCarouselRender(id);
-  if (stale !== null) {
+  if (stale === 'linkedin') {
+    r.warn(
+      'render-stale',
+      `out/linkedin.pdf is missing or older than carousel.json, run \`pipeline carousel ${id} --only linkedin\``,
+    );
+  } else if (stale !== null) {
     r.warn(
       'render-stale',
       `the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel\``,

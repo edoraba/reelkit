@@ -8,3 +8,5 @@ Plan `docs/superpowers/plans/2026-11-30-publishing.md`, spec `docs/superpowers/s
 - Task 1: Ruling: the warning `style-punch` on "L'importo è un esempio." (TD17) stays: a short factual disclaimer, not a punchline - cost if wrong: one rewrite.
 - Task 2: Ruling: `pipeline cover` draws the still again only when `cover.jpg` is stale, so a run that only adds `publish.mp4` leaves the committed cover bytes as they were - cost if wrong: none, a stale cover is still redrawn.
 - Task 2: Ruling: the `out/check.json` of the nine posts, rewritten by the checks of Task 1, are committed with this task (they are still tracked until milestone 2 takes `out/` out of git) - cost if wrong: none.
+- Task 3: Ruling: `--only linkedin` with `--scale` is refused (it makes no slides, so a scaled check has nothing to scale) - cost if wrong: none.
+- Task 3: Ruling: the PDF's page is 1080 x 1350 points, one point per slide pixel, the slide drawn full page; title the post's `title`, author and creator "Refattura", producer "reelkit", dates fixed to the post's folder date - cost if wrong: LinkedIn shows a different title for the document; changed in one place.
