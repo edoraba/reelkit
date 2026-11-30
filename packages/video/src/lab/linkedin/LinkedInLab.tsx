@@ -108,9 +108,10 @@ const gradientText = (bg: Bg): React.CSSProperties => ({
 });
 
 /**
- * The ground under every image: a fine ledger grid fading from the top right, a soft glow on
- * the dark grounds, and the logo mark as a large, faint supergraphic cut by the bottom right
- * corner. Quiet enough that the text reads first.
+ * The ground under every image: a fine ledger grid fading from the top right and the logo mark
+ * as a large, faint supergraphic cut by the bottom right. Flat grounds, no gradient (Edoardo:
+ * "gradient nel titolo ok, ma nel bg no"); the gradient lives only in the big numbers. Quiet
+ * enough that the text reads first.
  */
 const Backdrop: React.FC<{ bg: Bg }> = ({ bg }) => {
   const d = dark(bg);
@@ -118,15 +119,6 @@ const Backdrop: React.FC<{ bg: Bg }> = ({ bg }) => {
   const mark = d ? 'oklch(100% 0 0 / 0.06)' : 'oklch(52.82% 0.2628 262.87 / 0.05)';
   return (
     <>
-      {d && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: `radial-gradient(circle at 88% 8%, ${bg === 'ink' ? 'oklch(72% 0.14 262.87 / 0.55)' : 'oklch(52.82% 0.2628 262.87 / 0.45)'} 0%, transparent 55%)`,
-          }}
-        />
-      )}
       <div
         style={{
           position: 'absolute',
