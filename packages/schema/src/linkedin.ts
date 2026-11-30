@@ -32,6 +32,15 @@ const titled = {
   highlight: z.string().min(1).optional(),
 };
 
+/**
+ * The labels the template prints under the split bar (published Italian): they are checked with
+ * the slide's own texts.
+ */
+export const SPLIT_LABELS = {
+  base: 'Fattura del fornitore',
+  vat: (rate: number) => `IVA ${rate}% che aggiungi`,
+} as const;
+
 /** Il numero: a big number with a timeline of two dates or a bar of amount and VAT. */
 export const NumeroSlide = z
   .strictObject({
@@ -51,6 +60,8 @@ export const NumeroSlide = z
         vat: z.string().min(1).max(14),
         /** The VAT's share of the bar. */
         share: z.number().min(0.05).max(0.95),
+        /** The Italian VAT rate in the bar's label (22, the ordinary rate, unless said). */
+        rate: z.union([z.literal(4), z.literal(5), z.literal(10), z.literal(22)]).default(22),
       })
       .optional(),
     caption: z.string().min(1).max(100).optional(),
@@ -161,9 +172,13 @@ export const LinkedInSlide = z.discriminatedUnion('template', [
 export type LinkedInSlide = z.infer<typeof LinkedInSlide>;
 export type LinkedInTemplate = LinkedInSlide['template'];
 
+/** Images Buffer publishes in one LinkedIn post (a document takes up to 10 slides). */
+export const MAX_LINKEDIN_IMAGES = 9;
+
 /**
  * A creative of its own: published as a multi-image post (`images`, the default: more reach on
- * pages), or also packed as a PDF document (`document`: a swipeable carousel on LinkedIn).
+ * pages, at most 9), or also packed as a PDF document (`document`: a swipeable carousel on
+ * LinkedIn, up to 10).
  */
 export const LinkedInImages = z
   .strictObject({
@@ -172,6 +187,15 @@ export const LinkedInImages = z
     slides: z.array(LinkedInSlide).min(1).max(10),
   })
   .superRefine((l, ctx) => {
+    // Buffer posts at most 9 images on LinkedIn (publishing spec, "The LinkedIn document of a
+    // carousel"); a document has no such limit.
+    if (l.as === 'images' && l.slides.length > MAX_LINKEDIN_IMAGES) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `${l.slides.length} images: Buffer posts at most ${MAX_LINKEDIN_IMAGES} on LinkedIn, publish them "as": "document" or drop some`,
+        path: ['slides'],
+      });
+    }
     l.slides.forEach((s, i) => {
       if ('highlight' in s && s.highlight && !s.title.includes(s.highlight)) {
         ctx.addIssue({

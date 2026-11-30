@@ -1,4 +1,4 @@
-import { refattura } from '@reelkit/brand';
+import { linkedinTones, refattura } from '@reelkit/brand';
 import type { LinkedInBg, LinkedInBrand } from '@reelkit/schema';
 import { Img, staticFile } from 'remotion';
 import { siFigma, siGoogle, siMeta, siNotion, siStripe, type SimpleIcon } from 'simple-icons';
@@ -65,8 +65,8 @@ export const BrandTile: React.FC<{ brand: LinkedInBrand; size: number }> = ({ br
  */
 export const Backdrop: React.FC<{ bg: LinkedInBg }> = ({ bg }) => {
   const d = dark(bg);
-  const line = d ? 'oklch(100% 0 0 / 0.07)' : 'oklch(21% 0.002 262.87 / 0.06)';
-  const mark = d ? 'oklch(100% 0 0 / 0.06)' : 'oklch(52.82% 0.2628 262.87 / 0.05)';
+  const line = d ? linkedinTones.gridOnDark : linkedinTones.gridOnLight;
+  const mark = d ? linkedinTones.markOnDark : linkedinTones.markOnLight;
   return (
     <>
       <div

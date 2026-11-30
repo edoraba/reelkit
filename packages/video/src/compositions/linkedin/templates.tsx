@@ -1,5 +1,5 @@
-import { refattura } from '@reelkit/brand';
-import type { LinkedInSlide } from '@reelkit/schema';
+import { linkedinShadows, linkedinTones, refattura } from '@reelkit/brand';
+import { SPLIT_LABELS, type LinkedInSlide } from '@reelkit/schema';
 import { CANVAS } from '../../app-ui/canvas';
 import { Review } from '../../app-ui/screens/Review';
 import { Xml } from '../../app-ui/screens/Xml';
@@ -85,12 +85,12 @@ const SplitBar: React.FC<{ sp: NonNullable<Of<'numero'>['split']>; g: Ground }> 
   return (
     <div data-fit="split" style={{ marginTop: 70, width: '100%' }}>
       <div style={{ display: 'flex', height: 64, borderRadius: 14, overflow: 'hidden' }}>
-        <div style={{ flex: 1 - sp.share, background: 'oklch(100% 0 0 / 0.22)' }} />
+        <div style={{ flex: 1 - sp.share, background: linkedinTones.barOnDark }} />
         <div style={{ flex: sp.share, background: refattura.sheetWhite }} />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22 }}>
-        {label('Fattura del fornitore', sp.base)}
-        {label('IVA 22% che aggiungi', sp.vat, true)}
+        {label(SPLIT_LABELS.base, sp.base)}
+        {label(SPLIT_LABELS.vat(sp.rate), sp.vat, true)}
       </div>
     </div>
   );
@@ -225,7 +225,9 @@ export const Caso: React.FC<Props<'caso'>> = ({ s, g }) => {
         margin: '0 -20px',
         borderRadius: 10,
         outline: framed ? `3px solid ${mark}` : undefined,
-        background: framed ? `color-mix(in oklch, ${mark} 8%, white)` : undefined,
+        background: framed
+          ? `color-mix(in oklch, ${mark} 8%, ${linkedinTones.tintBase})`
+          : undefined,
       }}
     >
       <span style={{ ...font.mono, fontSize: 26, color: refattura.pencil }}>{label}</span>
@@ -252,7 +254,7 @@ export const Caso: React.FC<Props<'caso'>> = ({ s, g }) => {
               inset: 0,
               borderRadius: 16,
               background: refattura.sheetWhite,
-              boxShadow: '0 8px 24px rgba(16,24,40,.08)',
+              boxShadow: linkedinShadows.stacked,
               transform: `translate(${n * 22}px, ${-n * 22}px) rotate(${n * 1.6}deg)`,
               opacity: 1 - n * 0.25,
             }}
@@ -264,7 +266,7 @@ export const Caso: React.FC<Props<'caso'>> = ({ s, g }) => {
             position: 'relative',
             background: refattura.sheetWhite,
             borderRadius: 16,
-            boxShadow: '0 2px 4px rgba(16,24,40,.06), 0 18px 48px rgba(16,24,40,.12)',
+            boxShadow: linkedinShadows.document,
             padding: `44px ${PAD}px ${BOTTOM}px`,
           }}
         >
@@ -333,7 +335,7 @@ export const Caso: React.FC<Props<'caso'>> = ({ s, g }) => {
             border: `2px solid ${mark}`,
             borderRadius: 999,
             padding: '0 34px 0 26px',
-            boxShadow: '0 10px 30px rgba(16,24,40,.10)',
+            boxShadow: linkedinShadows.note,
             whiteSpace: 'nowrap',
           }}
         >
@@ -364,7 +366,7 @@ export const Confronto: React.FC<Props<'confronto'>> = ({ s, g }) => (
               flex: 1,
               background: refattura.sheetWhite,
               borderRadius: 20,
-              boxShadow: '0 2px 4px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08)',
+              boxShadow: linkedinShadows.card,
               padding: '40px 36px 36px',
               display: 'flex',
               flexDirection: 'column',
@@ -418,7 +420,9 @@ export const Confronto: React.FC<Props<'confronto'>> = ({ s, g }) => (
                 fontSize: c.tone === 'code' ? 40 : 28,
                 color: c.tone === 'code' ? refattura.sheetWhite : mark,
                 background:
-                  c.tone === 'code' ? refattura.inkBlue : `color-mix(in oklch, ${mark} 9%, white)`,
+                  c.tone === 'code'
+                    ? refattura.inkBlue
+                    : `color-mix(in oklch, ${mark} 9%, ${linkedinTones.tintBase})`,
                 borderRadius: c.tone === 'code' ? 12 : 999,
                 padding: c.tone === 'code' ? '8px 22px' : '10px 22px',
                 alignSelf: 'flex-start',
@@ -447,8 +451,8 @@ export const Prodotto: React.FC<Props<'prodotto'>> = ({ s, g }) => {
             inset: 0,
             transform: 'translate(36px, -36px)',
             borderRadius: 22,
-            background: 'oklch(100% 0 0 / 0.16)',
-            border: '1.5px solid oklch(100% 0 0 / 0.3)',
+            background: linkedinTones.windowFill,
+            border: `1.5px solid ${linkedinTones.windowLine}`,
           }}
         />
         <div
@@ -458,7 +462,7 @@ export const Prodotto: React.FC<Props<'prodotto'>> = ({ s, g }) => {
             background: refattura.sheetWhite,
             borderRadius: 22,
             overflow: 'hidden',
-            boxShadow: '0 30px 70px rgba(0,0,0,.30)',
+            boxShadow: linkedinShadows.panel,
           }}
         >
           <div
@@ -483,7 +487,7 @@ export const Prodotto: React.FC<Props<'prodotto'>> = ({ s, g }) => {
             background: refattura.sheetWhite,
             borderRadius: 999,
             padding: '14px 28px 14px 18px',
-            boxShadow: '0 14px 34px rgba(0,0,0,.22)',
+            boxShadow: linkedinShadows.chip,
             ...font.text,
             fontWeight: 600,
             fontSize: 30,

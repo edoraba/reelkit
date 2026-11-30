@@ -1,4 +1,4 @@
-import { paper, refattura } from '@reelkit/brand';
+import { linkedinTones, paper, refattura } from '@reelkit/brand';
 import type { LinkedInBg } from '@reelkit/schema';
 
 /**
@@ -65,19 +65,19 @@ export const GROUND: Record<LinkedInBg, Ground> = {
   ink: {
     bg: refattura.inkBlue,
     text: refattura.sheetWhite,
-    quiet: 'oklch(90% 0.04 262.87)',
+    quiet: linkedinTones.inkQuiet,
     pill: refattura.sheetWhite,
     pillText: refattura.inkBlue,
-    rule: 'oklch(68% 0.16 262.87)',
+    rule: linkedinTones.inkRule,
     accent: refattura.sheetWhite,
   },
   navy: {
     bg: paper.navy,
     text: refattura.sheetWhite,
-    quiet: 'oklch(82% 0.03 266)',
+    quiet: linkedinTones.navyQuiet,
     pill: paper.sky,
     pillText: paper.navy,
-    rule: 'oklch(40% 0.09 266)',
+    rule: linkedinTones.navyRule,
     accent: paper.sky,
   },
 };

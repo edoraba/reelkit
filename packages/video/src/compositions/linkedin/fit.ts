@@ -36,10 +36,10 @@ export function overflowOf(root: HTMLElement, width: number): string | null {
       return `${field}: a word or a kept phrase is wider than its box (${el.scrollWidth} px in ${el.clientWidth}): shorten it`;
     }
     if (right > FIT_BOX.right) {
-      return `${field}: runs past the right margin (right edge at ${Math.round(right)} px, at most ${FIT_BOX.right}): shorten it`;
+      return `${field}: runs past the right margin (right edge at ${Math.ceil(right)} px, at most ${FIT_BOX.right}): shorten it`;
     }
     if (bottom > FIT_BOX.bottom) {
-      return `${field}: runs into the footer (bottom at ${Math.round(bottom)} px, at most ${FIT_BOX.bottom}): shorten the slide`;
+      return `${field}: runs into the footer (bottom at ${Math.ceil(bottom)} px, at most ${FIT_BOX.bottom}): shorten the slide`;
     }
   }
   return null;
@@ -56,6 +56,8 @@ export function useFitCheck(
   root: React.RefObject<HTMLDivElement | null>,
   index: number,
   width: number,
+  /** What the image draws: a new slide at the same index (the lab) is measured again. */
+  slide: unknown,
 ): void {
   useLayoutEffect(() => {
     const handle = delayRender(`LinkedIn overflow check of slide ${index + 1}`);
@@ -90,5 +92,5 @@ export function useFitCheck(
     };
     void fontsReady.then(() => look(0));
     return finish;
-  }, [root, index, width]);
+  }, [root, index, width, slide]);
 }

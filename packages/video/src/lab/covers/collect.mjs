@@ -18,6 +18,8 @@ mkdirSync(path.join(out, 'carousels'), { recursive: true });
 const list = readdirSync(posts)
   .filter((id) => existsSync(path.join(posts, id, 'post.json')))
   .map((id) => JSON.parse(readFileSync(path.join(posts, id, 'post.json'), 'utf8')))
+  // LinkedIn posts have no cover and no place in the Instagram grid (D-057).
+  .filter((p) => p.format !== 'linkedin')
   .sort((a, b) => a.id.localeCompare(b.id));
 
 // Reel covers are rendered in id order (src/lab/covers/content.ts): element-<n>.jpeg.

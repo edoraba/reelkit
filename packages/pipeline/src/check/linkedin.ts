@@ -128,11 +128,22 @@ export async function checkLinkedIn(id: string): Promise<Finding[]> {
   }
 
   if (linkedin && 'reuse' in linkedin) {
-    const problem = reuseProblem(linkedin.reuse);
+    // A reused post being edited (an invalid post.json or carousel.json) is a finding, not a crash.
+    let problem: string | null;
+    try {
+      problem = reuseProblem(linkedin.reuse);
+    } catch (err) {
+      problem = `${linkedin.reuse.post} does not load: ${schemaMessage(err)}`;
+    }
     if (problem) r.error('reuse-stale', problem);
   }
   const stale = staleLinkedInRender(id);
-  if (stale === 'pdf') {
+  if (stale === 'leftover') {
+    r.error(
+      'render-stale',
+      `out/ still holds the images, PDF or record of an earlier creative, which could be handed over: run \`pipeline linkedin ${id}\` to remove them`,
+    );
+  } else if (stale === 'pdf') {
     r.error(
       'render-stale',
       `out/linkedin.pdf is missing or older than linkedin.json or the title, run \`pipeline linkedin ${id}\``,

@@ -44,7 +44,7 @@ export const LinkedInSlideView: React.FC<{
   folio?: string;
 }> = ({ slide, index, folio }) => {
   const root = useRef<HTMLDivElement>(null);
-  useFitCheck(root, index, W);
+  useFitCheck(root, index, W, slide);
   return (
     <AbsoluteFill ref={root} style={{ background: GROUND[slide.bg].bg }}>
       <Backdrop bg={slide.bg} />

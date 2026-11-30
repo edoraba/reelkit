@@ -15,6 +15,7 @@ import {
   LinkedInImages,
   LinkedInReuse,
   Post,
+  SPLIT_LABELS,
   type LinkedIn,
   type LinkedInSlide,
 } from '@reelkit/schema';
@@ -104,8 +105,14 @@ export function slideTexts(s: LinkedInSlide): SlideText[] {
           ...label('timeline', p.date),
           ...label('timeline', p.label),
         ]),
-        ...label('split', s.split?.base),
-        ...label('split', s.split?.vat),
+        ...(s.split
+          ? [
+              ...label('split', SPLIT_LABELS.base),
+              ...label('split', s.split.base),
+              ...label('split', SPLIT_LABELS.vat(s.split.rate)),
+              ...label('split', s.split.vat),
+            ]
+          : []),
         ...prose('caption', s.caption),
       ];
     case 'regola':
@@ -169,13 +176,29 @@ const jpgsIn = (dir: string) =>
   existsSync(dir) ? readdirSync(dir).filter((f) => /^\d+\.jpg$/.test(f)) : [];
 
 /**
- * The first output that is missing or was made from another linkedin.json: the images, then
- * the PDF of a post published as a document; null when fresh, and for a reuse or a text-only
- * post (nothing of their own). `pipeline ready` refuses a post with a stale output.
+ * Outputs of a creative of its own left in a post that now reuses another post's media or is
+ * text only (a post switched after a render): they must go, or they could be handed over.
  */
-export function staleLinkedInRender(id: string): 'slides' | 'pdf' | null {
+function leftoversOf(id: string): string[] {
+  const p = postPaths(id);
+  return [
+    ...(jpgsIn(p.linkedinDir).length > 0 ? [p.linkedinDir] : []),
+    ...(existsSync(p.linkedinPdf) ? [p.linkedinPdf] : []),
+    ...(existsSync(p.renderRecord) ? [p.renderRecord] : []),
+  ];
+}
+
+/**
+ * The first output that is missing or was made from another linkedin.json: the images, then
+ * the PDF of a post published as a document; for a reuse or a text-only post (nothing of their
+ * own), `leftover` when the images, PDF or record of an earlier creative are still in out/; null
+ * when fresh. `pipeline ready` refuses a post with a stale output.
+ */
+export function staleLinkedInRender(id: string): 'slides' | 'pdf' | 'leftover' | null {
   const { post, linkedin, inputs } = loadLinkedIn(id);
-  if (!linkedin || !inputs || !('slides' in linkedin)) return null;
+  if (!linkedin || !inputs || !('slides' in linkedin)) {
+    return leftoversOf(id).length > 0 ? 'leftover' : null;
+  }
   const record = readRecord(id);
   const p = postPaths(id);
   if (jpgsIn(p.linkedinDir).length !== linkedin.slides.length || record.slides !== inputs) {
@@ -205,13 +228,16 @@ function overflowLines(output: string): string[] {
  */
 export async function renderLinkedInPost(id: string, opts: { scale?: number } = {}): Promise<void> {
   const { post, linkedin, inputs } = loadLinkedIn(id);
-  if (!linkedin || !inputs) {
-    console.log(`${id} is a text-only LinkedIn post: nothing to render`);
-    return;
-  }
-  if (!('slides' in linkedin)) {
+  if (!linkedin || !inputs || !('slides' in linkedin)) {
+    // An earlier creative's images, PDF and record go, so only the reused media is handed over.
+    for (const file of leftoversOf(id)) {
+      rmSync(file, { recursive: true, force: true });
+      console.log(`removed ${rel(file)}: the post has no creative of its own`);
+    }
     console.log(
-      `${id} publishes the ${linkedin.reuse.media} of ${linkedin.reuse.post}: nothing to render (\`pipeline check\` looks at it)`,
+      linkedin && 'reuse' in linkedin
+        ? `${id} publishes the ${linkedin.reuse.media} of ${linkedin.reuse.post}: nothing to render (\`pipeline check\` looks at it)`
+        : `${id} is a text-only LinkedIn post: nothing to render`,
     );
     return;
   }
