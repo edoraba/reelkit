@@ -1,5 +1,6 @@
 import { paper, refattura } from '@reelkit/brand';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { siFigma, siGoogle, siMeta, type SimpleIcon } from 'simple-icons';
 import { CANVAS } from '../../app-ui/canvas';
 import { Review } from '../../app-ui/screens/Review';
 import { Xml } from '../../app-ui/screens/Xml';
@@ -7,15 +8,19 @@ import { LogoMark } from '../../brand/LogoMark';
 import content from './content.json';
 
 /**
- * LinkedIn creative lab (2026-11-30), second round. Edoardo on the first, cut-paper round: the
- * images must be "MOLTO più serie. Serie, pulite, curate", like the creatives LinkedIn's B2B
- * brands use. So a sober system with nothing of the reels' paper world: flat brand colors, the
- * Refattura site's type (Bricolage Grotesque for titles, Inter for text, DM Mono for codes and
- * data), the key words on a flat brand-color pill, the real logo, thin rules, generous margins,
- * and the product and documents drawn crisp. Five templates (Il numero, La regola, Il caso,
- * Il prodotto, La checklist), each for the two audiences, at 1080x1350 (4:5, the tallest image
- * the LinkedIn feed shows). Each image is a column laid out from the top, so a title of any
- * length pushes what follows. One still per frame, in the order of content.json.
+ * LinkedIn creative lab (2026-11-30). Edoardo on the first, cut-paper round: the images must be
+ * "MOLTO più serie. Serie, pulite, curate", like the creatives LinkedIn's B2B brands use; on the
+ * second: "fin troppo puliti", then no gradient in the background, no italic, balanced lines,
+ * the white logo all white, more images (infographics, charts, the suppliers' logos). So: flat
+ * brand grounds with a faint ledger grid and the logo mark as a supergraphic, the Refattura
+ * site's type (Bricolage Grotesque for titles, Inter for text, DM Mono for codes and data), the
+ * key words on a flat brand-color pill, gradient only in the big numbers, documents and the app
+ * drawn crisp with some depth, small charts and timelines from facts already sourced, and the
+ * suppliers' logos where Simple Icons (CC0) has them (Meta, Figma, Google), their names on a
+ * plain badge otherwise (AWS, OpenAI and Microsoft asked Simple Icons to remove theirs).
+ * Six templates (Il numero, La regola, Il caso, Il confronto, Il prodotto, La checklist), each
+ * for the two audiences, at 1080x1350 (4:5, the tallest image the LinkedIn feed shows). Each
+ * image is a column laid out from the top. One still per frame, in the order of content.json.
  *   pnpm render:linkedin  ->  packages/video/out/lab/linkedin/
  */
 export const LINKEDIN_LAB = { width: 1080, height: 1350 } as const;
@@ -29,13 +34,13 @@ const font = {
   title: { fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 650 },
   text: { fontFamily: "'Inter', sans-serif", fontWeight: 450 },
   mono: { fontFamily: "'DM Mono', monospace", fontWeight: 500 },
-  /** The editorial accent: units, subtitles, the closing line. */
-  serif: { fontFamily: "'Instrument Serif', serif", fontWeight: 400, fontStyle: 'italic' },
 } as const;
+
+/** Lines of about the same length (CSS text-wrap: balance), for titles and short texts. */
+const balance = { textWrap: 'balance' } as React.CSSProperties;
 
 type Bg = 'light' | 'grey' | 'ink' | 'navy';
 
-/** Second-round details (Edoardo: "fin troppo puliti", 2026-11-30): ground, mark, glow, depth. */
 const STYLE = {
   /** Side of the ledger grid, px. */
   grid: 54,
@@ -96,6 +101,8 @@ const GROUND: Record<
 
 type G = (typeof GROUND)[Bg];
 const dark = (bg: Bg) => bg === 'ink' || bg === 'navy';
+const toneColor = (tone?: 'ok' | 'no') =>
+  tone === 'no' ? refattura.stampRed : refattura.stampGreen;
 
 /** Text filled with a brand gradient: ink blue to violet on light grounds, white to sky on dark. */
 const gradientText = (bg: Bg): React.CSSProperties => ({
@@ -107,11 +114,60 @@ const gradientText = (bg: Bg): React.CSSProperties => ({
   color: 'transparent',
 });
 
+const ICONS: Record<string, SimpleIcon> = { meta: siMeta, figma: siFigma, google: siGoogle };
+
+interface Brand {
+  name: string;
+  icon?: string;
+}
+
+/** A short name stays whole (AWS); a longer one becomes its first letter (OpenAI: O). */
+const initials = (name: string) => (name.length <= 3 ? name : name[0]!.toUpperCase());
+
+/**
+ * A supplier's mark: its logo from Simple Icons in its own color on a white tile, or its name
+ * on a plain tile when Simple Icons has no logo for it. Never a redrawn logo.
+ */
+const BrandTile: React.FC<{ brand: Brand; size: number }> = ({ brand, size }) => {
+  const icon = brand.icon ? ICONS[brand.icon] : undefined;
+  return (
+    <div
+      style={{
+        width: size,
+        height: size,
+        flex: 'none',
+        borderRadius: size * 0.24,
+        background: refattura.sheetWhite,
+        border: `1.5px solid ${refattura.ruleLine}`,
+        display: 'grid',
+        placeItems: 'center',
+      }}
+    >
+      {icon ? (
+        <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24">
+          <path d={icon.path} fill={`#${icon.hex}`} />
+        </svg>
+      ) : (
+        <span
+          style={{
+            ...font.title,
+            fontWeight: 700,
+            fontSize: size * (initials(brand.name).length > 1 ? 0.3 : 0.46),
+            letterSpacing: '-0.02em',
+            color: refattura.graphite,
+          }}
+        >
+          {initials(brand.name)}
+        </span>
+      )}
+    </div>
+  );
+};
+
 /**
  * The ground under every image: a fine ledger grid fading from the top right and the logo mark
  * as a large, faint supergraphic cut by the bottom right. Flat grounds, no gradient (Edoardo:
- * "gradient nel titolo ok, ma nel bg no"); the gradient lives only in the big numbers. Quiet
- * enough that the text reads first.
+ * "gradient nel titolo ok, ma nel bg no"). Quiet enough that the text reads first.
  */
 const Backdrop: React.FC<{ bg: Bg }> = ({ bg }) => {
   const d = dark(bg);
@@ -149,12 +205,17 @@ interface Slide {
   title?: string;
   highlight?: string;
   body?: string;
+  caption?: string;
   big?: string;
   unit?: string;
+  timeline?: { date: string; label: string }[];
+  split?: { base: string; vat: string; share: number };
   rows?: [string, string][];
-  chips?: string[];
+  chips?: Brand[];
   invoice?: {
     supplier: string;
+    icon?: string;
+    badge?: string;
     branch: string;
     number: string;
     date: string;
@@ -163,6 +224,7 @@ interface Slide {
   };
   note?: string;
   tone?: 'ok' | 'no';
+  columns?: { label: string; tone: 'ok' | 'no'; verdict: string; brands: Brand[] }[];
   screen?: 'xml' | 'review';
   kind?: 'cover' | 'point' | 'cta' | 'card';
   n?: string;
@@ -171,7 +233,7 @@ interface Slide {
 
 interface Creative {
   id: string;
-  template: 'numero' | 'regola' | 'caso' | 'prodotto' | 'checklist';
+  template: 'numero' | 'regola' | 'caso' | 'confronto' | 'prodotto' | 'checklist';
   audience: 'commercialisti' | 'pmi';
   post: string;
   slides: Slide[];
@@ -203,7 +265,7 @@ const Column: React.FC<{ top: number; children: React.ReactNode }> = ({ top, chi
   </div>
 );
 
-/** A title with its key words on a flat pill, kept on one line; the browser breaks the rest. */
+/** A title with its key words on a flat pill, kept on one line; lines balanced. */
 const Title: React.FC<{ s: Slide; g: G; size: number }> = ({ s, g, size }) => {
   const title = s.title ?? '';
   const at = s.highlight ? title.indexOf(s.highlight) : -1;
@@ -213,6 +275,7 @@ const Title: React.FC<{ s: Slide; g: G; size: number }> = ({ s, g, size }) => {
     <div
       style={{
         ...font.title,
+        ...balance,
         fontSize: size,
         lineHeight: 1.1,
         letterSpacing: '-0.025em',
@@ -251,6 +314,7 @@ const Body: React.FC<{ g: G; size?: number; gap: number; children: React.ReactNo
     style={{
       marginTop: gap,
       ...font.text,
+      ...balance,
       fontSize: size,
       lineHeight: 1.42,
       color: g.quiet,
@@ -268,7 +332,7 @@ const Rule: React.FC<{ g: G; gap: number; w?: number | string; h?: number; color
   color,
 }) => <div style={{ marginTop: gap, width: w, height: h, background: color ?? g.rule }} />;
 
-/** The real logo bottom left (the logotype on light grounds, the mark in white on dark ones). */
+/** The real logo bottom left: the logotype on light grounds, the whole mark in white on dark. */
 const Footer: React.FC<{ bg: Bg; g: G; folio?: string }> = ({ bg, g, folio }) => (
   <>
     <div
@@ -288,7 +352,7 @@ const Footer: React.FC<{ bg: Bg; g: G; folio?: string }> = ({ bg, g, folio }) =>
             x={M + 16}
             y={H - 82}
             scale={0.42}
-            ring={paper.sky}
+            ring={refattura.sheetWhite}
             ink={refattura.sheetWhite}
           />
         </svg>
@@ -334,16 +398,96 @@ const Footer: React.FC<{ bg: Bg; g: G; folio?: string }> = ({ bg, g, folio }) =>
   </>
 );
 
+/** Two dates on a line, from the first to the deadline. */
+const Timeline: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
+  const [a, b] = s.timeline!;
+  const point = (p: { date: string; label: string }, end: boolean) => (
+    <div style={{ width: '46%', textAlign: end ? 'right' : 'left' }}>
+      <div style={{ ...font.title, fontSize: 46, letterSpacing: '-0.02em', color: g.text }}>
+        {p.date}
+      </div>
+      <div style={{ ...font.text, fontSize: 30, color: g.quiet, marginTop: 6 }}>{p.label}</div>
+    </div>
+  );
+  return (
+    <div style={{ marginTop: 70, width: '100%' }}>
+      <div style={{ position: 'relative', height: 28, marginBottom: 26 }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: 14,
+            right: 14,
+            top: 12,
+            height: 4,
+            borderRadius: 2,
+            background: `linear-gradient(90deg, ${g.rule}, ${g.accent})`,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: 28,
+            height: 28,
+            borderRadius: 99,
+            border: `4px solid ${g.rule}`,
+            background: g.bg,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            width: 28,
+            height: 28,
+            borderRadius: 99,
+            background: g.accent,
+          }}
+        />
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        {point(a!, false)}
+        {point(b!, true)}
+      </div>
+    </div>
+  );
+};
+
+/** The invoice amount and the VAT to add, as one bar in two parts. */
+const SplitBar: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
+  const sp = s.split!;
+  const label = (k: string, v: string, end = false) => (
+    <div style={{ textAlign: end ? 'right' : 'left' }}>
+      <div style={{ ...font.text, fontSize: 28, color: g.quiet }}>{k}</div>
+      <div style={{ ...font.mono, fontSize: 40, color: g.text, marginTop: 4 }}>{v}</div>
+    </div>
+  );
+  return (
+    <div style={{ marginTop: 70, width: '100%' }}>
+      <div style={{ display: 'flex', height: 64, borderRadius: 14, overflow: 'hidden' }}>
+        <div style={{ flex: 1 - sp.share, background: 'oklch(100% 0 0 / 0.22)' }} />
+        <div style={{ flex: sp.share, background: refattura.sheetWhite }} />
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22 }}>
+        {label('Fattura del fornitore', sp.base)}
+        {label('IVA 22% che aggiungi', sp.vat, true)}
+      </div>
+    </div>
+  );
+};
+
 const Numero: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
   <Column top={120}>
     <Title s={s} g={g} size={64} />
     <div
       style={{
-        marginTop: 40,
+        marginTop: 30,
         marginLeft: -12,
         ...font.title,
         fontWeight: 700,
-        fontSize: 440,
+        fontSize: 400,
         lineHeight: 0.95,
         letterSpacing: '-0.05em',
         paddingRight: 20,
@@ -354,19 +498,22 @@ const Numero: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
     </div>
     <div
       style={{
-        marginTop: 0,
-        ...font.serif,
-        fontSize: 84,
-        lineHeight: 1,
+        ...font.title,
+        fontWeight: 500,
+        fontSize: 56,
+        letterSpacing: '-0.02em',
         color: g.text,
       }}
     >
       {s.unit}
     </div>
-    <Rule g={g} gap={50} w={120} h={6} color={g.pill} />
-    <Body g={g} size={36} gap={40}>
-      {s.body}
-    </Body>
+    {s.timeline && <Timeline s={s} g={g} />}
+    {s.split && <SplitBar s={s} g={g} />}
+    {s.caption && (
+      <Body g={g} size={28} gap={50}>
+        {s.caption}
+      </Body>
+    )}
   </Column>
 );
 
@@ -401,7 +548,9 @@ const Regola: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
             >
               {code}
             </div>
-            <div style={{ ...font.text, fontSize: 36, lineHeight: 1.35, color: g.text }}>
+            <div
+              style={{ ...font.text, ...balance, fontSize: 36, lineHeight: 1.35, color: g.text }}
+            >
               {text}
             </div>
           </div>
@@ -413,21 +562,13 @@ const Regola: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
         <Body g={g} gap={80}>
           {s.body}
         </Body>
-        <div style={{ marginTop: 40, display: 'flex', gap: 20 }}>
+        <div style={{ marginTop: 50, display: 'flex', flexDirection: 'column', gap: 22 }}>
           {s.chips.map((c) => (
-            <div
-              key={c}
-              style={{
-                ...font.text,
-                fontWeight: 600,
-                fontSize: 36,
-                color: g.text,
-                border: `2px solid ${g.rule}`,
-                borderRadius: 999,
-                padding: '14px 32px',
-              }}
-            >
-              {c}
+            <div key={c.name} style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+              <BrandTile brand={c} size={96} />
+              <div style={{ ...font.title, fontWeight: 600, fontSize: 48, color: g.text }}>
+                {c.name}
+              </div>
             </div>
           ))}
         </div>
@@ -436,10 +577,19 @@ const Regola: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
   </Column>
 );
 
-/** A foreign invoice drawn as a clean document, the VAT line framed, a note under it. */
+/**
+ * A foreign invoice drawn as a clean document with the month's other invoices stacked under it,
+ * the VAT line framed, and a leader from that line straight down to the dot of the note.
+ */
 const Caso: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
   const inv = s.invoice!;
-  const mark = s.tone === 'no' ? refattura.stampRed : refattura.stampGreen;
+  const mark = toneColor(s.tone);
+  /** Padding of the document; the rows' text starts at PAD (they bleed 20 px into it). */
+  const PAD = 56;
+  const BOTTOM = 36;
+  /** The note sits this far under the document; its dot is DOT px from the note's left edge. */
+  const NOTE_GAP = 64;
+  const NOTE_H = 78;
   const row = (label: string, value: string, framed = false) => (
     <div
       style={{
@@ -460,8 +610,15 @@ const Caso: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
   return (
     <Column top={120}>
       <Title s={s} g={g} size={66} />
-      <div style={{ marginTop: 80, alignSelf: 'center', width: TW - 80, position: 'relative' }}>
-        {/* The month's other invoices, stacked under this one. */}
+      <div
+        style={{
+          marginTop: 80,
+          alignSelf: 'center',
+          width: TW - 80,
+          position: 'relative',
+          marginBottom: NOTE_GAP + NOTE_H,
+        }}
+      >
         {[2, 1].map((n) => (
           <div
             key={n}
@@ -482,24 +639,21 @@ const Caso: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
             background: refattura.sheetWhite,
             borderRadius: 16,
             boxShadow: '0 2px 4px rgba(16,24,40,.06), 0 18px 48px rgba(16,24,40,.12)',
-            padding: '44px 56px 36px',
+            padding: `44px ${PAD}px ${BOTTOM}px`,
           }}
         >
-          {/* The leader from the framed VAT line to the note under the document. */}
-          <svg
-            width={120}
-            height={170}
-            style={{ position: 'absolute', left: -60, bottom: -150, overflow: 'visible' }}
-          >
-            <path d="M 70 0 C 40 30, 30 80, 32 150" fill="none" stroke={mark} strokeWidth={3} />
-            <circle cx={70} cy={0} r={7} fill={mark} />
-          </svg>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span
-              style={{ ...font.text, fontWeight: 700, fontSize: 36, color: refattura.graphite }}
-            >
-              {inv.supplier}
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+            <BrandTile brand={{ name: inv.badge ?? inv.supplier, icon: inv.icon }} size={72} />
+            <div style={{ flex: 1 }}>
+              <div
+                style={{ ...font.text, fontWeight: 700, fontSize: 34, color: refattura.graphite }}
+              >
+                {inv.supplier}
+              </div>
+              <div style={{ ...font.text, fontSize: 24, color: refattura.pencil, marginTop: 2 }}>
+                {inv.branch}
+              </div>
+            </div>
             <span
               style={{
                 ...font.mono,
@@ -511,49 +665,132 @@ const Caso: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
               INVOICE
             </span>
           </div>
-          <div
-            style={{ ...font.text, fontSize: 26, color: refattura.pencil, margin: '6px 0 22px' }}
-          >
-            {inv.branch}
-          </div>
-          <div style={{ height: 1.5, background: refattura.ruleLine, marginBottom: 8 }} />
+          <div style={{ height: 1.5, background: refattura.ruleLine, margin: '26px 0 8px' }} />
           {row('Invoice no.', inv.number)}
           {row('Date', inv.date)}
           {row('Amount', inv.amount)}
           {row('VAT', inv.vat, true)}
         </div>
-      </div>
-      <div
-        style={{
-          marginTop: 64,
-          marginLeft: 8,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 22,
-          background: refattura.sheetWhite,
-          border: `2px solid ${mark}`,
-          borderRadius: 999,
-          padding: '16px 34px 16px 24px',
-          boxShadow: '0 10px 30px rgba(16,24,40,.10)',
-        }}
-      >
-        <div style={{ width: 16, height: 16, borderRadius: 99, background: mark, flex: 'none' }} />
-        <div style={{ ...font.text, fontWeight: 600, fontSize: 36, color: refattura.graphite }}>
-          {s.note}
+        {/* Leader: from the framed VAT line's bottom edge down to the centre of the note's dot. */}
+        <div
+          style={{
+            position: 'absolute',
+            left: PAD - 1.5,
+            top: `calc(100% - ${BOTTOM}px)`,
+            width: 3,
+            height: BOTTOM + NOTE_GAP + NOTE_H / 2,
+            background: mark,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: PAD - 6,
+            top: `calc(100% - ${BOTTOM + 6}px)`,
+            width: 12,
+            height: 12,
+            borderRadius: 99,
+            background: mark,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: PAD - 34,
+            top: `calc(100% + ${NOTE_GAP}px)`,
+            height: NOTE_H,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 20,
+            background: refattura.sheetWhite,
+            border: `2px solid ${mark}`,
+            borderRadius: 999,
+            padding: '0 34px 0 26px',
+            boxShadow: '0 10px 30px rgba(16,24,40,.10)',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <div
+            style={{ width: 16, height: 16, borderRadius: 99, background: mark, flex: 'none' }}
+          />
+          <div style={{ ...font.text, fontWeight: 600, fontSize: 34, color: refattura.graphite }}>
+            {s.note}
+          </div>
         </div>
       </div>
     </Column>
   );
 };
 
-/** One state of the Refattura app on a clean white panel. */
+/** Two columns of suppliers' logos: with Italian VAT on the invoice, and without. */
+const Confronto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => (
+  <Column top={120}>
+    <Title s={s} g={g} size={76} />
+    <div style={{ marginTop: 90, width: '100%', display: 'flex', gap: 28 }}>
+      {s.columns?.map((c) => {
+        const mark = toneColor(c.tone);
+        return (
+          <div
+            key={c.label}
+            style={{
+              flex: 1,
+              background: refattura.sheetWhite,
+              borderRadius: 20,
+              boxShadow: '0 2px 4px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.08)',
+              padding: '40px 36px 36px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 16, height: 16, borderRadius: 99, background: mark }} />
+              <div
+                style={{ ...font.title, fontWeight: 650, fontSize: 38, color: refattura.graphite }}
+              >
+                {c.label}
+              </div>
+            </div>
+            <div style={{ height: 1.5, background: refattura.ruleLine, margin: '24px 0 10px' }} />
+            {c.brands.map((b) => (
+              <div
+                key={b.name}
+                style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '22px 0' }}
+              >
+                <BrandTile brand={b} size={84} />
+                <div
+                  style={{ ...font.text, fontWeight: 600, fontSize: 34, color: refattura.graphite }}
+                >
+                  {b.name}
+                </div>
+              </div>
+            ))}
+            <div
+              style={{
+                marginTop: 18,
+                ...font.text,
+                fontWeight: 600,
+                fontSize: 28,
+                color: mark,
+                background: `color-mix(in oklch, ${mark} 9%, white)`,
+                borderRadius: 999,
+                padding: '10px 22px',
+                display: 'inline-block',
+              }}
+            >
+              {c.verdict}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </Column>
+);
+
+/** One state of the Refattura app on a white panel, a window behind, a chip floating out. */
 const Prodotto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
   const k = TW / CANVAS.w;
   return (
     <Column top={120}>
       <Title s={s} g={g} size={72} />
       <div style={{ marginTop: 90, width: TW, height: CANVAS.h * k, position: 'relative' }}>
-        {/* A second window behind, as if the app had more pages open. */}
         <div
           style={{
             position: 'absolute',
@@ -585,7 +822,6 @@ const Prodotto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
             {s.screen === 'xml' ? <Xml local={200} /> : <Review local={10} />}
           </div>
         </div>
-        {/* The app's own state, floating out of the window. */}
         <div
           style={{
             position: 'absolute',
@@ -621,7 +857,7 @@ const Prodotto: React.FC<{ s: Slide; g: G }> = ({ s, g }) => {
           {s.screen === 'xml' ? 'XML pronto' : 'Codice suggerito'}
         </div>
       </div>
-      <Body g={g} size={34} gap={44}>
+      <Body g={g} size={34} gap={56}>
         {s.body}
       </Body>
     </Column>
@@ -668,11 +904,9 @@ const Checklist: React.FC<{ f: Frame; g: G }> = ({ f, g }) => {
     return (
       <Column top={300}>
         <Title s={s} g={g} size={96} />
-        <div
-          style={{ marginTop: 60, ...font.serif, fontSize: 58, lineHeight: 1.2, color: g.quiet }}
-        >
+        <Body g={g} size={40} gap={60}>
           {s.body}
-        </div>
+        </Body>
       </Column>
     );
   }
@@ -723,6 +957,8 @@ export const LinkedInLab: React.FC = () => {
         return <Regola s={s} g={g} />;
       case 'caso':
         return <Caso s={s} g={g} />;
+      case 'confronto':
+        return <Confronto s={s} g={g} />;
       case 'prodotto':
         return <Prodotto s={s} g={g} />;
       default:

@@ -11,7 +11,11 @@
           "title": "Autofatture TD17, TD18 e TD19",
           "big": "15",
           "unit": "del mese dopo",
-          "body": "Si inviano entro il 15 del mese successivo a quello in cui il cliente riceve la fattura del fornitore estero."
+          "timeline": [
+            { "date": "28 novembre", "label": "Il cliente riceve la fattura" },
+            { "date": "15 dicembre", "label": "Ultimo giorno per l'invio" }
+          ],
+          "caption": "Esempio con un fornitore UE. Extra UE: conta la data dell'operazione."
         }
       ]
     },
@@ -25,8 +29,9 @@
           "bg": "ink",
           "title": "Fattura di Meta Ads senza IVA italiana?",
           "big": "22%",
-          "unit": "di IVA",
-          "body": "La aggiungi tu, con l'autofattura. Vale per i servizi che compri da fornitori esteri."
+          "unit": "di IVA da aggiungere",
+          "split": { "base": "500,00 €", "vat": "110,00 €", "share": 0.18 },
+          "caption": "Esempio su una fattura di 500 euro. L'IVA la aggiungi tu, con l'autofattura."
         }
       ]
     },
@@ -59,7 +64,11 @@
           "title": "Fattura estera senza IVA italiana? L'autofattura la fai tu",
           "highlight": "la fai tu",
           "body": "Succede con i servizi che paghi online dall'estero. Tre esempi:",
-          "chips": ["Meta Ads", "OpenAI", "Figma"]
+          "chips": [
+            { "name": "Meta Ads", "icon": "meta" },
+            { "name": "OpenAI" },
+            { "name": "Figma", "icon": "figma" }
+          ]
         }
       ]
     },
@@ -75,6 +84,7 @@
           "highlight": "la riga dell'IVA",
           "invoice": {
             "supplier": "AWS EMEA SARL",
+            "badge": "AWS",
             "branch": "Succursale italiana",
             "number": "IT26-0481920",
             "date": "02/11/2026",
@@ -98,6 +108,7 @@
           "highlight": "l'ultima",
           "invoice": {
             "supplier": "Meta Platforms Ireland Ltd.",
+            "icon": "meta",
             "branch": "Dublino, Irlanda",
             "number": "FBADS-118204",
             "date": "01/11/2026",
@@ -106,6 +117,76 @@
           },
           "note": "Nessuna IVA italiana: serve l'autofattura.",
           "tone": "ok"
+        }
+      ]
+    },
+    {
+      "id": "confronto-commercialisti",
+      "template": "confronto",
+      "audience": "commercialisti",
+      "post": "Nei lotti di fine mese tornano sempre gli stessi fornitori esteri. Alcuni fatturano ai clienti italiani con l'IVA, altri no, e solo i secondi vanno in autofattura. Ecco i sei più comuni.",
+      "slides": [
+        {
+          "bg": "grey",
+          "title": "Chi fattura ai clienti con l'IVA italiana, e chi no",
+          "highlight": "con l'IVA italiana",
+          "columns": [
+            {
+              "label": "Con IVA italiana",
+              "tone": "ok",
+              "verdict": "Niente autofattura",
+              "brands": [
+                { "name": "AWS" },
+                { "name": "Google Workspace", "icon": "google" },
+                { "name": "Microsoft 365" }
+              ]
+            },
+            {
+              "label": "Senza IVA italiana",
+              "tone": "no",
+              "verdict": "Serve l'autofattura",
+              "brands": [
+                { "name": "Meta Ads", "icon": "meta" },
+                { "name": "OpenAI" },
+                { "name": "Figma", "icon": "figma" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confronto-pmi",
+      "template": "confronto",
+      "audience": "pmi",
+      "post": "Prima di fare un'autofattura, guarda chi ti fattura. AWS, Google Workspace e Microsoft 365 mettono già l'IVA italiana. Meta Ads, OpenAI e Figma no: lì l'autofattura la fai tu.",
+      "slides": [
+        {
+          "bg": "light",
+          "title": "Chi ti fattura con l'IVA italiana, e chi no",
+          "highlight": "con l'IVA italiana",
+          "columns": [
+            {
+              "label": "Con IVA italiana",
+              "tone": "ok",
+              "verdict": "Niente autofattura",
+              "brands": [
+                { "name": "AWS" },
+                { "name": "Google Workspace", "icon": "google" },
+                { "name": "Microsoft 365" }
+              ]
+            },
+            {
+              "label": "Senza IVA italiana",
+              "tone": "no",
+              "verdict": "Serve l'autofattura",
+              "brands": [
+                { "name": "Meta Ads", "icon": "meta" },
+                { "name": "OpenAI" },
+                { "name": "Figma", "icon": "figma" }
+              ]
+            }
+          ]
         }
       ]
     },
