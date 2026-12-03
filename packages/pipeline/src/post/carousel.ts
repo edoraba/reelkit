@@ -15,7 +15,7 @@ import type { CarouselFormat } from '@reelkit/brand';
 import { Carousel, Post } from '@reelkit/schema';
 import { rel, repoRoot } from '../paths';
 import { writeSlidesPdf } from './pdf';
-import { postPaths, setStatus } from './post';
+import { loadPostJson, postPaths, setStatus } from './post';
 
 /**
  * Carousel posts (D-048): carousel.json rendered by the `Carousel-ig` (1080x1350) and
@@ -55,7 +55,7 @@ const fingerprint = (bytes: Buffer) =>
  */
 export function loadCarousel(id: string): { post: Post; carousel: Carousel; inputs: string } {
   const p = postPaths(id);
-  const post = Post.parse(readJson(p.post));
+  const post = loadPostJson(id);
   if (!existsSync(p.carousel)) throw new Error(`Missing ${rel(p.carousel)}`);
   const bytes = readFileSync(p.carousel);
   const carousel = Carousel.parse(JSON.parse(bytes.toString('utf8')));

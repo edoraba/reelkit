@@ -87,17 +87,32 @@ function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
+/**
+ * An ad lives in content/ads and only an ad does (D-059): the scanners of content/posts (grid,
+ * the hand-off to Redo) must never meet an ad, and a post in content/ads would never be sent.
+ */
+function checkFolder(id: string, dir: string, post: Post): void {
+  const inAds = path.basename(path.dirname(dir)) === 'ads';
+  if (post.format === 'ad' && !inAds)
+    throw new Error(`${id} is an ad: move it to content/ads/${id}`);
+  if (post.format !== 'ad' && inAds)
+    throw new Error(
+      `${id} is a ${post.format}, not an ad: move it to content/posts/${id} (content/ads holds only ads)`,
+    );
+}
+
 /** post.json alone: every post has it, reels and carousels. */
 export function loadPostJson(id: string): Post {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));
   if (post.id !== id) throw new Error(`Post id mismatch in ${rel(p.dir)}: folder and post.json`);
+  checkFolder(id, p.dir, post);
   return post;
 }
 
 export function loadPost(id: string): { post: Post; script: Script } {
   const p = postPaths(id);
-  const post = Post.parse(readJson(p.post));
+  const post = loadPostJson(id);
   const script = Script.parse(readJson(p.script));
   if (post.id !== id || script.postId !== id) {
     throw new Error(
@@ -112,9 +127,7 @@ export function setStatus(
   id: string,
   status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review' | 'sent'>,
 ): void {
-  const p = postPaths(id);
-  const post = Post.parse(readJson(p.post));
-  writeJson(p.post, { ...post, status });
+  writeJson(postPaths(id).post, { ...loadPostJson(id), status });
 }
 
 /** Screen units of every beat, tagged with the beat id, in reading order. */
