@@ -1,5 +1,5 @@
 import { Loader2 } from 'lucide-react';
-import { demoMonth } from '../data';
+import { useDemoMonth } from '../data';
 import { Badge, c, Card, Progress, text } from '../ui';
 import { Page, PageTitle } from './Upload';
 
@@ -8,6 +8,7 @@ const EACH = 9;
 
 /** The progress card: the counter climbs while each row's badge turns green. */
 export const Processing: React.FC<{ local: number; files?: number }> = ({ local, files = 5 }) => {
+  const demoMonth = useDemoMonth();
   const list = demoMonth.invoices.slice(0, files);
   const done = Math.max(0, Math.min(files, Math.floor(local / EACH)));
   const finished = done >= files;

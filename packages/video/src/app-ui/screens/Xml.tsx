@@ -1,26 +1,34 @@
-import { demoMonth } from '../data';
+import { useDemoMonth, type DemoInvoice } from '../data';
 import { c, Card, text } from '../ui';
 import { Page, PageTitle } from './Upload';
 
-/** A few lines of the TD17 XML, colored as the app's preview: tags blue, values green. */
-const LINES: Array<[number, string, string?]> = [
-  [0, 'DatiGeneraliDocumento'],
-  [1, 'TipoDocumento', 'TD17'],
-  [1, 'Divisa', 'EUR'],
-  [1, 'Data', '2026-11-02'],
-  [1, 'Numero', '42/AF'],
-  [0, '/DatiGeneraliDocumento'],
-  [0, 'DatiRiepilogo'],
-  [1, 'AliquotaIVA', '22.00'],
-  [1, 'ImponibileImporto', '500.00'],
-  [1, 'Imposta', '110.00'],
-  [0, '/DatiRiepilogo'],
-];
+/**
+ * A few lines of the autofattura XML of an invoice in euro, colored as the app's preview: tags
+ * blue, values green. Meta's invoice of the shared month gives 2026-11-02, 42/AF, 500.00, 110.00.
+ */
+function linesOf(inv: DemoInvoice): Array<[number, string, string?]> {
+  const [day, month, year] = inv.date.split('/');
+  return [
+    [0, 'DatiGeneraliDocumento'],
+    [1, 'TipoDocumento', inv.td],
+    [1, 'Divisa', 'EUR'],
+    [1, 'Data', `${year}-${month}-${day}`],
+    [1, 'Numero', inv.autofattura ?? ''],
+    [0, '/DatiGeneraliDocumento'],
+    [0, 'DatiRiepilogo'],
+    [1, 'AliquotaIVA', '22.00'],
+    [1, 'ImponibileImporto', inv.amount.toFixed(2)],
+    [1, 'Imposta', (inv.amount * 0.22).toFixed(2)],
+    [0, '/DatiRiepilogo'],
+  ];
+}
 
 /** "Anteprima XML": the pills of the invoice and the colored code, line by line. */
 export const Xml: React.FC<{ local: number }> = ({ local }) => {
-  const shown = Math.min(LINES.length, Math.floor(local / 2) + 3);
+  const demoMonth = useDemoMonth();
   const inv = demoMonth.invoices[0]!;
+  const lines = linesOf(inv);
+  const shown = Math.min(lines.length, Math.floor(local / 2) + 3);
   const pill = (label: string) => (
     <span
       style={{
@@ -56,7 +64,7 @@ export const Xml: React.FC<{ local: number }> = ({ local }) => {
           lineHeight: 1.6,
         }}
       >
-        {LINES.slice(0, shown).map(([depth, name, value], i) => (
+        {lines.slice(0, shown).map(([depth, name, value], i) => (
           <div key={i} style={{ paddingLeft: depth * 16, whiteSpace: 'nowrap' }}>
             {tag(name)}
             {value !== undefined && (

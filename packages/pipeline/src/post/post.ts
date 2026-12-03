@@ -201,7 +201,7 @@ const HOOK_LEAD_MS = 67;
 
 /** Builds the timeline the Reel composition renders. */
 export function timelineOf(id: string, audio: string, mascot?: MascotPlan): ReelTimeline {
-  const { script } = loadPost(id);
+  const { post, script } = loadPost(id);
   const report = shiftReport(readJson(postPaths(id).words) as AlignReport, mascot?.stretch ?? []);
   const beats = script.beats.map((b) => {
     const units = report.screen.filter((u) => u.beat === b.id);
@@ -259,6 +259,7 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
       palette: outroPalette(beats.at(-1)!.palette),
     },
     ...(mascot ? { mascot } : {}),
+    ...(post.format === 'ad' ? { ad: true } : {}),
   });
 }
 

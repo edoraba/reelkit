@@ -25,6 +25,7 @@ import { PaperIn, type TransitionKind } from '../lab/cutouts/transitions';
 import { InvoiceRoll, type TalkSpan } from '../mascot/InvoiceRoll';
 import { poses, type PoseName } from '../mascot/poses';
 import { mascotAt } from '../mascot/choreo';
+import { adMonth, demoMonth, DemoMonthContext } from '../app-ui/data';
 import { KaraokeLine } from '../app-ui/Karaoke';
 import { sceneCoverage, SceneLayer } from '../scenes/kit/SceneLayer';
 import { MascotLayer } from './reel/MascotLayer';
@@ -310,64 +311,66 @@ export const Reel: React.FC<ReelProps> = (props) => {
   ];
 
   return (
-    <AbsoluteFill style={{ backgroundColor: cp.bg }}>
-      {audio && <Audio src={staticFile(audio)} />}
-      {plan ? (
-        <>
-          {pass('back')}
-          <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="behind" alt={alt} />
-          {pass('front')}
-          <SceneLayer
-            beats={beats}
-            palette={palette}
-            toFrame={toFrame}
-            year={Number(postId.slice(0, 4))}
-            cuts={cuts}
-            uploads={plan?.gags.filter((g) => g.kind === 'upload').map((g) => g.fromMs)}
+    <DemoMonthContext.Provider value={props.ad ? adMonth : demoMonth}>
+      <AbsoluteFill style={{ backgroundColor: cp.bg }}>
+        {audio && <Audio src={staticFile(audio)} />}
+        {plan ? (
+          <>
+            {pass('back')}
+            <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="behind" alt={alt} />
+            {pass('front')}
+            <SceneLayer
+              beats={beats}
+              palette={palette}
+              toFrame={toFrame}
+              year={Number(postId.slice(0, 4))}
+              cuts={cuts}
+              uploads={plan?.gags.filter((g) => g.kind === 'upload').map((g) => g.fromMs)}
+            />
+            {closing}
+            <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="front" alt={alt} />
+          </>
+        ) : (
+          <>
+            {pass('all')}
+            <SceneLayer
+              beats={beats}
+              palette={palette}
+              toFrame={toFrame}
+              year={Number(postId.slice(0, 4))}
+              cuts={cuts}
+            />
+          </>
+        )}
+        {headlines.map(({ b, p, from, duration, pulseAt }) => (
+          <Sequence key={b.id} from={from} durationInFrames={duration}>
+            <Headline
+              beat={b}
+              p={p}
+              from={from}
+              pulseAt={pulseAt}
+              compact={compactBeats.has(b.id)}
+              karaoke={karaokeBeats.has(b.id)}
+              hook={b === beats[0]}
+            />
+          </Sequence>
+        ))}
+        {!plan && closing}
+        {!plan && (
+          <InvoiceRoll
+            width={420}
+            cues={cues}
+            talk={talk}
+            gaze={{ x: 0, y: -0.5 }}
+            seed={postId}
+            pen={cp.pen}
+            look={{ limbWidth: 12, roll: cp.roll, accent: cp.pill, rule: 'oklch(85% 0.04 264)' }}
+            defs={<CutoutStickerFilter id="reelMascot" frame={frame} />}
+            filter="url(#reelMascot)"
+            style={{ position: 'absolute', left: 330, top: 1040 }}
           />
-          {closing}
-          <MascotLayer plan={plan} talk={talk} p={cp} seed={postId} depth="front" alt={alt} />
-        </>
-      ) : (
-        <>
-          {pass('all')}
-          <SceneLayer
-            beats={beats}
-            palette={palette}
-            toFrame={toFrame}
-            year={Number(postId.slice(0, 4))}
-            cuts={cuts}
-          />
-        </>
-      )}
-      {headlines.map(({ b, p, from, duration, pulseAt }) => (
-        <Sequence key={b.id} from={from} durationInFrames={duration}>
-          <Headline
-            beat={b}
-            p={p}
-            from={from}
-            pulseAt={pulseAt}
-            compact={compactBeats.has(b.id)}
-            karaoke={karaokeBeats.has(b.id)}
-            hook={b === beats[0]}
-          />
-        </Sequence>
-      ))}
-      {!plan && closing}
-      {!plan && (
-        <InvoiceRoll
-          width={420}
-          cues={cues}
-          talk={talk}
-          gaze={{ x: 0, y: -0.5 }}
-          seed={postId}
-          pen={cp.pen}
-          look={{ limbWidth: 12, roll: cp.roll, accent: cp.pill, rule: 'oklch(85% 0.04 264)' }}
-          defs={<CutoutStickerFilter id="reelMascot" frame={frame} />}
-          filter="url(#reelMascot)"
-          style={{ position: 'absolute', left: 330, top: 1040 }}
-        />
-      )}
-    </AbsoluteFill>
+        )}
+      </AbsoluteFill>
+    </DemoMonthContext.Provider>
   );
 };

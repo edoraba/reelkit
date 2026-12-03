@@ -36,5 +36,7 @@ export const ReelTimeline = z.object({
   outro: z.object({ startMs: z.number(), durationMs: z.number(), palette: z.string() }).optional(),
   /** Mascot choreography (mascot.json), when the post has one. */
   mascot: MascotPlan.optional(),
+  /** An ad for Meta's campaigns (D-059): its product scene shows a month without Meta's invoices. */
+  ad: z.boolean().optional(),
 });
 export type ReelTimeline = z.infer<typeof ReelTimeline>;

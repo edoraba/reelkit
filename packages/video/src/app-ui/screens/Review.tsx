@@ -1,4 +1,4 @@
-import { demoMonth, money } from '../data';
+import { useDemoMonth, money } from '../data';
 import { Badge, Button, c, Card, text } from '../ui';
 import { Page, PageTitle } from './Upload';
 
@@ -10,6 +10,7 @@ export const REVIEW_CLICK = 30;
  * buttons with TD17 chosen) and the primary button, clicked at REVIEW_CLICK.
  */
 export const Review: React.FC<{ local: number; files?: number }> = ({ local, files = 5 }) => {
+  const demoMonth = useDemoMonth();
   const inv = demoMonth.invoices[0]!;
   const press = local >= REVIEW_CLICK && local < REVIEW_CLICK + 6 ? 1 : 0;
   return (

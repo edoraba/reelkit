@@ -1,6 +1,6 @@
 import { CheckCircle2, FileText } from 'lucide-react';
 import { CANVAS } from '../canvas';
-import { demoMonth } from '../data';
+import { useDemoMonth } from '../data';
 import { c, Dropzone, font, Progress, text } from '../ui';
 
 /** Frames between two PDFs landing in the list, and to fill each progress bar. */
@@ -56,6 +56,7 @@ export const Upload: React.FC<{ local: number; dropAt: number; files?: number }>
   dropAt,
   files = 3,
 }) => {
+  const demoMonth = useDemoMonth();
   const list = demoMonth.invoices.slice(0, files);
   const landed = (i: number) => local - dropAt - i * EVERY;
   return (
