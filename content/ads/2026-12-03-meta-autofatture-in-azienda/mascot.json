@@ -1,0 +1,399 @@
+{
+  "postId": "2026-12-03-meta-autofatture-in-azienda",
+  "stretch": [],
+  "moves": [
+    {
+      "atMs": 0,
+      "durationMs": 0,
+      "x": 540,
+      "gait": "stand",
+      "depth": "front"
+    },
+    {
+      "atMs": 9067,
+      "durationMs": 1143,
+      "x": 860,
+      "gait": "walk",
+      "depth": "front"
+    },
+    {
+      "atMs": 17077,
+      "durationMs": 1143,
+      "x": 540,
+      "gait": "walk",
+      "depth": "front"
+    }
+  ],
+  "cues": [
+    {
+      "atMs": 0,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 661,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 1794,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 1794,
+      "pose": "type",
+      "eyes": "half",
+      "lean": 2
+    },
+    {
+      "atMs": 4232,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 4232,
+      "pose": "hold",
+      "eyes": "wide",
+      "lean": -2
+    },
+    {
+      "atMs": 7105,
+      "pose": "shrug",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 7680,
+      "pose": "shrug",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 8280,
+      "pose": "shrug",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 9067,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 9067,
+      "pose": "hold",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 11464,
+      "pose": "arms-up",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 12860,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 15602,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 17077,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 17077,
+      "pose": "hold",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 17691,
+      "pose": "arms-up",
+      "eyes": "happy",
+      "lean": 0
+    },
+    {
+      "atMs": 18990,
+      "pose": "neutral",
+      "eyes": "open",
+      "lean": 0
+    },
+    {
+      "atMs": 19290,
+      "pose": "point",
+      "eyes": "open",
+      "lean": 3
+    },
+    {
+      "atMs": 21548,
+      "pose": "wave",
+      "eyes": "happy",
+      "lean": 0
+    }
+  ],
+  "gaze": [
+    {
+      "atMs": 0,
+      "target": "camera"
+    },
+    {
+      "atMs": 0,
+      "target": "headline"
+    },
+    {
+      "atMs": 600,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 661,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 1200,
+      "target": "camera"
+    },
+    {
+      "atMs": 1794,
+      "target": "headline"
+    },
+    {
+      "atMs": 2394,
+      "target": "camera"
+    },
+    {
+      "atMs": 4232,
+      "target": "headline"
+    },
+    {
+      "atMs": 4232,
+      "target": "headline"
+    },
+    {
+      "atMs": 4832,
+      "target": {
+        "x": 497,
+        "y": 935
+      }
+    },
+    {
+      "atMs": 5432,
+      "target": "camera"
+    },
+    {
+      "atMs": 7105,
+      "target": "headline"
+    },
+    {
+      "atMs": 7680,
+      "target": "label"
+    },
+    {
+      "atMs": 7705,
+      "target": "camera"
+    },
+    {
+      "atMs": 8280,
+      "target": "camera"
+    },
+    {
+      "atMs": 9067,
+      "target": "headline"
+    },
+    {
+      "atMs": 9667,
+      "target": "camera"
+    },
+    {
+      "atMs": 9667,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 10267,
+      "target": "camera"
+    },
+    {
+      "atMs": 12860,
+      "target": "headline"
+    },
+    {
+      "atMs": 13460,
+      "target": "camera"
+    },
+    {
+      "atMs": 13460,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 14060,
+      "target": "camera"
+    },
+    {
+      "atMs": 15602,
+      "target": "headline"
+    },
+    {
+      "atMs": 16202,
+      "target": "camera"
+    },
+    {
+      "atMs": 16202,
+      "target": {
+        "x": 497,
+        "y": 860
+      }
+    },
+    {
+      "atMs": 16802,
+      "target": "camera"
+    },
+    {
+      "atMs": 17077,
+      "target": "headline"
+    },
+    {
+      "atMs": 17677,
+      "target": "camera"
+    },
+    {
+      "atMs": 18990,
+      "target": "headline"
+    },
+    {
+      "atMs": 19290,
+      "target": "headline"
+    },
+    {
+      "atMs": 21248,
+      "target": "camera"
+    }
+  ],
+  "props": [
+    {
+      "fromMs": 1794,
+      "toMs": 4232,
+      "hand": "right",
+      "prop": "calculator"
+    },
+    {
+      "fromMs": 4232,
+      "toMs": 7105,
+      "hand": "right",
+      "prop": "magnifier"
+    },
+    {
+      "fromMs": 9067,
+      "toMs": 11464,
+      "hand": "right",
+      "prop": "pdf"
+    },
+    {
+      "fromMs": 17077,
+      "toMs": 17691,
+      "hand": "right",
+      "prop": "letter"
+    }
+  ],
+  "gags": [
+    {
+      "fromMs": 661,
+      "toMs": 1794,
+      "kind": "point",
+      "source": "script",
+      "beat": "b01"
+    },
+    {
+      "fromMs": 2814,
+      "toMs": 4232,
+      "kind": "type",
+      "source": "script",
+      "beat": "b02",
+      "target": "calculator",
+      "sfx": "typing"
+    },
+    {
+      "fromMs": 6473,
+      "toMs": 7105,
+      "kind": "inspect",
+      "source": "script",
+      "beat": "b03",
+      "target": "magnifier"
+    },
+    {
+      "fromMs": 7680,
+      "toMs": 8280,
+      "kind": "react",
+      "source": "auto",
+      "beat": "b04"
+    },
+    {
+      "fromMs": 11464,
+      "toMs": 12860,
+      "kind": "upload",
+      "source": "script",
+      "beat": "b05",
+      "sfx": "swish"
+    },
+    {
+      "fromMs": 17691,
+      "toMs": 18990,
+      "kind": "send",
+      "source": "script",
+      "beat": "b08",
+      "target": "envelope",
+      "sfx": "swish"
+    },
+    {
+      "fromMs": 19290,
+      "toMs": 21276,
+      "kind": "point",
+      "source": "script",
+      "beat": "b09"
+    }
+  ],
+  "transitions": [
+    {
+      "beat": "b02",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b04",
+      "kind": "cut"
+    },
+    {
+      "beat": "b05",
+      "kind": "bloom"
+    },
+    {
+      "beat": "b08",
+      "kind": "cut"
+    }
+  ],
+  "inputs": "c75abe1f4416c5b6"
+}

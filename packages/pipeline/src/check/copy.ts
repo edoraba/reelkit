@@ -63,6 +63,13 @@ export function checkFormatFields(post: Post, r: Report): void {
   if (post.goal === 'recommend') {
     r.error('goal-linkedin', `the goal "recommend" is for LinkedIn posts, not a ${post.format}`);
   }
+  // An ad (D-059) has no rubric and no hashtags: the ads team writes the ad's text in Ads Manager.
+  if (post.format === 'ad') {
+    if (post.hashtags.length > 0) {
+      r.error('hashtags-ad', 'an ad has no hashtags: the ads team writes the ad text');
+    }
+    return;
+  }
   if (!post.rubric) r.error('rubric-missing', `a ${post.format} needs its \`rubric\``);
   if (post.hashtags.length < h.min || post.hashtags.length > h.max) {
     r.error('hashtags', `${post.hashtags.length} hashtags, keep ${h.min} to ${h.max}`);
@@ -128,7 +135,8 @@ export function checkCaption(post: Post, r: Report): void {
       `the caption's first line has ${firstLine.length} characters, at most ${COPY_RULES.maxCaptionFirstLine}`,
     );
   }
-  if (!post.caption.trim().endsWith('?'))
+  // An ad's caption is a proposed primary text (D-059), not an Instagram caption.
+  if (post.format !== 'ad' && !post.caption.trim().endsWith('?'))
     r.warn('caption-question', 'the caption does not end with a question');
   const published = [...publishedText(post)].length;
   if (published > COPY_RULES.maxPublishedText) {

@@ -21,7 +21,7 @@ import {
 } from '@reelkit/schema';
 import { rel, repoRoot } from '../paths';
 import { writeSlidesPdf } from './pdf';
-import { postPaths, setStatus } from './post';
+import { loadPostJson, postPaths, setStatus } from './post';
 
 /**
  * LinkedIn posts (spec docs/superpowers/specs/2026-11-30-linkedin-post-design.md, D-056):
@@ -62,8 +62,7 @@ export function loadLinkedIn(id: string): {
   inputs: string | null;
 } {
   const p = postPaths(id);
-  const post = Post.parse(readJson(p.post));
-  if (post.id !== id) throw new Error(`Post id mismatch in ${rel(p.dir)}: folder and post.json`);
+  const post = loadPostJson(id);
   if (post.format !== 'linkedin') throw new Error(`${id} is a ${post.format}, not a LinkedIn post`);
   if (!existsSync(p.linkedin)) return { post, linkedin: null, inputs: null };
   const bytes = readFileSync(p.linkedin);

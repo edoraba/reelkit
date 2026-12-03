@@ -1,0 +1,55 @@
+[
+  {
+    "level": "warning",
+    "code": "style-punch",
+    "message": "beat b07: \"Tu controlli e confermi.\"",
+    "beat": "b07"
+  },
+  {
+    "level": "warning",
+    "code": "style-uniform",
+    "message": "all text: \"18 sentences, length deviation 3.1 words (people: about 12)\""
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "26.8 characters per second to read, at most 20",
+    "beat": "b01"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "20.1 characters per second to read, at most 20",
+    "beat": "b02"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "49 characters on screen, keep it within 45",
+    "beat": "b02"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "49 characters on screen, keep it within 45",
+    "beat": "b03"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "27.1 characters per second to read, at most 20",
+    "beat": "b04"
+  },
+  {
+    "level": "warning",
+    "code": "headline-long",
+    "message": "47 characters on screen, keep it within 45",
+    "beat": "b04"
+  },
+  {
+    "level": "warning",
+    "code": "headline-fast",
+    "message": "23.3 characters per second to read, at most 20",
+    "beat": "b08"
+  }
+]

@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { demoMonth, money, SDI_TONE } from '../data';
+import { useDemoMonth, money, SDI_TONE } from '../data';
 import { Badge, c, Card, text } from '../ui';
 import { Page, PageTitle } from './Upload';
 
@@ -11,6 +11,7 @@ const EVERY = 6;
  * the SdI result and the link to Fatture in Cloud (D-038); the rows settle one after the other.
  */
 export const List: React.FC<{ local: number; rows?: number }> = ({ local, rows = 3 }) => {
+  const demoMonth = useDemoMonth();
   const list = demoMonth.invoices.filter((i) => i.autofattura).slice(0, rows);
   return (
     <Page>

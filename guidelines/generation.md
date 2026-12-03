@@ -227,6 +227,18 @@ A brand is `{ "name": "Meta Ads", "icon": "meta" }`; `icon` is one of `meta`, `f
 
 **When `linkedin-duplicate` fires**, the post says nearly the same thing as another LinkedIn post: on the image (every slide's text and the suppliers' names) or on the text (caption and title), each compared on its own, so a new caption does not save the same image. Write a new angle for the audience, never a rewording. The same media reused twice fails too, and so does a caption close to the one of the post whose media it reuses.
 
+## Ads (D-059)
+
+An ad is a video for Refattura's paid campaigns (the Meta campaign with the instant form, for now): Edoardo hands it to the internal ads team, so it never goes to Redo Content, Buffer or the profile grid. It lives in `content/ads/<id>/` and is made like a reel: `post.json` (`format: "ad"`, `goal: "signup"`), `script.json`, then `pnpm pipeline tts`, `align`, `lipsync`, `mascot`, `sound`, `render`, `check`, `ready`. There is no `cover`: the ads team picks a frame in Ads Manager.
+
+- **What the ads team gets**: `out/reel.mp4` (1080x1920) for Reels and Stories, and `out/feed-4x5.mp4` (1080x1350, cut by `render` from y 320, never in git) for the feeds; `pnpm pipeline render <id> --only feed` cuts it again from the reel as it is, on a new PC.
+- **Length**: 15 to 30 s of voice (the outlines run about 25 s with the closing); the reel rules of pace, hook and visual rhythm apply as they are.
+- **The CTA is the campaign's form** ("Lascia la tua email..."): no "refattura.it" in the last beat. The closing is the reels' one, with the logo and refattura.it.
+- **Meta's overlays**: no text in the top 14% (269 px) or the bottom 35% (from y 1248) of the 9:16 frame; the reel layout already keeps every text between y 480 and 1172. Look at the frames anyway, with the two lines drawn on the review sheet only.
+- **No Meta invoice on screen in a Meta ad**: the cards use other suppliers of Refattura's guides (OpenAI, Figma, Notion, Adobe), and the product scene of an ad shows a month without Meta's invoices on its own, so Meta's review does not read a use of its brand.
+- **Edoardo's outline is the copy**: keep his words; change only what breaks a rule here (an unmeasured time, a beat over 14 words) and say so in the log.
+- `post.json`: no rubric, no hashtags (`hashtags-ad`), `title` as the ad's name for the team, `caption` as a proposed primary text (its first line within 125 characters, what Meta shows), sources and the sources line as on a reel.
+
 ## Post text
 
 - Caption: hook in the first line, at most 3 short paragraphs, closing question (Instagram and TikTok; LinkedIn posts have their own rules, "LinkedIn posts").

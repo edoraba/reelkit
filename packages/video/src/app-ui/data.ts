@@ -1,4 +1,5 @@
 import type { AppTone } from '@reelkit/brand';
+import { createContext, useContext } from 'react';
 
 /**
  * A month of a fictitious freelancer studio in the product scene (D-038). Suppliers are the
@@ -25,11 +26,13 @@ export interface DemoInvoice {
   sdi: 'Inviata' | 'In consegna' | 'Da inviare';
 }
 
-export const demoMonth: {
+export interface DemoMonth {
   buyer: { name: string; piva: string; city: string };
   month: string;
   invoices: DemoInvoice[];
-} = {
+}
+
+export const demoMonth: DemoMonth = {
   buyer: { name: 'Studio Rossetti', piva: '07541290013', city: 'Torino' },
   month: 'novembre 2026',
   invoices: [
@@ -198,6 +201,23 @@ export const demoMonth: {
     },
   ],
 };
+
+const withoutMeta = demoMonth.invoices.filter((i) => !i.supplier.startsWith('Meta '));
+const adLead = withoutMeta.find((i) => i.file === 'adobe-cc-1105.pdf')!;
+
+/**
+ * The month of an ad's product scene (D-059): the same month without Meta's invoices, so an ad
+ * for Meta's campaigns never shows a Meta invoice, with Adobe's (EUR, TD17) as the invoice
+ * under review and in the XML.
+ */
+export const adMonth: DemoMonth = {
+  ...demoMonth,
+  invoices: [adLead, ...withoutMeta.filter((i) => i !== adLead)],
+};
+
+/** The month the product scene shows: `demoMonth`, or `adMonth` inside an ad (Reel). */
+export const DemoMonthContext = createContext<DemoMonth>(demoMonth);
+export const useDemoMonth = (): DemoMonth => useContext(DemoMonthContext);
 
 /** "1.240,00 €" or "120,00 USD", as the app shows amounts. */
 export function money(amount: number, currency: 'EUR' | 'USD'): string {

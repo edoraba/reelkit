@@ -1,0 +1,11 @@
+{
+  "inputs": {
+    "voice.wav": "1b808ec8f3020c71",
+    "words.json": "5bc2db66561a4f51",
+    "mouth.json": "8114a55d34617d66",
+    "mascot.json": "57cc5730230ceb6c",
+    "sound.json": "28f261369616ff76",
+    "script.json": "83d099d15ec78b24"
+  },
+  "feed": "8c291be97be8d908"
+}

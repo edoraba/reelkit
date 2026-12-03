@@ -27,8 +27,9 @@ function tilesOf(from: string | undefined, count: number): Tile[] {
   const posts = readdirSync(dir)
     .filter((id) => existsSync(path.join(dir, id, 'post.json')))
     .map((id) => loadPostJson(id))
-    // LinkedIn has no profile grid: its posts are not tiles (LinkedIn post spec).
-    .filter((p) => p.format !== 'linkedin')
+    // LinkedIn has no profile grid: its posts are not tiles (LinkedIn post spec). An ad is never
+    // in content/posts (loadPostJson stops it), nor a tile (D-059).
+    .filter((p) => p.format !== 'linkedin' && p.format !== 'ad')
     .filter((p) => !from || p.date >= from)
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
     .slice(0, count);

@@ -7,14 +7,16 @@
  *   pnpm tts:test [--only kokoro,piper,gemini] [--force]
  *   pnpm pipeline say --text "screen text" --out voice.wav
  *   pnpm pipeline align --audio voice.wav --text "screen text" --out words.json [--model medium]
- * Per post (content/posts/<id>/):
+ * Per post (content/posts/<id>/) or ad (content/ads/<id>/, D-059: the reel's commands, no cover):
  *   pnpm pipeline tts <id>                  voice.wav from script.json (one Gemini request)
  *   pnpm pipeline align <id> [--tempo 1.05] words.json and the tight voice.wav from voice.raw.wav (D-038);
  *                                           the tempo stays for later aligns until another --tempo (1 removes it)
  *   pnpm pipeline lipsync <id>              mouth.json, the lip sync of voice.wav (Rhubarb)
  *   pnpm pipeline mascot <id>               mascot.json, the mascot choreography (D-032)
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
- *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered)
+ *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered; an ad
+ *                                           also gets out/feed-4x5.mp4, its copy for the feeds)
+ *   pnpm pipeline render <id> --only feed   an ad's out/feed-4x5.mp4 alone, from its fresh reel
  *   pnpm pipeline cover <id> [--scale 0.5] [--force]
  *                                           out/cover.jpg and the published copy out/publish.mp4
  *   pnpm pipeline carousel <id> [--only ig|tiktok|linkedin] [--scale 0.5]
@@ -41,6 +43,7 @@ import { renderGrid } from './grid';
 import { rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
 import { renderCover, staleCover } from './post/cover';
+import { staleFeed, writeFeedVideo } from './post/feed';
 import { renderLinkedInPost } from './post/linkedin';
 import {
   alignPost,
@@ -262,7 +265,9 @@ async function main(): Promise<void> {
           ? null
           : carousel
             ? staleCarouselRender(id)
-            : staleRender(id);
+            : (staleRender(id) ??
+              // An ad also needs its feed copy cut from this very reel (D-059).
+              (format === 'ad' && staleFeed(id) ? 'feed-4x5.mp4' : null));
       // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
       const staleCov = errors > 0 || format !== 'reel' || stale ? null : staleCover(id);
       if (staleCov) {
@@ -279,6 +284,10 @@ async function main(): Promise<void> {
           console.log(
             `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
           );
+        else if (stale === 'feed-4x5.mp4')
+          console.log(
+            `render: out/feed-4x5.mp4 is missing or older than out/reel.mp4, run \`pipeline render ${id} --only feed\``,
+          );
         else if (stale)
           console.log(
             `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}, run \`pipeline render ${id}\``,
@@ -288,15 +297,40 @@ async function main(): Promise<void> {
         return;
       }
       setStatus(id, 'ready-for-review');
-      console.log(`${id} -> ready-for-review (review and schedule happen in Redo)`);
+      console.log(
+        format === 'ad'
+          ? `${id} -> ready-for-review (an ad goes to the ads team: out/reel.mp4 and out/feed-4x5.mp4)`
+          : `${id} -> ready-for-review (review and schedule happen in Redo)`,
+      );
       return;
     }
     case 'render': {
       const id = postIdArg();
       const format = loadPostJson(id).format;
-      if (format !== 'reel')
+      // An ad is rendered as a reel, and also gets its 4:5 copy (D-059).
+      if (format !== 'reel' && format !== 'ad')
         throw new Error(`${id} is a ${format}: run \`pipeline ${format} ${id}\``);
-      renderPost(id, { scale: values.scale ? Number(values.scale) : undefined });
+      if (values.only !== undefined) {
+        if (values.only !== 'feed' || format !== 'ad')
+          throw new Error(`render takes --only feed, and only for an ad`);
+        // The 4:5 copy alone, from the reel as it is (not in git: a new PC makes it again).
+        // The reel and the status stay as they are.
+        const stale = staleRender(id);
+        if (stale)
+          throw new Error(
+            `${stale === 'reel.mp4' ? 'no fresh out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}: run \`pipeline render ${id}\``,
+          );
+        writeFeedVideo(id);
+        console.log(`-> ${rel(postPaths(id).feed)}`);
+        return;
+      }
+      const scale = values.scale ? Number(values.scale) : undefined;
+      renderPost(id, { scale });
+      // A scaled render is a check: it never makes the feed copy.
+      if (format === 'ad' && !scale) {
+        writeFeedVideo(id);
+        console.log(`-> ${rel(postPaths(id).feed)}`);
+      }
       return;
     }
     case 'linkedin': {
@@ -311,6 +345,11 @@ async function main(): Promise<void> {
       if (format === 'linkedin') {
         throw new Error(
           `${id} is a LinkedIn post: its first image is its cover, run \`pipeline linkedin ${id}\``,
+        );
+      }
+      if (format === 'ad') {
+        throw new Error(
+          `${id} is an ad: it has no cover, the ads team picks a frame in Ads Manager`,
         );
       }
       renderCover(id, {

@@ -26,12 +26,26 @@ import { speechMap, spokenText, type SpeechUnit } from '../tts/pronounce';
 import { houseVoice, providerOf } from '../tts/voice';
 
 /**
- * A post folder, content/posts/<id>/: post.json and script.json written by Claude Code, then
+ * The folder of a post, content/posts/<id>/, or of an ad, content/ads/<id>/ (D-059). Every
+ * scanner of posts (grid, the LinkedIn duplicate check, the hand-off to Redo) reads
+ * content/posts/ only, so an ad never reaches them. An id may live in one of the two only.
+ */
+export function postDir(id: string): string {
+  const post = path.join(contentDir, 'posts', id);
+  const ad = path.join(contentDir, 'ads', id);
+  if (!existsSync(ad)) return post;
+  if (existsSync(post))
+    throw new Error(`${id} exists in content/posts and in content/ads: rename one`);
+  return ad;
+}
+
+/**
+ * A post or ad folder (`postDir`): post.json and script.json written by Claude Code, then
  * voice.wav (tts), words.json (align) and out/reel.mp4 (render), each step reading the
  * previous files only.
  */
 export function postPaths(id: string) {
-  const dir = path.join(contentDir, 'posts', id);
+  const dir = postDir(id);
   return {
     dir,
     post: path.join(dir, 'post.json'),
@@ -51,6 +65,8 @@ export function postPaths(id: string) {
     coverRecord: path.join(dir, 'out', 'cover.json'),
     /** The reel as published: the cover on its first frames (publishing spec). Not in git. */
     publish: path.join(dir, 'out', 'publish.mp4'),
+    /** An ad's copy for Meta's feeds (D-059): the centered 4:5 of the reel. Not in git. */
+    feed: path.join(dir, 'out', 'feed-4x5.mp4'),
     /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
     carousel: path.join(dir, 'carousel.json'),
     igDir: path.join(dir, 'out', 'ig'),
@@ -71,17 +87,32 @@ function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
+/**
+ * An ad lives in content/ads and only an ad does (D-059): the scanners of content/posts (grid,
+ * the hand-off to Redo) must never meet an ad, and a post in content/ads would never be sent.
+ */
+function checkFolder(id: string, dir: string, post: Post): void {
+  const inAds = path.basename(path.dirname(dir)) === 'ads';
+  if (post.format === 'ad' && !inAds)
+    throw new Error(`${id} is an ad: move it to content/ads/${id}`);
+  if (post.format !== 'ad' && inAds)
+    throw new Error(
+      `${id} is a ${post.format}, not an ad: move it to content/posts/${id} (content/ads holds only ads)`,
+    );
+}
+
 /** post.json alone: every post has it, reels and carousels. */
 export function loadPostJson(id: string): Post {
   const p = postPaths(id);
   const post = Post.parse(readJson(p.post));
   if (post.id !== id) throw new Error(`Post id mismatch in ${rel(p.dir)}: folder and post.json`);
+  checkFolder(id, p.dir, post);
   return post;
 }
 
 export function loadPost(id: string): { post: Post; script: Script } {
   const p = postPaths(id);
-  const post = Post.parse(readJson(p.post));
+  const post = loadPostJson(id);
   const script = Script.parse(readJson(p.script));
   if (post.id !== id || script.postId !== id) {
     throw new Error(
@@ -96,9 +127,7 @@ export function setStatus(
   id: string,
   status: Extract<PostStatus, 'scripted' | 'rendered' | 'ready-for-review' | 'sent'>,
 ): void {
-  const p = postPaths(id);
-  const post = Post.parse(readJson(p.post));
-  writeJson(p.post, { ...post, status });
+  writeJson(postPaths(id).post, { ...loadPostJson(id), status });
 }
 
 /** Screen units of every beat, tagged with the beat id, in reading order. */
@@ -172,7 +201,7 @@ const HOOK_LEAD_MS = 67;
 
 /** Builds the timeline the Reel composition renders. */
 export function timelineOf(id: string, audio: string, mascot?: MascotPlan): ReelTimeline {
-  const { script } = loadPost(id);
+  const { post, script } = loadPost(id);
   const report = shiftReport(readJson(postPaths(id).words) as AlignReport, mascot?.stretch ?? []);
   const beats = script.beats.map((b) => {
     const units = report.screen.filter((u) => u.beat === b.id);
@@ -230,6 +259,7 @@ export function timelineOf(id: string, audio: string, mascot?: MascotPlan): Reel
       palette: outroPalette(beats.at(-1)!.palette),
     },
     ...(mascot ? { mascot } : {}),
+    ...(post.format === 'ad' ? { ad: true } : {}),
   });
 }
 

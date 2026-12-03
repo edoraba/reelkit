@@ -58,6 +58,8 @@ export interface Finding {
 export const RULES = {
   minVoiceMs: 25_000,
   maxVoiceMs: 45_000,
+  /** An ad's voice (D-059): Edoardo's outlines run about 25 s with the closing. */
+  ad: { minVoiceMs: 15_000, maxVoiceMs: 30_000 },
   minWordsPerSecond: 3.4,
   maxFirstWordMs: 300,
   maxHookWords: 12,
@@ -130,6 +132,9 @@ export async function checkPost(id: string): Promise<Finding[]> {
   const { post, script } = loadPost(id);
   const beats = script.beats;
   const last = beats.at(-1)!;
+  // An ad (D-059): no cover, its action is the form of the campaign, its own length.
+  const ad = post.format === 'ad';
+  const voiceRange = ad ? RULES.ad : RULES;
 
   // ------------------------------------------------------------------------- text
   const r: Report = { error, warn };
@@ -148,7 +153,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
     ...post.caption.split(/\n\s*\n/).map((text, i) => ({ where: `caption ${i + 1}`, text })),
     ...(post.sourceLine ? [{ where: 'source line', text: post.sourceLine }] : []),
     { where: 'title', text: post.title },
-    ...checkCover(id, post, script, r),
+    ...(ad ? [] : checkCover(id, post, script, r)),
     // Card text is published too (D-038). A supplier name on an invoice ("Figma, Inc.") is not a
     // verdict closer, however short.
     ...beats.flatMap((b) =>
@@ -169,7 +174,7 @@ export async function checkPost(id: string): Promise<Finding[]> {
       beats[0]!.id,
     );
   }
-  if (!last.say.toLowerCase().includes('refattura.it')) {
+  if (!ad && !last.say.toLowerCase().includes('refattura.it')) {
     error('cta', 'the last beat must send to "refattura.it"', last.id);
   }
   const scenes = beats.filter((b) => b.scene);
@@ -282,10 +287,10 @@ export async function checkPost(id: string): Promise<Finding[]> {
   if (w.length === 0) return out;
   const stretched = (plan?.stretch ?? []).reduce((s, x) => s + x.addMs, 0);
   const voiceMs = w.at(-1)!.endMs + stretched;
-  if (voiceMs < RULES.minVoiceMs || voiceMs > RULES.maxVoiceMs) {
+  if (voiceMs < voiceRange.minVoiceMs || voiceMs > voiceRange.maxVoiceMs) {
     error(
       'voice-length',
-      `voice ${(voiceMs / 1000).toFixed(1)} s, keep ${RULES.minVoiceMs / 1000} to ${RULES.maxVoiceMs / 1000} s`,
+      `voice ${(voiceMs / 1000).toFixed(1)} s, keep ${voiceRange.minVoiceMs / 1000} to ${voiceRange.maxVoiceMs / 1000} s`,
     );
   }
   const rate = w.length / ((w.at(-1)!.endMs - w[0]!.startMs) / 1000);
