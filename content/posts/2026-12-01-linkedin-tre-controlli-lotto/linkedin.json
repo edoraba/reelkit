@@ -31,7 +31,7 @@
       "kind": "point",
       "n": "03",
       "title": "Quale data conta?",
-      "body": "Fornitore UE: la data in cui il cliente riceve la fattura. Extra UE: la data dell'operazione. Poi l'invio entro il 15 del mese dopo."
+      "body": "Fornitore UE: quando il cliente riceve la fattura. Extra UE: la data dell'operazione. Invio entro il 15 del mese dopo; le TD19 entro 12 giorni dall'operazione."
     },
     {
       "template": "checklist",

@@ -1,0 +1,50 @@
+{
+  "postId": "2026-12-03-presentazione-refattura",
+  "slides": [
+    {
+      "kind": "cover",
+      "palette": "ghiaccio",
+      "lead": "Le autofatture",
+      "big": "TUTTE",
+      "sub": "insieme, con Refattura, e non più a mano"
+    },
+    {
+      "kind": "tags",
+      "palette": "notte",
+      "title": "Senza IVA",
+      "highlight": "IVA",
+      "tags": ["Meta Ads", "OpenAI", "Figma"],
+      "body": "Ogni mese, un'autofattura per ognuna."
+    },
+    {
+      "kind": "points",
+      "palette": "azzurro",
+      "title": "A mano, una a una",
+      "highlight": "una a una",
+      "points": ["Rileggi il PDF", "Scegli il codice giusto", "Calcoli il cambio dei dollari"]
+    },
+    {
+      "kind": "word",
+      "palette": "viola",
+      "title": "Con Refattura",
+      "highlight": "Refattura",
+      "big": "PDF",
+      "body": "Carichi i PDF del mese, anche da Google Drive. Legge i dati e propone il codice."
+    },
+    {
+      "kind": "word",
+      "palette": "lavanda",
+      "title": "Poi nel tuo gestionale",
+      "highlight": "gestionale",
+      "big": "XML",
+      "body": "Dopo l'anteprima le crea su Fatture in Cloud, o in un file XML per gli altri gestionali."
+    },
+    {
+      "kind": "cta",
+      "palette": "blu",
+      "title": "Tutte insieme, dal PDF",
+      "highlight": "dal PDF",
+      "save": "Salvalo per la fine del mese"
+    }
+  ]
+}
