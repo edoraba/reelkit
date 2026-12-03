@@ -17,6 +17,7 @@ packages/pipeline/out/
 
 # auto-review frames and caches
 content/posts/*/review/
+content/ads/*/review/
 .remotion/
 
 # SFX and music whose license forbids redistribution (re-downloaded from manifest)
@@ -45,3 +46,7 @@ Thumbs.db
 /content/posts/*/out/linkedin.pdf
 /content/posts/*/out/linkedin.tmp.pdf
 /content/posts/*/out/linkedin/
+
+# The 4:5 copy of an ad, cut from its reel by `render` (D-059)
+/content/ads/*/out/feed-4x5.mp4
+/content/ads/*/out/feed-4x5.tmp.mp4

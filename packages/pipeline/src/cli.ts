@@ -42,6 +42,7 @@ import { renderGrid } from './grid';
 import { rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
 import { renderCover, staleCover } from './post/cover';
+import { staleFeed, writeFeedVideo } from './post/feed';
 import { renderLinkedInPost } from './post/linkedin';
 import {
   alignPost,
@@ -263,7 +264,9 @@ async function main(): Promise<void> {
           ? null
           : carousel
             ? staleCarouselRender(id)
-            : staleRender(id);
+            : (staleRender(id) ??
+              // An ad also needs its feed copy cut from this very reel (D-059).
+              (format === 'ad' && staleFeed(id) ? 'feed-4x5.mp4' : null));
       // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
       const staleCov = errors > 0 || format !== 'reel' || stale ? null : staleCover(id);
       if (staleCov) {
@@ -280,6 +283,10 @@ async function main(): Promise<void> {
           console.log(
             `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
           );
+        else if (stale === 'feed-4x5.mp4')
+          console.log(
+            `render: out/feed-4x5.mp4 is missing or older than out/reel.mp4, run \`pipeline render ${id}\``,
+          );
         else if (stale)
           console.log(
             `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}, run \`pipeline render ${id}\``,
@@ -289,7 +296,11 @@ async function main(): Promise<void> {
         return;
       }
       setStatus(id, 'ready-for-review');
-      console.log(`${id} -> ready-for-review (review and schedule happen in Redo)`);
+      console.log(
+        format === 'ad'
+          ? `${id} -> ready-for-review (an ad goes to the ads team: out/reel.mp4 and out/feed-4x5.mp4)`
+          : `${id} -> ready-for-review (review and schedule happen in Redo)`,
+      );
       return;
     }
     case 'render': {
@@ -298,7 +309,13 @@ async function main(): Promise<void> {
       // An ad is rendered as a reel, and also gets its 4:5 copy (D-059).
       if (format !== 'reel' && format !== 'ad')
         throw new Error(`${id} is a ${format}: run \`pipeline ${format} ${id}\``);
-      renderPost(id, { scale: values.scale ? Number(values.scale) : undefined });
+      const scale = values.scale ? Number(values.scale) : undefined;
+      renderPost(id, { scale });
+      // A scaled render is a check: it never makes the feed copy.
+      if (format === 'ad' && !scale) {
+        writeFeedVideo(id);
+        console.log(`-> ${rel(postPaths(id).feed)}`);
+      }
       return;
     }
     case 'linkedin': {

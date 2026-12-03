@@ -25,3 +25,13 @@ export const gridCrop = {
   top: 240,
   bottom: 1680,
 } as const;
+
+/**
+ * The centered 4:5 band of the 9:16 frame (y 285 to 1635), what Meta's feeds show of a vertical
+ * video: an ad's copy for the feeds is cut there (D-059).
+ */
+export const feedCrop = {
+  width: 1080,
+  height: 1350,
+  top: 285,
+} as const;
