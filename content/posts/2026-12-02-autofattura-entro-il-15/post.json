@@ -6,9 +6,9 @@
   "goal": "inform",
   "rubric": "Scadenzario",
   "title": "Autofattura entro il 15 del mese dopo",
-  "caption": "Le autofatture delle fatture estere vanno inviate entro il 15 del mese dopo quello in cui le ricevi.\n\nNel campo Data metti il giorno in cui hai ricevuto la fattura, se il fornitore è nell'UE; per un fornitore extra UE va il giorno dell'operazione. Se la invii in ritardo paghi 2 euro per autofattura, fino a 400 euro al mese, la metà se rimedi entro 15 giorni.\n\nDal 2027 cambia la legge IVA e la scadenza resta il 15. Tu come tieni il conto delle fatture estere del mese?",
+  "caption": "Le autofatture delle fatture estere vanno inviate entro il 15 del mese dopo quello in cui le ricevi.\n\nNel campo Data metti il giorno in cui hai ricevuto la fattura, se il fornitore è nell'UE; per un fornitore extra UE va il giorno dell'operazione. Le TD19, per la merce già in Italia, vanno inviate entro 12 giorni dall'operazione. Se la invii in ritardo paghi 2 euro per autofattura, fino a 400 euro al mese, la metà se rimedi entro 15 giorni.\n\nDal 2027 cambia la legge IVA e la scadenza resta il 15. Tu come tieni il conto delle fatture estere del mese?",
   "hashtags": ["#autofattura", "#scadenzefiscali", "#TD17", "#partitaiva", "#fatturaelettronica"],
-  "sourceLine": "Fonti: D.Lgs. 127/2015, art. 1, comma 3-bis. Agenzia delle Entrate, circolare 26/E del 13 luglio 2022. Guida alla compilazione delle fatture elettroniche v1.10. D.Lgs. 471/1997, art. 11, comma 2-quater. D.Lgs. 10/2026 (Testo unico IVA), artt. 77 e 171.",
+  "sourceLine": "Fonti: D.Lgs. 127/2015, art. 1, comma 3-bis. Agenzia delle Entrate, circolare 26/E del 13 luglio 2022. Guida alla compilazione delle fatture elettroniche v1.10. DPR 633/1972, art. 21, commi 4 e 5. D.Lgs. 471/1997, art. 11, comma 2-quater. D.Lgs. 10/2026 (Testo unico IVA), artt. 77 e 171.",
   "sources": [
     {
       "title": "Normattiva, D.Lgs. 127/2015 art. 1 c. 3-bis lett. b (in force 2026-11-27): purchase data sent 'entro il quindicesimo giorno del mese successivo a quello di ricevimento del documento comprovante l'operazione o di effettuazione dell'operazione'",
@@ -24,6 +24,11 @@
       "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), field 2.1.1.3 Data: TD17 p. 13, TD18 p. 14, TD19 p. 17: the date of receipt of an EU supplier's invoice (or a date in that month), the date of the operation for an autofattura with a non-EU supplier",
       "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
       "checked": "2026-11-27"
+    },
+    {
+      "title": "Normattiva, DPR 633/1972 art. 21 c. 4 and c. 5 (in force 2026-12-03): the invoice is issued 'entro dodici giorni dall'effettuazione dell'operazione', and in the cases of art. 17 c. 2 the buyer issues it 'in unico esemplare': the TD19 sending deadline, Edoardo's correction of 2026-12-03",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art21!vig=2026-12-03",
+      "checked": "2026-12-03"
     },
     {
       "title": "Normattiva, D.Lgs. 471/1997 art. 11 c. 2-quater (in force 2026-11-27): 2 euro per invoice, at most 400 euro a month; halved, at most 200 euro a month, if sent within 15 days of the deadline",
