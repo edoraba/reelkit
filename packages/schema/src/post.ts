@@ -15,8 +15,12 @@ export const PostId = z
   .regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/, 'expected <yyyy-mm-dd>-<slug>');
 export type PostId = z.infer<typeof PostId>;
 
-/** A LinkedIn post is a post of its own (D-056), never a variant of a reel or a carousel. */
-export const PostFormat = z.enum(['reel', 'carousel', 'linkedin']);
+/**
+ * A LinkedIn post is a post of its own (D-056), never a variant of a reel or a carousel. An `ad`
+ * is a video for the paid campaigns (D-059): made like a reel, kept in content/ads/, never sent
+ * to Redo and never in the profile grid.
+ */
+export const PostFormat = z.enum(['reel', 'carousel', 'linkedin', 'ad']);
 export type PostFormat = z.infer<typeof PostFormat>;
 
 /** Who a LinkedIn post is written for (D-056): the studios, or the companies and freelancers. */

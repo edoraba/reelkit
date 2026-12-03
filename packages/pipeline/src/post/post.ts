@@ -26,12 +26,26 @@ import { speechMap, spokenText, type SpeechUnit } from '../tts/pronounce';
 import { houseVoice, providerOf } from '../tts/voice';
 
 /**
- * A post folder, content/posts/<id>/: post.json and script.json written by Claude Code, then
+ * The folder of a post, content/posts/<id>/, or of an ad, content/ads/<id>/ (D-059). Every
+ * scanner of posts (grid, the LinkedIn duplicate check, the hand-off to Redo) reads
+ * content/posts/ only, so an ad never reaches them. An id may live in one of the two only.
+ */
+export function postDir(id: string): string {
+  const post = path.join(contentDir, 'posts', id);
+  const ad = path.join(contentDir, 'ads', id);
+  if (!existsSync(ad)) return post;
+  if (existsSync(post))
+    throw new Error(`${id} exists in content/posts and in content/ads: rename one`);
+  return ad;
+}
+
+/**
+ * A post or ad folder (`postDir`): post.json and script.json written by Claude Code, then
  * voice.wav (tts), words.json (align) and out/reel.mp4 (render), each step reading the
  * previous files only.
  */
 export function postPaths(id: string) {
-  const dir = path.join(contentDir, 'posts', id);
+  const dir = postDir(id);
   return {
     dir,
     post: path.join(dir, 'post.json'),
@@ -51,6 +65,8 @@ export function postPaths(id: string) {
     coverRecord: path.join(dir, 'out', 'cover.json'),
     /** The reel as published: the cover on its first frames (publishing spec). Not in git. */
     publish: path.join(dir, 'out', 'publish.mp4'),
+    /** An ad's copy for Meta's feeds (D-059): the centered 4:5 of the reel. Not in git. */
+    feed: path.join(dir, 'out', 'feed-4x5.mp4'),
     /** A carousel post (D-048): its slides, and the slides rendered for each platform. */
     carousel: path.join(dir, 'carousel.json'),
     igDir: path.join(dir, 'out', 'ig'),
