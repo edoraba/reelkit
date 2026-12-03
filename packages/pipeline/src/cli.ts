@@ -16,6 +16,7 @@
  *   pnpm pipeline sound <id>                sound.json: effects and music of the reel (D-034)
  *   pnpm pipeline render <id> [--scale 0.5] out/reel.mp4 (full size sets status rendered; an ad
  *                                           also gets out/feed-4x5.mp4, its copy for the feeds)
+ *   pnpm pipeline render <id> --only feed   an ad's out/feed-4x5.mp4 alone, from its fresh reel
  *   pnpm pipeline cover <id> [--scale 0.5] [--force]
  *                                           out/cover.jpg and the published copy out/publish.mp4
  *   pnpm pipeline carousel <id> [--only ig|tiktok|linkedin] [--scale 0.5]
@@ -285,7 +286,7 @@ async function main(): Promise<void> {
           );
         else if (stale === 'feed-4x5.mp4')
           console.log(
-            `render: out/feed-4x5.mp4 is missing or older than out/reel.mp4, run \`pipeline render ${id}\``,
+            `render: out/feed-4x5.mp4 is missing or older than out/reel.mp4, run \`pipeline render ${id} --only feed\``,
           );
         else if (stale)
           console.log(
@@ -309,6 +310,20 @@ async function main(): Promise<void> {
       // An ad is rendered as a reel, and also gets its 4:5 copy (D-059).
       if (format !== 'reel' && format !== 'ad')
         throw new Error(`${id} is a ${format}: run \`pipeline ${format} ${id}\``);
+      if (values.only !== undefined) {
+        if (values.only !== 'feed' || format !== 'ad')
+          throw new Error(`render takes --only feed, and only for an ad`);
+        // The 4:5 copy alone, from the reel as it is (not in git: a new PC makes it again).
+        // The reel and the status stay as they are.
+        const stale = staleRender(id);
+        if (stale)
+          throw new Error(
+            `${stale === 'reel.mp4' ? 'no fresh out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}: run \`pipeline render ${id}\``,
+          );
+        writeFeedVideo(id);
+        console.log(`-> ${rel(postPaths(id).feed)}`);
+        return;
+      }
       const scale = values.scale ? Number(values.scale) : undefined;
       renderPost(id, { scale });
       // A scaled render is a check: it never makes the feed copy.
