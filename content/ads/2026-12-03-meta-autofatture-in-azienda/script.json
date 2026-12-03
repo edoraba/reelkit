@@ -1,0 +1,83 @@
+{
+  "postId": "2026-12-03-meta-autofatture-in-azienda",
+  "beats": [
+    {
+      "id": "b01",
+      "say": "Ti occupi tu delle autofatture in azienda?",
+      "palette": "blu",
+      "highlight": "autofatture",
+      "scene": {
+        "kind": "invoice",
+        "supplier": "OpenAI Ireland Ltd",
+        "country": "Irlanda",
+        "number": "INV-2611-0418",
+        "amount": 60,
+        "vat": "Reverse charge"
+      },
+      "mascot": { "action": "point", "at": "autofatture" }
+    },
+    {
+      "id": "b02",
+      "say": "Ricopi ancora a mano i dati delle fatture estere?",
+      "palette": "lavanda",
+      "highlight": "mano",
+      "mascot": { "action": "type", "at": "mano" }
+    },
+    {
+      "id": "b03",
+      "say": "Decine di volte al mese, sempre gli stessi campi.",
+      "palette": "lavanda",
+      "highlight": "campi",
+      "scene": {
+        "kind": "invoice",
+        "supplier": "Figma, Inc.",
+        "country": "Stati Uniti",
+        "number": "INV-30871",
+        "amount": 45,
+        "currency": "USD",
+        "vat": "Not charged"
+      },
+      "mascot": { "action": "inspect", "at": "campi" }
+    },
+    {
+      "id": "b04",
+      "say": "Tantissimo tempo che togli al resto del lavoro.",
+      "palette": "notte",
+      "highlight": "tempo",
+      "mascot": { "pose": "shrug" }
+    },
+    {
+      "id": "b05",
+      "say": "Refattura prepara in automatico le autofatture dai documenti dei fornitori esteri.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "upload", "focus": "dropzone" },
+      "mascot": { "action": "upload", "at": "documenti" }
+    },
+    {
+      "id": "b06",
+      "say": "Carichi il PDF, legge i dati e l'autofattura è pronta.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "processing" }
+    },
+    {
+      "id": "b07",
+      "say": "Tu controlli e confermi.",
+      "palette": "azzurro",
+      "scene": { "kind": "app", "state": "review", "focus": "button" }
+    },
+    {
+      "id": "b08",
+      "say": "Lascia la tua email e ricevi subito l'accesso",
+      "palette": "viola",
+      "highlight": "email",
+      "mascot": { "action": "send", "at": "email" }
+    },
+    {
+      "id": "b09",
+      "say": "alla prova gratuita, senza carta di credito.",
+      "palette": "viola",
+      "highlight": "gratuita",
+      "mascot": { "action": "point", "at": "gratuita" }
+    }
+  ]
+}

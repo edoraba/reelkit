@@ -1,0 +1,1256 @@
+{
+  "durationMs": 21276,
+  "screen": [
+    {
+      "text": "Ti",
+      "startMs": 0,
+      "endMs": 97,
+      "words": [
+        0,
+        0
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "occupi",
+      "startMs": 97,
+      "endMs": 428,
+      "words": [
+        1,
+        1
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "tu",
+      "startMs": 428,
+      "endMs": 525,
+      "words": [
+        2,
+        2
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "delle",
+      "startMs": 525,
+      "endMs": 661,
+      "words": [
+        3,
+        3
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "autofatture",
+      "startMs": 661,
+      "endMs": 1070,
+      "words": [
+        4,
+        4
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "in",
+      "startMs": 1070,
+      "endMs": 1206,
+      "words": [
+        5,
+        5
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "azienda?",
+      "startMs": 1206,
+      "endMs": 1614,
+      "words": [
+        6,
+        6
+      ],
+      "beat": "b01"
+    },
+    {
+      "text": "Ricopi",
+      "startMs": 1794,
+      "endMs": 2395,
+      "words": [
+        7,
+        7
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "ancora",
+      "startMs": 2395,
+      "endMs": 2704,
+      "words": [
+        8,
+        8
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "a",
+      "startMs": 2704,
+      "endMs": 2814,
+      "words": [
+        9,
+        9
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "mano",
+      "startMs": 2814,
+      "endMs": 2923,
+      "words": [
+        10,
+        10
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "i",
+      "startMs": 2923,
+      "endMs": 3069,
+      "words": [
+        11,
+        11
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "dati",
+      "startMs": 3069,
+      "endMs": 3196,
+      "words": [
+        12,
+        12
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "delle",
+      "startMs": 3196,
+      "endMs": 3360,
+      "words": [
+        13,
+        13
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "fatture",
+      "startMs": 3360,
+      "endMs": 3670,
+      "words": [
+        14,
+        14
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "estere?",
+      "startMs": 3670,
+      "endMs": 4052,
+      "words": [
+        15,
+        15
+      ],
+      "beat": "b02"
+    },
+    {
+      "text": "Decine",
+      "startMs": 4232,
+      "endMs": 4807,
+      "words": [
+        16,
+        16
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "di",
+      "startMs": 4807,
+      "endMs": 4960,
+      "words": [
+        17,
+        17
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "volte",
+      "startMs": 4960,
+      "endMs": 5094,
+      "words": [
+        18,
+        18
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "al",
+      "startMs": 5094,
+      "endMs": 5286,
+      "words": [
+        19,
+        19
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "mese,",
+      "startMs": 5286,
+      "endMs": 5573,
+      "words": [
+        20,
+        20
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "sempre",
+      "startMs": 5573,
+      "endMs": 5937,
+      "words": [
+        21,
+        21
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "gli",
+      "startMs": 5937,
+      "endMs": 6109,
+      "words": [
+        22,
+        22
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "stessi",
+      "startMs": 6109,
+      "endMs": 6473,
+      "words": [
+        23,
+        23
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "campi.",
+      "startMs": 6473,
+      "endMs": 7105,
+      "words": [
+        24,
+        24
+      ],
+      "beat": "b03"
+    },
+    {
+      "text": "Tantissimo",
+      "startMs": 7105,
+      "endMs": 7680,
+      "words": [
+        25,
+        25
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "tempo",
+      "startMs": 7680,
+      "endMs": 7891,
+      "words": [
+        26,
+        26
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "che",
+      "startMs": 7891,
+      "endMs": 8063,
+      "words": [
+        27,
+        27
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "togli",
+      "startMs": 8063,
+      "endMs": 8220,
+      "words": [
+        28,
+        28
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "al",
+      "startMs": 8220,
+      "endMs": 8309,
+      "words": [
+        29,
+        29
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "resto",
+      "startMs": 8309,
+      "endMs": 8466,
+      "words": [
+        30,
+        30
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "del",
+      "startMs": 8466,
+      "endMs": 8619,
+      "words": [
+        31,
+        31
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "lavoro.",
+      "startMs": 8619,
+      "endMs": 8887,
+      "words": [
+        32,
+        32
+      ],
+      "beat": "b04"
+    },
+    {
+      "text": "Refattura",
+      "startMs": 9067,
+      "endMs": 10054,
+      "words": [
+        33,
+        33
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "prepara",
+      "startMs": 10054,
+      "endMs": 10336,
+      "words": [
+        34,
+        34
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "in",
+      "startMs": 10336,
+      "endMs": 10442,
+      "words": [
+        35,
+        35
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "automatico",
+      "startMs": 10442,
+      "endMs": 10812,
+      "words": [
+        36,
+        36
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "le",
+      "startMs": 10812,
+      "endMs": 10935,
+      "words": [
+        37,
+        37
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "autofatture",
+      "startMs": 10935,
+      "endMs": 11358,
+      "words": [
+        38,
+        38
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "dai",
+      "startMs": 11358,
+      "endMs": 11464,
+      "words": [
+        39,
+        39
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "documenti",
+      "startMs": 11464,
+      "endMs": 11816,
+      "words": [
+        40,
+        40
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "dei",
+      "startMs": 11816,
+      "endMs": 11922,
+      "words": [
+        41,
+        41
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "fornitori",
+      "startMs": 11922,
+      "endMs": 12380,
+      "words": [
+        42,
+        42
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "esteri.",
+      "startMs": 12380,
+      "endMs": 12680,
+      "words": [
+        43,
+        43
+      ],
+      "beat": "b05"
+    },
+    {
+      "text": "Carichi",
+      "startMs": 12860,
+      "endMs": 13264,
+      "words": [
+        44,
+        44
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "il",
+      "startMs": 13264,
+      "endMs": 13348,
+      "words": [
+        45,
+        45
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "PDF,",
+      "startMs": 13348,
+      "endMs": 13620,
+      "words": [
+        46,
+        48
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "legge",
+      "startMs": 13620,
+      "endMs": 13975,
+      "words": [
+        49,
+        49
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "i",
+      "startMs": 13975,
+      "endMs": 14137,
+      "words": [
+        50,
+        50
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "dati",
+      "startMs": 14137,
+      "endMs": 14331,
+      "words": [
+        51,
+        51
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "e",
+      "startMs": 14431,
+      "endMs": 14580,
+      "words": [
+        52,
+        52
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "l'autofattura",
+      "startMs": 14580,
+      "endMs": 15009,
+      "words": [
+        53,
+        53
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "è",
+      "startMs": 15009,
+      "endMs": 15108,
+      "words": [
+        54,
+        54
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "pronta.",
+      "startMs": 15108,
+      "endMs": 15422,
+      "words": [
+        55,
+        55
+      ],
+      "beat": "b06"
+    },
+    {
+      "text": "Tu",
+      "startMs": 15602,
+      "endMs": 15691,
+      "words": [
+        56,
+        56
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "controlli",
+      "startMs": 15791,
+      "endMs": 16182,
+      "words": [
+        57,
+        57
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "e",
+      "startMs": 16182,
+      "endMs": 16438,
+      "words": [
+        58,
+        58
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "confermi.",
+      "startMs": 16438,
+      "endMs": 16897,
+      "words": [
+        59,
+        59
+      ],
+      "beat": "b07"
+    },
+    {
+      "text": "Lascia",
+      "startMs": 17077,
+      "endMs": 17474,
+      "words": [
+        60,
+        60
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "la",
+      "startMs": 17474,
+      "endMs": 17582,
+      "words": [
+        61,
+        61
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "tua",
+      "startMs": 17582,
+      "endMs": 17691,
+      "words": [
+        62,
+        62
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "email",
+      "startMs": 17691,
+      "endMs": 17925,
+      "words": [
+        63,
+        63
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "e",
+      "startMs": 17925,
+      "endMs": 18160,
+      "words": [
+        64,
+        64
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "ricevi",
+      "startMs": 18160,
+      "endMs": 18430,
+      "words": [
+        65,
+        65
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "subito",
+      "startMs": 18430,
+      "endMs": 18683,
+      "words": [
+        66,
+        66
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "l'accesso",
+      "startMs": 18683,
+      "endMs": 18990,
+      "words": [
+        67,
+        67
+      ],
+      "beat": "b08"
+    },
+    {
+      "text": "alla",
+      "startMs": 18990,
+      "endMs": 19134,
+      "words": [
+        68,
+        68
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "prova",
+      "startMs": 19134,
+      "endMs": 19261,
+      "words": [
+        69,
+        69
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "gratuita,",
+      "startMs": 19261,
+      "endMs": 19820,
+      "words": [
+        70,
+        70
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "senza",
+      "startMs": 19940,
+      "endMs": 20261,
+      "words": [
+        71,
+        71
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "carta",
+      "startMs": 20261,
+      "endMs": 20469,
+      "words": [
+        72,
+        72
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "di",
+      "startMs": 20469,
+      "endMs": 20677,
+      "words": [
+        73,
+        73
+      ],
+      "beat": "b09"
+    },
+    {
+      "text": "credito.",
+      "startMs": 20677,
+      "endMs": 20998,
+      "words": [
+        74,
+        74
+      ],
+      "beat": "b09"
+    }
+  ],
+  "words": [
+    {
+      "word": "Ti",
+      "startMs": 0,
+      "endMs": 97,
+      "match": "exact"
+    },
+    {
+      "word": "occupi",
+      "startMs": 97,
+      "endMs": 428,
+      "match": "exact"
+    },
+    {
+      "word": "tu",
+      "startMs": 428,
+      "endMs": 525,
+      "match": "exact"
+    },
+    {
+      "word": "delle",
+      "startMs": 525,
+      "endMs": 661,
+      "match": "exact"
+    },
+    {
+      "word": "autofatture",
+      "startMs": 661,
+      "endMs": 1070,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 1070,
+      "endMs": 1206,
+      "match": "exact"
+    },
+    {
+      "word": "azienda?",
+      "startMs": 1206,
+      "endMs": 1614,
+      "match": "exact"
+    },
+    {
+      "word": "Ricopi",
+      "startMs": 1794,
+      "endMs": 2395,
+      "match": "exact"
+    },
+    {
+      "word": "ancora",
+      "startMs": 2395,
+      "endMs": 2704,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "startMs": 2704,
+      "endMs": 2814,
+      "match": "exact"
+    },
+    {
+      "word": "mano",
+      "startMs": 2814,
+      "endMs": 2923,
+      "match": "exact"
+    },
+    {
+      "word": "i",
+      "startMs": 2923,
+      "endMs": 3069,
+      "match": "exact"
+    },
+    {
+      "word": "dati",
+      "startMs": 3069,
+      "endMs": 3196,
+      "match": "exact"
+    },
+    {
+      "word": "delle",
+      "startMs": 3196,
+      "endMs": 3360,
+      "match": "exact"
+    },
+    {
+      "word": "fatture",
+      "startMs": 3360,
+      "endMs": 3670,
+      "match": "exact"
+    },
+    {
+      "word": "estere?",
+      "startMs": 3670,
+      "endMs": 4052,
+      "match": "exact"
+    },
+    {
+      "word": "Decine",
+      "startMs": 4232,
+      "endMs": 4807,
+      "match": "exact"
+    },
+    {
+      "word": "di",
+      "startMs": 4807,
+      "endMs": 4960,
+      "match": "exact"
+    },
+    {
+      "word": "volte",
+      "startMs": 4960,
+      "endMs": 5094,
+      "match": "exact"
+    },
+    {
+      "word": "al",
+      "startMs": 5094,
+      "endMs": 5286,
+      "match": "exact"
+    },
+    {
+      "word": "mese,",
+      "startMs": 5286,
+      "endMs": 5573,
+      "match": "exact"
+    },
+    {
+      "word": "sempre",
+      "startMs": 5573,
+      "endMs": 5937,
+      "match": "exact"
+    },
+    {
+      "word": "gli",
+      "startMs": 5937,
+      "endMs": 6109,
+      "match": "exact"
+    },
+    {
+      "word": "stessi",
+      "startMs": 6109,
+      "endMs": 6473,
+      "match": "exact"
+    },
+    {
+      "word": "campi.",
+      "startMs": 6473,
+      "endMs": 7105,
+      "match": "exact"
+    },
+    {
+      "word": "Tantissimo",
+      "startMs": 7105,
+      "endMs": 7680,
+      "match": "exact"
+    },
+    {
+      "word": "tempo",
+      "startMs": 7680,
+      "endMs": 7891,
+      "match": "exact"
+    },
+    {
+      "word": "che",
+      "startMs": 7891,
+      "endMs": 8063,
+      "match": "exact"
+    },
+    {
+      "word": "togli",
+      "startMs": 8063,
+      "endMs": 8220,
+      "match": "close",
+      "heard": "toglie"
+    },
+    {
+      "word": "al",
+      "startMs": 8220,
+      "endMs": 8309,
+      "match": "close",
+      "heard": "il"
+    },
+    {
+      "word": "resto",
+      "startMs": 8309,
+      "endMs": 8466,
+      "match": "exact"
+    },
+    {
+      "word": "del",
+      "startMs": 8466,
+      "endMs": 8619,
+      "match": "exact"
+    },
+    {
+      "word": "lavoro.",
+      "startMs": 8619,
+      "endMs": 8887,
+      "match": "exact"
+    },
+    {
+      "word": "Refattura",
+      "startMs": 9067,
+      "endMs": 10054,
+      "match": "exact"
+    },
+    {
+      "word": "prepara",
+      "startMs": 10054,
+      "endMs": 10336,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "startMs": 10336,
+      "endMs": 10442,
+      "match": "exact"
+    },
+    {
+      "word": "automatico",
+      "startMs": 10442,
+      "endMs": 10812,
+      "match": "exact"
+    },
+    {
+      "word": "le",
+      "startMs": 10812,
+      "endMs": 10935,
+      "match": "exact"
+    },
+    {
+      "word": "autofatture",
+      "startMs": 10935,
+      "endMs": 11358,
+      "match": "exact"
+    },
+    {
+      "word": "dai",
+      "startMs": 11358,
+      "endMs": 11464,
+      "match": "close",
+      "heard": "dei"
+    },
+    {
+      "word": "documenti",
+      "startMs": 11464,
+      "endMs": 11816,
+      "match": "exact"
+    },
+    {
+      "word": "dei",
+      "startMs": 11816,
+      "endMs": 11922,
+      "match": "exact"
+    },
+    {
+      "word": "fornitori",
+      "startMs": 11922,
+      "endMs": 12380,
+      "match": "exact"
+    },
+    {
+      "word": "esteri.",
+      "startMs": 12380,
+      "endMs": 12680,
+      "match": "exact"
+    },
+    {
+      "word": "Carichi",
+      "startMs": 12860,
+      "endMs": 13264,
+      "match": "exact"
+    },
+    {
+      "word": "il",
+      "startMs": 13264,
+      "endMs": 13348,
+      "match": "exact"
+    },
+    {
+      "word": "pi",
+      "startMs": 13348,
+      "endMs": 13432,
+      "match": "exact"
+    },
+    {
+      "word": "di",
+      "startMs": 13432,
+      "endMs": 13515,
+      "match": "exact"
+    },
+    {
+      "word": "effe,",
+      "startMs": 13515,
+      "endMs": 13620,
+      "match": "exact"
+    },
+    {
+      "word": "legge",
+      "startMs": 13620,
+      "endMs": 13975,
+      "match": "exact"
+    },
+    {
+      "word": "i",
+      "startMs": 13975,
+      "endMs": 14137,
+      "match": "exact"
+    },
+    {
+      "word": "dati",
+      "startMs": 14137,
+      "endMs": 14331,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 14431,
+      "endMs": 14580,
+      "match": "exact"
+    },
+    {
+      "word": "l'autofattura",
+      "startMs": 14580,
+      "endMs": 15009,
+      "match": "exact"
+    },
+    {
+      "word": "è",
+      "startMs": 15009,
+      "endMs": 15108,
+      "match": "exact"
+    },
+    {
+      "word": "pronta.",
+      "startMs": 15108,
+      "endMs": 15422,
+      "match": "exact"
+    },
+    {
+      "word": "Tu",
+      "startMs": 15602,
+      "endMs": 15691,
+      "match": "exact"
+    },
+    {
+      "word": "controlli",
+      "startMs": 15791,
+      "endMs": 16182,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 16182,
+      "endMs": 16438,
+      "match": "exact"
+    },
+    {
+      "word": "confermi.",
+      "startMs": 16438,
+      "endMs": 16897,
+      "match": "exact"
+    },
+    {
+      "word": "Lascia",
+      "startMs": 17077,
+      "endMs": 17474,
+      "match": "exact"
+    },
+    {
+      "word": "la",
+      "startMs": 17474,
+      "endMs": 17582,
+      "match": "exact"
+    },
+    {
+      "word": "tua",
+      "startMs": 17582,
+      "endMs": 17691,
+      "match": "exact"
+    },
+    {
+      "word": "email",
+      "startMs": 17691,
+      "endMs": 17925,
+      "match": "exact"
+    },
+    {
+      "word": "e",
+      "startMs": 17925,
+      "endMs": 18160,
+      "match": "exact"
+    },
+    {
+      "word": "ricevi",
+      "startMs": 18160,
+      "endMs": 18430,
+      "match": "exact"
+    },
+    {
+      "word": "subito",
+      "startMs": 18430,
+      "endMs": 18683,
+      "match": "exact"
+    },
+    {
+      "word": "l'accesso",
+      "startMs": 18683,
+      "endMs": 18990,
+      "match": "exact"
+    },
+    {
+      "word": "alla",
+      "startMs": 18990,
+      "endMs": 19134,
+      "match": "exact"
+    },
+    {
+      "word": "prova",
+      "startMs": 19134,
+      "endMs": 19261,
+      "match": "exact"
+    },
+    {
+      "word": "gratuita,",
+      "startMs": 19261,
+      "endMs": 19820,
+      "match": "exact"
+    },
+    {
+      "word": "senza",
+      "startMs": 19940,
+      "endMs": 20261,
+      "match": "exact"
+    },
+    {
+      "word": "carta",
+      "startMs": 20261,
+      "endMs": 20469,
+      "match": "exact"
+    },
+    {
+      "word": "di",
+      "startMs": 20469,
+      "endMs": 20677,
+      "match": "exact"
+    },
+    {
+      "word": "credito.",
+      "startMs": 20677,
+      "endMs": 20998,
+      "match": "exact"
+    }
+  ],
+  "pauses": [
+    {
+      "startMs": 1614,
+      "endMs": 1794
+    },
+    {
+      "startMs": 4052,
+      "endMs": 4232
+    },
+    {
+      "startMs": 8887,
+      "endMs": 9067
+    },
+    {
+      "startMs": 12680,
+      "endMs": 12860
+    },
+    {
+      "startMs": 14331,
+      "endMs": 14431
+    },
+    {
+      "startMs": 15422,
+      "endMs": 15602
+    },
+    {
+      "startMs": 15691,
+      "endMs": 15791
+    },
+    {
+      "startMs": 16897,
+      "endMs": 17077
+    },
+    {
+      "startMs": 19820,
+      "endMs": 19940
+    },
+    {
+      "startMs": 20998,
+      "endMs": 21276
+    }
+  ],
+  "heardRatio": 1,
+  "issues": [
+    {
+      "index": 28,
+      "word": "togli",
+      "heard": "toglie"
+    },
+    {
+      "index": 29,
+      "word": "al",
+      "heard": "il"
+    },
+    {
+      "index": 39,
+      "word": "dai",
+      "heard": "dei"
+    }
+  ],
+  "inputs": "6373e9d609a51e54",
+  "tightened": {
+    "cuts": 9,
+    "removedMs": 934,
+    "tempo": 1
+  }
+}

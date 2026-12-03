@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-03-meta-autofatture-in-azienda",
+  "date": "2026-12-03",
+  "status": "ready-for-review",
+  "format": "ad",
+  "goal": "signup",
+  "title": "Autofatture in azienda, dai PDF dei fornitori esteri",
+  "caption": "Ti occupi tu delle autofatture delle fatture estere in azienda?\n\nCarichi su Refattura i PDF dei fornitori esteri. Legge i dati e prepara le autofatture, che controlli tu prima di confermarle.\n\nLascia la tua email e ricevi subito l'accesso alla prova gratuita, senza carta di credito.",
+  "hashtags": [],
+  "sourceLine": "Come funziona Refattura, nella documentazione su refattura.it/docs. Le fatture del video sono un esempio.",
+  "sources": [
+    {
+      "title": "Refattura, docs, La prima autofattura: from the Elabora page you drag one or more foreign invoices as PDF, the AI extracts supplier, number, date, amounts and currency, then on the review page you check every invoice before generating (refattura repository at 4761d7b6)",
+      "url": "https://refattura.it/docs/prima-autofattura",
+      "checked": "2026-12-03"
+    },
+    {
+      "title": "Refattura, pricing page and home FAQ: the free trial comes without a credit card (refattura repository at 4761d7b6)",
+      "url": "https://refattura.it/pricing",
+      "checked": "2026-12-03"
+    },
+    {
+      "title": "OpenAI, Terms of Use for the EEA and Switzerland (updated 16 January 2026): the services are provided by OpenAI Ireland Ltd; no VAT statement on the page",
+      "url": "https://openai.com/policies/eu-terms-of-use/",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura supplier guide for OpenAI: invoice wording 'Tax to be paid on reverse charge basis', autofattura TD17 (refattura repository at 0e9a7b0c)",
+      "url": "https://refattura.it/autofattura/openai",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Figma Help Center, VAT and tax: with a valid EU VAT number no VAT is charged on the invoice and the purchase may need to be reported through the reverse charge mechanism",
+      "url": "https://help.figma.com/hc/en-us/articles/4418838088983",
+      "checked": "2026-11-27"
+    }
+  ]
+}
