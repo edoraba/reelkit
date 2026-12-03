@@ -64,8 +64,14 @@ export function tightMs(ms: number, cuts: readonly Cut[], tempo = 1): number {
   return Math.round((ms - removed) / tempo);
 }
 
-export function shiftByCuts(report: AlignReport, cuts: readonly Cut[], tempo = 1): AlignReport {
-  const t = (ms: number) => tightMs(ms, cuts, tempo);
+/** Raw time to tight time, then `delayMs` later: the silence `cutVoice` puts before the voice. */
+export function shiftByCuts(
+  report: AlignReport,
+  cuts: readonly Cut[],
+  tempo = 1,
+  delayMs = 0,
+): AlignReport {
+  const t = (ms: number) => tightMs(ms, cuts, tempo) + delayMs;
   const span = <T extends { startMs: number; endMs: number }>(x: T): T => ({
     ...x,
     startMs: t(x.startMs),
@@ -82,19 +88,21 @@ export function shiftByCuts(report: AlignReport, cuts: readonly Cut[], tempo = 1
 
 /**
  * Writes the voice without the cut spans (same sample rate, mono, 16 bit), then a speed-up
- * with the pitch kept when `tempo` is above 1. Without cuts and tempo the file is copied.
+ * with the pitch kept when `tempo` is above 1, then `delayMs` of silence before it (an ad,
+ * D-059). Without cuts, tempo and delay the file is copied.
  */
 export function cutVoice(
   input: string,
   output: string,
   cuts: readonly Cut[],
   tempo = 1,
+  delayMs = 0,
 ): { durationMs: number } {
   if (!Number.isFinite(tempo) || tempo < 1 || tempo > MAX_TEMPO) {
     throw new Error(`tempo ${tempo} outside 1 to ${MAX_TEMPO}: the voice was approved by ear`);
   }
   mkdirSync(path.dirname(output), { recursive: true });
-  if (cuts.length === 0 && tempo === 1) {
+  if (cuts.length === 0 && tempo === 1 && delayMs === 0) {
     copyFileSync(input, output);
     return { durationMs: wavInfo(output).durationMs };
   }
@@ -114,7 +122,8 @@ export function cutVoice(
   parts.push(`[0:a]atrim=start=${s(from)},asetpts=PTS-STARTPTS[k${cuts.length}]`);
   labels.push(`[k${cuts.length}]`);
   const speed = tempo !== 1 ? `,atempo=${tempo}` : '';
-  const graph = `${parts.join(';')};${labels.join('')}concat=n=${labels.length}:v=0:a=1${speed}[out]`;
+  const delay = delayMs > 0 ? `,adelay=delays=${delayMs}:all=1` : '';
+  const graph = `${parts.join(';')};${labels.join('')}concat=n=${labels.length}:v=0:a=1${speed}${delay}[out]`;
   const res = spawnSync(
     bin.ffmpeg,
     [

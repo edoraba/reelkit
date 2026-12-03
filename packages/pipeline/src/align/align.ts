@@ -55,7 +55,7 @@ export interface AlignReport {
   /** Posts: fingerprint of voice.raw.wav and script.json, for the stale check (D-038). */
   inputs?: string;
   /** Posts: what the tightening did, raw time (D-038). */
-  tightened?: { cuts: number; removedMs: number; tempo: number };
+  tightened?: { cuts: number; removedMs: number; tempo: number; delayMs?: number };
 }
 
 interface Heard {

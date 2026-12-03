@@ -181,15 +181,18 @@ export async function alignPost(
   });
   // Pauses are only ever shortened: silence put into a single-take voice breaks it (D-042).
   const cuts = tightenCuts(raw);
-  const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo);
+  // An ad's silence before the voice (D-059): every later step reads it from voice.wav and words.json.
+  const delayMs = script.voiceDelayMs ?? 0;
+  const { durationMs } = cutVoice(p.rawVoice, p.voice, cuts, tempo, delayMs);
   const report: AlignReport = {
-    ...shiftByCuts(raw, cuts, tempo),
+    ...shiftByCuts(raw, cuts, tempo, delayMs),
     durationMs,
     inputs: wordsInputsOf(id),
     tightened: {
       cuts: cuts.length,
       removedMs: cuts.reduce((s, c) => s + c.removeMs, 0),
       tempo,
+      ...(delayMs > 0 ? { delayMs } : {}),
     },
   };
   writeFileSync(p.words, JSON.stringify(report, null, 2) + '\n');

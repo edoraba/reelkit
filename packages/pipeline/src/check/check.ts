@@ -297,8 +297,10 @@ export async function checkPost(id: string): Promise<Finding[]> {
   if (rate < RULES.minWordsPerSecond) {
     error('pace', `${rate.toFixed(2)} words per second, at least ${RULES.minWordsPerSecond}`);
   }
-  if (w[0]!.startMs > RULES.maxFirstWordMs) {
-    error('first-word', `first word at ${w[0]!.startMs} ms, at most ${RULES.maxFirstWordMs}`);
+  // An ad may start its voice later (`voiceDelayMs`, D-059); a reel's first word comes by 0.3 s.
+  const maxFirstWordMs = RULES.maxFirstWordMs + (ad ? (script.voiceDelayMs ?? 0) : 0);
+  if (w[0]!.startMs > maxFirstWordMs) {
+    error('first-word', `first word at ${w[0]!.startMs} ms, at most ${maxFirstWordMs}`);
   }
   // A pause broken by a click is one pause, as the tightening sees it.
   for (const q of mergePauses(words.pauses)) {
