@@ -27,11 +27,12 @@ export const gridCrop = {
 } as const;
 
 /**
- * The centered 4:5 band of the 9:16 frame (y 285 to 1635), what Meta's feeds show of a vertical
- * video: an ad's copy for the feeds is cut there (D-059).
+ * The 4:5 band of the 9:16 frame cut for an ad's copy for Meta's feeds (D-059): y 320 to 1670,
+ * 35 px below the center (285), so the mascot's feet and sticker border (down to y 1644) stay
+ * inside; the headline (from y 480) keeps 160 px above it.
  */
 export const feedCrop = {
   width: 1080,
   height: 1350,
-  top: 285,
+  top: 320,
 } as const;
