@@ -93,6 +93,12 @@ export const Script = z
     beats: z.array(Beat).min(2),
     /** Open loop: the beat that pays off the hook's promise, before the CTA (D-038). */
     payoff: z.string().optional(),
+    /**
+     * An ad's silence before the voice, ms, on top of the tight voice's own 100 ms: the first
+     * words got lost when the voice started on frame 0 (the ads team, 2026-12-03, D-059). Added
+     * by `align`; a reel keeps none, its first word comes by 0.3 s.
+     */
+    voiceDelayMs: z.number().int().min(0).max(2000).optional(),
   })
   .superRefine((script, ctx) => {
     const ids = script.beats.map((b) => b.id);
