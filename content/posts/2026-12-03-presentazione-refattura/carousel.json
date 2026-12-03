@@ -13,11 +13,7 @@
       "palette": "notte",
       "title": "Senza IVA",
       "highlight": "IVA",
-      "tags": [
-        "Meta Ads",
-        "OpenAI",
-        "Figma"
-      ],
+      "tags": ["Meta Ads", "OpenAI", "Figma"],
       "body": "Ogni mese, un'autofattura per ognuna."
     },
     {
@@ -25,11 +21,7 @@
       "palette": "azzurro",
       "title": "A mano, una a una",
       "highlight": "una a una",
-      "points": [
-        "Rileggi il PDF",
-        "Scegli il codice giusto",
-        "Calcoli il cambio dei dollari"
-      ]
+      "points": ["Rileggi il PDF", "Scegli il codice giusto", "Calcoli il cambio dei dollari"]
     },
     {
       "kind": "word",
