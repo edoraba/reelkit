@@ -1,0 +1,54 @@
+{
+  "id": "2026-12-03-presentazione-refattura",
+  "date": "2026-12-03",
+  "status": "ready-for-review",
+  "format": "carousel",
+  "goal": "signup",
+  "rubric": "Lo risolve Refattura",
+  "title": "Refattura, le autofatture delle fatture estere",
+  "caption": "Ogni mese fai a mano le autofatture delle fatture estere? Con Refattura le fai tutte insieme, dai PDF.\n\nMolti fornitori esteri, da Meta Ads a OpenAI, ti fatturano senza IVA italiana, e per ognuna serve un'autofattura. Carichi i PDF del mese tutti insieme, anche da Google Drive. Refattura legge fornitore e importo e propone il codice. Per le fatture in dollari prende il cambio della Banca d'Italia.\n\nTu controlli l'anteprima, poi le autofatture le crea su Fatture in Cloud, che le invia all'Agenzia delle Entrate. Se usi un altro gestionale, te le dà in un file XML. Quante fatture estere ti arrivano in un mese?",
+  "hashtags": ["#autofattura", "#partitaiva", "#fatturaelettronica", "#commercialisti"],
+  "sourceLine": "Fonti: Meta, Imposte sul posizionamento delle inserzioni. Figma Help Center, VAT and tax. Agenzia delle Entrate, guida alle fatture elettroniche v1.10, paragrafo TD17. Come funziona Refattura, nella documentazione su refattura.it/docs.",
+  "sources": [
+    {
+      "title": "Meta Business Help Center, Taxes on Meta ads placement (Imposte sul posizionamento delle inserzioni di Meta): with Sold By Meta Platforms Ireland, a Sold To address in the EU outside Ireland and ads bought for business purposes, Meta does not add VAT and the advertiser self-assesses it",
+      "url": "https://www.facebook.com/business/help/133076073434794",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Figma Help Center, VAT and tax: with a valid EU VAT number no VAT is charged on the invoice and the purchase may need to be reported through the reverse charge mechanism",
+      "url": "https://help.figma.com/hc/en-us/articles/4418838088983",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Refattura supplier guides for OpenAI (invoice wording 'Tax to be paid on reverse charge basis', TD17), Figma (TD17) and Microsoft 365 and Azure (Italian VAT, no autofattura), refattura repository at 0e9a7b0c",
+      "url": "https://refattura.it/autofattura/openai",
+      "checked": "2026-11-27"
+    },
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), TD17 p. 11: the prestatore is non-resident and without a stable organisation in Italy",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, Prima autofattura: from the Elabora page you drag one or more foreign invoices as PDF",
+      "url": "https://refattura.it/docs/prima-autofattura",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, Cambi valuta: Banca d'Italia rates on the date of the operation, ECB fallback",
+      "url": "https://refattura.it/docs/cambi-valuta",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, XML e SdI: the XML preview before the document is generated on Fatture in Cloud, which then follows the normal path to the SdI",
+      "url": "https://refattura.it/docs/xml-e-sdi",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, Prezzi e piani: PDF import from Google Drive; AI extraction; review with the document type decided by a rule; the autofattura generated on Fatture in Cloud or as an XML file for other software. The number of free autofatture is left out on purpose (Edoardo, 2026-12-03: it may go up)",
+      "url": "https://refattura.it/pricing",
+      "checked": "2026-12-03"
+    }
+  ]
+}

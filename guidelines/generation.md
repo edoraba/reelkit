@@ -46,6 +46,7 @@ The reels exist to bring people to Refattura, so the copy sells; it does it with
 - **One promise per reel**, checkable in the product, after the problem is clear. Refattura is named once.
 - **Fear only with facts.** A penalty is cited with its rule and source, never "rischi grosso".
 - **One plain CTA**: one action, one verb, "refattura.it". No invented urgency ("solo oggi", "affrettati", "non perdere").
+- **No plan numbers** (Edoardo, 2026-12-03): never write how many autofatture are free, nor the prices of the plans; they change ("forse le alziamo"). Say what Refattura does, and send to refattura.it for the rest.
 
 ## Writing like a person
 

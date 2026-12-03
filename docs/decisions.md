@@ -450,3 +450,10 @@ Edoardo asked whether Bricolage Grotesque suits the cut-paper style. Ten OFL can
 - **Posts**: three `ready-for-review`, from the lab's approved images with LinkedIn captions of their own: `2026-12-01-linkedin-tre-controlli-lotto` (commercialisti, `inform`, five images as a document), `2026-12-02-linkedin-chi-ti-fattura-con-iva` (PMI, `signup`, one image), `2026-12-08-linkedin-codici-da-girare-ai-clienti` (commercialisti, `recommend`, the TD codes carousel's document). Folder dates are placeholders.
 - **Guidelines**: `generation.md`, "LinkedIn posts" (how a post is made, the shapes of `linkedin.json`, what to do when `linkedin-duplicate` fires) and "Self-review".
 - **Next**: Edoardo reads the three captions; Redo's `linkedin` type comes with the addendum of the Redo prompt, then `redo-push` (milestone 2 of D-055) writes it.
+
+## D-058 The presentation post (2026-12-03)
+
+- **Why**: Edoardo wanted a general presentation of Refattura on the three channels the same afternoon, the first post on each.
+- **Posts**: `2026-12-03-presentazione-refattura` (carousel, `signup`, "Lo risolve Refattura": the autofatture of the month all together from the PDFs, instead of one by one by hand) and `2026-12-03-linkedin-presentazione-refattura` (PMI, `signup`, the carousel's document through `reuse`). Both `ready-for-review`, scheduled in Redo on 2026-12-03: LinkedIn at 17:00, Instagram and TikTok at 18:30.
+- **Edoardo's review of the first draft**: no number of free autofatture (they may go up, now a rule in `generation.md`) and a broader pitch ("ogni mese a fare le autofatture a mano?"). His "in 1 secondo" was an example: no time is written, since none is measured (`generation.md`, "Numbers only when true"); "tutte insieme" is what the docs show.
+- **Template notes**: a pair of giant words on the cover always draws an "o" between them ("SÌ o NO?"), so it cannot carry a single phrase like "A MANO?"; "A MANO?" is too long for one giant word (198 px against a floor of 240). On the word slides a three-line body reaches the sprig under it; the text stays on top and reads.

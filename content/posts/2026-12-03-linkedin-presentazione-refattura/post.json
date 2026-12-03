@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-03-linkedin-presentazione-refattura",
+  "date": "2026-12-03",
+  "status": "ready-for-review",
+  "format": "linkedin",
+  "goal": "signup",
+  "audience": "pmi",
+  "title": "Le autofatture delle fatture estere, tutte insieme dai PDF",
+  "caption": "Siamo Refattura, e facciamo le autofatture delle fatture estere tutte insieme, partendo dai PDF.\n\nMolti fornitori esteri, dai software alla pubblicità online, fatturano senza IVA italiana, e per ogni fattura serve un'autofattura. Fatte a mano vuol dire, ogni mese, rileggere i PDF uno per uno, scegliere il codice giusto, calcolare il cambio delle fatture in dollari e ricopiare i dati.\n\nCon Refattura i PDF del mese si caricano tutti insieme, anche da Google Drive. L'AI legge fornitore e importo, il codice lo propone una regola che vedete nell'anteprima e il cambio arriva dalla Banca d'Italia. Confermate, e le autofatture vengono create su Fatture in Cloud, che le invia all'Agenzia delle Entrate, oppure in un file XML per gli altri gestionali.\n\nQuante fatture estere vi arrivano in un mese?",
+  "hashtags": ["#autofattura", "#fatturaelettronica"],
+  "sourceLine": "Fonti: Agenzia delle Entrate, guida alle fatture elettroniche v1.10, TD17, TD18 e TD19. Come funziona Refattura, nella documentazione su refattura.it/docs.",
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate, Guida alla compilazione delle fatture elettroniche e dell'esterometro v1.10 (1 aprile 2025), paragraphs TD17, TD18 and TD19: the codes of the autofattura (integrazione or autofattura) for purchases from non-resident suppliers",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_compilazione-fe-esterometro-v1-10_aprile_2025",
+      "checked": "2026-12-03"
+    },
+    {
+      "title": "Refattura, docs, Prima autofattura: from the Elabora page you drag one or more foreign invoices as PDF",
+      "url": "https://refattura.it/docs/prima-autofattura",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, Cambi valuta: Banca d'Italia rates on the date of the operation, ECB fallback",
+      "url": "https://refattura.it/docs/cambi-valuta",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, docs, XML e SdI: the XML preview before the document is generated on Fatture in Cloud, which then follows the normal path to the SdI",
+      "url": "https://refattura.it/docs/xml-e-sdi",
+      "checked": "2026-11-25"
+    },
+    {
+      "title": "Refattura, Prezzi e piani: PDF import from Google Drive; AI extraction; review with the document type decided by a rule; the autofattura generated on Fatture in Cloud or as an XML file for other software. The number of free autofatture is left out on purpose (Edoardo, 2026-12-03: it may go up)",
+      "url": "https://refattura.it/pricing",
+      "checked": "2026-12-03"
+    }
+  ]
+}
