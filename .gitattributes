@@ -11,9 +11,7 @@
 *.ogg binary
 *.mp3 binary
 
-# Binary outputs of each post live in Git LFS (temporary storage, see docs/decisions.md D-005)
+# Videos in Git LFS. Posts and ads left git with D-060 (they live in the private bucket); their
+# old media stay in the LFS history
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.mov filter=lfs diff=lfs merge=lfs -text
-content/**/*.wav filter=lfs diff=lfs merge=lfs -text
-content/**/*.png filter=lfs diff=lfs merge=lfs -text
-content/**/*.jpg filter=lfs diff=lfs merge=lfs -text

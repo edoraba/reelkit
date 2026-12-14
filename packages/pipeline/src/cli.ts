@@ -7,7 +7,7 @@
  *   pnpm tts:test [--only kokoro,piper,gemini] [--force]
  *   pnpm pipeline say --text "screen text" --out voice.wav
  *   pnpm pipeline align --audio voice.wav --text "screen text" --out words.json [--model medium]
- * Per post (content/posts/<id>/) or ad (content/ads/<id>/, D-059: the reel's commands, no cover):
+ * Per post (<content>/posts/<id>/) or ad (<content>/ads/<id>/, D-059: the reel's commands, no cover):
  *   pnpm pipeline tts <id>                  voice.wav from script.json (one Gemini request)
  *   pnpm pipeline align <id> [--tempo 1.05] words.json and the tight voice.wav from voice.raw.wav (D-038);
  *                                           the tempo stays for later aligns until another --tempo (1 removes it)
@@ -118,7 +118,7 @@ function printReport(report: AlignReport, out: string): void {
 
 function postIdArg(): string {
   const id = positionals[1];
-  if (!id) throw new Error(`${positionals[0]} needs a post id (folder name in content/posts)`);
+  if (!id) throw new Error(`${positionals[0]} needs a post id (folder name in <content>/posts)`);
   return id;
 }
 

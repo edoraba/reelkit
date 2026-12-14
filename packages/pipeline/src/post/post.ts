@@ -26,16 +26,16 @@ import { speechMap, spokenText, type SpeechUnit } from '../tts/pronounce';
 import { houseVoice, providerOf } from '../tts/voice';
 
 /**
- * The folder of a post, content/posts/<id>/, or of an ad, content/ads/<id>/ (D-059). Every
+ * The folder of a post, <content>/posts/<id>/, or of an ad, <content>/ads/<id>/ (D-059). Every
  * scanner of posts (grid, the LinkedIn duplicate check, the hand-off to Redo) reads
- * content/posts/ only, so an ad never reaches them. An id may live in one of the two only.
+ * <content>/posts/ only, so an ad never reaches them. An id may live in one of the two only.
  */
 export function postDir(id: string): string {
   const post = path.join(contentDir, 'posts', id);
   const ad = path.join(contentDir, 'ads', id);
   if (!existsSync(ad)) return post;
   if (existsSync(post))
-    throw new Error(`${id} exists in content/posts and in content/ads: rename one`);
+    throw new Error(`${id} exists in <content>/posts and in <content>/ads: rename one`);
   return ad;
 }
 
@@ -88,16 +88,16 @@ function readJson(file: string): unknown {
 }
 
 /**
- * An ad lives in content/ads and only an ad does (D-059): the scanners of content/posts (grid,
- * the hand-off to Redo) must never meet an ad, and a post in content/ads would never be sent.
+ * An ad lives in <content>/ads and only an ad does (D-059): the scanners of <content>/posts (grid,
+ * the hand-off to Redo) must never meet an ad, and a post in <content>/ads would never be sent.
  */
 function checkFolder(id: string, dir: string, post: Post): void {
   const inAds = path.basename(path.dirname(dir)) === 'ads';
   if (post.format === 'ad' && !inAds)
-    throw new Error(`${id} is an ad: move it to content/ads/${id}`);
+    throw new Error(`${id} is an ad: move it to <content>/ads/${id}`);
   if (post.format !== 'ad' && inAds)
     throw new Error(
-      `${id} is a ${post.format}, not an ad: move it to content/posts/${id} (content/ads holds only ads)`,
+      `${id} is a ${post.format}, not an ad: move it to <content>/posts/${id} (<content>/ads holds only ads)`,
     );
 }
 

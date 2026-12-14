@@ -39,6 +39,17 @@ pnpm render:demo
 | `pnpm brand:contrast`      | Hex values of the tokens and WCAG contrast of each text/background pair                                                                                                             |
 | `pnpm lfs:usage`           | Git LFS space used compared with the free quota                                                                                                                                     |
 | `pnpm typecheck`           | Type check of the whole monorepo                                                                                                                                                    |
+| `pnpm test`                | Tests of the config schema and of the content sync engine                                                                                                                           |
+
+## Content and its storage
+
+The code is public; the content is not. Posts and ads (scripts, voices, renders, captions) live in a folder outside the repository and, when a storage is configured, as revisions in a private S3-compatible bucket (D-060). `reelkit.config.json` names both and holds no secret:
+
+```json
+{ "content": { "dir": "../reelkit-content", "storage": { "kind": "none" } } }
+```
+
+With `"kind": "none"` everything works on the local folder and nothing leaves the machine. With `"kind": "s3"` (`endpoint`, `region`, `bucket`, optional `prefix`) `pnpm pipeline content status|push|pull|log|restore` keep the folder and the bucket in step, and `pnpm pipeline ready` pushes the post. The bucket's key comes from Envergo (`CONTENT_S3_KEY_ID`, `CONTENT_S3_SECRET_KEY`): a key that can list, read and write, never delete. The pre-commit guard refuses any content file.
 
 ## API keys
 
@@ -54,6 +65,7 @@ envergo whoami   # shows whether the session is still valid
 | ----------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GEMINI_API_KEY`                                | `pnpm pipeline tts`, `say`, `pnpm tts:test` (Gemini)                | Google AI Studio. The Google project behind it must never have a billing account: on the free tier requests over the limit get HTTP 429 and nothing can be charged. On the free tier Google may use inputs and outputs to improve its models. |
 | `FREESOUND_API_KEY`                             | `pnpm pipeline audio-fetch` (when a sound is missing), `music-test` | Free Freesound account, API credentials (only the key, no OAuth)                                                                                                                                                                              |
+| `CONTENT_S3_KEY_ID`, `CONTENT_S3_SECRET_KEY`    | `pnpm pipeline content`, `ready` (its push)                         | The application key of the content bucket, bound to it with `listBuckets`, `listFiles`, `readFiles`, `writeFiles` (no `deleteFiles`), made and written to Envergo by `scripts/content-key.ts`                                                 |
 | `REFATTURA_DEV_EMAIL`, `REFATTURA_DEV_PASSWORD` | read by hand only                                                   | A local account on the local Refattura dev database, only to recapture the reference screens of the product scene (D-038)                                                                                                                     |
 
 A key is read the first time a command needs it: every other command works without Envergo. When Envergo is not ready the command stops and says what to run (`envergo login`, `envergo unlock`, or `envergo set --project reelkit --env dev KEY=value` for a missing key). A key already set in the environment wins, so `envergo run -- pnpm pipeline tts <id>` works too.

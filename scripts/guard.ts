@@ -4,10 +4,12 @@
  *   - is over 50 MB and not stored with Git LFS
  *   - is a .env file (API keys live in Envergo) or contains something that looks like a secret
  *   - contains an em dash (U+2014) in text we write: guidelines, docs, content, code
+ *   - is content: posts and ads live in the private bucket, never in this public repo (D-060)
  * Run by hand with `pnpm guard`.
  */
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { contentDir, repoRoot } from '../packages/pipeline/src/paths';
 
 const MAX_BYTES = 50 * 1024 * 1024;
 const TEXT_EXT = new Set([
@@ -30,6 +32,7 @@ const SECRET_PATTERNS: Array<[string, RegExp]> = [
   ['Meta/Instagram access token', /\bEAA[A-Za-z0-9]{60,}/],
   ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ['GitHub token', /\bgh[pousr]_[A-Za-z0-9]{36,}/],
+  ['Backblaze B2 application key', /\bK00\d[A-Za-z0-9+/]{27}\b/],
 ];
 
 // Built from the code point so this file does not contain the character it forbids.
@@ -45,7 +48,18 @@ const staged = git(['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z
 
 const errors: string[] = [];
 
+// The old content/ folder, and the configured content folder when someone points it inside the
+// repo: neither may reach git (D-060).
+const contentPrefixes = ['content/'];
+const inside = path.relative(repoRoot, contentDir).split(path.sep).join('/');
+if (inside && !inside.startsWith('..') && !path.isAbsolute(inside))
+  contentPrefixes.push(`${inside.replace(/\/+$/, '')}/`);
+
 for (const file of staged) {
+  if (contentPrefixes.some((prefix) => file.startsWith(prefix))) {
+    errors.push(`${file}: content never goes to git (it lives in the private bucket, D-060)`);
+    continue;
+  }
   const name = path.posix.basename(file);
   if (/^\.env(\..+)?$/.test(name)) {
     errors.push(`${file}: env files must never be committed (API keys live in Envergo, D-046)`);

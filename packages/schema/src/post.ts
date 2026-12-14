@@ -17,7 +17,7 @@ export type PostId = z.infer<typeof PostId>;
 
 /**
  * A LinkedIn post is a post of its own (D-056), never a variant of a reel or a carousel. An `ad`
- * is a video for the paid campaigns (D-059): made like a reel, kept in content/ads/, never sent
+ * is a video for the paid campaigns (D-059): made like a reel, kept in <content>/ads/, never sent
  * to Redo and never in the profile grid.
  */
 export const PostFormat = z.enum(['reel', 'carousel', 'linkedin', 'ad']);

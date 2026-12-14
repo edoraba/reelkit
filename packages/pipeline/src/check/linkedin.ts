@@ -45,7 +45,7 @@ function schemaMessage(err: unknown): string {
 
 /** Why the reused media cannot be published, with the command that fixes it, or null. */
 function reuseProblem({ post: source, media }: LinkedInReuse['reuse']): string | null {
-  if (!existsSync(postPaths(source).post)) return `${source} does not exist in content/posts`;
+  if (!existsSync(postPaths(source).post)) return `${source} does not exist in <content>/posts`;
   const format = loadPostJson(source).format;
   const what = format === 'linkedin' ? 'LinkedIn post' : format;
   if (media === 'video' && format !== 'reel') {
