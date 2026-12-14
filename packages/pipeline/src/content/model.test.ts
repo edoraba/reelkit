@@ -82,6 +82,25 @@ test('Revision refuses an unknown key and a post outside posts/ and ads/', () =>
   assert.throws(() => Revision.parse({ ...rev(1, []), post: 'posts/a/b' }));
 });
 
+test('Revision refuses file paths and post ids that could leave the post folder', () => {
+  const entry = { sha256: sha('x'), size: 1 };
+  for (const bad of [
+    '../evil',
+    'out/../../evil',
+    '/abs',
+    'C:/x',
+    'a\\b',
+    './a',
+    'a//b',
+    '',
+    'a\0b',
+  ])
+    assert.throws(() => Revision.parse({ ...rev(1, []), files: { [bad]: entry } }), bad);
+  for (const bad of ['posts/..', 'posts/.', 'ads/a\\..'])
+    assert.throws(() => Revision.parse({ ...rev(1, []), post: bad }), bad);
+  assert.equal(Revision.parse({ ...rev(1, []), files: { 'out/ig/01.jpg': entry } }).number, 1);
+});
+
 test('readRecord without .sync.json is empty, and a written record reads back', () => {
   const root = tmp();
   assert.deepEqual(readRecord(root), { version: 1, posts: {} });

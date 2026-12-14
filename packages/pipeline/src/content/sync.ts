@@ -5,6 +5,7 @@ import { readRecord, writeRecord } from './record';
 import {
   blobKey,
   headsOf,
+  isSafeRelPath,
   listRevisions,
   revisionKey,
   revisionName,
@@ -62,9 +63,20 @@ export interface PostStatus {
   isNew: boolean;
 }
 
-const folderOf = (ctx: SyncContext, post: PostRef) => path.join(ctx.contentDir, ...post.split('/'));
-const fileOf = (ctx: SyncContext, post: PostRef, rel: string) =>
-  path.join(folderOf(ctx, post), ...rel.split('/'));
+function folderOf(ctx: SyncContext, post: PostRef): string {
+  if (!isSafeRelPath(post)) throw new Error(`${post}: not a post folder`);
+  return path.join(ctx.contentDir, ...post.split('/'));
+}
+
+/** A file of a post folder; refuses any path that would land outside it (D-060). */
+function fileOf(ctx: SyncContext, post: PostRef, rel: string): string {
+  const folder = folderOf(ctx, post);
+  const abs = path.resolve(folder, ...rel.split('/'));
+  const inside = path.relative(folder, abs);
+  if (!isSafeRelPath(rel) || inside === '' || inside.startsWith('..') || path.isAbsolute(inside))
+    throw new Error(`${post}: refusing the path ${JSON.stringify(rel)}, it leaves the post folder`);
+  return abs;
+}
 const same = (a: FileEntry | undefined, b: FileEntry | undefined) => a?.sha256 === b?.sha256;
 const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 

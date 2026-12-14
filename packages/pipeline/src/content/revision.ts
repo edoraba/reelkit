@@ -15,10 +15,20 @@ export type FileEntry = z.infer<typeof FileEntry>;
 /** Post-relative paths with `/` on every OS. */
 export type FileMap = Record<string, FileEntry>;
 
+/**
+ * A path a revision may name: relative, `/`-separated, and unable to leave its folder. Revisions
+ * come from the bucket, so a tampered one must never make a pull write elsewhere on disk.
+ */
+export function isSafeRelPath(p: string): boolean {
+  if (p === '' || p.startsWith('/') || /[\\:\0]/.test(p)) return false;
+  return p.split('/').every((seg) => seg !== '' && seg !== '.' && seg !== '..');
+}
+const SafeRelPath = z.string().refine(isSafeRelPath, 'not a safe relative path');
+
 export type PostRef = `posts/${string}` | `ads/${string}`;
 const POST_REF = /^(posts|ads)\/[^/]+$/;
 export const PostRefSchema = z.custom<PostRef>(
-  (v) => typeof v === 'string' && POST_REF.test(v),
+  (v) => typeof v === 'string' && POST_REF.test(v) && isSafeRelPath(v),
   'a post is posts/<id> or ads/<id>',
 );
 
@@ -31,7 +41,7 @@ export const Revision = z.strictObject({
   machine: z.string(),
   author: z.string(),
   message: z.string(),
-  files: z.record(z.string(), FileEntry),
+  files: z.record(SafeRelPath, FileEntry),
 });
 export type Revision = z.infer<typeof Revision>;
 
@@ -74,7 +84,7 @@ export async function listRemotePosts(store: ContentStore): Promise<PostRef[]> {
   const posts = new Set<PostRef>();
   for (const key of await store.list('revisions/')) {
     const m = /^revisions\/((?:posts|ads)\/[^/]+)\//.exec(key);
-    if (m) posts.add(m[1] as PostRef);
+    if (m && isSafeRelPath(m[1]!)) posts.add(m[1] as PostRef);
   }
   return [...posts].sort();
 }

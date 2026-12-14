@@ -253,6 +253,23 @@ test('a pull into a content folder that does not exist yet creates it', async ()
   assert.equal(read(b, 'post.json'), '{"title":"v1"}\n');
 });
 
+test('a crafted revision whose file path leaves the post folder is refused, nothing written', async () => {
+  const { store, a, b } = setup();
+  basePost(a);
+  const first = (await pushPost(a, POST, {})).revision!;
+  const files = await scanPost(dirOf(a));
+  const crafted = {
+    ...(await listRevisions(store, POST)).get(first)!,
+    number: 2,
+    parents: [first],
+    files: { ...files, '../../escaped.txt': files['post.json']! },
+  };
+  await store.put(revisionKey(POST, '000002-evil00'), Buffer.from(JSON.stringify(crafted)));
+  await assert.rejects(() => pullPost(b, POST, {}));
+  assert.equal(existsSync(path.join(b.contentDir, 'escaped.txt')), false);
+  assert.equal(existsSync(path.join(b.contentDir, '..', 'escaped.txt')), false);
+});
+
 test('a corrupted blob stops the pull before anything is written', async () => {
   const { storeDir, a, b } = setup();
   basePost(a);
