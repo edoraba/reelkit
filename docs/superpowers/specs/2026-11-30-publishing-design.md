@@ -1,6 +1,6 @@
 # Publishing through Redo and Buffer: design
 
-Date: 2026-11-30. Status: approved by Edoardo on 2026-11-30 ("approvo con fonti in didascalia"), then narrowed the same day: reelkit only generates ("su reelkit SOLO e unicamente generazione"), and the media live in Redo ("anche i vari pdf, mp4, jpg ecc staranno su redo"). Part of Phase 6 (publishing); it also replaces Phase 5 (the planner), whose review and calendar move to Redo. Decisions behind it: D-053 (Buffer Free for the three channels, the cover as the first frame) and the choices of 2026-11-30 below.
+Date: 2026-11-30. Status (updated 2026-12-14: Redo's half is shipped, the types and `redo-push` below follow it; the 14 posts reached Redo through the connector and go out since 2026-12-03): approved by Edoardo on 2026-11-30 ("approvo con fonti in didascalia"), then narrowed the same day: reelkit only generates ("su reelkit SOLO e unicamente generazione"), and the media live in Redo ("anche i vari pdf, mp4, jpg ecc staranno su redo"). Part of Phase 6 (publishing); it also replaces Phase 5 (the planner), whose review and calendar move to Redo. Decisions behind it: D-053 (Buffer Free for the three channels, the cover as the first frame) and the choices of 2026-11-30 below.
 
 ## Intent
 
@@ -79,6 +79,8 @@ TikTok gets the TikTok slides (1080x1920) as a photo post; Instagram the Instagr
 
 ### What git keeps
 
+Superseded by D-060 (2026-12-14): no content is in git; inputs and outputs live in `<content>` and as revisions in the private bucket.
+
 - **Kept** (what generation needs): `post.json`, `script.json`, `carousel.json`, `words.json`, `mascot.json`, `mouth.json`, `sound.json`, and the voices `voice.raw.wav` and `voice.wav` in Git LFS (Claude's call: a new TTS changes a voice Edoardo approved by ear and spends the Gemini free quota, so the voice is an input, not an output).
 - **Not kept** (build output, in Redo): everything in a post's `out/` folder: `reel.mp4`, `publish.mp4`, `cover.jpg`, the slides, `linkedin.pdf`, and the records (`render.json`, `cover.json`, `check.json`). A fresh clone regenerates them with `render`, `cover` and `carousel`.
 - **When**: `publish.mp4` and `linkedin.pdf` are ignored from the start. The outputs already in Git LFS leave git (`git rm --cached`, the `out/` folders in `.gitignore`, the LFS rules for `content/**` outputs dropped) only in milestone 2, after `redo-push` has put every post in Redo (anti-goal: no media on one PC only).
@@ -88,42 +90,50 @@ TikTok gets the TikTok slides (1080x1920) as a photo post; Instagram the Instagr
 `PostStatus` becomes `idea`, `scripted`, `rendered`, `ready-for-review`, `sent` (Claude's call, from "SOLO generazione"). `approved`, `rejected` and `published` leave the schema: they are Redo's states. `post.note` leaves too: a request for changes and its note live in Redo, and `redo-push` prints the note when it updates a document that has one.
 
 - `render`, `cover` and `carousel` set `rendered` as today; `ready` sets `ready-for-review`; `redo-push` sets `sent`. Any status can go back to `rendered` with a new render: the only guard on a scheduled or published post is in `redo-push`, which reads the document's state in Redo before writing.
-- The nine existing posts are `ready-for-review` and stay so.
+- The nine existing posts were `ready-for-review`. The 14 posts loaded into Redo through its connector were set `sent` on 2026-12-14.
 
-### The Redo space and its two types
+### The Redo space and its three types
 
-One space, slug `refattura-social`, name "Refattura social", locale `it`, house rule no em dash, created on the Redo side. Two types, `reel` and `carousel`, created on the Redo side from presets, with these fields (the contract between the two repositories; Redo may add fields, for example a caption per channel, and reelkit ignores what it does not write):
+Updated on 2026-12-14 to what Redo shipped (its phase 39, 2026-12-01 and 12-02, `modules/content.md` of `redergo-hub`), read back from its API. It differs from the contract first proposed here: three types instead of two, channels and a caption per channel on Instagram and TikTok, an `audience` on LinkedIn, hashtags as a list of objects.
 
-| apiName         | Kind                     | reel     | carousel | Written by reelkit from                                                    |
-| --------------- | ------------------------ | -------- | -------- | -------------------------------------------------------------------------- |
-| `reelkitId`     | text                     | required | required | the post id (folder name), never changed                                   |
-| `title`         | text                     | required | required | `post.title` (internal title)                                              |
-| `caption`       | text, multi-line         | required | required | `post.caption`                                                             |
-| `hashtags`      | list of text             | required | required | `post.hashtags` (3 to 5, with `#`)                                         |
-| `video`         | media, video             | required | -        | `out/publish.mp4`                                                          |
-| `cover`         | media, image             | required | -        | `out/cover.jpg` (for the preview and the grid; Buffer does not use it)     |
-| `slides`        | gallery, image           | -        | required | `out/ig/*.jpg` in order (Instagram)                                        |
-| `slidesTiktok`  | gallery, image           | -        | required | `out/tiktok/*.jpg` in order                                                |
-| `rubric`        | text                     | required | required | `post.rubric`                                                              |
-| `goal`          | choice `signup`,`inform` | required | required | `post.goal`                                                                |
-| `sourceLine`    | text                     | optional | optional | `post.sourceLine` (published after the caption, see "Sources")             |
-| `sources`       | richText                 | optional | optional | `post.sources` as a list of links with their check date                    |
-| `suggestedDate` | datetime                 | optional | optional | `post.date` at 00:00 Europe/Rome (a placeholder, shown as a hint)          |
-| `reviewNotes`   | richText                 | optional | optional | the warnings of `out/check.json`, one line each, so the reviewer sees them |
+The space `refattura-social` ("Refattura social", `it`, no em dash, no site) was made by Redo's `deploy/content-setup.cjs` with `MODE=social`, on production (`https://redo.redergo.net/api`). Every type has `settings.social.format` (`reel`, `carousel`, `linkedin`); reelkit's own fields are internal fields in the Review tab, never published.
 
-`sources` and `reviewNotes` are for the reviewer and are never published. The channels a post goes to, the per-channel captions, the review state and Buffer's outcome are Redo's fields, written and shown by Redo.
+| apiName                             | Kind                                    | reel               | carousel           | linkedin                          | Written by reelkit from                                                                     |
+| ----------------------------------- | --------------------------------------- | ------------------ | ------------------ | --------------------------------- | ------------------------------------------------------------------------------------------- |
+| `title`                             | text, at most 120                       | required           | required           | required                          | `post.title` (internal title)                                                               |
+| `caption`                           | text, multi-line                        | required           | required           | required                          | `post.caption`                                                                              |
+| `hashtags`                          | list of `{ tag }`                       | at most 5          | at most 5          | at most 3                         | `post.hashtags`, each with `#`                                                              |
+| `sourceLine`                        | text                                    | optional           | optional           | optional                          | `post.sourceLine` (published after the caption, see "Sources")                              |
+| `video`                             | media, video                            | required           | -                  | optional                          | `out/publish.mp4` (a LinkedIn post: the reused reel's)                                      |
+| `cover`                             | media, image                            | required           | -                  | -                                 | `out/cover.jpg` (for the preview and the grid; Buffer does not use it)                      |
+| `slides`                            | gallery, image, at most 20              | -                  | required           | -                                 | `out/ig/*.jpg` in order                                                                     |
+| `slidesTiktok`                      | gallery, image, at most 10              | -                  | required           | -                                 | `out/tiktok/*.jpg` in order                                                                 |
+| `images`                            | gallery, image, at most 9               | -                  | -                  | optional                          | `out/linkedin/*.jpg` in order (`as: "images"`)                                              |
+| `document`                          | media, file (a PDF of at most 10 pages) | -                  | -                  | optional                          | `out/linkedin.pdf` (`as: "document"`, or the reused carousel's)                             |
+| `thumbnail`                         | media, image                            | -                  | -                  | optional                          | the document's first page (`out/linkedin/01.jpg`, or the reused carousel's `out/ig/01.jpg`) |
+| `channels`                          | choice, several: `instagram`, `tiktok`  | required           | required           | -                                 | both, only when reelkit creates the document; Redo's after                                  |
+| `captionInstagram`, `captionTiktok` | text, multi-line                        | optional           | optional           | -                                 | never: Redo's (empty means the main caption)                                                |
+| `sources`                           | richText, internal                      | optional           | optional           | optional                          | `post.sources` as a list of links with their check date                                     |
+| `reviewNotes`                       | richText, internal                      | optional           | optional           | optional                          | the warnings of `out/check.json`, one line each, so the reviewer sees them                  |
+| `suggestedDate`                     | datetime, internal                      | optional           | optional           | optional                          | `post.date` at 00:00 Europe/Rome (a placeholder, shown as a hint)                           |
+| `reelkitId`                         | text, internal                          | required           | required           | required                          | the post id (folder name), never changed                                                    |
+| `rubric`                            | text, internal                          | required           | required           | -                                 | `post.rubric`                                                                               |
+| `goal`                              | choice, internal                        | `signup`, `inform` | `signup`, `inform` | `signup`, `inform`, `recommend`   | `post.goal`                                                                                 |
+| `audience`                          | choice, internal                        | -                  | -                  | required: `commercialisti`, `pmi` | `post.audience` (Redo's list shows it as a badge)                                           |
+
+A LinkedIn post holds one of `images`, `document` or `video`, or none for text only. Media fields hold Redo asset ids. The review state, the schedule, the channels' outcome (`social`, per channel: status, time, link) and the per-channel captions are Redo's, written and shown by Redo.
 
 ### `pipeline redo-push <id>` (milestone 2)
 
-Sends one post to Redo as a draft. Refused unless the post is `ready-for-review` (so after `pipeline ready`, which already needs fresh renders, covers and no check errors). Steps:
+Sends one post to Redo as a draft, through the space's ingest key. Refused unless the post is `ready-for-review` or `sent` (so after `pipeline ready`, which already needs fresh renders, covers and no check errors). Steps:
 
-1. Reads the Redo token (`REDO_API_TOKEN`, Edoardo's personal token with write scope) and the Redo API origin through `secret()` (D-046); checks that the space and both types exist with the fields above, and stops with what is missing otherwise.
-2. Finds the document by `post.redo.documentId`, or creates a draft of the post's type. A document that is scheduled or published is never written: the push stops and says to unschedule it in Redo first.
-3. If a person edited the draft since reelkit's last write, stops and prints, field by field, Redo's value next to the repository's, unless `--force`; Claude then carries the person's edits into `post.json` and pushes again. How: Redo cannot tell reelkit's writes from a person's by the revision source (a personal token writes as `token`, and the editor saves a revision at most every 10 minutes), so `post.redo.fields` keeps the SHA-256 of the value reelkit last wrote in each field, and the push compares it with the draft's current value.
-4. Uploads each media file whose SHA-256 is not already in `post.redo.assets` (presigned upload, up to 50 MB), waits until Redo reports the asset `ready`, and keeps `sha256 -> assetId` in `post.redo.assets`. Unchanged files are never uploaded twice.
-5. Writes the fields, records `post.redo = { documentId, pushedAt, fields, assets }` with `writeJson`, and sets the status `sent`.
-6. If the document has a request for changes, prints its note and calls Redo's explicit "changes made" action (see the prompt), which clears it: the post is back in review.
-7. Never calls publish, schedule, unschedule or withdraw.
+1. Reads `REDO_INGEST_KEY` and `REDO_API_URL` through `secret()` (D-046). The key (`rdc_ing_...`) is made by Edoardo in Redo (Settings, API keys, "Ingest", with an expiry); it reaches twelve routes only: the types and documents of its own space (read, create, write a field), the media (read, `presign`, `complete`) and `changes-made`. Publishing, scheduling, withdrawing, deleting and translating answer 403; 120 requests a minute, then 429 without `Retry-After`. Checks that the post's type has the fields above and stops with what is missing.
+2. Finds the document by `post.redo.documentId`, or among the documents of the type by `reelkitId` (the 14 posts loaded through the connector have no `post.redo`), or creates a draft: `POST documents { type, locale: "it", data }`. A scheduled or published document refuses writes (409): the push stops and says so (a withdrawn one takes them). A draft stays under 256 KB.
+3. Writes each field with `ifHash`: the hash Redo returned as `written.hash` when reelkit last wrote that field, kept in `post.redo.fields` (never the `hashes` of a re-read, which may already hold an editor's save). A 409 `field_changed` means a person changed the field since: the push stops and prints, field by field, Redo's value (in the error's `details`) next to the repository's, unless `--force`; Claude then carries the person's edits into `post.json` and pushes again. A field reelkit never wrote (the 14 loaded by hand) is compared by value with the document's current value before its first write.
+4. Uploads each media file whose SHA-256 is not already in `post.redo.assets`: `presign` (up to 50 MB), the upload, `complete`, one file at a time (an ingest key may confirm at most two at once, the same file twice is 409); keeps `sha256 -> assetId` in `post.redo.assets`. Unchanged files are never uploaded twice.
+5. Records `post.redo = { documentId, pushedAt, fields, assets }` with `writeJson` (the schema grows this field with the command), sets the status `sent`, and pushes the post to the content bucket (D-060).
+6. If the document has an open request for changes (`review.open`, with `review.note`), prints the note and, once the fields are written, calls `POST documents/:id/changes-made`, which closes it: the post is back in review.
+7. Never calls publish, schedule, unschedule or withdraw: the key cannot, and the rule stays.
 
 `--dry-run` prints what would be created, uploaded and written.
 
@@ -145,14 +155,14 @@ Buffer Free has no first comment, so the sources line moves to the end of the ca
 - `guidelines/generation.md`: the published reel carries the cover on frame 0 (replaces the TikTok frame rule and "The video is never changed for the cover"); LinkedIn gets the carousel as a document; captions are the same on the three channels unless Redo has a per-channel one.
 - `CLAUDE.md`: reelkit only generates; the post's way after `ready-for-review` (`redo-push`, then Redo and Buffer); the statuses; what git keeps; Phase 5 and 6 rows (the planner is Redo; publishing is Redo and Buffer); the rule that Claude never schedules, publishes, unschedules or withdraws a Redo document, from the pipeline or from the Redo connector. `docs/brief.md` stays as written; the decision records the change.
 - `docs/decisions.md`: a new decision when each milestone is built.
-- Envergo, project `reelkit`, env `dev`: `REDO_API_TOKEN` (created by Edoardo in Redo, write scope) and `REDO_API_URL`; `SecretName` grows by these two (milestone 2).
+- Envergo, project `reelkit`, env `dev`: `REDO_INGEST_KEY` (an ingest key of `refattura-social`, made by Edoardo in Redo) and `REDO_API_URL`; `SecretName` grows by these two (milestone 2). Updated on 2026-12-14: the first version named Edoardo's personal token, but Redo shipped a key made for this, which can write only drafts of its own space.
 
 ### Two milestones
 
-The Redo half is not designed yet, so the work comes in two parts:
+The work comes in two parts (state on 2026-12-14):
 
-1. **Now**: `publish.mp4` and `COVER_FRAMES`, `linkedin.pdf` (both ignored by git), `sourceLine` (renamed on the nine posts, with its checks), the statuses (`sent`, no editorial states, no `note`), the `redo` field of `post.json`, `check` and `ready` on the new files, the guideline and `CLAUDE.md` changes that do not depend on Redo.
-2. **When Redo has shipped its half**: `redo-push`, built on the shapes the Redo session reports (the review state and its "changes made" action, the document state); this spec is updated first if they differ from the contract above. Then every post pushed, and `out/` out of git.
+1. **Done on 2026-11-30**: `publish.mp4` and `COVER_FRAMES`, `linkedin.pdf` (both ignored by git), `sourceLine` (renamed on the nine posts, with its checks), the statuses (`sent`, no editorial states, no `note`), the `redo` field of `post.json`, `check` and `ready` on the new files, the guideline and `CLAUDE.md` changes that do not depend on Redo.
+2. **Next**: Redo shipped its half on 2026-12-01 and 12-02 and this spec carries its shapes; `redo-push` is built on them, then every post is pushed (the 14 already in Redo, published or scheduled, are found by `reelkitId`; the scheduled and published ones refuse writes until withdrawn, which is a person's choice in Redo). `out/` already left git with D-060.
 
 ### Verification
 
@@ -165,7 +175,7 @@ No unit tests beyond what the schema needs. Checked by running it: `publish.mp4`
 - Names of the TypeScript modules, the Redo HTTP client (plain `fetch`), retries and timeouts, the shape of the printed output.
 - How `sources` is formatted in Redo's rich text.
 - Whether `redo-push` waits for `ready` assets with polling or a single check with a clear retry message.
-- Redo's API origin (asked to Edoardo when he creates the token, milestone 2).
+- Redo's API origin: production, `https://redo.redergo.net/api`, where `refattura-social` lives.
 
 ## Answered by Edoardo (2026-11-30)
 
