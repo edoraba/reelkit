@@ -46,6 +46,13 @@ function refOf(id: string): PostRef {
   return `${kind === 'ads' ? 'ads' : 'posts'}/${id}` as PostRef;
 }
 
+/** `2026-12-14 17:31` in this PC's time zone. */
+function localTime(iso: string): string {
+  const d = new Date(iso);
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+}
+
 const idOf = (post: PostRef) => post.slice(post.indexOf('/') + 1);
 const short = (name: string | null) => (name ? name.slice(0, 6) : 'none');
 
@@ -142,7 +149,10 @@ export async function runContent(
         const did = [
           r.written.length && `${r.written.length} written`,
           r.deleted.length && `${r.deleted.length} deleted`,
-          r.conflicts.length && `${r.conflicts.length} kept ${opts.ours ? 'ours' : 'theirs'}`,
+          r.conflicts.length &&
+            (opts.ours
+              ? `${r.conflicts.length} kept as here (push them)`
+              : `${r.conflicts.length} of them over local edits`),
         ].filter(Boolean);
         console.log(
           `${name}: ${did.length ? `${did.join(', ')}, at ${short(r.base)}` : 'up to date'}`,
@@ -151,7 +161,7 @@ export async function runContent(
         for (const e of await logPost(ctx, post)) {
           const r = e.revision;
           console.log(
-            `${e.name}  ${r.createdAt.slice(0, 16).replace('T', ' ')}  ${r.author}@${r.machine}  ${r.message}`,
+            `${e.name}  ${localTime(r.createdAt)}  ${r.author}@${r.machine}  ${r.message}`,
           );
           if (r.parents.length > 1) console.log(`  merge of ${r.parents.join(', ')}`);
           for (const f of e.changed.slice(0, 12)) console.log(`  ${f}`);
@@ -166,7 +176,8 @@ export async function runContent(
     } catch (err) {
       code = 1;
       if (err instanceof ContentConflictError) {
-        console.log(`${name}: ${err.message}`);
+        // The engine's message already starts with the post.
+        console.log(err.message);
         for (const f of err.files) console.log(`  ${f}`);
       } else throw err;
     }
