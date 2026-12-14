@@ -29,6 +29,7 @@
     "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "content:format": "tsx scripts/content-format.ts",
     "postinstall": "simple-git-hooks",
     "render:choreo": "pnpm --filter @reelkit/video render:choreo",
     "render:scenes": "pnpm --filter @reelkit/video render:scenes",

@@ -30,6 +30,15 @@
  *   pnpm pipeline audio-fetch [--force]     CC0 sound effects and music from Freesound (D-034)
  *   pnpm pipeline music-test <id> [--force] listening page of CC0 loops under the voice of a post
  *   pnpm pipeline music-pick --keep 1,2,3   kept loops become the music library, the rest rejected
+ * The content folder and its private bucket (reelkit.config.json, D-060), one post or all:
+ *   pnpm pipeline content status [id]       what is new, changed, behind or forked against the bucket
+ *   pnpm pipeline content push [id] [-m "why"] [--allow-removals] [--merge]
+ *                                           one revision per changed post, after its blobs
+ *   pnpm pipeline content pull [id] [--theirs|--ours] [--from <revision>]
+ *                                           the bucket's head into the folder, never over a local edit
+ *   pnpm pipeline content log <id>          the revisions of a post, newest first
+ *   pnpm pipeline content restore <id> --from <revision> [file...]
+ *                                           files of an earlier revision back into the folder
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,8 +48,10 @@ import { fetchLibrary } from './audio/library';
 import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
 import { checkPost, staleRender } from './check/check';
+import { openContentStore, runContent, syncContext } from './content/command';
+import { pushPost } from './content/sync';
 import { renderGrid } from './grid';
-import { rel } from './paths';
+import { config, rel } from './paths';
 import { renderCarouselPost, staleCarouselRender } from './post/carousel';
 import { renderCover, staleCover } from './post/cover';
 import { staleFeed, writeFeedVideo } from './post/feed';
@@ -89,6 +100,11 @@ const { positionals, values } = parseArgs({
     tempo: { type: 'string' },
     from: { type: 'string' },
     count: { type: 'string' },
+    message: { type: 'string', short: 'm' },
+    'allow-removals': { type: 'boolean', default: false },
+    merge: { type: 'boolean', default: false },
+    theirs: { type: 'boolean', default: false },
+    ours: { type: 'boolean', default: false },
   },
 });
 
@@ -302,6 +318,44 @@ async function main(): Promise<void> {
           ? `${id} -> ready-for-review (an ad goes to the ads team: out/reel.mp4 and out/feed-4x5.mp4)`
           : `${id} -> ready-for-review (review and schedule happen in Redo)`,
       );
+      // A ready post is kept in the private bucket at once (D-060); the status stays changed
+      // when the push fails, and the message says what to run.
+      if (config.content.storage.kind === 's3') {
+        try {
+          const kind = path.basename(path.dirname(postPaths(id).dir));
+          const r = await pushPost(
+            syncContext(openContentStore()),
+            `${kind === 'ads' ? 'ads' : 'posts'}/${id}`,
+            { message: 'ready-for-review' },
+          );
+          console.log(
+            r.revision
+              ? `pushed: revision ${r.revision.slice(0, 6)} (${r.uploaded} files uploaded)`
+              : 'pushed: nothing new',
+          );
+        } catch (err) {
+          console.log(
+            `not pushed: ${err instanceof Error ? err.message : String(err)}, run \`pipeline content push ${id}\``,
+          );
+          process.exitCode = 1;
+        }
+      }
+      return;
+    }
+    case 'content': {
+      process.exitCode = await runContent(
+        positionals[1],
+        positionals[2],
+        {
+          message: values.message,
+          allowRemovals: values['allow-removals'],
+          merge: values.merge,
+          theirs: values.theirs,
+          ours: values.ours,
+          from: values.from,
+        },
+        positionals.slice(3),
+      );
       return;
     }
     case 'render': {
@@ -381,7 +435,7 @@ async function main(): Promise<void> {
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, linkedin, grid, check, ready, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, linkedin, grid, check, ready, content, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }
