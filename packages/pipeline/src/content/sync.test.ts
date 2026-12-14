@@ -21,6 +21,7 @@ import {
   postStatus,
   pullPost,
   pushPost,
+  resolvePost,
   restorePost,
   type SyncContext,
 } from './sync';
@@ -279,4 +280,19 @@ test('a corrupted blob stops the pull before anything is written', async () => {
   writeFileSync(path.join(storeDir, ...key.split('/')), 'tampered');
   await assert.rejects(() => pullPost(b, POST, {}), /sha256/i);
   assert.equal(existsSync(dirOf(b)), false);
+});
+
+test('resolvePost finds a post or an ad here, or only in the bucket, and refuses an unknown id', async () => {
+  const { a, b } = setup();
+  const AD: PostRef = 'ads/2026-12-03-meta-autofatture-in-azienda';
+  const adDir = path.join(a.contentDir, 'ads', '2026-12-03-meta-autofatture-in-azienda');
+  mkdirSync(adDir, { recursive: true });
+  writeFileSync(path.join(adDir, 'post.json'), '{"format":"ad"}\n');
+  await pushPost(a, AD, {});
+  basePost(a);
+  assert.equal(await resolvePost(a, '2026-12-03-meta-autofatture-in-azienda'), AD);
+  assert.equal(await resolvePost(a, '2026-12-07-errori-iva-due-volte'), POST);
+  assert.equal(await resolvePost(b, '2026-12-03-meta-autofatture-in-azienda'), AD);
+  await assert.rejects(() => resolvePost(b, '2026-12-07-errori-iva-due-volte'), /no post/);
+  await assert.rejects(() => resolvePost(b, '../evil'), /not a post id/);
 });

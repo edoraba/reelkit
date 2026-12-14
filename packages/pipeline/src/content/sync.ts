@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { existsSync } from 'node:fs';
 import { readRecord, writeRecord } from './record';
 import {
   blobKey,
@@ -77,6 +78,37 @@ function fileOf(ctx: SyncContext, post: PostRef, rel: string): string {
     throw new Error(`${post}: refusing the path ${JSON.stringify(rel)}, it leaves the post folder`);
   return abs;
 }
+/** `2026-12-14 17:31` in this PC's time zone. */
+export function localTime(date: string | Date): string {
+  const d = new Date(date);
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+}
+
+/**
+ * The post or ad of an id: its folder here, or, for a pull on a PC that never had it, its
+ * revisions in the bucket. An unknown id, or one in both posts and ads, is an error.
+ */
+export async function resolvePost(ctx: SyncContext, id: string): Promise<PostRef> {
+  if (!isSafeRelPath(id) || id.includes('/')) throw new Error(`${id}: not a post id`);
+  const refs = [`ads/${id}`, `posts/${id}`] as PostRef[];
+  const here = refs.filter((ref) => existsSync(path.join(ctx.contentDir, ...ref.split('/'))));
+  const found =
+    here.length > 0
+      ? here
+      : (
+          await Promise.all(
+            refs.map(async (ref) =>
+              (await ctx.store.list(`revisions/${ref}/`)).length > 0 ? ref : null,
+            ),
+          )
+        ).filter((ref): ref is PostRef => ref !== null);
+  if (found.length === 0)
+    throw new Error(`${id}: no post or ad with this id here or in the bucket`);
+  if (found.length > 1) throw new Error(`${id} is both a post and an ad: rename one`);
+  return found[0]!;
+}
+
 const same = (a: FileEntry | undefined, b: FileEntry | undefined) => a?.sha256 === b?.sha256;
 const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
@@ -273,7 +305,9 @@ export async function pullPost(
     throw new ContentConflictError(
       post,
       conflicts,
-      `${post}: changed here and in ${target}: ${conflicts.join(', ')}. Pull again with --theirs to take the bucket's, or --ours to keep these and push them after`,
+      `${post}: changed here and in ${target} (${revisions.get(target)!.machine}, ${localTime(revisions.get(target)!.createdAt)}). ` +
+        `Run \`pipeline content pull ${post.slice(post.indexOf('/') + 1)} --theirs\` to take the bucket's, ` +
+        `or \`--ours\` to keep these and push them after`,
     );
   if (opts.theirs) toWrite.push(...conflicts.filter((p) => theirs[p]));
   if (opts.theirs) toDelete.push(...conflicts.filter((p) => !theirs[p] && local[p]));

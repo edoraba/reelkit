@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
+import { statSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { config, contentDir } from '../paths';
-import { postDir } from '../post/post';
 import { secret } from '../secrets';
 import { createS3Store } from './s3-store';
 import type { ContentStore } from './store';
@@ -12,6 +12,8 @@ import {
   postStatus,
   pullPost,
   pushPost,
+  localTime,
+  resolvePost,
   restorePost,
   type SyncContext,
 } from './sync';
@@ -40,17 +42,14 @@ export function syncContext(store: ContentStore): SyncContext {
   return { store, contentDir, machine: os.hostname(), author: gitUser(), now: () => new Date() };
 }
 
-/** `posts/<id>` or `ads/<id>` of an id, wherever its folder is (or will be, for a pull). */
-function refOf(id: string): PostRef {
-  const kind = path.basename(path.dirname(postDir(id)));
-  return `${kind === 'ads' ? 'ads' : 'posts'}/${id}` as PostRef;
-}
-
-/** `2026-12-14 17:31` in this PC's time zone. */
-function localTime(iso: string): string {
-  const d = new Date(iso);
-  const two = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+/** ` (here: <machine>, modified <date>)` of a file of this folder, or nothing if it is gone. */
+function localSide(ctx: SyncContext, post: PostRef, file: string): string {
+  try {
+    const mtime = statSync(path.join(ctx.contentDir, ...post.split('/'), ...file.split('/'))).mtime;
+    return ` (here: ${ctx.machine}, modified ${localTime(mtime)})`;
+  } catch {
+    return '';
+  }
 }
 
 const idOf = (post: PostRef) => post.slice(post.indexOf('/') + 1);
@@ -67,13 +66,15 @@ export interface ContentOptions {
 
 /**
  * `pipeline content status|push|pull|log|restore [id]`: over one post, or over every post here
- * and in the bucket. Returns the exit code: 1 when something is left to do or was refused.
+ * and in the bucket. Returns the exit code: 1 when something is left to do or was refused. An
+ * error on one post is printed and the others go on. `ctx` is for the tests (a folder store).
  */
 export async function runContent(
   sub: string | undefined,
   id: string | undefined,
   opts: ContentOptions,
   files: string[] = [],
+  ctx?: SyncContext,
 ): Promise<number> {
   const subs = ['status', 'push', 'pull', 'log', 'restore'];
   if (!sub || !subs.includes(sub)) {
@@ -92,21 +93,31 @@ export async function runContent(
     console.error('content restore needs --from <revision> (a number, or a full name in a fork)');
     return 1;
   }
+  if (opts.from !== undefined && !id) {
+    console.error('--from needs a post id: a revision belongs to one post');
+    return 1;
+  }
 
-  const store = openContentStore();
-  const ctx = syncContext(store);
-  const posts = id
-    ? [refOf(id)]
-    : sub === 'push'
-      ? localPosts(contentDir)
-      : [...new Set([...localPosts(contentDir), ...(await listRemotePosts(store))])].sort();
+  const context = ctx ?? syncContext(openContentStore());
+  const dir = context.contentDir;
+  let posts: PostRef[];
+  try {
+    posts = id
+      ? [await resolvePost(context, id)]
+      : sub === 'push'
+        ? localPosts(dir)
+        : [...new Set([...localPosts(dir), ...(await listRemotePosts(context.store))])].sort();
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : String(err));
+    return 1;
+  }
 
   let code = 0;
   for (const post of posts) {
     const name = idOf(post);
     try {
       if (sub === 'status') {
-        const s = await postStatus(ctx, post);
+        const s = await postStatus(context, post);
         const local = [
           s.changed.length && `${s.changed.length} changed`,
           s.added.length && `${s.added.length} added`,
@@ -124,7 +135,7 @@ export async function runContent(
         console.log(`${name}: ${[state, ...local].filter(Boolean).join(', ')}`);
         if (s.isNew || s.behind || s.forked || local.length > 0) code = 1;
       } else if (sub === 'push') {
-        const r = await pushPost(ctx, post, {
+        const r = await pushPost(context, post, {
           message: opts.message,
           allowRemovals: opts.allowRemovals,
           merge: opts.merge,
@@ -141,7 +152,7 @@ export async function runContent(
           code = 1;
         }
       } else if (sub === 'pull') {
-        const r = await pullPost(ctx, post, {
+        const r = await pullPost(context, post, {
           theirs: opts.theirs,
           ours: opts.ours,
           from: opts.from,
@@ -158,7 +169,7 @@ export async function runContent(
           `${name}: ${did.length ? `${did.join(', ')}, at ${short(r.base)}` : 'up to date'}`,
         );
       } else if (sub === 'log') {
-        for (const e of await logPost(ctx, post)) {
+        for (const e of await logPost(context, post)) {
           const r = e.revision;
           console.log(
             `${e.name}  ${localTime(r.createdAt)}  ${r.author}@${r.machine}  ${r.message}`,
@@ -168,7 +179,7 @@ export async function runContent(
           if (e.changed.length > 12) console.log(`  and ${e.changed.length - 12} more`);
         }
       } else {
-        const written = await restorePost(ctx, post, opts.from!, files);
+        const written = await restorePost(context, post, opts.from!, files);
         console.log(
           `${name}: ${written.length} file${written.length === 1 ? '' : 's'} restored from ${opts.from}, push to record them`,
         );
@@ -176,10 +187,10 @@ export async function runContent(
     } catch (err) {
       code = 1;
       if (err instanceof ContentConflictError) {
-        // The engine's message already starts with the post.
+        // The engine's message already starts with the post; each file with this side's date.
         console.log(err.message);
-        for (const f of err.files) console.log(`  ${f}`);
-      } else throw err;
+        for (const f of err.files) console.log(`  ${f}${localSide(context, post, f)}`);
+      } else console.log(`${name}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
   return code;
