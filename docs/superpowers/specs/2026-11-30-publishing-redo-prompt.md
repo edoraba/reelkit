@@ -2,6 +2,8 @@
 
 Paste the text below into a Claude Code session opened in `redergo-hub`. It is the Redo half of `docs/superpowers/specs/2026-11-30-publishing-design.md` (reelkit). The contract (space, types, fields, states) must stay the same on both sides: if the Redo session changes it, update the reelkit spec too.
 
+**Done** (2026-12-14): Redo built this as its phase 39 (2026-12-01 and 12-02, `modules/content.md` of `redergo-hub`). What it shipped differs in places (three types, an ingest key instead of the personal token); the reelkit spec carries the real shapes. The text below stays as it was given.
+
 ---
 
 I want Redo Content to handle Refattura's social posts (Instagram, TikTok, the Refattura LinkedIn page) the way it handles blog articles: review, preview, scheduling, and at the scheduled time the hand-off to Buffer, which publishes them. Follow this repository's own process for bigger work (design, plan, review) and its conventions; check the current Buffer API documentation instead of relying on what is written here.

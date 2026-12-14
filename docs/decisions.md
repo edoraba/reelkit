@@ -430,6 +430,7 @@ Edoardo asked whether Bricolage Grotesque suits the cut-paper style. Ten OFL can
 - **Kept in git**: the generation inputs, voices included (a new TTS would change voices approved by ear and spend the free quota). `out/` leaves git in milestone 2, after every post is in Redo. Superseded by D-060: the whole content, inputs and outputs, left git on 2026-12-14 for the private bucket.
 - **Milestone 2**: `pipeline redo-push` on the shapes the Redo session reports, then every post pushed and `out/` out of git. The first real publication on each channel checks that the cover frame shows (otherwise `COVER_FRAMES` 3).
 - **State**: nine posts `ready-for-review`, no check errors.
+- **2026-12-14**: Redo shipped its half on 2026-12-01 and 12-02 (its phase 39): the social types `reel`, `carousel` and `linkedin`, an ingest key for reelkit, field writes with `ifHash`, the review with "changes made", Buffer connected in Redo. The 14 posts reached Redo through the Redo connector on 2026-12-02 and 12-03 and go out since 2026-12-03 (eight by 2026-12-10, six scheduled up to 2026-12-24); they are `sent` here. The publishing spec now carries Redo's real types and API for `redo-push`.
 
 ## D-056 LinkedIn: two audiences, unique posts, a sober creative system (2026-11-30)
 
