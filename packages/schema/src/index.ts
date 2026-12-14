@@ -8,3 +8,4 @@ export * from './suppliers';
 export * from './scene';
 export * from './carousel';
 export * from './linkedin';
+export * from './config';

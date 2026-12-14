@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { rel, repoRoot, toolsDir } from './paths';
+import { config, contentDir, rel, repoRoot, toolsDir } from './paths';
 import {
   bin,
   currentPlatform,
@@ -173,12 +173,25 @@ export function check(model: WhisperModelName): boolean {
     ['git-lfs', lfsHooksInstalled(), '.git/hooks/pre-push'],
     ['tts', ttsInstalled(), `${rel(tts.dir)}/ Kokoro and Piper (local voices)`],
   ];
+  // The content folder and its storage (D-060), from the config alone: no network call here.
+  const storage = config.content.storage;
+  const content: [string, boolean, string] = [
+    'content',
+    existsSync(contentDir),
+    `${contentDir} (storage ${storage.kind}${storage.kind === 's3' ? `, bucket ${storage.bucket}` : ''})`,
+  ];
   console.log(`tools on ${platform}\n`);
-  for (const [name, ok, detail] of rows) {
+  for (const [name, ok, detail] of [...rows, content]) {
     console.log(`  ${ok ? 'OK     ' : 'MISSING'}  ${name.padEnd(8)} ${detail}`);
   }
   const allOk = rows.every(([, ok]) => ok);
   if (!allOk) console.log('\nRun `pnpm bootstrap` to install what is missing.');
+  if (!content[1])
+    console.log(
+      storage.kind === 's3'
+        ? '\nNo content folder: `pnpm pipeline content pull` creates it from the bucket.'
+        : '\nNo content folder: create it, or set content.dir in reelkit.config.json.',
+    );
   if (platform === 'linux') {
     console.log(
       '\nLinux: Remotion needs Chrome shared libraries. If a render fails to launch the browser:\n' +
@@ -187,5 +200,5 @@ export function check(model: WhisperModelName): boolean {
         '    libpango-1.0-0 libcairo2 libcups2',
     );
   }
-  return allOk;
+  return allOk && content[1];
 }

@@ -204,13 +204,13 @@ Rules:
 
 ### How a LinkedIn post is made (D-057)
 
-A LinkedIn post is a folder under `content/posts/` like the others: `post.json` with `format: "linkedin"`, `audience` (`commercialisti` or `pmi`) and `goal` (`signup`, `inform`, or `recommend`: a commercialista recommends Refattura to the clients, LinkedIn only); `rubric` is optional, no `cover` block (the first image is the post's image). Then one of:
+A LinkedIn post is a folder under `<content>/posts/` like the others: `post.json` with `format: "linkedin"`, `audience` (`commercialisti` or `pmi`) and `goal` (`signup`, `inform`, or `recommend`: a commercialista recommends Refattura to the clients, LinkedIn only); `rubric` is optional, no `cover` block (the first image is the post's image). Then one of:
 
 - **A creative of its own**: `linkedin.json` with `postId`, `as` and 1 to 10 `slides`. `"as": "images"` (the default) publishes the images as a multi-image post (more reach on pages; at most 9, Buffer's limit on LinkedIn); `"as": "document"` also packs them as a PDF, published as a document (a swipeable carousel on LinkedIn, the best for steps and checklists, up to 10).
 - **Another post's media**: `linkedin.json` with `postId` and `"reuse": { "post": "<id>", "media": "video" }` (a reel's `out/publish.mp4`) or `"document"` (a carousel's `out/linkedin.pdf`), always with a LinkedIn text of its own. Reels and carousels reach LinkedIn only this way.
 - **Text only**: no `linkedin.json`.
 
-Run Prettier on a hand-written `linkedin.json` (its bytes are fingerprinted), then `pnpm pipeline linkedin <id>` (images in `out/linkedin/`, the PDF in `out/linkedin.pdf`, neither in git; `--scale 0.5` for a quick look), look at the images, then `pnpm pipeline check <id>` and `ready`. A text out of its box stops the render with the slide and the field ("linkedin-overflow: slide 3, columns: runs into the footer"): shorten that text. A post switched to `reuse` or to text only keeps the images and PDF of its earlier creative until `pipeline linkedin` removes them (`check` errors `render-stale` until then).
+Run `pnpm content:format` on a hand-written `linkedin.json` (its bytes are fingerprinted), then `pnpm pipeline linkedin <id>` (images in `out/linkedin/`, the PDF in `out/linkedin.pdf`, neither in git; `--scale 0.5` for a quick look), look at the images, then `pnpm pipeline check <id>` and `ready`. A text out of its box stops the render with the slide and the field ("linkedin-overflow: slide 3, columns: runs into the footer"): shorten that text. A post switched to `reuse` or to text only keeps the images and PDF of its earlier creative until `pipeline linkedin` removes them (`check` errors `render-stale` until then).
 
 Every slide has a `bg` (`light`, `grey`, `ink`, `navy`) and a `template`; a `highlight` is a part of its `title`, on the pill. The caps of the schema stop what can never fit; the render's check stops the rest.
 
@@ -229,7 +229,7 @@ A brand is `{ "name": "Meta Ads", "icon": "meta" }`; `icon` is one of `meta`, `f
 
 ## Ads (D-059)
 
-An ad is a video for Refattura's paid campaigns (the Meta campaign with the instant form, for now): Edoardo hands it to the internal ads team, so it never goes to Redo Content, Buffer or the profile grid. It lives in `content/ads/<id>/` and is made like a reel: `post.json` (`format: "ad"`, `goal: "signup"`), `script.json`, then `pnpm pipeline tts`, `align`, `lipsync`, `mascot`, `sound`, `render`, `check`, `ready`. There is no `cover`: the ads team picks a frame in Ads Manager.
+An ad is a video for Refattura's paid campaigns (the Meta campaign with the instant form, for now): Edoardo hands it to the internal ads team, so it never goes to Redo Content, Buffer or the profile grid. It lives in `<content>/ads/<id>/` and is made like a reel: `post.json` (`format: "ad"`, `goal: "signup"`), `script.json`, then `pnpm pipeline tts`, `align`, `lipsync`, `mascot`, `sound`, `render`, `check`, `ready`. There is no `cover`: the ads team picks a frame in Ads Manager.
 
 - **What the ads team gets**: `out/reel.mp4` (1080x1920) for Reels and Stories, and `out/feed-4x5.mp4` (1080x1350, cut by `render` from y 320, never in git) for the feeds; `pnpm pipeline render <id> --only feed` cuts it again from the reel as it is, on a new PC.
 - **Length**: 15 to 30 s of voice (the outlines run about 25 s with the closing); the reel rules of pace, hook and visual rhythm apply as they are.

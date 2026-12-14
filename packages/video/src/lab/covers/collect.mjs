@@ -11,7 +11,13 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 
-const posts = path.resolve('../../content/posts');
+// The content folder comes from reelkit.config.json (D-060), outside the repository by default.
+const root = path.resolve('../..');
+const configFile = path.join(root, 'reelkit.config.json');
+const contentDir = existsSync(configFile)
+  ? (JSON.parse(readFileSync(configFile, 'utf8')).content?.dir ?? '../reelkit-content')
+  : '../reelkit-content';
+const posts = path.resolve(root, contentDir, 'posts');
 const out = path.resolve('out/lab/covers');
 mkdirSync(path.join(out, 'carousels'), { recursive: true });
 

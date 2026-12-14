@@ -15,10 +15,12 @@ packages/pipeline/out/
 # scratch media served to Remotion for checks (align check audio)
 /assets/.scratch/
 
-# auto-review frames and caches
-content/posts/*/review/
-content/ads/*/review/
+# caches
 .remotion/
+
+# The content of posts and ads: never in this public repo. It lives in the folder named by
+# reelkit.config.json (../reelkit-content by default) and in the private bucket (D-060)
+/content/
 
 # SFX and music whose license forbids redistribution (re-downloaded from manifest)
 assets/sfx/local/
@@ -38,15 +40,3 @@ Thumbs.db
 
 # plan execution scratch (ledger, briefs, review packages)
 /.superpowers/
-
-# The published copy of a reel, the LinkedIn documents and a LinkedIn post's images go to Redo,
-# never to git
-/content/posts/*/out/publish.mp4
-/content/posts/*/out/publish.tmp.mp4
-/content/posts/*/out/linkedin.pdf
-/content/posts/*/out/linkedin.tmp.pdf
-/content/posts/*/out/linkedin/
-
-# The 4:5 copy of an ad, cut from its reel by `render` (D-059)
-/content/ads/*/out/feed-4x5.mp4
-/content/ads/*/out/feed-4x5.tmp.mp4

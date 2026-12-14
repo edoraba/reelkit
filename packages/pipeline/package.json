@@ -10,12 +10,14 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1189.0",
     "@reelkit/brand": "workspace:*",
     "@reelkit/schema": "workspace:*",
     "@remotion/install-whisper-cpp": "4.0.544",
     "@remotion/renderer": "4.0.544",
     "extract-zip": "^2.0.1",
-    "pdf-lib": "1.17.1"
+    "pdf-lib": "1.17.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",

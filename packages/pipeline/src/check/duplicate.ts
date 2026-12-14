@@ -70,7 +70,7 @@ function seen(id: string): Seen | null {
   }
 }
 
-/** The other LinkedIn posts of content/posts/. */
+/** The other LinkedIn posts of <content>/posts/. */
 function otherLinkedInPosts(id: string): Seen[] {
   const dir = path.join(contentDir, 'posts');
   return readdirSync(dir)

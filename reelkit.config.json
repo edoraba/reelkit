@@ -1,0 +1,12 @@
+{
+  "content": {
+    "dir": "../reelkit-content",
+    "storage": {
+      "kind": "s3",
+      "endpoint": "https://s3.eu-central-003.backblazeb2.com",
+      "region": "eu-central-003",
+      "bucket": "redergo-reelkit-content",
+      "prefix": ""
+    }
+  }
+}
