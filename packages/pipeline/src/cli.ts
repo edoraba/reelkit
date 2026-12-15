@@ -27,6 +27,9 @@
  *                                           out/linkedin.pdf when it is published as a document
  *   pnpm pipeline check <id>                self-review: errors and warnings, out/check.json (D-038)
  *   pnpm pipeline ready <id>                check, fresh render, then status ready-for-review
+ *   pnpm pipeline redo-push <id> [--dry-run] [--force]
+ *                                           the post to Redo as a draft (or its draft updated), then
+ *                                           status sent; never over a person's edit without --force
  *   pnpm pipeline audio-fetch [--force]     CC0 sound effects and music from Freesound (D-034)
  *   pnpm pipeline music-test <id> [--force] listening page of CC0 loops under the voice of a post
  *   pnpm pipeline music-pick --keep 1,2,3   kept loops become the music library, the rest rejected
@@ -40,21 +43,19 @@
  *   pnpm pipeline content restore <id> --from <revision> [file...]
  *                                           files of an earlier revision back into the folder
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { alignAudio, type AlignReport } from './align/align';
 import { fetchLibrary } from './audio/library';
 import { musicTest, pickMusic } from './audio/music-test';
 import { bootstrap, check, TOOL_NAMES, type ToolName } from './bootstrap';
-import { checkPost, staleRender } from './check/check';
-import { openContentStore, runContent, syncContext } from './content/command';
-import { pushPost } from './content/sync';
+import { pushToBucket, runContent } from './content/command';
+import { staleRender } from './check/check';
 import { renderGrid } from './grid';
-import { config, rel } from './paths';
-import { renderCarouselPost, staleCarouselRender } from './post/carousel';
-import { renderCover, staleCover } from './post/cover';
-import { staleFeed, writeFeedVideo } from './post/feed';
+import { rel } from './paths';
+import { renderCarouselPost } from './post/carousel';
+import { renderCover } from './post/cover';
+import { writeFeedVideo } from './post/feed';
 import { renderLinkedInPost } from './post/linkedin';
 import {
   alignPost,
@@ -67,6 +68,8 @@ import {
   soundPost,
   ttsPost,
 } from './post/post';
+import { checkAndRecord, printFindings, readyGate } from './post/ready';
+import { runRedoPush } from './redo/command';
 import { WHISPER_MODELS, type WhisperModelName } from './tools/registry';
 import { listeningTest } from './tts/listening-test';
 import { speechMap, spokenText } from './tts/pronounce';
@@ -105,6 +108,7 @@ const { positionals, values } = parseArgs({
     merge: { type: 'boolean', default: false },
     theirs: { type: 'boolean', default: false },
     ours: { type: 'boolean', default: false },
+    'dry-run': { type: 'boolean', default: false },
   },
 });
 
@@ -251,67 +255,23 @@ async function main(): Promise<void> {
     case 'tts':
       await ttsPost(postIdArg());
       return;
-    case 'check':
+    case 'check': {
+      const findings = await checkAndRecord(postIdArg());
+      printFindings(findings);
+      if (findings.some((f) => f.level === 'error')) process.exitCode = 1;
+      return;
+    }
     case 'ready': {
       const id = postIdArg();
-      const findings = await checkPost(id);
-      const out = path.join(postPaths(id).dir, 'out', 'check.json');
-      mkdirSync(path.dirname(out), { recursive: true });
-      writeFileSync(out, JSON.stringify(findings, null, 2) + '\n');
-      for (const level of ['error', 'warning'] as const) {
-        const list = findings.filter((f) => f.level === level);
-        console.log(`${list.length} ${level}${list.length === 1 ? '' : 's'}`);
-        for (const f of list)
-          console.log(`  ${f.code}${f.beat ? ` (${f.beat})` : ''}: ${f.message}`);
-      }
-      const errors = findings.filter((f) => f.level === 'error').length;
-      if (command === 'check') {
-        if (errors > 0) process.exitCode = 1;
-        return;
-      }
-      // reelkit holds no editorial decision (they live in Redo): any post that passes is ready.
-      // With errors the render is not looked at: a post that fails its check (an invalid
-      // carousel.json among them) stops at the findings above.
-      const format = loadPostJson(id).format;
-      const carousel = format === 'carousel';
-      // A LinkedIn post's stale images and stale reused media are errors of its own check
-      // (`render-stale`, `reuse-stale`), so a LinkedIn post without errors is fresh.
-      const stale =
-        errors > 0 || format === 'linkedin'
-          ? null
-          : carousel
-            ? staleCarouselRender(id)
-            : (staleRender(id) ??
-              // An ad also needs its feed copy cut from this very reel (D-059).
-              (format === 'ad' && staleFeed(id) ? 'feed-4x5.mp4' : null));
-      // A reel also needs a fresh cover (D-051), looked at once its video is fresh.
-      const staleCov = errors > 0 || format !== 'reel' || stale ? null : staleCover(id);
-      if (staleCov) {
-        console.log(
-          `cover: out/${staleCov} is missing or older than its inputs, run \`pipeline cover ${id}\``,
-        );
-      }
-      if (errors > 0 || stale || staleCov) {
-        if (stale === 'linkedin')
-          console.log(
-            `render: out/linkedin.pdf is missing or older than carousel.json, run \`pipeline carousel ${id} --only linkedin\``,
-          );
-        else if (stale && carousel)
-          console.log(
-            `render: the ${stale} slides are missing or older than carousel.json, run \`pipeline carousel ${id}\``,
-          );
-        else if (stale === 'feed-4x5.mp4')
-          console.log(
-            `render: out/feed-4x5.mp4 is missing or older than out/reel.mp4, run \`pipeline render ${id} --only feed\``,
-          );
-        else if (stale)
-          console.log(
-            `render: ${stale === 'reel.mp4' ? 'no out/reel.mp4' : `${stale} changed since out/reel.mp4 was rendered`}, run \`pipeline render ${id}\``,
-          );
+      const { findings, problems } = await readyGate(id);
+      printFindings(findings);
+      for (const line of problems) console.log(line);
+      if (findings.some((f) => f.level === 'error') || problems.length > 0) {
         console.log(`not ready: status stays ${loadPostJson(id).status}`);
         process.exitCode = 1;
         return;
       }
+      const format = loadPostJson(id).format;
       setStatus(id, 'ready-for-review');
       console.log(
         format === 'ad'
@@ -320,28 +280,15 @@ async function main(): Promise<void> {
       );
       // A ready post is kept in the private bucket at once (D-060); the status stays changed
       // when the push fails, and the message says what to run.
-      if (config.content.storage.kind === 's3') {
-        try {
-          const kind = path.basename(path.dirname(postPaths(id).dir));
-          const r = await pushPost(
-            syncContext(openContentStore()),
-            `${kind === 'ads' ? 'ads' : 'posts'}/${id}`,
-            { message: 'ready-for-review' },
-          );
-          console.log(
-            r.revision
-              ? `pushed: revision ${r.revision.slice(0, 6)} (${r.uploaded} files uploaded)`
-              : 'pushed: nothing new',
-          );
-        } catch (err) {
-          console.log(
-            `not pushed: ${err instanceof Error ? err.message : String(err)}, run \`pipeline content push ${id}\``,
-          );
-          process.exitCode = 1;
-        }
-      }
+      if (!(await pushToBucket(id, 'ready-for-review'))) process.exitCode = 1;
       return;
     }
+    case 'redo-push':
+      process.exitCode = await runRedoPush(postIdArg(), {
+        dryRun: values['dry-run'],
+        force: values.force,
+      });
+      return;
     case 'content': {
       process.exitCode = await runContent(
         positionals[1],
@@ -435,7 +382,7 @@ async function main(): Promise<void> {
     default:
       console.error(
         `Unknown command "${command ?? ''}". ` +
-          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, linkedin, grid, check, ready, content, audio-fetch, music-test, music-pick',
+          'Commands: bootstrap, tools-check, tts-test, say, tts, align, lipsync, mascot, sound, render, cover, carousel, linkedin, grid, check, ready, redo-push, content, audio-fetch, music-test, music-pick',
       );
       process.exitCode = 1;
   }

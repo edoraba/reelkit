@@ -177,6 +177,14 @@ No unit tests beyond what the schema needs. Checked by running it: `publish.mp4`
 - Whether `redo-push` waits for `ready` assets with polling or a single check with a clear retry message.
 - Redo's API origin: production, `https://redo.redergo.net/api`, where `refattura-social` lives.
 
+## Answered by the builder (2026-12-15, D-061)
+
+- Modules: `packages/pipeline/src/redo/` (`hash.ts` Redo's canonical JSON and field hash, `fields.ts` the mapping, `client.ts` the HTTP client, `push.ts` the engine, `command.ts` the command) and `post/ready.ts` (the gate shared with `ready`).
+- The client is plain `fetch`; a 429 is retried after 15, 30 and 60 s; 60 s per call and 10 minutes per upload.
+- `sources` is a markdown list in Redo's rich text, one `- [title](url), checked date` per source.
+- `redo-push` waits for `ready` assets by polling every 2 s, at most 120 s, then stops with a message to push again (the upload is kept).
+- `post.redo.fields` keeps two hashes per field (Redo's after reelkit's write, and the SHA-256 of what reelkit sent), not one: the second tells an unchanged rich text from a changed one.
+
 ## Answered by Edoardo (2026-11-30)
 
 - The sources are published, as the caption's last line before the hashtags (`sourceLine`).
