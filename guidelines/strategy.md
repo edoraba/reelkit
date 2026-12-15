@@ -29,20 +29,20 @@ The rubric names are published content and stay in Italian (English gloss in par
 | "TD in 30 secondi" (TD in 30 seconds)        | 3      | reel              | Blu (dark)       | 1 per week                                         |
 | "Storie di fatture" (invoice stories)        | 4      | reel              | Viola (dark)     | 1 every 2 weeks                                    |
 | "Lo risolve Refattura" (Refattura solves it) | 5      | reel              | Azzurro (light)  | 1 every 2 weeks                                    |
-| "Scadenzario" (deadline calendar)            | 2      | carousel          | Ghiaccio (light) | 1 per week                                         |
+| "Scadenzario" (deadline calendar)            | 2      | carousel          | Ghiaccio (light) | 1 every 2 weeks at most                            |
 | "A o B?" (A or B?)                           | 1, 3   | short reel (30 s) | Lavanda (light)  | wildcard, replaces a rubric when variety is needed |
 
 The dominant palette is the palette of the hook scene and of the cover; the rest of the reel follows brand.md (palettes alternated). Proposal of 2026-11-25, to approve: the first draft used the flat backgrounds of Phase 0 (`red`, `green`, `ink`...), retired with the cut-paper direction. Red, green and amber stay on stamps (an error, a right answer), never as a paper.
 
 ## Frequency
 
-Reels stay the main format. A carousel now and then, alternating with reels (Edoardo, 2026-11-27: "un carosello ogni tanto"), about one every week or two, on any rubric; "Scadenzario" fits it best (D-048). Starting point to confirm: 3 reels per week, a carousel in place of one of them every week or two.
+Reels are the main format, and they do better than carousels on Instagram and TikTok (Edoardo, 2026-12-15, after the first posts went out, five reels and five carousels: "funzionano meglio i reel dei caroselli"), so their share grows: 3 reels per week, a carousel at most once every two weeks in place of one of them, on any rubric; "Scadenzario" fits it best (D-048). Before that (2026-11-27, "un carosello ogni tanto") a carousel came every week or two. Check the share again when Redo shows the numbers of more posts.
 
 Proposed typical week:
 
 - Monday: "Errori da evitare" reel;
 - Wednesday: "TD in 30 secondi" reel;
-- Thursday, every week or two: a carousel ("Scadenzario" or any rubric) in place of a reel;
+- Thursday, every two weeks at most: a carousel ("Scadenzario" or any rubric) in place of a reel;
 - Friday: "Storie di fatture" or "Lo risolve Refattura" reel, in alternate weeks.
 
 ## Profile grid
