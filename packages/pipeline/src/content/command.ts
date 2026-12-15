@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { statSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { config, contentDir } from '../paths';
@@ -40,6 +40,29 @@ function gitUser(): string {
 
 export function syncContext(store: ContentStore): SyncContext {
   return { store, contentDir, machine: os.hostname(), author: gitUser(), now: () => new Date() };
+}
+
+/**
+ * Pushes one post (or ad) to the bucket after a command changed it (`ready`, `redo-push`), when
+ * the storage is s3. Prints what happened; false when the push failed, with what to run.
+ */
+export async function pushToBucket(id: string, message: string): Promise<boolean> {
+  if (config.content.storage.kind !== 's3') return true;
+  try {
+    const kind = existsSync(path.join(contentDir, 'ads', id)) ? 'ads' : 'posts';
+    const r = await pushPost(syncContext(openContentStore()), `${kind}/${id}`, { message });
+    console.log(
+      r.revision
+        ? `pushed: revision ${r.revision.slice(0, 6)} (${r.uploaded} files uploaded)`
+        : 'pushed: nothing new',
+    );
+    return true;
+  } catch (err) {
+    console.log(
+      `not pushed: ${err instanceof Error ? err.message : String(err)}, run \`pipeline content push ${id}\``,
+    );
+    return false;
+  }
 }
 
 /** ` (here: <machine>, modified <date>)` of a file of this folder, or nothing if it is gone. */
