@@ -36,7 +36,7 @@
     "render:carousels": "pnpm --filter @reelkit/video render:carousels",
     "render:covers": "pnpm --filter @reelkit/video render:covers",
     "render:linkedin": "pnpm --filter @reelkit/video render:linkedin",
-    "test": "tsx --test packages/schema/src/*.test.ts packages/pipeline/src/content/*.test.ts"
+    "test": "tsx --test packages/schema/src/*.test.ts packages/pipeline/src/content/*.test.ts packages/pipeline/src/redo/*.test.ts"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec tsx scripts/guard.ts",

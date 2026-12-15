@@ -206,15 +206,16 @@ export const Post = z.object({
   /** A reel's cover (a carousel's cover is its first slide, a LinkedIn post's its first image). */
   cover: PostCover.optional(),
   /**
-   * The hand-off to Redo (publishing spec, `redo-push`): the document, when it was pushed, the
-   * SHA-256 of the value written in each field (to never overwrite a person's edits) and the
-   * uploaded media by SHA-256.
+   * The hand-off to Redo (publishing spec, `redo-push`): the document, when reelkit last wrote
+   * it, per field Redo's hash after reelkit's last write (`hash`, the `ifHash` of the next one, so
+   * a person's edit is never overwritten) and the SHA-256 of the value reelkit sent (`sent`), and
+   * the uploaded media as file SHA-256 to Redo asset id.
    */
   redo: z
     .object({
       documentId: z.string(),
-      pushedAt: z.string(),
-      fields: z.record(z.string(), z.string()),
+      pushedAt: z.string().optional(),
+      fields: z.record(z.string(), z.object({ hash: z.string(), sent: z.string() })),
       assets: z.record(z.string(), z.string()),
     })
     .optional(),
