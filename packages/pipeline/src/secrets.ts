@@ -11,7 +11,12 @@ import { repoRoot } from './paths';
  * A key already in the environment wins: `envergo run -- pnpm pipeline ...` works the same way.
  */
 export type SecretName =
-  'GEMINI_API_KEY' | 'FREESOUND_API_KEY' | 'CONTENT_S3_KEY_ID' | 'CONTENT_S3_SECRET_KEY';
+  | 'GEMINI_API_KEY'
+  | 'FREESOUND_API_KEY'
+  | 'CONTENT_S3_KEY_ID'
+  | 'CONTENT_S3_SECRET_KEY'
+  | 'REDO_INGEST_KEY'
+  | 'REDO_API_URL';
 
 const ABOUT: Record<SecretName, string> = {
   GEMINI_API_KEY: 'Google AI Studio key, from a Google project without billing',
@@ -19,6 +24,9 @@ const ABOUT: Record<SecretName, string> = {
   CONTENT_S3_KEY_ID:
     'keyID of the B2 application key restricted to the content bucket (listFiles, readFiles, writeFiles), D-060',
   CONTENT_S3_SECRET_KEY: 'applicationKey of that same B2 application key, D-060',
+  REDO_INGEST_KEY:
+    'ingest key of the Redo space refattura-social, made in Redo: Settings, API keys, "Ingest"',
+  REDO_API_URL: 'base URL of the Redo API, https://redo.redergo.net/api',
 };
 
 const TIMEOUT_MS = 60_000;
