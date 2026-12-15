@@ -21,7 +21,7 @@
 
 ## Review Focus
 
-- A time-bound line ("entro il 15 gennaio") published on another date than its placeholder: the voice and cover say "il 15 del mese dopo"; January appears only in an example card, marked as an example.
+- A time-bound line ("entro il 15 gennaio") published on another date than its placeholder: the voice and cover give the deadline as the 15th of the following month; January appears only in an example card, marked as an example.
 - A rule true in general but false for a case the reel shows (a courier import, a seller outside the EU on Amazon, a supplier not registered in VIES): every card shows only the case its source covers.
 - A product scene that shows a screen the app does not have: the `app` scene shows only its real states (upload, processing, review, list, xml); a feature with no state of its own is told with cards or the karaoke line, never drawn.
 - A topic that repeats a published post (AWS and Google Workspace, the software code, the end-of-month batch, the dollar rate): `check` passes it, so the facts step compares each topic with the 14 published ids.
