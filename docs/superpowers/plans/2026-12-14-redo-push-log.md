@@ -9,6 +9,7 @@ Plan: `docs/superpowers/plans/2026-12-14-redo-push.md`. Executed inline by Claud
 - Task 3, the engine (41936cc): `redo/push.ts` with 15 tests on an in-memory Redo; a mutation (the conflict stop removed) fails two of them.
 - Task 4, the command (2fe15b3): `post/ready.ts` (the gate of `ready`, unchanged), `redo/command.ts`, `pushToBucket` shared with `ready`. Dry run on the 14 posts, then the real run and a second run (details in D-061).
 - Task 5: the live write test with Edoardo's yes (D-061, "First run"), the docs, the final review by a fresh reviewer (0 Critical, 3 Important fixed in one pass, 7 Minor deferred).
+- After the review, the reviewer's editor check: the test draft's title changed in Redo's editor, and the next push reported a conflict on title and on the caption already changed through the connector, nothing else, nothing written (the editor's save keeps the hashes of the fields it did not touch: hashtags, sources, reviewNotes and the media).
 
 ## Decisions taken on Edoardo's behalf
 
