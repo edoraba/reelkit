@@ -60,15 +60,15 @@ export const Strike: React.FC<SceneProps<Extract<Scene, { kind: 'strike' }>>> = 
             preserveAspectRatio="none"
             style={{ position: 'absolute', inset: 0, overflow: 'visible' }}
           >
+            {/* The line grows to its end point: dash offsets break with non-scaling
+                strokes on a stretched viewBox (they left the word struck in pieces). */}
             <path
-              d="M -2 58 L 102 44"
+              d={`M -2 58 L ${-2 + 104 * line} ${58 - 14 * line}`}
               stroke={card.red}
               strokeWidth={6}
               vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray={1}
-              strokeDashoffset={1 - line}
+              opacity={line > 0 ? 1 : 0}
               fill="none"
             />
           </svg>
