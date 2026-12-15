@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import type { LinkedIn, Post } from '@reelkit/schema';
-import { redoFieldsOf } from './fields';
+import { publishedFields, redoFieldsOf } from './fields';
 import { canonicalJson, fieldHash } from './hash';
 
 const root = mkdtempSync(path.join(tmpdir(), 'reelkit-redo-fields-'));
@@ -176,6 +176,58 @@ test('a LinkedIn post of text only has no media', () => {
   const p = linkedinPost('2026-12-18-sample-text');
   const r = redoFieldsOf({ post: p, linkedin: null, dirOf, warnings: [] });
   assert.deepEqual(r.media, []);
+  for (const f of ['images', 'document', 'thumbnail', 'video']) {
+    assert.deepEqual(r.fields[f], { format: 'json', value: null }, f);
+  }
+});
+
+test('a LinkedIn post clears the media fields of the kinds it does not use', () => {
+  const p = linkedinPost('2026-12-18-sample-clear');
+  const r = redoFieldsOf({
+    post: p,
+    linkedin: { postId: p.id, as: 'document', slides: [] as never },
+    dirOf,
+    warnings: [],
+  });
+  assert.deepEqual(r.fields.images, { format: 'json', value: null });
+  assert.deepEqual(r.fields.video, { format: 'json', value: null });
+  assert.equal('document' in r.fields, false);
+  assert.equal('thumbnail' in r.fields, false);
+});
+
+test('the published fields: texts and media, and the title but on a reel', () => {
+  const reel = redoFieldsOf({ post: post({}), linkedin: null, dirOf, warnings: [] });
+  assert.deepEqual(publishedFields(reel).sort(), [
+    'caption',
+    'cover',
+    'hashtags',
+    'sourceLine',
+    'video',
+  ]);
+  const carousel = redoFieldsOf({
+    post: post({ id: '2026-12-17-sample-carousel', format: 'carousel' }),
+    linkedin: null,
+    dirOf,
+    warnings: [],
+  });
+  assert.ok(publishedFields(carousel).includes('title'));
+  assert.ok(publishedFields(carousel).includes('slidesTiktok'));
+  const text = redoFieldsOf({
+    post: linkedinPost('2026-12-18-sample-text'),
+    linkedin: null,
+    dirOf,
+    warnings: [],
+  });
+  assert.deepEqual(publishedFields(text).sort(), [
+    'caption',
+    'document',
+    'hashtags',
+    'images',
+    'sourceLine',
+    'thumbnail',
+    'title',
+    'video',
+  ]);
 });
 
 test('an ad never goes to Redo', () => {

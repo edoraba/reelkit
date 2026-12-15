@@ -357,7 +357,28 @@ class Push {
           `  ${f} differs: Redo ${showRedo(fields[f]!, doc.data[f])}, reelkit ${show(fields[f]!.value)}`,
         );
       }
-      if (r.differs.length === 0) this.log('  every text field matches reelkit');
+      // Media: compared when reelkit knows the asset ids of its files, or when Redo still holds
+      // what reelkit uploaded before and the files changed since; else they cannot be told apart.
+      const unknown: string[] = [];
+      for (const m of this.media) {
+        const f = m.slot.field;
+        const redoHash = doc.hashes[f] ?? fieldHash(null);
+        const ids = this.knownIds(m);
+        const differ = ids
+          ? redoHash !== fieldHash(mediaValue(m, ids))
+          : rec.fields[f]?.hash === redoHash
+            ? true
+            : null;
+        if (differ === null) unknown.push(f);
+        else if (differ) {
+          r.differs.push(f);
+          this.log(`  ${f} differs: Redo holds other media than the post's files`);
+        }
+      }
+      if (unknown.length > 0) {
+        this.log(`  not compared (media reelkit never uploaded): ${unknown.join(', ')}`);
+      }
+      if (r.differs.length === 0) this.log('  everything compared matches reelkit');
       saveIfChanged();
       return r;
     }

@@ -125,10 +125,37 @@ export function redoFieldsOf(input: {
       createOnly: channels,
     };
   }
+  // A LinkedIn post holds one kind of media, or none: the fields of the other kinds are cleared,
+  // or Redo would still publish the media of an earlier push (images first, then the document).
+  const media = linkedinMedia(post, linkedin, dirOf);
+  const used = new Set(media.map((m) => m.field));
+  const cleared = Object.fromEntries(
+    LINKEDIN_MEDIA.filter((f) => !used.has(f)).map((f) => [f, json(null)]),
+  );
   return {
     type: 'linkedin',
-    fields: { ...fields, audience: json(post.audience ?? null) },
-    media: linkedinMedia(post, linkedin, dirOf),
+    fields: { ...fields, audience: json(post.audience ?? null), ...cleared },
+    media,
     createOnly: {},
   };
+}
+
+const LINKEDIN_MEDIA = ['images', 'document', 'thumbnail', 'video'];
+const MEDIA_FIELDS = new Set(['video', 'cover', 'slides', 'slidesTiktok', ...LINKEDIN_MEDIA]);
+
+/**
+ * The fields of a post whose value goes out on the channels (Redo's social-request): the texts,
+ * every media field, and the title, which is TikTok's title of a carousel and a LinkedIn
+ * document's title (a reel's title is internal).
+ */
+export function publishedFields(p: PostForRedo): string[] {
+  const names = [...Object.keys(p.fields), ...p.media.map((m) => m.field)];
+  return names.filter(
+    (f) =>
+      f === 'caption' ||
+      f === 'hashtags' ||
+      f === 'sourceLine' ||
+      MEDIA_FIELDS.has(f) ||
+      (f === 'title' && p.type !== 'reel'),
+  );
 }

@@ -26,6 +26,23 @@ const REEL_FIELDS = [
   'rubric',
   'goal',
 ];
+const LINKEDIN_FIELDS = [
+  'title',
+  'caption',
+  'hashtags',
+  'sourceLine',
+  'images',
+  'document',
+  'thumbnail',
+  'video',
+  'sources',
+  'reviewNotes',
+  'suggestedDate',
+  'reelkitId',
+  'audience',
+  'goal',
+];
+const TYPES: Record<string, string[]> = { reel: REEL_FIELDS, linkedin: LINKEDIN_FIELDS };
 const WRITES = /^(create|write|presign|upload|complete|changesMade)/;
 
 interface Doc {
@@ -53,12 +70,12 @@ class FakeRedo implements RedoApi {
   }
   private view(d: Doc): RedoDocument {
     const data = structuredClone(d.data);
-    const hashes = Object.fromEntries(REEL_FIELDS.map((f) => [f, fieldHash(data[f])]));
+    const hashes = Object.fromEntries((TYPES[d.type] ?? []).map((f) => [f, fieldHash(data[f])]));
     return { id: d.id, type: d.type, status: d.status, data, hashes, review: { ...d.review } };
   }
   async typeFields(type: string) {
     this.calls.push('typeFields');
-    return type === 'reel' ? REEL_FIELDS : [];
+    return TYPES[type] ?? [];
   }
   async listDocuments(type: string) {
     this.calls.push('list');
@@ -307,7 +324,7 @@ for (const status of ['scheduled', 'published']) {
     assert.equal(r.outcome, 'locked');
     assert.equal(r.status, status);
     assert.deepEqual(t.redo.writes(), []);
-    assert.deepEqual([...r.differs].sort(), ['caption', 'title']);
+    assert.deepEqual([...r.differs].sort(), ['caption', 'title', 'video']);
     assert.ok(t.lines.some((l) => l.includes(status)));
   });
 }
@@ -449,6 +466,101 @@ test('a dry run calls nothing that writes and never saves', async () => {
   assert.deepEqual([...r.written].sort(), ['caption', 'cover']);
   assert.deepEqual(t.redo.writes(), []);
   assert.equal(t.saved.length, saves);
+});
+
+test('media reelkit never wrote are adopted when Redo has the same bytes', async () => {
+  const t = setup();
+  t.redo.assets.set('old-video', { id: 'old-video', status: 'ready', sha: sha256('video bytes') });
+  t.redo.docs.set('loaded', {
+    id: 'loaded',
+    type: 'reel',
+    status: 'draft',
+    data: { reelkitId: ID, video: 'old-video' },
+    review: { open: false, note: null },
+  });
+  const r = await redoPush(
+    t.redo,
+    { postId: ID, prepared: t.prepared(), record: undefined },
+    t.opts(),
+  );
+  assert.equal(r.outcome, 'updated');
+  assert.equal(r.written.includes('video'), false);
+  assert.ok(r.written.includes('cover'));
+  assert.equal(t.redo.docs.get('loaded')!.data.video, 'old-video');
+  assert.equal(t.last()!.fields.video!.hash, fieldHash('old-video'));
+});
+
+test('media reelkit never wrote that differ in Redo are a conflict, nothing written', async () => {
+  const t = setup();
+  t.redo.assets.set('their-video', { id: 'their-video', status: 'ready', sha: sha256('theirs') });
+  t.redo.docs.set('loaded', {
+    id: 'loaded',
+    type: 'reel',
+    status: 'draft',
+    data: { reelkitId: ID, video: 'their-video' },
+    review: { open: false, note: null },
+  });
+  const r = await redoPush(
+    t.redo,
+    { postId: ID, prepared: t.prepared(), record: undefined },
+    t.opts(),
+  );
+  assert.equal(r.outcome, 'conflict');
+  assert.deepEqual(r.conflicts, ['video']);
+  assert.ok(t.redo.writes().length > 0);
+  assert.ok(t.redo.writes().every((c) => /^(presign|upload|complete)$/.test(c)));
+  assert.equal(t.redo.docs.get('loaded')!.data.video, 'their-video');
+});
+
+test('a LinkedIn post that changes its media clears the media it no longer has', async () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'reelkit-redo-li-'));
+  const id = '2026-12-17-sample-linkedin';
+  const out = path.join(root, id, 'out');
+  mkdirSync(path.join(out, 'linkedin'), { recursive: true });
+  writeFileSync(path.join(out, 'linkedin', '01.jpg'), 'page one');
+  writeFileSync(path.join(out, 'linkedin', '02.jpg'), 'page two');
+  writeFileSync(path.join(out, 'linkedin.pdf'), 'pdf bytes');
+  const post: Post = {
+    id,
+    date: '2026-12-17',
+    status: 'ready-for-review',
+    format: 'linkedin',
+    goal: 'inform',
+    audience: 'pmi',
+    title: 'Titolo',
+    caption: 'Didascalia.',
+    hashtags: [],
+    sources: [],
+  };
+  const redo = new FakeRedo();
+  const saved: RedoRecord[] = [];
+  const opts: PushOptions = {
+    dryRun: false,
+    force: false,
+    now: () => new Date('2026-12-15T10:00:00Z'),
+    save: (r) => saved.push(structuredClone(r)),
+    log: () => {},
+  };
+  const prep = (as: 'images' | 'document') =>
+    redoFieldsOf({
+      post,
+      linkedin: { postId: id, as, slides: [] as never },
+      dirOf: (x) => path.join(root, x),
+      warnings: [],
+    });
+  const c = await redoPush(redo, { postId: id, prepared: prep('images'), record: undefined }, opts);
+  const doc = redo.docs.get(c.documentId!)!;
+  assert.equal((doc.data.images as string[]).length, 2);
+  const r = await redoPush(
+    redo,
+    { postId: id, prepared: prep('document'), record: saved.at(-1) },
+    opts,
+  );
+  assert.equal(r.outcome, 'updated');
+  assert.equal(doc.data.images, null);
+  assert.equal(typeof doc.data.document, 'string');
+  assert.equal(typeof doc.data.thumbnail, 'string');
+  assert.deepEqual([...r.written].sort(), ['document', 'images', 'thumbnail']);
 });
 
 test('an asset Redo already had is reused from complete', async () => {
